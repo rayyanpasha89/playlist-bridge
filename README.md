@@ -1,0 +1,39 @@
+# Playlist Bridge
+
+Multi-modal, dual-endpoint music recommendation system — individual capstone by Rayyan Pasha.
+
+## Objective
+Given an opening track A and a destination track D, recommend two intermediate tracks B and C to produce a coherent A → B → C → D sequence. Compare dual-endpoint retrieval against single-endpoint and popularity baselines.
+
+## Planned architecture
+1. **Data:** Art of the Mix playlists, Million Song Dataset metadata, and available Last.fm tags; join by validated identifiers.
+2. **Retrieval:** Amazon OpenSearch hybrid BM25/vector search and RRF; Amazon Neptune transition graph.
+3. **Ranking:** Cornac collaborative filtering plus sequence-level transition scoring and cold-start fallback.
+4. **Reranking:** MMR, novelty and popularity audit; clipped IPS only where valid exposure propensities are logged; optional bandit exploration.
+5. **UI:** Streamlit on in-VPC EC2, with explanations and feedback logging.
+
+## Get started
+Use Python 3.11 as an initial environment (verify dependency compatibility before pinning versions).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app/app.py
+```
+
+## Repository layout
+| Directory | Responsibility |
+|---|---|
+| data_pipeline/ | Dataset acquisition, cleaning, ID joins, train/test split |
+| retrieval/ | OpenSearch, RRF, Neptune and candidate generation |
+| models/ | Cornac models, sequence scoring and cold start |
+| reranking/ | MMR, novelty, propensity logging, bias analysis |
+| app/ | Streamlit UI and explanation/feedback integration |
+| evaluation/ | Baselines, held-out sequence recovery, accuracy and beyond-accuracy metrics |
+| notebooks/ | Exploratory experiments |
+| tests/ | Unit and integration tests |
+| docs/ | Architecture and project milestones |
+
+## Status
+Starter scaffold only. Models, datasets, AWS resources and evaluation results are not implemented or provisioned. No performance claims are made. Do not commit credentials, restricted datasets or raw feedback containing personal information.
