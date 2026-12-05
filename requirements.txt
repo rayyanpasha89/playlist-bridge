@@ -1,0 +1,11 @@
+# Initial dependencies; pin versions after compatibility testing.
+numpy
+pandas
+scikit-learn
+cornac
+streamlit
+opensearch-py
+boto3
+requests
+python-dotenv
+pytest
