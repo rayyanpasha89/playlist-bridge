@@ -35,5 +35,18 @@ streamlit run app/app.py
 | tests/ | Unit and integration tests |
 | docs/ | Architecture and project milestones |
 
+## Experiment journal
+
+The [Day 5 charter](notebooks/Playlist_Bridge_Day5_Charter.ipynb) records the original question and targets. The [executed Day 6 comparison notebook](notebooks/Playlist_Bridge_Day6_Comparisons.ipynb) follows the project from popularity and transition counts through collaborative filtering and diversity reranking. It includes a side-by-side example for one real playlist.
+
+| Question | What the first 1,000 test playlists showed | What to try next |
+|---|---|---|
+| Does knowing the destination help? | The opener found 6.9% of hidden tracks in 100 guesses per position. Both endpoints found 7.7%. The paired interval for the gain includes zero. | Expand the catalog and compare text retrieval, graph retrieval and their fusion under one candidate budget. |
+| What do latent factors add? | Shrunk ItemKNN led on validation. On test, it scored 0.0192 on NDCG@10 and covered 70.1% of the pilot catalog. Implicit ALS scored 0.0191 and covered 90.8%. | Keep ItemKNN as the ranking reference and ALS as a challenger for broader discovery. |
+| Does the listener see a wider range of artists? | MMR lifted artist diversity across ItemKNN’s five suggested bridges from 0.6706 to 0.6995. | Compare diversity settings on validation and log listener feedback in the app. |
+
+The local pilot uses a catalog of 2,500 frequent training songs and tests known endpoints. The notebook reports misses for hidden songs outside that catalog, exact ordered-pair recovery, coverage, exposure concentration and local timing.
+
 ## Status
-Starter scaffold only. Models, datasets, AWS resources and evaluation results are not implemented or provisioned. No performance claims are made. Do not commit credentials, restricted datasets or raw feedback containing personal information.
+
+The offline pilot is complete. AWS ingestion, the deployed ranking service, new-endpoint tests and live listener feedback are upcoming milestones.
