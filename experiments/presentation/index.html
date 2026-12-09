@@ -14,8 +14,8 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 @media print{body{padding:0;background:white}section{break-before:page;border:0}img{max-height:150mm;object-fit:contain}table{font-size:9px}nav{display:none}}
 </style></head><body>
 <header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>
-<p>13 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
-<nav><a href="#run0">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run1">data_quality_q450</a> · <a href="#run2">day6_tradeoffs</a> · <a href="#run3">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run4">foundation_audit_c10000_q450</a> · <a href="#run5">joint_bridge_full_q450</a> · <a href="#run6">metadata_join_training</a> · <a href="#run7">modality_ablation_full_q450</a> · <a href="#run8">multimodal_training</a> · <a href="#run9">retrieval_c2500_q450_k100</a> · <a href="#run10">retrieval_controls_full_q450</a> · <a href="#run11">sprint_journey_c10000_q450</a> · <a href="#run12">supervised_bridge_full_q450</a> · <a href="#registry">Research registry</a></nav>
+<p>14 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
+<nav><a href="#run0">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run1">data_quality_q450</a> · <a href="#run2">day6_tradeoffs</a> · <a href="#run3">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run4">foundation_audit_c10000_q450</a> · <a href="#run5">graph_export_v1</a> · <a href="#run6">joint_bridge_full_q450</a> · <a href="#run7">metadata_join_training</a> · <a href="#run8">modality_ablation_full_q450</a> · <a href="#run9">multimodal_training</a> · <a href="#run10">retrieval_c2500_q450_k100</a> · <a href="#run11">retrieval_controls_full_q450</a> · <a href="#run12">sprint_journey_c10000_q450</a> · <a href="#run13">supervised_bridge_full_q450</a> · <a href="#registry">Research registry</a></nav>
 <p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>
 <section id="run0"><h2>Catalog growth and weighted fusion</h2>
 <p>Rayyan Pasha · validation only</p>
@@ -330,7 +330,39 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Counts use all queries, with oracle counts restricted to both targets available. Oracle injections use hidden labels only for diagnosis and cannot be deployed. Bottom-injection still ranks targets at the end of the decoder input; first-injection supplies an ideal ranking. Neither is model accuracy. This diagnostic uses retrieval ordering only, not the trained ItemKNN ranker.</p>
 <h3>Decision gate</h3>
 <p>Review identity and segment audit before changing preprocessing. Obtain independently keyed MSD/Last.fm metadata. Use the failure funnel to justify candidate, ranker and joint decoder improvements. Do not use the reused validation panel for final confirmation.</p></section>
-<section id="run5"><h2>T15a — Joint bridge retrieval and decoding</h2>
+<section id="run5"><h2>T16a — Graph export integrity</h2>
+<p>Rayyan Pasha · local snapshot; no AWS ingestion</p>
+<h3>Vertex counts</h3>
+<div class="scroll"><table><thead><tr><th>label</th><th>count</th></tr></thead><tbody>
+<tr><td>Artist</td><td>13126</td></tr>
+<tr><td>Curator</td><td>11916</td></tr>
+<tr><td>Tag</td><td>65629</td></tr>
+<tr><td>Track</td><td>85051</td></tr>
+</tbody></table></div>
+<h3>Edge counts</h3>
+<div class="scroll"><table><thead><tr><th>label</th><th>count</th></tr></thead><tbody>
+<tr><td>HAS_TAG</td><td>1803185</td></tr>
+<tr><td>NEXT_TRACK</td><td>290087</td></tr>
+<tr><td>PERFORMED_BY</td><td>84758</td></tr>
+<tr><td>SELECTED</td><td>541138</td></tr>
+<tr><td>SKIP_TRACK</td><td>149148</td></tr>
+</tbody></table></div>
+<h3>Files and checksums</h3>
+<div class="scroll"><table><thead><tr><th>file</th><th>bytes</th><th>sha256</th></tr></thead><tbody>
+<tr><td>e_HAS_TAG.csv</td><td>214333990</td><td>319ee999d71f7974d9c44dfc9f1ff5e0ebe9edc0afa83f6889742eb49d8dd935</td></tr>
+<tr><td>e_NEXT_TRACK.csv</td><td>18454502</td><td>ec7f733e124133f9b9428abb414ddf0814517063c6e13d7efa052fe8bebbca8b</td></tr>
+<tr><td>e_PERFORMED_BY.csv</td><td>10583673</td><td>f2deb0e06bfe67d43fe026ef49198168c7614182c924197dc53b0a4effb47fb7</td></tr>
+<tr><td>e_SELECTED.csv</td><td>32357305</td><td>19328f09b631f1eb78d078bbebf34a0bf240f9b4cd2b4630a189bc299f628b53</td></tr>
+<tr><td>e_SKIP_TRACK.csv</td><td>9434402</td><td>c930e652d8667055e0c4223a0b6882ca07dea9055d86262b91ab4c384cea622e</td></tr>
+<tr><td>v_Artist.csv</td><td>1036966</td><td>992db576338ef2859aa2b954ac1c277e58c34cc4cbd4a84a9529251c716d0b78</td></tr>
+<tr><td>v_Curator.csv</td><td>262164</td><td>6e6c40bb00a698df5cc0d71f0f86e1711cc074e94613973e5f7245c588ec0843</td></tr>
+<tr><td>v_Tag.csv</td><td>4987816</td><td>b0127b8cf6694baaf4f416ed13deebebae44e13fbac3e4459d714acfda643c0a</td></tr>
+<tr><td>v_Track.csv</td><td>1885347</td><td>fb181b99ac881a455914dbd496e96708f5e4292c52bb9f84dfd56546110249e1</td></tr>
+</tbody></table></div>
+<p>All edge endpoints validated locally; 6 private parity fixtures generated. Total CSV bytes: 293,336,165.</p>
+<p>Snapshot-local track and curator indexes, hashed artist/tag keys; numeric properties only. No raw curator names, titles, tag text, or raw playlist records. Hashing/pseudonymization does not guarantee anonymity. Private source-derived data still requires permission for cloud upload. No playlist/position layer in this initial aggregated graph.</p>
+<p>Only csv/ is loader input; manifest and fixtures stay outside that directory. No AWS access, cloud load, or cloud parity claimed.</p></section>
+<section id="run6"><h2>T15a — Joint bridge retrieval and decoding</h2>
 <p>Rayyan Pasha · reused validation; ordered historical reconstruction</p>
 <h3>Observed path support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
@@ -413,7 +445,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All intervals exploratory; local combined timing sums shared channel work and decoder time per query, not deployed wall-clock. Historical exact recovery does not measure coherence or listener satisfaction. No final test, no AWS.</p>
 <h3>Gate</h3>
 <p>If exact hit counts remain negligible, investigate supervised sequential ranking with training-only generated query examples rather than more hand-tuned weights. Preserve strongest simple baseline and freeze evaluation before independent confirmation.</p></section>
-<section id="run6"><h2>Metadata integration — exact ID audit</h2>
+<section id="run7"><h2>Metadata integration — exact ID audit</h2>
 <p>Rayyan Pasha · training identifiers; retrospective MSD metadata</p>
 <h3>Research question</h3>
 <p>How much reliable metadata can we add without guessing track identities?</p>
@@ -456,7 +488,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Do not adopt unmatched candidates automatically: same-title recordings, covers, remasters and alias collisions are possible. No sequences were modified.</p>
 <h3>Next decision</h3>
 <p>Join Last.fm and HDF5 via verified track IDs, inspect coverage, then compare metadata-enhanced retrieval against unchanged baseline using identical cohorts. Source metadata was collected retrospectively; strict historical availability is not established. Exclude popularity/familiarity features from temporal causal claims.</p></section>
-<section id="run7"><h2>Full-catalog modality ablation</h2>
+<section id="run8"><h2>Full-catalog modality ablation</h2>
 <p>Rayyan Pasha · reused validation cohort; no final test</p>
 <p>Catalog 85,051, 450 queries. All channels use the same candidate universe, max K per slot and endpoint exclusion.</p>
 <p>Legacy graph/BM25 reproduces prior scoring including zero-match lexical backfill. Positive lexical and graph variants admit only evidence-bearing candidates. New content channels do not pad with arbitrary tracks; mean fill is reported. Metadata BM25 uses artist/title with original text fallback. Tags use log-weighted TF-IDF cosine; acoustic similarity uses robust log-tempo/loudness distances, with a separate exploratory confidence-weighted pitch/mode challenger. These descriptors do not establish listener-perceived coherence.</p>
@@ -657,7 +689,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Local p95 of summed per-query channel scoring and maximum-depth sort plus fusion work, measured on shared cached runs; not standalone wall-clock service latency. Build times separate. No AWS or ANN.</p>
 <h3>Decision gate</h3>
 <p>Inspect actual incremental gains, losses, fill and subgroup denominators. Do not select a new channel merely for coverage or complexity. Investigate raw Last.fm rejected-weight reasons and tag noise before freezing final feature policy. All metadata is retrospective; do not claim historically available features.</p></section>
-<section id="run8"><h2>Multi-modal catalog — source and feature audit</h2>
+<section id="run9"><h2>Multi-modal catalog — source and feature audit</h2>
 <p>Rayyan Pasha · retrospective metadata, training behavior catalog</p>
 <p>All 85,051 training songs retained; 84,758 have strict MSD metadata. Missing features remain null or explicit empty tag sets.</p>
 <h3>Source validation</h3>
@@ -711,7 +743,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Hidden validation position support: {&#x27;positions&#x27;: 900, &#x27;strict_metadata&#x27;: 823, &#x27;has_tags&#x27;: 756, &#x27;has_tempo&#x27;: 823, &#x27;has_core_acoustic&#x27;: 823}. Unseen songs remain outside training catalog.</p>
 <h3>Decision gate</h3>
 <p>Compare actual coverage before choosing retrieval features. Treat tags as noisy user-generated retrospective text; do not use current popularity as historical ground truth. Validate unusual durations/tempo and confidence distributions before adopting features. No models trained and no cloud resources created.</p></section>
-<section id="run9"><h2>EDA and candidate retrieval — validation report</h2>
+<section id="run10"><h2>EDA and candidate retrieval — validation report</h2>
 <p>Rayyan Pasha · Playlist Bridge</p>
 <h3>Data audit</h3>
 <p>Catalog: 2,500; training catalog universe: 85,051; curators: 10,763.</p>
@@ -735,7 +767,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Exact local lexical/graph search is not a deployed OpenSearch/Neptune measurement.</li>
 <li>Next decision: inspect channel complementarity and catalog misses before selecting a retrieval strategy.</li>
 </ul></section>
-<section id="run10"><h2>T14b — Retrieval confound controls</h2>
+<section id="run11"><h2>T14b — Retrieval confound controls</h2>
 <p>Rayyan Pasha · frozen reused validation; no new final test</p>
 <h3>Source tag quality</h3>
 <div class="scroll"><table><thead><tr><th>reason</th><th>associations</th></tr></thead><tbody>
@@ -913,7 +945,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All paired effects in CSV. Unadjusted query bootstrap intervals exploratory. Timing is summed shared local channel work, not service latency. Exact top five uses the old retrieval-order decoder at depth 20, not a trained ranker. No AWS operations.</p>
 <h3>Gate</h3>
 <p>Retain graph only if it improves on popularity controls or provides justified pair/coverage gains. Select tag representation on actual gains, not vocabulary size. If exact recovery remains low, move to a joint bridge retrieval/ranking experiment rather than more superficial channel additions.</p></section>
-<section id="run11"><h2>Sprint 6 · Day 1–7 research journey</h2>
+<section id="run12"><h2>Sprint 6 · Day 1–7 research journey</h2>
 <p>Rayyan Pasha · Playlist Bridge · reused validation cohort</p>
 <h3>Day 1 — Data and baselines</h3>
 <p>Catalog 10,000; curators 11,517; interaction density 0.301%; hidden catalog availability 73.00%.</p>
@@ -996,7 +1028,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Original charter still requires AWS ingestion, real cold-start tests, actual exposure logging and deployed p95. No simulated reward or projected latency substitutes for these.</li>
 <li>Next: inspect the measured outputs, write evidence-based decisions, then evaluate a frozen configuration on a fresh cohort.</li>
 </ul></section>
-<section id="run12"><h2>T15b — Chronological supervised ranking</h2>
+<section id="run13"><h2>T15b — Chronological supervised ranking</h2>
 <p>Rayyan Pasha · fixed reused validation cohort</p>
 <h3>Split and training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1309,7 +1341,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-35</td>
       <td>8</td>
       <td>Neptune property graph and parity</td>
-      <td>planned</td>
+      <td>local export code ready</td>
       <td>Scoped CSV export and Gremlin/openCypher query equivalence; AWS access required</td>
     </tr>
     <tr>
@@ -1379,8 +1411,15 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-45</td>
       <td>8</td>
       <td>Full-catalog graph retrieval controls</td>
-      <td>code ready</td>
+      <td>verified local validation</td>
       <td>Day8 structural and PPR comparisons with filtered tags and popularity controls</td>
+    </tr>
+    <tr>
+      <td>EXP-46</td>
+      <td>8</td>
+      <td>Versioned graph export and parity fixtures</td>
+      <td>code ready</td>
+      <td>Local CSV integrity and aggregate counts; AWS ingestion pending authorization</td>
     </tr>
   </tbody>
 </table></div></section>

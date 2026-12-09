@@ -1,0 +1,70 @@
+{
+  "snapshot": "pb1",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "training_cutoff": "2004-12-13T14:34:00",
+  "vertices": {
+    "Artist": 13126,
+    "Curator": 11916,
+    "Tag": 65629,
+    "Track": 85051
+  },
+  "edges": {
+    "HAS_TAG": 1803185,
+    "NEXT_TRACK": 290087,
+    "PERFORMED_BY": 84758,
+    "SELECTED": 541138,
+    "SKIP_TRACK": 149148
+  },
+  "files": [
+    {
+      "file": "e_HAS_TAG.csv",
+      "bytes": 214333990,
+      "sha256": "319ee999d71f7974d9c44dfc9f1ff5e0ebe9edc0afa83f6889742eb49d8dd935"
+    },
+    {
+      "file": "e_NEXT_TRACK.csv",
+      "bytes": 18454502,
+      "sha256": "ec7f733e124133f9b9428abb414ddf0814517063c6e13d7efa052fe8bebbca8b"
+    },
+    {
+      "file": "e_PERFORMED_BY.csv",
+      "bytes": 10583673,
+      "sha256": "f2deb0e06bfe67d43fe026ef49198168c7614182c924197dc53b0a4effb47fb7"
+    },
+    {
+      "file": "e_SELECTED.csv",
+      "bytes": 32357305,
+      "sha256": "19328f09b631f1eb78d078bbebf34a0bf240f9b4cd2b4630a189bc299f628b53"
+    },
+    {
+      "file": "e_SKIP_TRACK.csv",
+      "bytes": 9434402,
+      "sha256": "c930e652d8667055e0c4223a0b6882ca07dea9055d86262b91ab4c384cea622e"
+    },
+    {
+      "file": "v_Artist.csv",
+      "bytes": 1036966,
+      "sha256": "992db576338ef2859aa2b954ac1c277e58c34cc4cbd4a84a9529251c716d0b78"
+    },
+    {
+      "file": "v_Curator.csv",
+      "bytes": 262164,
+      "sha256": "6e6c40bb00a698df5cc0d71f0f86e1711cc074e94613973e5f7245c588ec0843"
+    },
+    {
+      "file": "v_Tag.csv",
+      "bytes": 4987816,
+      "sha256": "b0127b8cf6694baaf4f416ed13deebebae44e13fbac3e4459d714acfda643c0a"
+    },
+    {
+      "file": "v_Track.csv",
+      "bytes": 1885347,
+      "sha256": "fb181b99ac881a455914dbd496e96708f5e4292c52bb9f84dfd56546110249e1"
+    }
+  ],
+  "parity_fixture_count": 6,
+  "total_vertices": 175722,
+  "total_edges": 2868316,
+  "total_csv_bytes": 293336165
+}
