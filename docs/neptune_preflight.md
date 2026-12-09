@@ -16,3 +16,6 @@ Indicative Mumbai Standard db.t4g.medium on-demand instance rate $0.1348/hour (t
 - https://brianmcfee.net/data/aotm2011.html
 - https://millionsongdataset.com/
 Research release pages do not alone establish unrestricted cloud redistribution rights. Keep graph private and obtain/verify applicable academic-use permission. If unresolved, use synthetic fixture for cloud validation, retain full graph locally.
+
+## Observed preflight (Dec 9)
+Default subnets in ap-south-1a/b/c with 4091 available IPs each; no S3 endpoint or Neptune cluster returned. Read-only success only. Prefer dedicated project VPC and two private database subnets; no NAT gateway. Synthetic smoke-test fixture before real source-derived uploads. Request explicit approval for a first-session estimated credit target of $10 (not a cap) and confirm billing coverage before creation. AWS docs: https://docs.aws.amazon.com/neptune/latest/userguide/limits.html ; https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html ; https://docs.aws.amazon.com/neptune/latest/userguide/instance-types.html .

@@ -97,3 +97,7 @@ Local pb1 validated: 175,722 vertices, 2,868,316 edges, 293,336,165 CSV bytes, s
 ## T16b — AWS preflight checkpoint
 
 Status: read-only preflight requested; no provisioning. Intended profile default, Mumbai ap-south-1; use dedicated resources, never other projects' buckets or security groups. Confirm available subnets/AZs, S3 gateway endpoint and orderable instance versions; verify credits and permission for source-derived data before private upload. Proposed single writer, IAM authentication, TLS, private endpoint, scoped loader role, controlled in-VPC access. Cost estimate is not a hard cap; no out-of-pocket guarantee. Neptune stop automatically restarts after seven days. Deletion/cleanup plan before creation.
+
+### T16b — observed read-only preflight (Dec 9)
+
+User terminal reports default subnets in ap-south-1a/b/c, each with 4,091 available IPv4 addresses; S3 VPC endpoint and Neptune cluster list commands return no rows. This establishes read access and available default subnets, not write permissions, available quotas or authorization. Prefer dedicated project VPC and route tables rather than modify shared defaults. Propose isolated single-writer stack, no NAT gateway, S3 gateway endpoint, controlled EC2 client with no inbound access. Await explicit approval of first-session credit target; actual charges and credit eligibility must be checked. Synthetic fixture smoke test first; full source-derived upload only after permission confirmed. No resources created.
