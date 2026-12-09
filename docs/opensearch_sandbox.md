@@ -1,0 +1,5 @@
+# Course sandbox preflight
+
+Existing course endpoint reported by user; access and namespace not yet verified. No host, username or secret stored. Rotate exposed credentials with administrator. Use `python -m experiments.opensearch_preflight` locally, enter host and rotated credentials interactively. HTTPS certificate verification, no redirects, GET / only; report sanitized HTTP status/distribution/version. A 403 can mean missing cluster info permission, not necessarily invalid credentials. Confirm assigned project index prefix, quotas, permissible data and retention before any writes. Never inspect other teams' indexes, change cluster settings, or create a paid domain. Synthetic smoke test first with permission; then benchmark BM25/vector index parity, latency, ANN recall versus exact. No data upload or resource creation performed.
+
+References: https://docs.opensearch.org/latest/api-reference/cluster-api/info/ and https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html

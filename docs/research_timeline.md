@@ -149,3 +149,11 @@ Code ready, execution pending. Fit 64D playlist-membership SVD and 64D weighted 
 ## T16j — genuine unseen-item catalog audit
 
 Code ready, no results. Build strict full-MSD catalog from independent source mapping and SQLite agreement, not from validation targets; keep original behavioral universe, append eligible metadata-only songs. Store local candidate catalog, hash it; replay raw original panel against existing checksum, audit newly available target positions and pair ceilings, positive tag support on original unseen IDs. No validation labels used for catalog admission, no new cohort or test scoring, no AWS. Retrospective metadata availability only, not proof of historical release-time availability. This is an eligibility audit, not cold-start retrieval performance.
+
+### T16j — measured outcome (ee59e6b)
+
+[Independent catalog audit](https://github.com/rayyanpasha89/playlist-bridge/tree/ee59e6b5a06969e6f188ca53d16f48127dc37598/experiments/results/unseen_catalog_v1): 998,453 combined candidates, 913,402 new metadata-only tracks. 63/64 unseen positions eligible, 55 positive-tag support, pair ceiling 449/450 vs390/450. No retrieval claim.
+
+## T16k — expanded-universe retrieval and sandbox preflight
+
+Code ready, execution pending. Train-only tag DF3 vocabulary/IDF, exact sparse cold scores over independently admitted metadata-only songs, original development only. Compare warm-only tags and AA+tags with expanded tags and same hybrid, fixed K and fusion; audit old baseline replay and genuine unseen hits/warm displacement. No test. Read-only optional OpenSearch root information API, interactive credentials, HTTPS validation, no endpoint/secret in logs or repo. Shared sandbox namespace/permission and data terms must be confirmed before synthetic or real indexing. No new AWS resources.

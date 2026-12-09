@@ -66,4 +66,6 @@ EXP-52,8+,CPU versus MPS compute benchmark,verified synthetic,Synthetic matched 
 
 EXP-53,8+,Latent feature masked transformer,verified development,Fixed feature cosine versus endpoint MLP versus bidirectional masked encoder on original development cohort
 
-EXP-54,8+,Genuine unseen-item catalog audit,code ready,Independent strict metadata universe; original raw panel replay; availability not retrieval
+EXP-54,8+,Genuine unseen-item catalog audit,verified eligibility,Independent strict metadata universe; original raw panel replay; availability not retrieval
+
+EXP-55,8+,Expanded-universe cold retrieval,code ready,Training-fitted tag vocabulary and IDF; full eligible universe; warm and unseen recovery
