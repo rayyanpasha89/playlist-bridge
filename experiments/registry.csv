@@ -52,3 +52,6 @@ EXP-44,8+,Chronological supervised slot ranking,verified local validation,Prefix
 EXP-45,8,Full-catalog graph retrieval controls,verified local validation,Day8 structural and PPR comparisons with filtered tags and popularity controls
 
 EXP-46,8,Versioned graph export and parity fixtures,verified local,Local CSV integrity and aggregate counts; AWS ingestion pending authorization
+
+EXP-47,8+,Behavioral validity and learnability audit,code ready,Matched training-only sequence contrasts and support/ambiguity diagnostics
+EXP-48,8+,Neural endpoint retrieval,code ready,Sampled training classification on all distinct windows; ID-only versus content-aware neural retrieval

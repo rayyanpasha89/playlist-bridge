@@ -1,0 +1,2 @@
+# Optional local CPU neural experiment; install separately from baseline environment.
+torch>=2.4,<3
