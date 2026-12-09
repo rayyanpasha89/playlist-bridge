@@ -76,3 +76,6 @@ Target 10–12 core slides, append full run tables: (1) problem/approved scope, 
 
 ## 9. Operating rules
 Only one next executable package at a time; review and commit measured evidence before proceeding. Code in GitHub, raw/private artifacts on student's Mac; no secrets or user-level records in aggregate logs. Rebuild/tests and actual user execution required; commit alone not gate completion. Maintain journal/timeline/discovery register/readiness tracker. No claim of asynchronous work. Current next action P1 (metric contract and shared evaluator), P4 student access confirmation parallel. No command to run for this planning commit other than git pull.
+
+## P1 quality-first refinement
+User explicitly prioritizes novelty, research quality and process over completion percentages. Add matched substituted-destination diagnostic to test endpoint sensitivity using common exclusions and matched popularity-rank bands and tag support. This is task-specific research, not claimed novel in literature without a systematic review. Preserve no-target selection, reporting of incidental exclusions, and observational caveats. Use the same shared policy for later serving; avoid unverified novelty/quality claims.

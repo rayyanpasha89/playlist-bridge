@@ -185,3 +185,7 @@ Code ready, execution pending. User screenshot confirms UI startup only. Train f
 ## T17c — master completion plan (planning only)
 
 [End-to-end plan](master_completion_plan.md) reconciles charter, actual evidence, P0–P10 task dependencies, metric definitions, scope/stop rules, dates, security and final defense. No new experiment in this checkpoint. P1 shared charter metrics/evaluator next; P4 access confirmation parallel. 
+
+## P1 / T17d — Charter-aligned quality and destination-awareness audit
+
+Code ready, execution pending. Use existing private seed86 snapshot (no retraining), restore distinct-slot NDCG/MRR/Hit@10, exact Hit@1/5/10, artist Jaccard ILD@5, artist Gini and novelty, coverage, p50/95/99. Matched alternate-destination diagnostic compares true vs substituted D with identical exclusions and fixed K100; controls match rank band and tag presence, no target-label selection. Test same-catalog opener and hybrid controls, fixed rank-based artist MMR penalties, verify original AA and MLP retrieval replay. Original development only, no final test. The shared policy will be used for UI in P2 after review. No cloud writes or readiness increase.
