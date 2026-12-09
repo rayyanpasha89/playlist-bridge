@@ -53,3 +53,11 @@ Graph+Tags K500 recall 25.67% vs legacy 19.11%, graph 21.44%, MostPop 19.44%; gr
 ## T14b — confound audit and retrieval decision gate
 
 Code ready, measured outcomes pending. Before new graph models or AWS: compare popularity+tags to graph+tags, evidence-ranked graph with explicit popularity fill, rare-tag filtering and binary tag weighting, using same catalog/panel and K100/500. Audit raw rejected Last.fm weight reasons, report conditional same/different-artist performance, paired effects against strong controls, and retrieval-only exact top-five bridge at depth 20. Retain results even if no improvement. Do not tune many thresholds on reused validation. After this gate, prioritize joint retrieval/ranking and freeze a candidate configuration before fresh confirmation; do not perpetually expand EDA.
+
+### T14b — measured outcome (a61619d)
+
+Graph+Tags vs Pop+Tags at K500: 231 vs 227 hits, interval includes zero; joint 50 vs 48. DF>=3 reduces vocabulary by 70.36%, retains 99.23% tagged tracks; 236/900 hits with graph fusion, accuracy gain uncertain. 292,127 zero weights and 2 empty tags explain rejected associations. Different-artist recovery far below same-artist; no isolated recovery. All hybrid retrieval-order decoders zero exact top5, tags alone two. [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/a61619d3cec5f36e237a46710fdd989b36fe1418/experiments/results/retrieval_controls_full_q450). Stop superficial channel tuning.
+
+## T15a — joint bridge retrieval and decoding (implementation checkpoint)
+
+Fixed full catalog, same development queries; compare tags, popularity+tags and graph+filtered tags; enumerate observed directed three-hop paths using training transitions only and augment fixed K=500 slot pools with up to 100 distinct path-derived candidates. Compare independent rank product, legacy decoder, smoothed Markov conditional path likelihood and rank-product plus middle-edge lift on shared candidate pools at depths 100 and 500. Report joint recall, exact ordered hit@5/10, MRR@10, observed path support and local latency; no hidden labels supplied to candidate generation. Code ready, results pending. Exact recovery is historical reconstruction, not proof of listener satisfaction. Day 8 structural/PPR experiment remains separately pending. No final test or cloud provisioning.
