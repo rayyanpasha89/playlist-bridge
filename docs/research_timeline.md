@@ -89,3 +89,11 @@ AA 29.56% individual recall@500, 51/450 joint, zero tail hits; PPR+DF3 27%, 56/4
 ## T16a — graph export and parity preparation
 
 Code ready, local validation pending. Freeze exact catalog checksum for ingestion snapshot; export Track, snapshot-local Curator, Artist and DF>=3 Tag nodes, directed NEXT_TRACK and SKIP_TRACK, SELECTED, PERFORMED_BY, HAS_TAG edges with numeric weights. Local-only CSVs, checksums, endpoint referential validation, deterministic parity fixtures for direct transitions and single-anchor AA. No real user names, raw tag text or title text in graph CSV. Playlist/position layer deferred because benchmark uses aggregated graphs; this export is not a full raw playlist archive. No AWS resources or uploads yet. Review export counts, costs, permissions and dataset terms before provisioning.
+
+### T16a — measured outcome (5fb4b1a)
+
+Local pb1 validated: 175,722 vertices, 2,868,316 edges, 293,336,165 CSV bytes, six private fixtures. [Manifest](../experiments/results/graph_export_v1/manifest.json). No cloud load yet.
+
+## T16b — AWS preflight checkpoint
+
+Status: read-only preflight requested; no provisioning. Intended profile default, Mumbai ap-south-1; use dedicated resources, never other projects' buckets or security groups. Confirm available subnets/AZs, S3 gateway endpoint and orderable instance versions; verify credits and permission for source-derived data before private upload. Proposed single writer, IAM authentication, TLS, private endpoint, scoped loader role, controlled in-VPC access. Cost estimate is not a hard cap; no out-of-pocket guarantee. Neptune stop automatically restarts after seven days. Deletion/cleanup plan before creation.

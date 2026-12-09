@@ -34,7 +34,7 @@ EXP-31,5,Artist constraints and Pareto frontier,partial audit code,MMR alpha swe
 EXP-32,6,Day6 MovieLens lab comparison,blocked,Original lab notebook outputs not yet accessible
 EXP-33,8,Structural graph CF,code ready,Common neighbors versus Jaccard and Adamic Adar
 EXP-34,8,Directed multi-hop walks and PPR,code ready,Restart sweep and degree normalization with fixed query cohort
-EXP-35,8,Neptune property graph and parity,local export code ready,Scoped CSV export and Gremlin/openCypher query equivalence; AWS access required
+EXP-35,8,Neptune property graph and parity,local export validated; cloud pending,Scoped CSV export and Gremlin/openCypher query equivalence; AWS access required
 EXP-36,8,Path explanations and graph cold start,planned,Artist and tag relations with independent metadata
 EXP-37,8,LightGCN and PinSage concepts,planned applicability,Graph embedding challenger subject to compute and validation
 EXP-38,8,Temporal Page matrices and mSSA,planned,Chronological historical track demand forecasting vs naive and moving average
@@ -51,4 +51,4 @@ EXP-44,8+,Chronological supervised slot ranking,verified local validation,Prefix
 
 EXP-45,8,Full-catalog graph retrieval controls,verified local validation,Day8 structural and PPR comparisons with filtered tags and popularity controls
 
-EXP-46,8,Versioned graph export and parity fixtures,code ready,Local CSV integrity and aggregate counts; AWS ingestion pending authorization
+EXP-46,8,Versioned graph export and parity fixtures,verified local,Local CSV integrity and aggregate counts; AWS ingestion pending authorization
