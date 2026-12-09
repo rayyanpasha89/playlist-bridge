@@ -1,0 +1,23 @@
+{
+  "training_windows": 80161,
+  "latent_supported_tracks": 85051,
+  "playlist_dimensions": 64,
+  "tag_dimensions": 64,
+  "latent_preparation_seconds": 5.151680332957767,
+  "parameters": {
+    "mlp": 164352,
+    "transformer": 298752
+  },
+  "epochs": 10,
+  "seed": 86,
+  "torch_version": "2.15.0",
+  "device": "mps",
+  "embedding_optimizer": "Adam",
+  "batch_size": 512,
+  "cpu_threads": 8,
+  "machine_architecture": "arm64",
+  "mps_available": true,
+  "mps_fallback_environment": "unset",
+  "mps_current_allocated_bytes": 146569728,
+  "mps_driver_allocated_bytes": 1122910208
+}
