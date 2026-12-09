@@ -129,3 +129,7 @@ Original panel hash replay verified; 600 additional head and 600 broad queries. 
 ## T16g — frozen cross-cohort classical benchmark
 
 Code ready, no scores yet. Primary comparison curator AA+DF3 tags vs popularity+DF3 tags on broad joint recall@500; fixed RRF constant60, per-channel 2K pools, endpoint weights 2:1, no tuning. Secondary playlist common, playlist AA+DF3, curator AA, tags, MostPop. Same rank-product depth100 decoder; K100/500, conditional and unconditional recall, exact hit5/10, paired intervals, tail/isolated and local timing. Report original and new cohorts separately. Do not use new cohorts as repeatedly tuned development panels. [Frozen protocol](cross_cohort_protocol.md). No final test or AWS.
+
+## T16h — compute acceleration checkpoint (Dec 9)
+
+User reports 20 GPU cores on Mac. Add explicit auto/cpu/mps/cuda device selection, dense Adam on GPU (not equivalent to CPU SparseAdam), batch-size and CPU-thread controls; keep original results and frozen cross-cohort code unchanged. Synthetic identical dense workload and batched full-catalog scoring benchmark with numerical parity and synchronized GPU timings. No measured GPU speedup yet; sparse CPU operations remain CPU. Record backend, optimizer, batch, parameter counts, throughput and driver allocation (not peak). Compare actual device variants separately; no automatic CPU fallback for explicitly requested MPS. Code ready, Mac test pending. No AWS.

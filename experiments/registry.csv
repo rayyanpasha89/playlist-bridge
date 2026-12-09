@@ -61,3 +61,5 @@ EXP-49,8+,Playlist context and Item2Vec retrieval,verified local validation,Matc
 EXP-50,8+,Validation cohort design,verified composition,Reconstruct old panel and disjoint additional cohorts; aggregate support audit only
 
 EXP-51,8+,Frozen cross-cohort classical benchmark,code ready,Predeclared broad joint recall comparison with fixed candidate policies
+
+EXP-52,8+,CPU versus MPS compute benchmark,code ready,Synthetic matched dense optimizer workload and synchronized score parity

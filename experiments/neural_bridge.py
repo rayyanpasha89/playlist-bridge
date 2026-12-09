@@ -1,4 +1,4 @@
-"""T16d endpoint-conditioned neural retrieval, local CPU, training-only positives."""
+"""T16d endpoint-conditioned neural retrieval, device-aware, training-only positives."""
 import argparse
 import hashlib
 import json
@@ -18,6 +18,7 @@ from retrieval.modalities import positive_topk,fuse
 from retrieval.joint_bridge import rank_scores
 from experiments.modality_ablation import paired_ci
 from experiments.report import table
+from experiments.compute_backend import add_device_args,configure,sync,device_metadata
 
 def unique_windows(path,index,cutoff):
     seen=set()
@@ -32,10 +33,11 @@ def main():
     import torch
     from torch import nn
     import torch.nn.functional as F
-    ap=argparse.ArgumentParser();ap.add_argument("--epochs",type=int,default=5);ap.add_argument("--seed",type=int,default=82);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--epochs",type=int,default=5);ap.add_argument("--seed",type=int,default=82);add_device_args(ap,256);args=ap.parse_args()
     if args.epochs<1:ap.error("epochs must be positive")
-    torch.set_num_threads(2);torch.manual_seed(args.seed)
-    out=Path(f"experiments/results/neural_bridge_full_q450_e{args.epochs}_s{args.seed}");out.mkdir(parents=True,exist_ok=True)
+    device,opt_mode=configure(args,torch);torch.manual_seed(args.seed)
+    print(f"Training device: {device}, embedding optimizer: {opt_mode}, batch: {args.batch_size}",flush=True)
+    out=Path(f"experiments/results/neural_bridge_full_q450_e{args.epochs}_s{args.seed}_{device.type}_{opt_mode}_b{args.batch_size}");out.mkdir(parents=True,exist_ok=True)
     cp=Path("data/processed/multimodal_catalog_v1.csv")
     expected=json.loads(Path("experiments/results/multimodal_training/run_metadata.json").read_text())["local_catalog_sha256"]
     if file_hash(cp)!=expected:raise ValueError("Catalog changed")
@@ -56,7 +58,7 @@ def main():
     class Model(nn.Module):
         def __init__(self,hybrid):
             super().__init__();self.hybrid=hybrid
-            self.emb=nn.Embedding(n,64,sparse=True);nn.init.normal_(self.emb.weight,std=.05)
+            self.emb=nn.Embedding(n,64,sparse=(opt_mode=="sparse"));nn.init.normal_(self.emb.weight,std=.05)
             self.register_buffer("support",torch.from_numpy(support))
             self.register_buffer("content",torch.from_numpy(content))
             self.content_proj=nn.Linear(64,64,bias=False) if hybrid else None
@@ -70,26 +72,27 @@ def main():
     models={};loss_rows=[]
     for name,hybrid in (("neural_id",False),("neural_hybrid",True)):
         torch.manual_seed(args.seed)
-        m=Model(hybrid)
-        sparse=torch.optim.SparseAdam(m.emb.parameters(),lr=.01)
+        m=Model(hybrid).to(device)
+        sparse=(torch.optim.SparseAdam if opt_mode=="sparse" else torch.optim.Adam)(m.emb.parameters(),lr=.01)
         dense=torch.optim.Adam([p for name,p in m.named_parameters() if name!="emb.weight"],lr=.002)
         rng=np.random.default_rng(args.seed)
         for ep in range(args.epochs):
-            start=perf_counter();total=0.;seen=0
-            for ids in np.array_split(rng.permutation(len(train)),max(1,int(np.ceil(len(train)/256)))):
-                w=torch.from_numpy(train[ids]);a,b,t,d=w.T
+            sync(device,torch);start=perf_counter();total=torch.zeros((),device=device);seen=0
+            for ids in np.array_split(rng.permutation(len(train)),max(1,int(np.ceil(len(train)/args.batch_size)))):
+                w=torch.from_numpy(train[ids]).to(device);a,b,t,d=w.T
                 q=m(a,d);targets=torch.stack((b,t),dim=1)
                 # Shared uniform sampled alternatives, with true/endpoint/other positive masked.
-                neg=torch.from_numpy(rng.choice(n,size=min(256,n),replace=False))
+                neg=torch.from_numpy(rng.choice(n,size=min(256,n),replace=False)).to(device)
                 pos=(q*m.items(targets)).sum(-1,keepdim=True)
                 ns=q@m.items(neg).T
                 invalid=(neg[None,:]==w[:,:,None]).any(dim=1)
                 ns=ns.masked_fill(invalid[:,None,:],-1e9)
                 logits=torch.cat((pos,ns),dim=-1).reshape(-1,1+len(neg))
-                loss=F.cross_entropy(logits,torch.zeros(logits.shape[0],dtype=torch.long))
+                loss=F.cross_entropy(logits,torch.zeros(logits.shape[0],dtype=torch.long,device=device))
                 sparse.zero_grad();dense.zero_grad();loss.backward();sparse.step();dense.step()
-                total+=float(loss.detach())*len(ids);seen+=len(ids)
-            row={"model":name,"epoch":ep+1,"sampled_train_loss":total/seen,"seconds":perf_counter()-start}
+                total+=loss.detach()*len(ids);seen+=len(ids)
+            sync(device,torch)
+            row={"model":name,"epoch":ep+1,"sampled_train_loss":float(total.item())/seen,"seconds":perf_counter()-start,"windows_per_second":seen/max(perf_counter()-start,1e-9)}
             loss_rows.append(row);print(row,flush=True)
         m.eval();models[name]=m
     hits=defaultdict(list);pairs=defaultdict(list);lat=defaultdict(list);fills=defaultdict(list)
@@ -98,12 +101,12 @@ def main():
     degree=np.asarray(B.sum(axis=1)).ravel();aa=np.divide(1,np.log(np.maximum(degree,2)),out=np.zeros_like(degree),where=degree>1)
     old=OfflineRetrieval(c,500)
     with torch.no_grad(),threadpool_limits(limits=1):
-        itemmat={name:m.items(torch.arange(n)) for name,m in models.items()}
+        itemmat={name:m.items(torch.arange(n,device=device)) for name,m in models.items()}
         for qi,(a,b,t,d) in enumerate(panel):
             pools=defaultdict(list);times=defaultdict(float)
             start=perf_counter()
             for name,m in models.items():
-                st=perf_counter();scores=(m(torch.tensor([a]),torch.tensor([d]))[0]@itemmat[name].T).numpy()
+                st=perf_counter();scores=(m(torch.tensor([a],device=device),torch.tensor([d],device=device))[0]@itemmat[name].T).cpu().numpy()
                 ok=support|(tag_support if name=="neural_hybrid" else False)
                 for slot in (0,1):
                     pools[name].append(topk(np.where(ok,scores[slot],-np.inf),500,(a,d)))
@@ -146,13 +149,13 @@ def main():
                 lo,hi=paired_ci(diff);effects.append({"method":name,"budget":k,"baseline":baseline,"metric":metric,"delta":diff.mean(),"lo":lo,"hi":hi})
     df=pd.DataFrame(rows);df.to_csv(out/"metrics.csv",index=False);pd.DataFrame(groups).to_csv(out/"subgroups.csv",index=False)
     pd.DataFrame(effects).to_csv(out/"paired_effects.csv",index=False);pd.DataFrame(loss_rows).to_csv(out/"training_loss.csv",index=False)
-    diag={"unique_windows":len(train),"window_supported_tracks":int(support.sum()),"tag_supported_tracks":int(tag_support.sum()),"epochs":args.epochs,"seed":args.seed,"torch_version":str(torch.__version__)}
+    diag={"unique_windows":len(train),"window_supported_tracks":int(support.sum()),"tag_supported_tracks":int(tag_support.sum()),"epochs":args.epochs,"seed":args.seed,"torch_version":str(torch.__version__),"parameters":{name:sum(p.numel() for p in model.parameters()) for name,model in models.items()},**device_metadata(args,device,opt_mode,torch)}
     (out/"diagnostics.json").write_text(json.dumps(diag,indent=2)+"\n")
     lines=["# T16d — Neural endpoint retrieval","Fixed full catalog; reused validation; exploratory single seed",
            "## Training support",table(pd.DataFrame(diag.items(),columns=["check","value"])),
            "## Model comparison",table(df),"## Training objective",table(pd.DataFrame(loss_rows)),
-           "All distinct valid chronological training windows; endpoints condition two separate query embeddings. Sampled softmax over one positive and up to 256 uniform alternatives, masking all four known window IDs. Sampled classification loss not full-catalog likelihood. ID-only restricts to window-supported IDs; hybrid includes tag-supported items using fixed 64D truncated-SVD tags. Not a transformer or fully joint likelihood. All methods use same full universe and max K, except evidence-only methods may underfill; report fill. Equal rank-product decoder depth100. Timing includes exact score scan and top500 sorting even at K100; no AWS/ANN claims. Unseen catalog targets remain misses; window-unseen is not true cold start. Paired effects and subgroup support in CSV. No final test."]
+           "All distinct valid chronological training windows; endpoints condition two separate query embeddings. Sampled softmax over one positive and up to 256 uniform alternatives, masking all four known window IDs. Sampled classification loss not full-catalog likelihood. ID-only restricts to window-supported IDs; hybrid includes tag-supported items using fixed 64D truncated-SVD tags. Not a transformer or fully joint likelihood. All methods use same full universe and max K, except evidence-only methods may underfill; report fill. Equal rank-product decoder depth100. GPU runs use dense Adam by default rather than CPU SparseAdam; changes optimizer update semantics and is not a pure hardware comparison. Dense scoring is on the selected device; host transfer and CPU sorting included. Timing includes exact score scan and top500 sorting even at K100; no AWS/ANN claims. Unseen catalog targets remain misses; window-unseen is not true cold start. Paired effects and subgroup support in CSV. No final test."]
     (out/"REPORT.md").write_text("\n".join(lines)+"\n")
-    (out/"run_metadata.json").write_text(json.dumps({"commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"catalog_sha256":expected,"aotm_sha256":file_hash(archive),"panel_sha256":ph,"scope":"training windows; reused validation; exact local neural retrieval"},indent=2)+"\n")
+    (out/"run_metadata.json").write_text(json.dumps({"commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"catalog_sha256":expected,"aotm_sha256":file_hash(archive),"panel_sha256":ph,"scope":"training windows; reused validation; exact local neural retrieval","device":str(device),"embedding_optimizer":opt_mode,"batch_size":args.batch_size},indent=2)+"\n")
     print(df.to_string(index=False));print("SUCCESS:",out,flush=True)
 if __name__=="__main__":main()

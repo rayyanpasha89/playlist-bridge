@@ -20,6 +20,7 @@ from retrieval.joint_bridge import rank_scores
 from experiments.retrieval_controls import tag_indexes
 from experiments.modality_ablation import paired_ci
 from experiments.report import table
+from experiments.compute_backend import add_device_args,configure,sync,device_metadata
 
 def training_data(archive,c,seed):
     idx={s:i for i,s in enumerate(c.songs)};rows=[];cols=[];local=[];broad=[];m=0
@@ -42,44 +43,46 @@ def training_data(archive,c,seed):
         local.extend(l);broad.extend(b)
     return matrix_from_rows(rows,cols,m,len(idx)),np.asarray(local,dtype=np.int64).reshape(-1,2),np.asarray(broad,dtype=np.int64).reshape(-1,2)
 
-def fit_sgns(pairs,n,epochs,seed):
+def fit_sgns(pairs,n,epochs,seed,device='cpu',opt_mode='sparse',batch_size=1024):
     import torch
     from torch import nn
     import torch.nn.functional as F
-    torch.manual_seed(seed);rng=np.random.default_rng(seed)
+    device=torch.device(device);torch.manual_seed(seed);rng=np.random.default_rng(seed)
     dim=64;negatives=16
-    src=nn.Embedding(n,dim,sparse=True);dst=nn.Embedding(n,dim,sparse=True)
+    src=nn.Embedding(n,dim,sparse=(opt_mode=="sparse")).to(device);dst=nn.Embedding(n,dim,sparse=(opt_mode=="sparse")).to(device)
     nn.init.normal_(src.weight,std=.05);nn.init.normal_(dst.weight,std=.05)
-    opt=torch.optim.SparseAdam(list(src.parameters())+list(dst.parameters()),lr=.01)
+    opt=(torch.optim.SparseAdam if opt_mode=="sparse" else torch.optim.Adam)(list(src.parameters())+list(dst.parameters()),lr=.01)
     counts=np.bincount(pairs[:,1],minlength=n).astype(float);dist=counts**.75;dist/=dist.sum()
     support=np.bincount(pairs.ravel(),minlength=n)>0
     losses=[]
     for ep in range(epochs):
-        total=0.;seen=0;start=perf_counter()
+        total=torch.zeros((),device=device);seen=0;sync(device,torch);start=perf_counter()
         order=rng.permutation(len(pairs))
-        for i in range(0,len(order),1024):
-            batch=pairs[order[i:i+1024]];a,b=torch.from_numpy(batch).T
-            neg=torch.from_numpy(rng.choice(n,size=(len(batch),negatives),p=dist))
+        for i in range(0,len(order),batch_size):
+            batch=pairs[order[i:i+batch_size]];a,b=torch.from_numpy(batch).to(device).T
+            neg=torch.from_numpy(rng.choice(n,size=(len(batch),negatives),p=dist)).to(device)
             h=src(a);positive=(h*dst(b)).sum(-1);negative=(h[:,None,:]*dst(neg)).sum(-1)
             mask=(neg!=a[:,None])&(neg!=b[:,None])
             loss=(-F.logsigmoid(positive)-(F.logsigmoid(-negative)*mask).sum(-1)).mean()
             opt.zero_grad();loss.backward();opt.step()
-            total+=float(loss.detach())*len(batch);seen+=len(batch)
-        losses.append({"epoch":ep+1,"sampled_sgns_loss":total/seen,"seconds":perf_counter()-start})
+            total+=loss.detach()*len(batch);seen+=len(batch)
+        sync(device,torch)
+        losses.append({"epoch":ep+1,"sampled_sgns_loss":float(total.item())/seen,"seconds":perf_counter()-start,"pairs_per_second":seen/max(perf_counter()-start,1e-9)})
         print(losses[-1],flush=True)
     with torch.no_grad():
         # Do not include untrained source or context vectors in representation.
-        a_seen=torch.from_numpy(np.bincount(pairs[:,0],minlength=n)>0)[:,None]
-        b_seen=torch.from_numpy(counts>0)[:,None]
-        mat=F.normalize(src.weight*a_seen+dst.weight*b_seen,dim=-1).numpy().copy()
+        a_seen=torch.from_numpy(np.bincount(pairs[:,0],minlength=n)>0).to(device)[:,None]
+        b_seen=torch.from_numpy(counts>0).to(device)[:,None]
+        mat=F.normalize(src.weight*a_seen+dst.weight*b_seen,dim=-1).detach()
     return mat,support,losses,2*n*dim
 
 def main():
     import torch
-    ap=argparse.ArgumentParser();ap.add_argument("--epochs",type=int,default=5);ap.add_argument("--seed",type=int,default=83);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--epochs",type=int,default=5);ap.add_argument("--seed",type=int,default=83);add_device_args(ap,1024);args=ap.parse_args()
     if args.epochs<1:ap.error("epochs must be positive")
-    torch.set_num_threads(2)
-    out=Path(f"experiments/results/playlist_context_full_q450_e{args.epochs}_s{args.seed}");out.mkdir(parents=True,exist_ok=True)
+    device,opt_mode=configure(args,torch)
+    print(f"Training device: {device}, embedding optimizer: {opt_mode}, batch: {args.batch_size}",flush=True)
+    out=Path(f"experiments/results/playlist_context_full_q450_e{args.epochs}_s{args.seed}_{device.type}_{opt_mode}_b{args.batch_size}");out.mkdir(parents=True,exist_ok=True)
     cp=Path("data/processed/multimodal_catalog_v1.csv")
     expected=json.loads(Path("experiments/results/multimodal_training/run_metadata.json").read_text())["local_catalog_sha256"]
     if file_hash(cp)!=expected:raise ValueError("Catalog changed")
@@ -93,11 +96,11 @@ def main():
     if len(local)!=len(broad) or not len(local) or not np.array_equal(local[:,0],broad[:,0]):raise ValueError("Context matching failed")
     diag={"playlist_rows":B.shape[0],"playlist_track_nnz":B.nnz,"curator_track_nnz":c.interactions.nnz,
           "matched_positive_pairs_per_model":len(local),"local_distinct_pairs":len(np.unique(local,axis=0)),"broad_distinct_pairs":len(np.unique(broad,axis=0)),
-          "identical_context_draw_fraction":float((local[:,1]==broad[:,1]).mean()),"epochs":args.epochs,"seed":args.seed,"torch_version":str(torch.__version__)}
+          "identical_context_draw_fraction":float((local[:,1]==broad[:,1]).mean()),"epochs":args.epochs,"seed":args.seed,"torch_version":str(torch.__version__),**device_metadata(args,device,opt_mode,torch)}
     embeddings={};losses=[]
     for name,pairs in (("item2vec_local",local),("item2vec_playlist",broad)):
         print("Train",name,flush=True)
-        mat,support,rows,params=fit_sgns(pairs,n,args.epochs,args.seed)
+        mat,support,rows,params=fit_sgns(pairs,n,args.epochs,args.seed,device,opt_mode,args.batch_size)
         embeddings[name]=(mat,support);diag[name+"_supported_tracks"]=int(support.sum());diag[name+"_parameters"]=params
         losses.extend({"model":name,**r} for r in rows)
     hit=defaultdict(list);joint=defaultdict(list);ranks=defaultdict(list);time=defaultdict(list);fill=defaultdict(list);coverage=defaultdict(set)
@@ -116,7 +119,7 @@ def main():
                 for name,model,weighted in (("curator_aa",curator,True),("playlist_aa",playlist,True),("playlist_common",playlist,False)):
                     st=perf_counter();r=positive_topk(model.score(near,far,weighted),1000,ex);channels[name]=(r,(perf_counter()-st)*1000)
                 for name,(mat,support) in embeddings.items():
-                    st=perf_counter();score=mat@(2*mat[near]+mat[far]);r=topk(np.where(support,score,-np.inf),1000,ex)
+                    st=perf_counter();score=(mat@(2*mat[near]+mat[far])).cpu().numpy();r=topk(np.where(support,score,-np.inf),1000,ex)
                     channels[name]=(r,(perf_counter()-st)*1000)
                 for k in (100,500):
                     definitions={name:(r[:k],ms) for name,(r,ms) in channels.items()}
@@ -157,9 +160,9 @@ def main():
            "## Training support",table(pd.DataFrame(diag.items(),columns=["check","value"])),
            "Playlist membership is unordered; never join sequence edges across gaps. Matched local/broad positives share the same anchor occurrence and sample count. Broad context may include the adjacent track. Singleton anchors and unsupported items cannot learn ID embeddings from this objective. SGNS uses 16 sampled alternatives, context frequency^.75 distribution separately per representation, so comparison changes both context and induced negative distribution. Colliding anchor/positive negatives masked. Not calibrated probabilities or dislikes.",
            "## Retrieval results",table(m),"![Recall](recall.png)","## Learning curves",table(loss),"![Training loss](loss.png)",
-           "Playlist AA uses playlist degree; curator AA uses curator degree. Embeddings normalized input+context vectors; exact cosine dot product, fixed endpoint weighting, equal candidate budgets and fixed rank-product decoder depth100. Local timing includes shared channel work and max-depth sorting, no deployed latency. Subgroups and paired intervals in CSV; candidate coverage not displayed-slate coverage. Single seed and reused validation; no independent confirmation. No true catalog-unseen retrieval yet, no AWS.",
+           "Playlist AA uses playlist degree; curator AA uses curator degree. Embeddings normalized input+context vectors; exact cosine dot product, fixed endpoint weighting, equal candidate budgets and fixed rank-product decoder depth100. GPU runs default to dense Adam instead of SparseAdam (different optimizer semantics); neural score scan runs on selected device with CPU transfer and stable sorting. Local timing includes shared channel work and max-depth sorting, no deployed latency. Subgroups and paired intervals in CSV; candidate coverage not displayed-slate coverage. Single seed and reused validation; no independent confirmation. No true catalog-unseen retrieval yet, no AWS.",
            "## Gate","Compare broad/local context, AA+tags and simple controls before selecting further neural work. Do not adopt a model on training loss or small exploratory differences alone."]
     (out/"REPORT.md").write_text("\n".join(lines)+"\n")
-    (out/"run_metadata.json").write_text(json.dumps({"commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"catalog_sha256":expected,"aotm_sha256":file_hash(archive),"panel_sha256":ph,"scope":"training playlist context; reused validation only"},indent=2)+"\n")
+    (out/"run_metadata.json").write_text(json.dumps({"commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"catalog_sha256":expected,"aotm_sha256":file_hash(archive),"panel_sha256":ph,"scope":"training playlist context; reused validation only","device":str(device),"embedding_optimizer":opt_mode,"batch_size":args.batch_size},indent=2)+"\n")
     print(m.to_string(index=False));print("SUCCESS:",out,flush=True)
 if __name__=="__main__":main()
