@@ -90,5 +90,9 @@ Original development K500: MLP+AA+tags 302/900 positions, 74/450 joint vs AA+tag
 998,453 combined songs versus85,051 (913,402 added); 63/64 original unseen positions strictly identifiable, 55 positive-tag supported. Availability 836/900→899/900, joint ceiling390/450→449/450. Visual: availability funnel and 11.74x catalog expansion. Independently defined candidate universe, not target-specific repair. Retrospective metadata; no cold retrieval measured yet, and more competition may reduce recall.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/ee59e6b5a06969e6f188ca53d16f48127dc37598/experiments/results/unseen_catalog_v1)
 
+## F21 — More eligible songs create retrieval competition
+Expanded exact tags K500 recover6/64 unseen positions; AA+tags recover4/64 but warm hits276→242 and total276→246 (delta -3.33 pp [-4.78,-2.00]). Joint59→58, interval includes zero. Cold feature support416,252/913,402 metadata-only songs; local hybrid p95 31.64→100.72ms. Visual: warm/cold displacement waterfall and latency versus eligibility. Genuine catalog-unseen under retrospective metadata, not historical availability; development only. Decision: evaluate separate allocations rather than unrestricted fusion.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/2a55c9caeb2e29b3eee49da036a4b92079574198/experiments/results/cold_retrieval_v1)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

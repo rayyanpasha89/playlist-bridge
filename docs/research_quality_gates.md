@@ -10,7 +10,7 @@ Owner: Rayyan Pasha. Dec 9 research reset. All gates are measurable, not promise
 | Statistical evaluation | Paired query/playlist units, support denominators, uncertainty, strong controls, no repeated test tuning; preregister primary comparison before fresh confirmation | Frozen primary supplementary comparison positive; final independent confirmation pending |
 | Retrieval | Full-catalog same K, strong popularity/tag/AA controls; head/tail/isolated recall, fill, joint recall, exact ordered hits, actual timing | Curator AA+tags incremental broad joint gain +2.33 pp [1.00,3.67]; absolute and exact recovery inadequate |
 | Model development | Train directly on valid historical windows, compare shallow and neural models on shared evaluation; freeze winner only after evidence | Initial models failed; latent-feature MLP fusion improves reused development; independent confirmation pending |
-| Cold start | Separate unknown behavior and low-support known IDs; construct fresh validation cohorts and metadata-available unseen-item universe; explicitly test generalization | Strict expanded universe recovers eligibility for 63/64 original unseen positions; actual retrieval pending |
+| Cold start | Separate unknown behavior and low-support known IDs; construct fresh validation cohorts and metadata-available unseen-item universe; explicitly test generalization | Expanded tags retrieve 6/64 genuine unseen; warm displacement unresolved; retrospective metadata |
 | Deployment | Versioned snapshot, authorized private upload, parity, cost/latency, rollback | pb1 local verified, cloud pending |
 
 ## Literature and model choice

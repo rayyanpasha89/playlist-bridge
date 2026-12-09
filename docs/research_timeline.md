@@ -157,3 +157,11 @@ Code ready, no results. Build strict full-MSD catalog from independent source ma
 ## T16k — expanded-universe retrieval and sandbox preflight
 
 Code ready, execution pending. Train-only tag DF3 vocabulary/IDF, exact sparse cold scores over independently admitted metadata-only songs, original development only. Compare warm-only tags and AA+tags with expanded tags and same hybrid, fixed K and fusion; audit old baseline replay and genuine unseen hits/warm displacement. No test. Read-only optional OpenSearch root information API, interactive credentials, HTTPS validation, no endpoint/secret in logs or repo. Shared sandbox namespace/permission and data terms must be confirmed before synthetic or real indexing. No new AWS resources.
+
+### T16k — measured outcome (2a55c9c)
+
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/2a55c9caeb2e29b3eee49da036a4b92079574198/experiments/results/cold_retrieval_v1): expanded tags recover6/64 genuine unseen; expanded AA+tags4/64 but total K500276→246 and joint59→58. Warm displacement and ~3.18x local hybrid p95. Retrospective metadata only. Reject unrestricted expansion as default.
+
+## T16l — warm/cold allocation control
+
+Code ready; execution pending. Fixed quotas5/10/20%, exact cold-only tag rank and existing warm AA+tags, stable interleave, same K100/500, fill shortfalls where possible. Replay original expanded controls; report realized cold-slot fraction, unseen/known/tail hits and paired intervals vs warm hybrid. No additional cohort or test tuning, no AWS writes. OpenSearch sanitized preflight result still outstanding.
