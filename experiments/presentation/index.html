@@ -14,9 +14,62 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 @media print{body{padding:0;background:white}section{break-before:page;border:0}img{max-height:150mm;object-fit:contain}table{font-size:9px}nav{display:none}}
 </style></head><body>
 <header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>
-<p>17 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
-<nav><a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">data_quality_q450</a> · <a href="#run3">day6_tradeoffs</a> · <a href="#run4">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run5">foundation_audit_c10000_q450</a> · <a href="#run6">graph_export_v1</a> · <a href="#run7">joint_bridge_full_q450</a> · <a href="#run8">metadata_join_training</a> · <a href="#run9">modality_ablation_full_q450</a> · <a href="#run10">multimodal_training</a> · <a href="#run11">neural_bridge_full_q450_e5_s82</a> · <a href="#run12">playlist_context_full_q450_e5_s83</a> · <a href="#run13">retrieval_c2500_q450_k100</a> · <a href="#run14">retrieval_controls_full_q450</a> · <a href="#run15">sprint_journey_c10000_q450</a> · <a href="#run16">supervised_bridge_full_q450</a> · <a href="#registry">Research registry</a></nav>
+<p>18 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
+<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">cohort_design_v1</a> · <a href="#run3">data_quality_q450</a> · <a href="#run4">day6_tradeoffs</a> · <a href="#run5">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run6">foundation_audit_c10000_q450</a> · <a href="#run7">graph_export_v1</a> · <a href="#run8">joint_bridge_full_q450</a> · <a href="#run9">metadata_join_training</a> · <a href="#run10">modality_ablation_full_q450</a> · <a href="#run11">multimodal_training</a> · <a href="#run12">neural_bridge_full_q450_e5_s82</a> · <a href="#run13">playlist_context_full_q450_e5_s83</a> · <a href="#run14">retrieval_c2500_q450_k100</a> · <a href="#run15">retrieval_controls_full_q450</a> · <a href="#run16">sprint_journey_c10000_q450</a> · <a href="#run17">supervised_bridge_full_q450</a> · <a href="#registry">Research registry</a></nav>
 <p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>
+<section id="discoveries"><h2>Presentation discovery register</h2>
+<p>Owner: Rayyan Pasha. Initial register: December 9, 2026. This living register is the curated narrative for the final defense; it complements the full reports and chronological timeline. All findings below are measured, exploratory unless noted. Do not call a candidate metric final recommendation accuracy.</p>
+<h3>F01 — A clean join can hide missing data</h3>
+<p>84,758/85,051 known training IDs agree across MSD sources (99.66%), but just 613,454/1,393,651 raw positions strictly map. Unique name rescue offers at most 10,852 additional positions and 95.97% agreement on known unique-name matches.</p>
+<p>Visual: two-denominator funnel. Caveat: common source provenance, conditional agreement; no automatic identity repair.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/metadata_join_training">Evidence</a></p>
+<h3>F02 — Catalog size is not retrieval quality</h3>
+<p>Availability rose 73.00%→92.89% from 10k to full 85,051 tracks; legacy graph+BM25 recall@100 fell 11.67%→9.89% on the same 450 queries. Larger catalog improves availability, but increases competition at fixed K.</p>
+<p>Visual: aligned availability and recall panels. Decision: keep full universe and separate availability from prediction.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/data_quality_q450">Catalog evidence</a> · <a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/modality_ablation_full_q450">Retrieval evidence</a></p>
+<h3>F03 — Feature availability is not predictive utility</h3>
+<p>15,366 transition-isolated tracks, 99.71% with core acoustic features. Acoustic-only recall@500 just 14/900; every T14 method missed eight isolated validation targets. Visual: coverage versus retrieval. Caveat: eight targets cannot establish cold-start generalization; reject current acoustic retrieval, not all audio models.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/modality_ablation_full_q450">Evidence</a></p>
+<h3>F04 — Stronger controls change the conclusion</h3>
+<p>Graph+tags vs popularity+tags at K500: 231 vs 227 of 900 positions; +0.44 pp, paired interval [-1.00,+2.00] pp. Graph necessity not established.</p>
+<p>Visual: paired difference interval centered at zero. Decision: preserve strong popularity control.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450">Evidence</a></p>
+<h3>F05 — Prune 70% of tag dimensions without observed quality loss</h3>
+<p>DF&gt;=3 cuts 221,438 tags to 65,629 (70.36%); retains 67,083/67,606 tagged tracks. Graph fusion recall@500 25.67→26.22%, paired interval includes zero. Rejected associations: 292,127 zero weights, two empty tags.</p>
+<p>Visual: vocabulary reduction versus retained tracks. Caveat: not measured RAM savings or proven accuracy improvement.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450">Evidence</a></p>
+<h3>F06 — Accuracy versus discovery</h3>
+<p>AA K500 266/900 (29.56%), zero of 179 tail positions, 7.36% candidate coverage. Direct+DF3 tags 236/900, 12/179 tail, 39.98% coverage; both retrieve 51/450 pairs. Same-artist graph+DF3 recall 56/64 vs different-artist 160/722.</p>
+<p>Visual: multi-metric comparison with denominators. Caveat: candidate coverage is not displayed exposure.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/day8_graph_c85051_q450_k500_multimodal">Graph evidence</a> · <a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450">Artist evidence</a></p>
+<h3>F07 — Cost of graph traversal</h3>
+<p>PPR+tags retrieves 56/450 pairs vs direct+tags 51/450; difference +1.11 pp [-0.44,+2.67]. Local p95 106.74 vs 28.08 ms. Visual: latency versus joint recall. Caveat: implementation-specific local timing, not cloud performance. Do not adopt PPR solely for five more queries.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/day8_graph_c85051_q450_k500_multimodal">Evidence</a></p>
+<h3>F08 — Path existence does not imply exact recovery</h3>
+<p>447/450 queries have an observed three-hop path (median 21); only one contains the true pair. Path augmentation adds no K500 net hits. Tag-only independent ranker recovers 2/450 exact top5 vs Markov graph+DF3 1/450.</p>
+<p>Visual: observed-path funnel. Historical reconstruction is not listener coherence.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/joint_bridge_full_q450">Evidence</a></p>
+<h3>F09 — Retrieval limits supervised training</h3>
+<p>Only 806/3,000 training target positions naturally retrieved. Both targets in depth100: baseline 25, logistic 13, boosting 12; all exact top10 zero. Visual: training-support funnel and ranker comparison. Selection bias is a plausible limitation, not demonstrated sole cause.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/supervised_bridge_full_q450">Evidence</a></p>
+<h3>F10 — Playlist context versus sequence order</h3>
+<p>Tag cosine adjacent .09412 vs same-segment nonadjacent .08758 (30,025 common-support playlists; delta .00654 [.00537,.00772]); adjacent .09375 vs rank-band random .03684 (29,793). Adjacent loudness difference improves by just .075 dB over nonadjacent; tempo and key differences inconclusive. Top 1% named curators account for 21.05% playlists. Visual: paired contrast intervals and curator concentration. Not causal or proof that order is irrelevant.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/behavioral_validity_training">Evidence</a></p>
+<h3>F11 — Sequence coverage and training loss are not generalization</h3>
+<p>42,901/85,051 tracks participate in four-track windows; bottom rank band 7,498/35,051. Endpoint MLP hybrid K500 25.67% vs ID 14.89%, but AA 29.56%; both neural exact top5 zero despite falling training loss.</p>
+<p>Visual: window-support-by-rank and training loss alongside held-out results; avoid comparing losses across different objectives.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/neural_bridge_full_q450_e5_s82">Evidence</a></p>
+<h3>F12 — More context training support did not rescue Item2Vec</h3>
+<p>446,882 matched positive pairs per model, 10,886,528 trainable parameters each. Local support 69,670 tracks; broad playlist 75,896; K500 recall 17.67% vs 16.00%; broad-local delta -1.67 pp [-4.33,+0.89]. Context and induced negative distributions both change. Visual: support and recall side by side. No neural winner; do not confuse capacity with quality.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/31abe2d6d6bcc7c8760426cdf82329b06fdccf97/experiments/results/playlist_context_full_q450_e5_s83">Evidence</a></p>
+<h3>F13 — Different objectives select different candidates</h3>
+<p>At K500 curator AA+tags 30.67% position recall, 59 pairs; playlist common neighbors 29.11%, 60 pairs; playlist AA+tags 29.00%, 59 pairs, 42.06% candidate coverage. At K100 playlist AA+tags 16.11%, 33 pairs. Curator AA+tags vs AA +1.11 pp [-1.11,+3.44] at K500. All exact recovery remains very low (filtered tags alone two exact top5, playlist AA+tags one). Visual: Pareto comparison, not one winner. </p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/31abe2d6d6bcc7c8760426cdf82329b06fdccf97/experiments/results/playlist_context_full_q450_e5_s83">Evidence</a></p>
+<h3>F14 — Reproducible engineering artifact</h3>
+<p>175,722 vertices, 2,868,316 edges, 293,336,165 CSV bytes, six private parity fixtures. Local integrity only, not deployed Neptune. Visual: schema and edge composition. No cloud claim before load/parity.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/graph_export_v1">Evidence</a></p>
+<h3>Maintenance rule</h3>
+<p>After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.</p></section>
 <section id="run0"><h2>T16c — Behavioral validity and learnability</h2>
 <p>Training-only; one paired contrast per eligible playlist.</p>
 <h3>Behavioral support</h3>
@@ -172,7 +225,16 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <h3>Interpretation</h3>
 <p>Check whether lexical overlap exceeds graph-text overlap, whether weighting improves recall, and whether catalog availability translates into recall. These are descriptive validation comparisons, not causal proof or independent confirmation.</p>
 <p>RRF uses channel lists of depth 2K. All configurations use the same query panel and K. Text rankings can include zero-score backfill tied by catalog order, so investigate positive-match-only variants before attributing all gains to lexical relevance.</p></section>
-<section id="run2"><h2>Data-quality gate — coverage and topology</h2>
+<section id="run2"><h2>T16f — Validation cohort composition</h2>
+<p>No model scoring. Original panel replay verified.</p>
+<div class="scroll"><table><thead><tr><th>cohort</th><th>queries</th><th>positions</th><th>known_positions</th><th>both_known</th><th>tail_positions</th><th>isolated_known_positions</th><th>window_unsupported_known_positions</th><th>same_endpoint_artist</th><th>different_endpoint_artist</th><th>unknown_artist_or_unseen</th></tr></thead><tbody>
+<tr><td>original_head</td><td>450</td><td>900</td><td>836</td><td>390</td><td>179</td><td>8</td><td>42</td><td>64</td><td>722</td><td>114</td></tr>
+<tr><td>additional_head</td><td>600</td><td>1200</td><td>1096</td><td>507</td><td>277</td><td>19</td><td>80</td><td>79</td><td>937</td><td>184</td></tr>
+<tr><td>additional_broad</td><td>600</td><td>1200</td><td>990</td><td>410</td><td>376</td><td>24</td><td>106</td><td>87</td><td>856</td><td>257</td></tr>
+</tbody></table></div>
+<p>Additional head excludes all original source playlists; additional broad requires at least one endpoint outside top2500 and excludes source playlists selected by either head cohort. Global raw-window dedup against training and earlier validation windows. At most one selected case per playlist. Known tail is rank &gt;10k; isolated means zero incident direct transitions. Artist masks need both endpoints and target known artist IDs.</p>
+<p>Same validation period, not independent test or random population sample. Other historical pilot exposures are not proven absent. No true catalog-unseen retrieval universe yet. Private encoded queries stay under ignored data/processed. Freeze primary comparisons before scoring.</p></section>
+<section id="run3"><h2>Data-quality gate — coverage and topology</h2>
 <p>Rayyan Pasha · training-only EDA and fixed validation cohort</p>
 <h3>Catalog exclusion versus unseen tracks</h3>
 <div class="scroll"><table><thead><tr><th>catalog</th><th>queries</th><th>position_availability</th><th>both_available</th><th>one_available</th><th>neither_available</th></tr></thead><tbody>
@@ -233,7 +295,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>File presence is not integrity or schema validation. Last.fm and HDF5 remain unverified until separately inspected.</li>
 <li>No repaired identities, retrained models, final test results or AWS operations. Use coverage ceilings and topology to decide whether to expand the candidate universe and add metadata-only candidates.</li>
 </ul></section>
-<section id="run3"><h2>Day 6 — Capstone trade-offs</h2>
+<section id="run4"><h2>Day 6 — Capstone trade-offs</h2>
 <p>Rayyan Pasha · Playlist Bridge</p>
 <h3>Setup and reproducibility</h3>
 <p>Catalog: 2,500 tracks; curators: 10,763; test queries: 1000.</p>
@@ -284,7 +346,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>No explicit ratings or valid historical exposure propensities exist.</li>
 <li>Original MovieLens lab output and true new-song cold-start are not verified by this run.</li>
 </ul></section>
-<section id="run4"><h2>Day 8 — Multi-hop graph retrieval</h2>
+<section id="run5"><h2>Day 8 — Multi-hop graph retrieval</h2>
 <p>Rayyan Pasha · local sparse validation benchmark</p>
 <h3>Hypothesis</h3>
 <p>Multi-hop and hub-dampened graph signals may recover tracks missed by direct transitions. PPR restart may trade local relevance against discovery.</p>
@@ -342,7 +404,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <tr><td>ppr_fill_0.2</td><td>direct_tags_df3</td><td>joint</td><td>-0.024444</td><td>-0.048889</td><td>0.0022222</td></tr>
 </tbody></table></div>
 <p>Tail means training rank &gt;10k; isolated means zero incident direct transition edges. Subgroups overlap. No model selection from tiny isolated denominators.</p></section>
-<section id="run5"><h2>Data foundation and evaluation audit</h2>
+<section id="run6"><h2>Data foundation and evaluation audit</h2>
 <p>Rayyan Pasha · training-only raw audit; reused validation cohort</p>
 <h3>Raw data identity and sequence checks</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
@@ -373,7 +435,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Counts use all queries, with oracle counts restricted to both targets available. Oracle injections use hidden labels only for diagnosis and cannot be deployed. Bottom-injection still ranks targets at the end of the decoder input; first-injection supplies an ideal ranking. Neither is model accuracy. This diagnostic uses retrieval ordering only, not the trained ItemKNN ranker.</p>
 <h3>Decision gate</h3>
 <p>Review identity and segment audit before changing preprocessing. Obtain independently keyed MSD/Last.fm metadata. Use the failure funnel to justify candidate, ranker and joint decoder improvements. Do not use the reused validation panel for final confirmation.</p></section>
-<section id="run6"><h2>T16a — Graph export integrity</h2>
+<section id="run7"><h2>T16a — Graph export integrity</h2>
 <p>Rayyan Pasha · local snapshot; no AWS ingestion</p>
 <h3>Vertex counts</h3>
 <div class="scroll"><table><thead><tr><th>label</th><th>count</th></tr></thead><tbody>
@@ -405,7 +467,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All edge endpoints validated locally; 6 private parity fixtures generated. Total CSV bytes: 293,336,165.</p>
 <p>Snapshot-local track and curator indexes, hashed artist/tag keys; numeric properties only. No raw curator names, titles, tag text, or raw playlist records. Hashing/pseudonymization does not guarantee anonymity. Private source-derived data still requires permission for cloud upload. No playlist/position layer in this initial aggregated graph.</p>
 <p>Only csv/ is loader input; manifest and fixtures stay outside that directory. No AWS access, cloud load, or cloud parity claimed.</p></section>
-<section id="run7"><h2>T15a — Joint bridge retrieval and decoding</h2>
+<section id="run8"><h2>T15a — Joint bridge retrieval and decoding</h2>
 <p>Rayyan Pasha · reused validation; ordered historical reconstruction</p>
 <h3>Observed path support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
@@ -488,7 +550,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All intervals exploratory; local combined timing sums shared channel work and decoder time per query, not deployed wall-clock. Historical exact recovery does not measure coherence or listener satisfaction. No final test, no AWS.</p>
 <h3>Gate</h3>
 <p>If exact hit counts remain negligible, investigate supervised sequential ranking with training-only generated query examples rather than more hand-tuned weights. Preserve strongest simple baseline and freeze evaluation before independent confirmation.</p></section>
-<section id="run8"><h2>Metadata integration — exact ID audit</h2>
+<section id="run9"><h2>Metadata integration — exact ID audit</h2>
 <p>Rayyan Pasha · training identifiers; retrospective MSD metadata</p>
 <h3>Research question</h3>
 <p>How much reliable metadata can we add without guessing track identities?</p>
@@ -531,7 +593,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Do not adopt unmatched candidates automatically: same-title recordings, covers, remasters and alias collisions are possible. No sequences were modified.</p>
 <h3>Next decision</h3>
 <p>Join Last.fm and HDF5 via verified track IDs, inspect coverage, then compare metadata-enhanced retrieval against unchanged baseline using identical cohorts. Source metadata was collected retrospectively; strict historical availability is not established. Exclude popularity/familiarity features from temporal causal claims.</p></section>
-<section id="run9"><h2>Full-catalog modality ablation</h2>
+<section id="run10"><h2>Full-catalog modality ablation</h2>
 <p>Rayyan Pasha · reused validation cohort; no final test</p>
 <p>Catalog 85,051, 450 queries. All channels use the same candidate universe, max K per slot and endpoint exclusion.</p>
 <p>Legacy graph/BM25 reproduces prior scoring including zero-match lexical backfill. Positive lexical and graph variants admit only evidence-bearing candidates. New content channels do not pad with arbitrary tracks; mean fill is reported. Metadata BM25 uses artist/title with original text fallback. Tags use log-weighted TF-IDF cosine; acoustic similarity uses robust log-tempo/loudness distances, with a separate exploratory confidence-weighted pitch/mode challenger. These descriptors do not establish listener-perceived coherence.</p>
@@ -732,7 +794,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Local p95 of summed per-query channel scoring and maximum-depth sort plus fusion work, measured on shared cached runs; not standalone wall-clock service latency. Build times separate. No AWS or ANN.</p>
 <h3>Decision gate</h3>
 <p>Inspect actual incremental gains, losses, fill and subgroup denominators. Do not select a new channel merely for coverage or complexity. Investigate raw Last.fm rejected-weight reasons and tag noise before freezing final feature policy. All metadata is retrospective; do not claim historically available features.</p></section>
-<section id="run10"><h2>Multi-modal catalog — source and feature audit</h2>
+<section id="run11"><h2>Multi-modal catalog — source and feature audit</h2>
 <p>Rayyan Pasha · retrospective metadata, training behavior catalog</p>
 <p>All 85,051 training songs retained; 84,758 have strict MSD metadata. Missing features remain null or explicit empty tag sets.</p>
 <h3>Source validation</h3>
@@ -786,7 +848,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Hidden validation position support: {&#x27;positions&#x27;: 900, &#x27;strict_metadata&#x27;: 823, &#x27;has_tags&#x27;: 756, &#x27;has_tempo&#x27;: 823, &#x27;has_core_acoustic&#x27;: 823}. Unseen songs remain outside training catalog.</p>
 <h3>Decision gate</h3>
 <p>Compare actual coverage before choosing retrieval features. Treat tags as noisy user-generated retrospective text; do not use current popularity as historical ground truth. Validate unusual durations/tempo and confidence distributions before adopting features. No models trained and no cloud resources created.</p></section>
-<section id="run11"><h2>T16d — Neural endpoint retrieval</h2>
+<section id="run12"><h2>T16d — Neural endpoint retrieval</h2>
 <p>Fixed full catalog; reused validation; exploratory single seed</p>
 <h3>Training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -828,7 +890,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <tr><td>neural_hybrid</td><td>5</td><td>2.2721</td><td>0.48692</td></tr>
 </tbody></table></div>
 <p>All distinct valid chronological training windows; endpoints condition two separate query embeddings. Sampled softmax over one positive and up to 256 uniform alternatives, masking all four known window IDs. Sampled classification loss not full-catalog likelihood. ID-only restricts to window-supported IDs; hybrid includes tag-supported items using fixed 64D truncated-SVD tags. Not a transformer or fully joint likelihood. All methods use same full universe and max K, except evidence-only methods may underfill; report fill. Equal rank-product decoder depth100. Timing includes exact score scan and top500 sorting even at K100; no AWS/ANN claims. Unseen catalog targets remain misses; window-unseen is not true cold start. Paired effects and subgroup support in CSV. No final test.</p></section>
-<section id="run12"><h2>T16e — Playlist context and Item2Vec-style retrieval</h2>
+<section id="run13"><h2>T16e — Playlist context and Item2Vec-style retrieval</h2>
 <p>Rayyan Pasha · reused validation only</p>
 <h3>Training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -893,7 +955,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Playlist AA uses playlist degree; curator AA uses curator degree. Embeddings normalized input+context vectors; exact cosine dot product, fixed endpoint weighting, equal candidate budgets and fixed rank-product decoder depth100. Local timing includes shared channel work and max-depth sorting, no deployed latency. Subgroups and paired intervals in CSV; candidate coverage not displayed-slate coverage. Single seed and reused validation; no independent confirmation. No true catalog-unseen retrieval yet, no AWS.</p>
 <h3>Gate</h3>
 <p>Compare broad/local context, AA+tags and simple controls before selecting further neural work. Do not adopt a model on training loss or small exploratory differences alone.</p></section>
-<section id="run13"><h2>EDA and candidate retrieval — validation report</h2>
+<section id="run14"><h2>EDA and candidate retrieval — validation report</h2>
 <p>Rayyan Pasha · Playlist Bridge</p>
 <h3>Data audit</h3>
 <p>Catalog: 2,500; training catalog universe: 85,051; curators: 10,763.</p>
@@ -917,7 +979,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Exact local lexical/graph search is not a deployed OpenSearch/Neptune measurement.</li>
 <li>Next decision: inspect channel complementarity and catalog misses before selecting a retrieval strategy.</li>
 </ul></section>
-<section id="run14"><h2>T14b — Retrieval confound controls</h2>
+<section id="run15"><h2>T14b — Retrieval confound controls</h2>
 <p>Rayyan Pasha · frozen reused validation; no new final test</p>
 <h3>Source tag quality</h3>
 <div class="scroll"><table><thead><tr><th>reason</th><th>associations</th></tr></thead><tbody>
@@ -1095,7 +1157,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All paired effects in CSV. Unadjusted query bootstrap intervals exploratory. Timing is summed shared local channel work, not service latency. Exact top five uses the old retrieval-order decoder at depth 20, not a trained ranker. No AWS operations.</p>
 <h3>Gate</h3>
 <p>Retain graph only if it improves on popularity controls or provides justified pair/coverage gains. Select tag representation on actual gains, not vocabulary size. If exact recovery remains low, move to a joint bridge retrieval/ranking experiment rather than more superficial channel additions.</p></section>
-<section id="run15"><h2>Sprint 6 · Day 1–7 research journey</h2>
+<section id="run16"><h2>Sprint 6 · Day 1–7 research journey</h2>
 <p>Rayyan Pasha · Playlist Bridge · reused validation cohort</p>
 <h3>Day 1 — Data and baselines</h3>
 <p>Catalog 10,000; curators 11,517; interaction density 0.301%; hidden catalog availability 73.00%.</p>
@@ -1178,7 +1240,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Original charter still requires AWS ingestion, real cold-start tests, actual exposure logging and deployed p95. No simulated reward or projected latency substitutes for these.</li>
 <li>Next: inspect the measured outputs, write evidence-based decisions, then evaluate a frozen configuration on a fresh cohort.</li>
 </ul></section>
-<section id="run16"><h2>T15b — Chronological supervised ranking</h2>
+<section id="run17"><h2>T15b — Chronological supervised ranking</h2>
 <p>Rayyan Pasha · fixed reused validation cohort</p>
 <h3>Split and training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1589,8 +1651,15 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-49</td>
       <td>8+</td>
       <td>Playlist context and Item2Vec retrieval</td>
-      <td>code ready</td>
+      <td>verified local validation</td>
       <td>Matched anchor exposures; local vs broad context; playlist versus curator AA and semantic fusion</td>
+    </tr>
+    <tr>
+      <td>EXP-50</td>
+      <td>8+</td>
+      <td>Validation cohort design</td>
+      <td>code ready</td>
+      <td>Reconstruct old panel and disjoint additional cohorts; aggregate support audit only</td>
     </tr>
   </tbody>
 </table></div></section>

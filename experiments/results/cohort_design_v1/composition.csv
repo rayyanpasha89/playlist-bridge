@@ -1,0 +1,4 @@
+cohort,queries,positions,known_positions,both_known,tail_positions,isolated_known_positions,window_unsupported_known_positions,same_endpoint_artist,different_endpoint_artist,unknown_artist_or_unseen
+original_head,450,900,836,390,179,8,42,64,722,114
+additional_head,600,1200,1096,507,277,19,80,79,937,184
+additional_broad,600,1200,990,410,376,24,106,87,856,257

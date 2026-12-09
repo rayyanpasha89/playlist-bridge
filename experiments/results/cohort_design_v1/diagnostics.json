@@ -1,0 +1,13 @@
+{
+  "eligible_head_after_exclusion": 1135,
+  "eligible_broad_after_exclusion": 4024,
+  "old_panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "cohort_hashes": {
+    "original_head": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+    "additional_head": "2be85d59778fbe0f973ce891a4bdf60cb71f4d97c24d06f3be79572b93082c43",
+    "additional_broad": "e2cd6f276e259894df43d833ed86423eb936dc0d2847e2e3596ac16578fb7f95"
+  },
+  "scope": "same validation period; additional disjoint playlists; no test scores",
+  "seed": 84,
+  "cap_per_additional_cohort": 600
+}
