@@ -1,0 +1,11 @@
+{
+  "commit": "2b65b4c02990390a22adca76c8b0dba3b6d1878d",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "cohort_hashes": {
+    "original_head": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+    "additional_head": "2be85d59778fbe0f973ce891a4bdf60cb71f4d97c24d06f3be79572b93082c43",
+    "additional_broad": "e2cd6f276e259894df43d833ed86423eb936dc0d2847e2e3596ac16578fb7f95"
+  },
+  "scope": "frozen supplementary validation; no test"
+}
