@@ -4,12 +4,12 @@ Owner: Rayyan Pasha. Dec 9 research reset. All gates are measurable, not promise
 
 | Area | Evidence needed to close gate | Current status |
 |---|---|---|
-| EDA | Source integrity, missingness, curator activity, repeated sequences, popularity concentration, order-vs-context contrasts, endpoint ambiguity | Identity/graph audits measured; behavioral contrasts pending |
+| EDA | Source integrity, missingness, curator activity, repeated sequences, popularity concentration, order-vs-context contrasts, endpoint ambiguity | Identity/graph and behavioral contrasts measured; deeper drift analysis pending |
 | Preprocessing | Deterministic chronological splits, no gap joining, exact identities, missing masks, tag filtering, reproducible hashes, independent cohort definitions and versioned feature contract | Core pipeline verified; cohort freeze pending |
-| Feature engineering | Quantify support and paired effects for tempo, loudness, artist, tags; distinguish sequence-specific effects from co-occurrence; compare content vs ID-only embeddings | Basic acoustic retrieval failed; controlled validity and neural ablation pending |
+| Feature engineering | Quantify support and paired effects for tempo, loudness, artist, tags; distinguish sequence-specific effects from co-occurrence; compare content vs ID-only embeddings | Controlled validity and neural ablations measured; feature policy not final |
 | Statistical evaluation | Paired query/playlist units, support denominators, uncertainty, strong controls, no repeated test tuning; preregister primary comparison before fresh confirmation | Exploratory reused validation only |
-| Retrieval | Full-catalog same K, strong popularity/tag/AA controls; head/tail/isolated recall, fill, joint recall, exact ordered hits, actual timing | AA 29.56% K500, best joint 56/450 PPR+tags; inadequate absolute recovery |
-| Model development | Train directly on valid historical windows, compare shallow and neural models on shared evaluation; freeze winner only after evidence | Previous supervised rankers/Markov failed; neural pending |
+| Retrieval | Full-catalog same K, strong popularity/tag/AA controls; head/tail/isolated recall, fill, joint recall, exact ordered hits, actual timing | Curator AA+tags 30.67% K500; best joint 60/450 playlist common; inadequate absolute recovery |
+| Model development | Train directly on valid historical windows, compare shallow and neural models on shared evaluation; freeze winner only after evidence | Previous supervised rankers, Markov, endpoint MLP and initial Item2Vec failed to beat strongest controls |
 | Cold start | Separate unknown behavior and low-support known IDs; construct fresh validation cohorts and metadata-available unseen-item universe; explicitly test generalization | 0/8 isolated on old panel; genuine unseen-item retrieval not implemented |
 | Deployment | Versioned snapshot, authorized private upload, parity, cost/latency, rollback | pb1 local verified, cloud pending |
 

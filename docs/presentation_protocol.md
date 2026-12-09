@@ -27,3 +27,7 @@ The HTML is self-contained, with embedded PNGs, tables and the experiment regist
 For each research question, present hypothesis, control, challenger, measured change, uncertainty, interpretation, limitations, decision and next experiment. Automated findings identify descriptive results only; the researcher must supply the causal interpretation after inspecting the evidence. Do not invent failure explanations.
 
 The dashboard currently supports Day 6 audit and offline retrieval runs. Add reporting adapters as each later experiment is implemented. Actual AWS measurements, true cold-start cohorts, bandit simulations, ablations and recommendation-case visualizations remain future work. Do not imply that planned experiments have completed.
+
+## Curated findings for final slides
+
+Maintain [presentation_discoveries.md](presentation_discoveries.md) after each result review, with claim, numbers, denominator, visual concept, caveat and evidence. Include the strongest negative results and decisions, not just successes. The dashboard includes this curated section before technical reports; final slide selection remains separate.

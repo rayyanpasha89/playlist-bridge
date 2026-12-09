@@ -56,4 +56,6 @@ EXP-46,8,Versioned graph export and parity fixtures,verified local,Local CSV int
 EXP-47,8+,Behavioral validity and learnability audit,verified training audit,Matched training-only sequence contrasts and support/ambiguity diagnostics
 EXP-48,8+,Neural endpoint retrieval,verified local validation,Sampled training classification on all distinct windows; ID-only versus content-aware neural retrieval
 
-EXP-49,8+,Playlist context and Item2Vec retrieval,code ready,Matched anchor exposures; local vs broad context; playlist versus curator AA and semantic fusion
+EXP-49,8+,Playlist context and Item2Vec retrieval,verified local validation,Matched anchor exposures; local vs broad context; playlist versus curator AA and semantic fusion
+
+EXP-50,8+,Validation cohort design,code ready,Reconstruct old panel and disjoint additional cohorts; aggregate support audit only

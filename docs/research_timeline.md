@@ -113,3 +113,11 @@ User requested stronger evidence across EDA, preprocessing, feature engineering,
 ## T16e — playlist context and Item2Vec comparison
 
 Code ready, execution pending. Use full training playlist membership matrix (distinct songs, no user identifiers exported) and compare playlist-level common neighbors/AA to curator AA. Train two skip-gram negative-sampling representations using the same anchor occurrences and equal positive-pair counts: adjacent in intact segment vs random distinct track in same playlist (co-membership, not fabricated adjacency). Shared fixed hyperparameters; normalized input+context embeddings; compare exact cosine retrieval and fixed AA+tags/embedding+tags fusion, K100/500, same reused validation panel. Report support, parameters, losses, timing, tail, window-unsupported, joint and exact recovery; no claim that this is a full transformer. Test gates, separate fresh cohort design before tuning further, no final test and no AWS.
+
+### T16e — measured outcome (31abe2d)
+
+446,882 matched positives per Item2Vec model; local/broad 17.67/16.00% K500 despite wider support. Curator AA+tags 30.67% K500, 59 joint; playlist common 29.11%, 60 joint; playlist AA+tags 16.11% K100 and 33 joint. No reliable AA+tags gain vs AA at K500; exact bridges remain rare. [Measured results](https://github.com/rayyanpasha89/playlist-bridge/tree/31abe2d6d6bcc7c8760426cdf82329b06fdccf97/experiments/results/playlist_context_full_q450_e5_s83). Preserve negative neural results. [Presentation discovery register](presentation_discoveries.md) curates slide-ready claims, visual concepts, caveats and evidence.
+
+## T16f — validation cohort design
+
+Code ready; no scores yet. Reconstruct original fixed 450-query panel from raw validation playlists and verify exact hash; exclude its source playlists from new cohorts. Sample up to 600 additional head-endpoint queries and up to 600 queries with at least one endpoint outside top2500, disjoint by playlist and raw window. Report availability, tail, artist, isolated and window support; store private encoded panels locally. No test period scoring or labels used for model fitting. Same validation time range, not independent external confirmation; unknown earlier panel usage remains a limitation. Freeze cohort definitions and primary comparisons before further model tuning.

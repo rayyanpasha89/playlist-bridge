@@ -54,7 +54,7 @@ def render_markdown(lines, path):
             chunks.append("</tbody></table></div>")
             pending=[]
     def inline(s):
-        return re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",e(s))
+        return re.sub(r"\[([^\]]+)\]\((https://github\.com/[^\s)]+)\)",r'<a href="\2">\1</a>',re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",e(s)))
     for line in lines:
         if line.startswith("|"):
             if in_list: chunks.append("</ul>");in_list=False
@@ -84,7 +84,7 @@ def main():
             if path.name=="day6_tradeoffs":
                 if not (path/"run_metadata.json").is_file(): raise FileNotFoundError("run metadata missing")
                 lines=report.day6(path)
-            elif path.name.startswith(("catalog_fusion_","sprint_journey_","day8_graph_","foundation_audit_","metadata_join_","data_quality_","multimodal_","modality_ablation_","retrieval_controls_","joint_bridge_","supervised_bridge_","graph_export_","behavioral_validity_","neural_bridge_","playlist_context_")):
+            elif path.name.startswith(("catalog_fusion_","sprint_journey_","day8_graph_","foundation_audit_","metadata_join_","data_quality_","multimodal_","modality_ablation_","retrieval_controls_","joint_bridge_","supervised_bridge_","graph_export_","behavioral_validity_","neural_bridge_","playlist_context_","cohort_design_")):
                 lines=(path/"REPORT.md").read_text(encoding="utf-8").splitlines()
             elif path.name.startswith("retrieval_"):
                 lines=report.retrieval(path)
@@ -98,8 +98,11 @@ def main():
     body=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playlist Bridge | Research evidence</title><style>'+CSS+'</style></head><body>',
           '<header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>',
           f'<p>{len(completed)} readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>',
-          '<nav>'+nav+' · <a href="#registry">Research registry</a></nav>',
+          '<nav><a href="#discoveries">Key discoveries</a> · '+nav+' · <a href="#registry">Research registry</a></nav>',
           '<p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>']
+    findings=Path("docs/presentation_discoveries.md")
+    if findings.is_file():
+        body.append('<section id="discoveries">'+render_markdown(findings.read_text(encoding="utf-8").splitlines(),findings.parent)+'</section>')
     if not completed: body.append("<p>No completed local runs detected. Run the experiment commands first.</p>")
     for i,(name,content) in enumerate(completed):
         body.append(f'<section id="run{i}">{content}</section>')

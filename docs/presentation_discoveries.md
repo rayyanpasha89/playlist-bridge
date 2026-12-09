@@ -1,0 +1,69 @@
+# Presentation discovery register
+
+Owner: Rayyan Pasha. Initial register: December 9, 2026. This living register is the curated narrative for the final defense; it complements the full reports and chronological timeline. All findings below are measured, exploratory unless noted. Do not call a candidate metric final recommendation accuracy.
+
+## F01 — A clean join can hide missing data
+84,758/85,051 known training IDs agree across MSD sources (99.66%), but just 613,454/1,393,651 raw positions strictly map. Unique name rescue offers at most 10,852 additional positions and 95.97% agreement on known unique-name matches.
+Visual: two-denominator funnel. Caveat: common source provenance, conditional agreement; no automatic identity repair.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/metadata_join_training)
+
+## F02 — Catalog size is not retrieval quality
+Availability rose 73.00%→92.89% from 10k to full 85,051 tracks; legacy graph+BM25 recall@100 fell 11.67%→9.89% on the same 450 queries. Larger catalog improves availability, but increases competition at fixed K.
+Visual: aligned availability and recall panels. Decision: keep full universe and separate availability from prediction.
+[Catalog evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/data_quality_q450) · [Retrieval evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/modality_ablation_full_q450)
+
+## F03 — Feature availability is not predictive utility
+15,366 transition-isolated tracks, 99.71% with core acoustic features. Acoustic-only recall@500 just 14/900; every T14 method missed eight isolated validation targets. Visual: coverage versus retrieval. Caveat: eight targets cannot establish cold-start generalization; reject current acoustic retrieval, not all audio models.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/modality_ablation_full_q450)
+
+## F04 — Stronger controls change the conclusion
+Graph+tags vs popularity+tags at K500: 231 vs 227 of 900 positions; +0.44 pp, paired interval [-1.00,+2.00] pp. Graph necessity not established.
+Visual: paired difference interval centered at zero. Decision: preserve strong popularity control.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450)
+
+## F05 — Prune 70% of tag dimensions without observed quality loss
+DF>=3 cuts 221,438 tags to 65,629 (70.36%); retains 67,083/67,606 tagged tracks. Graph fusion recall@500 25.67→26.22%, paired interval includes zero. Rejected associations: 292,127 zero weights, two empty tags.
+Visual: vocabulary reduction versus retained tracks. Caveat: not measured RAM savings or proven accuracy improvement.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450)
+
+## F06 — Accuracy versus discovery
+AA K500 266/900 (29.56%), zero of 179 tail positions, 7.36% candidate coverage. Direct+DF3 tags 236/900, 12/179 tail, 39.98% coverage; both retrieve 51/450 pairs. Same-artist graph+DF3 recall 56/64 vs different-artist 160/722.
+Visual: multi-metric comparison with denominators. Caveat: candidate coverage is not displayed exposure.
+[Graph evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/day8_graph_c85051_q450_k500_multimodal) · [Artist evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/retrieval_controls_full_q450)
+
+## F07 — Cost of graph traversal
+PPR+tags retrieves 56/450 pairs vs direct+tags 51/450; difference +1.11 pp [-0.44,+2.67]. Local p95 106.74 vs 28.08 ms. Visual: latency versus joint recall. Caveat: implementation-specific local timing, not cloud performance. Do not adopt PPR solely for five more queries.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/day8_graph_c85051_q450_k500_multimodal)
+
+## F08 — Path existence does not imply exact recovery
+447/450 queries have an observed three-hop path (median 21); only one contains the true pair. Path augmentation adds no K500 net hits. Tag-only independent ranker recovers 2/450 exact top5 vs Markov graph+DF3 1/450.
+Visual: observed-path funnel. Historical reconstruction is not listener coherence.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/joint_bridge_full_q450)
+
+## F09 — Retrieval limits supervised training
+Only 806/3,000 training target positions naturally retrieved. Both targets in depth100: baseline 25, logistic 13, boosting 12; all exact top10 zero. Visual: training-support funnel and ranker comparison. Selection bias is a plausible limitation, not demonstrated sole cause.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/supervised_bridge_full_q450)
+
+## F10 — Playlist context versus sequence order
+Tag cosine adjacent .09412 vs same-segment nonadjacent .08758 (30,025 common-support playlists; delta .00654 [.00537,.00772]); adjacent .09375 vs rank-band random .03684 (29,793). Adjacent loudness difference improves by just .075 dB over nonadjacent; tempo and key differences inconclusive. Top 1% named curators account for 21.05% playlists. Visual: paired contrast intervals and curator concentration. Not causal or proof that order is irrelevant.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/behavioral_validity_training)
+
+## F11 — Sequence coverage and training loss are not generalization
+42,901/85,051 tracks participate in four-track windows; bottom rank band 7,498/35,051. Endpoint MLP hybrid K500 25.67% vs ID 14.89%, but AA 29.56%; both neural exact top5 zero despite falling training loss.
+Visual: window-support-by-rank and training loss alongside held-out results; avoid comparing losses across different objectives.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/neural_bridge_full_q450_e5_s82)
+
+## F12 — More context training support did not rescue Item2Vec
+446,882 matched positive pairs per model, 10,886,528 trainable parameters each. Local support 69,670 tracks; broad playlist 75,896; K500 recall 17.67% vs 16.00%; broad-local delta -1.67 pp [-4.33,+0.89]. Context and induced negative distributions both change. Visual: support and recall side by side. No neural winner; do not confuse capacity with quality.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/31abe2d6d6bcc7c8760426cdf82329b06fdccf97/experiments/results/playlist_context_full_q450_e5_s83)
+
+## F13 — Different objectives select different candidates
+At K500 curator AA+tags 30.67% position recall, 59 pairs; playlist common neighbors 29.11%, 60 pairs; playlist AA+tags 29.00%, 59 pairs, 42.06% candidate coverage. At K100 playlist AA+tags 16.11%, 33 pairs. Curator AA+tags vs AA +1.11 pp [-1.11,+3.44] at K500. All exact recovery remains very low (filtered tags alone two exact top5, playlist AA+tags one). Visual: Pareto comparison, not one winner. 
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/31abe2d6d6bcc7c8760426cdf82329b06fdccf97/experiments/results/playlist_context_full_q450_e5_s83)
+
+## F14 — Reproducible engineering artifact
+175,722 vertices, 2,868,316 edges, 293,336,165 CSV bytes, six private parity fixtures. Local integrity only, not deployed Neptune. Visual: schema and edge composition. No cloud claim before load/parity.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/graph_export_v1)
+
+## Maintenance rule
+After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
