@@ -1,0 +1,11 @@
+{
+  "catalog_rows": 85051,
+  "training_windows": 80161,
+  "retrieval_recall500": 0.33555555555555555,
+  "joint500": 74,
+  "snapshot_roundtrip": true,
+  "synthetic_endpoint_smoke_passed": 4,
+  "device": "mps",
+  "seed": 86,
+  "optimizer": "AdamW"
+}

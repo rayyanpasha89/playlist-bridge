@@ -1,0 +1,11 @@
+method,metric,delta,lo,hi
+independent100,exact_top10,0.0,0.0,0.0
+independent100,discounted_slot_match_rate,0.0,0.0,0.0
+independent500,exact_top10,0.0,0.0,0.0
+independent500,discounted_slot_match_rate,0.0,0.0,0.0
+middle100,exact_top10,0.0,0.0,0.0
+middle100,discounted_slot_match_rate,0.00032964497224488115,-0.0004520302904379608,0.001131906990399058
+middle500,exact_top10,0.0,0.0,0.0
+middle500,discounted_slot_match_rate,0.00032964497224488115,-0.0004520302904379608,0.001131906990399058
+middle100_mmr,exact_top10,0.0,0.0,0.0
+middle100_mmr,discounted_slot_match_rate,0.00046467722761438864,-0.0004129775370487419,0.001342169864792522

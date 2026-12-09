@@ -14,8 +14,8 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 @media print{body{padding:0;background:white}section{break-before:page;border:0}img{max-height:150mm;object-fit:contain}table{font-size:9px}nav{display:none}}
 </style></head><body>
 <header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>
-<p>24 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
-<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">cohort_design_v1</a> · <a href="#run3">cold_quota_v1</a> · <a href="#run4">cold_retrieval_v1</a> · <a href="#run5">compute_backend_v1</a> · <a href="#run6">cross_cohort_v1</a> · <a href="#run7">data_quality_q450</a> · <a href="#run8">day6_tradeoffs</a> · <a href="#run9">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run10">foundation_audit_c10000_q450</a> · <a href="#run11">graph_export_v1</a> · <a href="#run12">joint_bridge_full_q450</a> · <a href="#run13">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run14">metadata_join_training</a> · <a href="#run15">modality_ablation_full_q450</a> · <a href="#run16">multimodal_training</a> · <a href="#run17">neural_bridge_full_q450_e5_s82</a> · <a href="#run18">playlist_context_full_q450_e5_s83</a> · <a href="#run19">retrieval_c2500_q450_k100</a> · <a href="#run20">retrieval_controls_full_q450</a> · <a href="#run21">sprint_journey_c10000_q450</a> · <a href="#run22">supervised_bridge_full_q450</a> · <a href="#run23">unseen_catalog_v1</a> · <a href="#registry">Research registry</a></nav>
+<p>25 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
+<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">cohort_design_v1</a> · <a href="#run3">cold_quota_v1</a> · <a href="#run4">cold_retrieval_v1</a> · <a href="#run5">compute_backend_v1</a> · <a href="#run6">cross_cohort_v1</a> · <a href="#run7">data_quality_q450</a> · <a href="#run8">day6_tradeoffs</a> · <a href="#run9">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run10">foundation_audit_c10000_q450</a> · <a href="#run11">graph_export_v1</a> · <a href="#run12">joint_bridge_full_q450</a> · <a href="#run13">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run14">metadata_join_training</a> · <a href="#run15">modality_ablation_full_q450</a> · <a href="#run16">multimodal_training</a> · <a href="#run17">neural_bridge_full_q450_e5_s82</a> · <a href="#run18">playlist_context_full_q450_e5_s83</a> · <a href="#run19">retrieval_c2500_q450_k100</a> · <a href="#run20">retrieval_controls_full_q450</a> · <a href="#run21">serving_rank_e10_s86_mps_b512</a> · <a href="#run22">sprint_journey_c10000_q450</a> · <a href="#run23">supervised_bridge_full_q450</a> · <a href="#run24">unseen_catalog_v1</a> · <a href="#registry">Research registry</a></nav>
 <p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>
 <section id="discoveries"><h2>Presentation discovery register</h2>
 <p>Owner: Rayyan Pasha. Initial register: December 9, 2026. This living register is the curated narrative for the final defense; it complements the full reports and chronological timeline. All findings below are measured, exploratory unless noted. Do not call a candidate metric final recommendation accuracy.</p>
@@ -90,6 +90,9 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <h3>F21 — More eligible songs create retrieval competition</h3>
 <p>Expanded exact tags K500 recover6/64 unseen positions; AA+tags recover4/64 but warm hits276→242 and total276→246 (delta -3.33 pp [-4.78,-2.00]). Joint59→58, interval includes zero. Cold feature support416,252/913,402 metadata-only songs; local hybrid p95 31.64→100.72ms. Visual: warm/cold displacement waterfall and latency versus eligibility. Genuine catalog-unseen under retrospective metadata, not historical availability; development only. Decision: evaluate separate allocations rather than unrestricted fusion.</p>
 <p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/2a55c9caeb2e29b3eee49da036a4b92079574198/experiments/results/cold_retrieval_v1">Evidence</a></p>
+<h3>F22 — Separate candidate budgets mitigate warm displacement, but do not solve cold start</h3>
+<p>K500 warm AA+tags 276/900, unrestricted expanded246/900; fixed5% quota274/900 (1/64 unseen),10%268/900 (2/64),20%257/900 (3/64). Joint counts59,58,57,58,57 respectively. Five-percent delta -.22 pp [-.67,+.22] vs warm, not proof of equivalence. Exact top10 zero for all hybrids; exact cold scan p95 ~105ms including shared work. Visual: quota versus warm/unseen recovery. Keep controlled allocation as challenger, no final adoption.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/03ae99cf323a58ce5118397bf1d1b79fc4a45899/experiments/results/cold_quota_v1">Evidence</a></p>
 <h3>Maintenance rule</h3>
 <p>After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.</p></section>
 <section id="run0"><h2>T16c — Behavioral validity and learnability</h2>
@@ -1570,7 +1573,34 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All paired effects in CSV. Unadjusted query bootstrap intervals exploratory. Timing is summed shared local channel work, not service latency. Exact top five uses the old retrieval-order decoder at depth 20, not a trained ranker. No AWS operations.</p>
 <h3>Gate</h3>
 <p>Retain graph only if it improves on popularity controls or provides justified pair/coverage gains. Select tag representation on actual gains, not vocabulary size. If exact recovery remains low, move to a joint bridge retrieval/ranking experiment rather than more superficial channel additions.</p></section>
-<section id="run21"><h2>Sprint 6 · Day 1–7 research journey</h2>
+<section id="run21"><h2>T17b — Serving snapshot and ordered-pair ranking</h2>
+<p>Local development only; no final test or deployment.</p>
+<div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
+<tr><td>catalog_rows</td><td>85051</td></tr>
+<tr><td>training_windows</td><td>80161</td></tr>
+<tr><td>retrieval_recall500</td><td>0.33556</td></tr>
+<tr><td>joint500</td><td>74</td></tr>
+<tr><td>snapshot_roundtrip</td><td>True</td></tr>
+<tr><td>synthetic_endpoint_smoke_passed</td><td>4</td></tr>
+<tr><td>device</td><td>mps</td></tr>
+<tr><td>seed</td><td>86</td></tr>
+<tr><td>optimizer</td><td>AdamW</td></tr>
+<tr><td>method</td><td>queries</td><td>both_in_decoder_pool</td><td>exact_top5</td><td>exact_top10</td><td>pair_mrr10</td><td>discounted_slot_match_rate</td><td>pair_latent_ild</td><td>novelty_bits</td><td>displayed_catalog_coverage</td><td>exposure_gini_all_catalog</td><td>local_combined_p95_ms</td></tr>
+<tr><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+<tr><td>independent100</td><td>450</td><td>36</td><td>0</td><td>0</td><td>0</td><td>0.0073319</td><td>0.28074</td><td>12.347</td><td>0.016331</td><td>0.99329</td><td>44.982</td></tr>
+<tr><td>independent500</td><td>450</td><td>74</td><td>0</td><td>0</td><td>0</td><td>0.0073319</td><td>0.28074</td><td>12.347</td><td>0.016331</td><td>0.99329</td><td>47.077</td></tr>
+<tr><td>middle100</td><td>450</td><td>36</td><td>0</td><td>0</td><td>0</td><td>0.0076616</td><td>0.27272</td><td>12.386</td><td>0.016179</td><td>0.99321</td><td>45.145</td></tr>
+<tr><td>middle500</td><td>450</td><td>74</td><td>0</td><td>0</td><td>0</td><td>0.0076616</td><td>0.27272</td><td>12.386</td><td>0.016179</td><td>0.99321</td><td>52.944</td></tr>
+<tr><td>middle100_mmr</td><td>450</td><td>36</td><td>0</td><td>0</td><td>0</td><td>0.0077966</td><td>0.2791</td><td>12.371</td><td>0.01612</td><td>0.99327</td><td>45.42</td></tr>
+<tr><td>case</td><td>left_candidates</td><td>right_candidates</td><td>valid_bridges</td></tr>
+<tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+<tr><td>1</td><td>500</td><td>500</td><td>5</td></tr>
+<tr><td>2</td><td>500</td><td>500</td><td>5</td></tr>
+<tr><td>3</td><td>500</td><td>500</td><td>5</td></tr>
+<tr><td>4</td><td>500</td><td>500</td><td>5</td></tr>
+</tbody></table></div>
+<p>Rebuilt MLP+AA+tags, private checksum-verified serving snapshot. Independent rank product vs directed learned middle similarity (weight2), depth100/500, fixed MMR penalty .25 on top100 pair shortlist. Directed middle training uses all valid windows and sampled alternatives; no validation fitting. Pair recovery, normalized discounted slot matches (not NDCG), latent pair ILD, catalog-wide exposure Gini, novelty and local combined timings. Gini includes zero-exposure tracks. No listener coherence claims. Smoke cases are deterministic catalog-index endpoints, not UI/browser testing. No new cohort or test scores. Snapshot remains private.</p></section>
+<section id="run22"><h2>Sprint 6 · Day 1–7 research journey</h2>
 <p>Rayyan Pasha · Playlist Bridge · reused validation cohort</p>
 <h3>Day 1 — Data and baselines</h3>
 <p>Catalog 10,000; curators 11,517; interaction density 0.301%; hidden catalog availability 73.00%.</p>
@@ -1653,7 +1683,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Original charter still requires AWS ingestion, real cold-start tests, actual exposure logging and deployed p95. No simulated reward or projected latency substitutes for these.</li>
 <li>Next: inspect the measured outputs, write evidence-based decisions, then evaluate a frozen configuration on a fresh cohort.</li>
 </ul></section>
-<section id="run22"><h2>T15b — Chronological supervised ranking</h2>
+<section id="run23"><h2>T15b — Chronological supervised ranking</h2>
 <p>Rayyan Pasha · fixed reused validation cohort</p>
 <h3>Split and training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1706,7 +1736,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>The independent decoder adds slot ranking scores; learned scores are uncalibrated log odds. Middle-edge challenger adds a fixed .25 log(1+count) from the prefix graph. All pair searches limited to top100 per slot. Compare within this run: earlier full-history pools have more behavioral information. Timing is local and excludes startup. No final test or AWS.</p>
 <h3>Decision gate</h3>
 <p>Require meaningful improvement over same-pool ranker and inspect training support. If retrieval still dominates, prioritize candidate generation using collaborative/sequence signals rather than deeper pair decoding. Freeze before independent confirmation.</p></section>
-<section id="run23"><h2>T16j — Genuine unseen-item catalog audit</h2>
+<section id="run24"><h2>T16j — Genuine unseen-item catalog audit</h2>
 <p>Rayyan Pasha · original development cohort only</p>
 <h3>Independent universe</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
@@ -2140,8 +2170,22 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-56</td>
       <td>8+</td>
       <td>Warm cold quota comparison</td>
-      <td>code ready</td>
+      <td>verified development</td>
       <td>Fixed allocation at equal total K and warm displacement controls</td>
+    </tr>
+    <tr>
+      <td>EXP-57</td>
+      <td>8+</td>
+      <td>Local connected baseline prototype</td>
+      <td>code ready</td>
+      <td>Real track lookup and measured classical retrieval policy; manual smoke test pending</td>
+    </tr>
+    <tr>
+      <td>EXP-58</td>
+      <td>9+</td>
+      <td>Neural serving snapshot and ordered ranker</td>
+      <td>code ready</td>
+      <td>Private round-trip artifact; fixed pair scoring and diversity controls; development-only evaluation</td>
     </tr>
   </tbody>
 </table></div></section>
