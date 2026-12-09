@@ -1,0 +1,43 @@
+# Playlist Bridge — chronological research timeline
+
+Owner: Rayyan Pasha. This is the presentation narrative, not a replacement for the detailed [research journal](research_journal.md), experiment reports or source code.
+
+## Logging protocol
+
+For each significant event record the sequence/date when known, research question, hypothesis, experimental setup, measured outcome, limitations, decision, next action and evidence commit. Append rather than rewrite history. Distinguish measured, proposed, implemented-but-unexecuted and blocked. Course Day numbers are topics, not execution timestamps. Historical ordering below follows repository commits; exact execution timestamps are not inferred. The same 450-query validation panel has been reused for development, and its results are not independent confirmation. Retain unsuccessful experiments. Do not publish private data or AWS account identifiers.
+
+## Phase 1 — Problem definition and preliminary research
+
+| Event | Question and work | Measured result / limitation | Decision and evidence |
+|---|---|---|---|
+| T01 · Day 5 charter, Dec 4 | Can two known endpoints improve ordered two-track bridge recovery? Approved individual capstone; AOTM, MSD, Last.fm, OpenSearch, Neptune, Cornac, reranking and Streamlit planned. | Initial hypotheses and absolute targets, not achieved results. | Preserve original commitments and later relative targets separately. [Charter](../notebooks/Playlist_Bridge_Day5_Charter.ipynb) |
+| T02 · Initial pilot | Random/popularity, opener-only, dual-endpoint and collaborative rankers. | 2,500 tracks; 99.28% sparse interaction matrix; graph recall@100 .077 vs opener .069 on historical test; ItemKNN NDCG .01921 vs ALS .01913. | Establish simple references; no superiority claim from tiny differences. [Measured results](https://github.com/rayyanpasha89/playlist-bridge/commit/ac587430b4703c5e5e5f030729be72906bb5a5fd) |
+| T03 · Day 6 trade-offs | Does factorization offer better storage/quality? | ALS arrays 1.70 MB vs dense ItemKNN 25 MB; 100x figures analytical/synthetic, not trained scale. | Preserve both rankers; separate local timings from cloud SLA. [Day 6 report](../experiments/results/day6_tradeoffs/REPORT.md) |
+| T04 · Day 5 reranking | Can diversity improve with little relevance loss? | Pilot validation ILD .68063→.79126; NDCG .01865→.01831; position Gini .85851→.83351. | Candidate policy only; audit actual displayed exposure. [Day 6 report](../experiments/results/day6_tradeoffs/REPORT.md) |
+| T05 · Retrieval fusion | Does a larger catalog or an extra channel help? Fixed 450-query cohort. | 10k Graph+BM25 recall .11667 vs opener .07333; all three .09222; TF-IDF/BM25 Jaccard .7548. | Graph + one lexical channel retained; redundancy hypothesis, not causal proof. [Catalog fusion evidence](https://github.com/rayyanpasha89/playlist-bridge/commit/591abefe7bdd27665789daa887def24eb0801f62) |
+| T06 · Expanded Days 1–7 | Candidate budget, shared-pool KNN/factors, normalization and MMR comparisons; synthetic bandits. | At K500 graph .22 vs graph+BM25 .21889; best validation NDCG .02413; zero exact top-five bridges in best configuration. | Diagnose failures before new models; simulation not live feedback. [Day 1–7 report](../experiments/results/sprint_journey_c10000_q450/REPORT.md) |
+
+## Phase 2 — Data foundation and failure analysis (Dec 9)
+
+| Event | Question and work | Measured result / limitation | Decision and evidence |
+|---|---|---|---|
+| T07 · Plan revision | User requested data-first research, not notebook repetition. | Preliminary model results insufficient for ordered bridge recovery. | Prioritize preprocessing and evidence gates; defer AWS. [Execution plan](execution_plan.md) |
+| T08 · MSD acquisition and identity | Original HTTPS host failed; Columbia mirror succeeded. SQLite integrity OK; 1M records scanned per MSD source. | 84,758/85,051 known IDs exact agreement; 293 one-to-many; only 613,454/1,393,651 raw positions strictly matched. | Retain behavior IDs; quarantine ambiguous track metadata. [Metadata audit](https://github.com/rayyanpasha89/playlist-bridge/commit/b0b818d780d57b45a4258bce7f0f0f489669984e) |
+| T09 · Name recovery | Can exact normalized artist/title recover unmatched tracks? | 10,852/771,499 unique candidates, 95.97% agreement on known unique matches; not independent labels. | Reject automatic name rescue; gain at most .78 pp of raw positions. [Metadata report](../experiments/results/metadata_join_training/REPORT.md) |
+| T10 · Sequence integrity and oracle | Verify gaps and isolate retrieval/decoder failures. | 81,330 windows in both reconstructions; no segment mismatches reported. Of 450 queries: both available 245, retrieved 25, decoder depth20 5, exact top5 zero. First-rank oracle 245/245. | Preserve sequence breaks; prioritize candidate generation and joint ranking. [Foundation audit](https://github.com/rayyanpasha89/playlist-bridge/commit/ecea54a780c65ef8a938df5510401361397a42c9) |
+| T11 · Full catalog ceiling | Is exclusion due to truncation or unseen tracks? | Full 85,051 catalog: 836/900 hidden positions and 390/450 pairs available; 179 positions outside 10k but seen in training; 64 unseen. | Full behavioral universe is reference; small catalogs profiling only. [Data quality audit](https://github.com/rayyanpasha89/playlist-bridge/commit/3c3aab1e37d358b0625c8196f707128746e65e9d) |
+| T12 · Selection bias and graph | Does data quality vary with frequency? Can all songs be reached? | Raw artist-name missingness 90.49% once vs 45.01% >1000; only 28,417/70,940 playlists have valid windows. 15,366 isolated tracks; largest strong component 47.54%. | Need metadata channels; evaluate head/tail separately. [Data quality report](../experiments/results/data_quality_q450/REPORT.md) |
+| T13 · Multi-modal integration | Validate acoustic descriptors and Last.fm tags without guessing identities. | 84,758 HDF5 matches; 99.52% core acoustic coverage; 79.49% tags. Isolated tracks 99.71% acoustic, 72.24% tags. Energy/danceability unusable. Head/tail median tags 76/9. | Preserve missingness and exclude unsupported features; test actual incremental utility. [Multi-modal evidence](https://github.com/rayyanpasha89/playlist-bridge/commit/f0aa001341fef30a89a900e3e48de3a27cf5438b) |
+
+## Phase 3 — Next evidence gates (planned, not results)
+
+- T14: compare full-catalog graph and content retrieval with fixed budgets/cohort; report incremental recovery, head/tail/isolated target results and latency.
+- T15: evaluate Day 8 PPR/structural graph challengers; explain graph connectivity constraints and degree bias.
+- T16: freeze data contract and validation configuration after reviewing feature utility; design fresh confirmation and cold-start cohorts.
+- T17: prepare approved private AWS ingestion and parity checks; no resources provisioned yet.
+- T18: compare joint Markov bridge scoring and stronger learning-based rankers, select via validation, evaluate independent confirmation and deploy.
+- T19: final evidence narrative, limitations and live demo.
+
+## Presentation structure
+
+Problem → preliminary assumptions → initial baselines → surprising failures → diagnosis → improved data → modality and algorithm ablations → selected architecture → deployment evidence → limitations. Every claimed result must link to a measured artifact. Advanced methods remain challengers, not presumed winners.

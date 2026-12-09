@@ -50,3 +50,7 @@ The local pilot uses a catalog of 2,500 frequent training songs and tests known 
 ## Status
 
 The offline pilot is complete. AWS ingestion, the deployed ranking service, new-endpoint tests and live listener feedback are upcoming milestones.
+
+### Research history
+
+See the [chronological research timeline](docs/research_timeline.md) and [decision journal](docs/research_journal.md) for measured experiments, rejected hypotheses and remaining gates.
