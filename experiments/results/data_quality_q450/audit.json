@@ -1,0 +1,26 @@
+{
+  "full_training_catalog": 85051,
+  "window_counts": {
+    "playlists": 70940,
+    "playlists_with_valid_window": 28417,
+    "valid_windows": 81330
+  },
+  "target_positions": {
+    "within_10k": 657,
+    "strict_metadata_available": 823,
+    "training_tail_outside_10k": 179,
+    "unseen_in_training": 64
+  },
+  "optional_source_inventory": [
+    {
+      "file": "msd_summary_file.h5",
+      "present": true,
+      "bytes": 316104481
+    },
+    {
+      "file": "lastfm_tags.db",
+      "present": true,
+      "bytes": 594083840
+    }
+  ]
+}
