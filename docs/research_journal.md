@@ -17,3 +17,11 @@ Day 6 notebook records NDCG@10 0.0192 for shrunk ItemKNN, 0.0191 for implicit AL
 ## Guardrails
 
 The existing charter requires +5 percentage points candidate recall, +0.01 NDCG versus the stronger basic baseline, coverage at least 5%, Gini reduction at least 0.02, ILD gain at least 0.05 and loss in NDCG no greater than 0.01; deployed warm p95 below 150 ms. Report displayed top-five pair exposure separately from position-level ranking exposure. Inverse popularity scaling is not causal IPS. Never use test results for hyperparameter selection.
+
+## Decision 002: student-local results, commit ac58743
+
+The student reproduced all eight historical quality rows on the same dataset hash. Validation retrieval: opener 7.22%, graph 8.22%, graph + TF-IDF and graph + BM25 each 10.00%, all three channels 8.56%. Each two-channel hybrid gains 2.78 percentage points versus opener, with individual paired intervals excluding zero; selection and multiple comparisons limit inference. Hypothesis: correlated lexical channels may overweight text. Next: test channel overlap, unique target hits, weighted RRF and catalog expansion on the identical endpoint cohort. Do not compare changing query populations. The full training catalog contains 85,051 IDs; only 2,500 are in the pilot. Validation hidden catalog availability is 45.22%.
+
+At validation popularity alpha 0.1 / MMR lambda 0.4, NDCG 0.01831, artist ILD 0.79126, artist Gini 0.83351, coverage 59.64%; baseline NDCG 0.01865, ILD 0.68063, Gini 0.85851, coverage 52.96%. Meets provisional delta guardrails on these position-level metrics; displayed-slate exposure needs a separate audit. No exact pair recovered on validation in this sweep. Keep as a candidate, not a production claim.
+
+Actual float32 model arrays: dense ItemKNN 25 MB, ALS 1.697664 MB. At 100x catalog, estimated dense KNN 250 GB vs ALS 33.377664 MB at fixed curator count. The synthetic 100x scoring benchmark is not trained-scale or cloud latency. ALS folding-in known endpoints: validation NDCG 0.01887 vs 0.01752; p95 solve 0.0231 ms. Raw 32-factor ALS log-popularity/norm correlation 0.9508; normalized affinity reduces direct magnitude effects, correlation alone does not prove exposure bias.

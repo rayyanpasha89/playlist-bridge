@@ -43,7 +43,8 @@ def windows(segment):
     return (w for w in zip(segment, segment[1:], segment[2:], segment[3:])
             if None not in w and len(set(w)) == 4)
 
-def make_panel(records, seen, index, limit, seed):
+def make_panel(records, seen, index, limit, seed, endpoint_index=None):
+    endpoints = index if endpoint_index is None else endpoint_index
     rng = np.random.default_rng(seed)
     cases = []
     for _, _, segments in sorted(records):
@@ -53,7 +54,7 @@ def make_panel(records, seen, index, limit, seed):
                 if w in seen:
                     continue
                 seen.add(w)
-                if w[0] in index and w[3] in index:
+                if w[0] in endpoints and w[3] in endpoints:
                     eligible.append(tuple(index.get(s, -1) for s in w))
         if eligible:
             cases.append(eligible[rng.integers(len(eligible))])
@@ -72,7 +73,7 @@ class Corpus:
     validation: list
     summary: dict
 
-def load_corpus(path, catalog_size=2500, validation_size=450, seed=42):
+def load_corpus(path, catalog_size=2500, validation_size=450, seed=42, endpoint_catalog_size=None):
     dates = sorted((p["timestamp"], p["mix_id"]) for p in playlists(path) if p.get("timestamp"))
     if len(dates) < 10:
         raise ValueError("Not enough timestamped playlists")
@@ -130,7 +131,8 @@ def load_corpus(path, catalog_size=2500, validation_size=450, seed=42):
         return coo_matrix(([v for _,_,v in entries],([a for a,_,_ in entries],[b for _,b,_ in entries])),
                           shape=(n,n),dtype=np.float32).tocsr()
     E, S = matrix(transitions), matrix(skips)
-    validation, eligible = make_panel(later,seen,index,validation_size,seed)
+    endpoint_index = None if endpoint_catalog_size is None else {s:i for i,s in enumerate(songs[:endpoint_catalog_size])}
+    validation, eligible = make_panel(later,seen,index,validation_size,seed,endpoint_index)
     pop = np.array([freq[s] for s in songs],dtype=np.float64)
     summary = {"split_counts":dict(splits),"validation_start":val_start,"test_start":test_start,
                "catalog_size":n,"full_training_catalog":len(freq),"curators":len(members),

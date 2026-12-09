@@ -1,8 +1,8 @@
 id,day,experiment,status,evidence_or_next_step
 EXP-00,1,Comprehensive EDA,partial runner,Training-only aggregate audit and long-tail plot; full metadata joins and graph EDA pending
-EXP-01,1,Random baseline,code ready,Local validation retrieval
+EXP-01,1,Random baseline,verified local,Local validation retrieval
 EXP-02,1,MostPop,pilot and runner,Day6 notebook and local retrieval
-EXP-03,2,TF-IDF content,code ready,Training-only artist/title text
+EXP-03,2,TF-IDF content,verified local,Training-only artist/title text
 EXP-04,2,Cosine and content representations,partial runner,TF-IDF cosine; semantic embeddings pending
 EXP-05,3,Transition counts,pilot and runner,Opener baseline
 EXP-06,3,Dual endpoint retrieval,pilot and runner,Paired recall intervals
@@ -12,7 +12,7 @@ EXP-09,4,Shrinkage,pilot,Sweep beta and neighborhood
 EXP-10,6,SVD,pilot,Rank and regularization grid
 EXP-11,6,WMF ALS,pilot,Confidence weighting and multi seed
 EXP-12,6,BPR,pilot,Compare negative sampling and seeds
-EXP-13,7,Hybrid RRF,partial runner,Local lexical graph; semantic and cloud pending
+EXP-13,7,Hybrid RRF,verified local; followup ready,Local lexical graph; common cohort weighted fusion followup; semantic and cloud pending
 EXP-14,8,Neptune graph retrieval,planned,Cloud traversal and graph baseline
 EXP-15,5,MMR,pilot and audit code,Validation lambda sweep
 EXP-16,5,Popularity bias,partial audit code,Raw norms and popularity scaling; bias audit
