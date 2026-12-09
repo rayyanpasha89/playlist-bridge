@@ -1,0 +1,5 @@
+depth,queries,both_available,both_retrieved,both_in_decoder,exact_top5,oracle_bottom_exact_top5,oracle_first_exact_top5
+10,450,245,25,2,0,0,245
+20,450,245,25,5,0,0,245
+50,450,245,25,17,0,0,245
+100,450,245,25,25,0,0,245
