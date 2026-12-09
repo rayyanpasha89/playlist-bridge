@@ -14,8 +14,8 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 @media print{body{padding:0;background:white}section{break-before:page;border:0}img{max-height:150mm;object-fit:contain}table{font-size:9px}nav{display:none}}
 </style></head><body>
 <header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>
-<p>21 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
-<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">cohort_design_v1</a> · <a href="#run3">compute_backend_v1</a> · <a href="#run4">cross_cohort_v1</a> · <a href="#run5">data_quality_q450</a> · <a href="#run6">day6_tradeoffs</a> · <a href="#run7">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run8">foundation_audit_c10000_q450</a> · <a href="#run9">graph_export_v1</a> · <a href="#run10">joint_bridge_full_q450</a> · <a href="#run11">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run12">metadata_join_training</a> · <a href="#run13">modality_ablation_full_q450</a> · <a href="#run14">multimodal_training</a> · <a href="#run15">neural_bridge_full_q450_e5_s82</a> · <a href="#run16">playlist_context_full_q450_e5_s83</a> · <a href="#run17">retrieval_c2500_q450_k100</a> · <a href="#run18">retrieval_controls_full_q450</a> · <a href="#run19">sprint_journey_c10000_q450</a> · <a href="#run20">supervised_bridge_full_q450</a> · <a href="#registry">Research registry</a></nav>
+<p>22 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
+<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">behavioral_validity_training</a> · <a href="#run1">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run2">cohort_design_v1</a> · <a href="#run3">compute_backend_v1</a> · <a href="#run4">cross_cohort_v1</a> · <a href="#run5">data_quality_q450</a> · <a href="#run6">day6_tradeoffs</a> · <a href="#run7">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run8">foundation_audit_c10000_q450</a> · <a href="#run9">graph_export_v1</a> · <a href="#run10">joint_bridge_full_q450</a> · <a href="#run11">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run12">metadata_join_training</a> · <a href="#run13">modality_ablation_full_q450</a> · <a href="#run14">multimodal_training</a> · <a href="#run15">neural_bridge_full_q450_e5_s82</a> · <a href="#run16">playlist_context_full_q450_e5_s83</a> · <a href="#run17">retrieval_c2500_q450_k100</a> · <a href="#run18">retrieval_controls_full_q450</a> · <a href="#run19">sprint_journey_c10000_q450</a> · <a href="#run20">supervised_bridge_full_q450</a> · <a href="#run21">unseen_catalog_v1</a> · <a href="#registry">Research registry</a></nav>
 <p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>
 <section id="discoveries"><h2>Presentation discovery register</h2>
 <p>Owner: Rayyan Pasha. Initial register: December 9, 2026. This living register is the curated narrative for the final defense; it complements the full reports and chronological timeline. All findings below are measured, exploratory unless noted. Do not call a candidate metric final recommendation accuracy.</p>
@@ -81,6 +81,9 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <h3>F18 — GPU acceleration is workload-dependent</h3>
 <p>Synthetic same dense Adam CPU/MPS training throughput 182,613 vs 196,001 examples/s (+7.33%); batch64 full-catalog score p95 .692 vs .958 ms, max recorded absolute scoring error zero. Driver allocation after workload 1.087 GB, not peak. Visual: training throughput vs score latency. Short synthetic benchmark, not real end-to-end performance or full GPU utilization.</p>
 <p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/compute_backend_v1">Evidence</a></p>
+<h3>F19 — Neural learning complements classical retrieval, but attention does not win</h3>
+<p>Original development K500: MLP+AA+tags 302/900 positions, 74/450 joint vs AA+tags 276/900 and59/450; paired joint +3.33 pp [1.33,5.56]. Transformer hybrid 298/900, 71 joint. Standalone MLP 25.89% vs transformer25.00%, interval for transformer-minus-MLP [-2.67,+.89] pp. MLP164,352 vs transformer298,752 parameters; final sampled losses5.6334 vs5.4497, final epoch throughput106,017 vs50,736 windows/s on MPS. Visual: architecture comparison, training loss vs held-out recall, paired interval. Single seed reused development, no independent confirmation. MLP hybrid exact top10 zero, tail12/179 unchanged vs AA+tags; do not claim solved sequence reconstruction.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/54ec357a7f99597b9e58ed2651b4b8cdd9189ff2/experiments/results/masked_bridge_full_q450_e10_s86_mps_b512">Evidence</a></p>
 <h3>Maintenance rule</h3>
 <p>After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.</p></section>
 <section id="run0"><h2>T16c — Behavioral validity and learnability</h2>
@@ -1553,6 +1556,33 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>The independent decoder adds slot ranking scores; learned scores are uncalibrated log odds. Middle-edge challenger adds a fixed .25 log(1+count) from the prefix graph. All pair searches limited to top100 per slot. Compare within this run: earlier full-history pools have more behavioral information. Timing is local and excludes startup. No final test or AWS.</p>
 <h3>Decision gate</h3>
 <p>Require meaningful improvement over same-pool ranker and inspect training support. If retrieval still dominates, prioritize candidate generation using collaborative/sequence signals rather than deeper pair decoding. Freeze before independent confirmation.</p></section>
+<section id="run21"><h2>T16j — Genuine unseen-item catalog audit</h2>
+<p>Rayyan Pasha · original development cohort only</p>
+<h3>Independent universe</h3>
+<div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
+<tr><td>mapping_rows</td><td>1000000</td></tr>
+<tr><td>strict_metadata_song_ids</td><td>998160</td></tr>
+<tr><td>strict_training_song_ids</td><td>84758</td></tr>
+<tr><td>metadata_only_song_ids</td><td>913402</td></tr>
+<tr><td>training_catalog</td><td>85051</td></tr>
+<tr><td>expanded_catalog</td><td>998453</td></tr>
+<tr><td>development_queries</td><td>450</td></tr>
+<tr><td>hidden_positions</td><td>900</td></tr>
+<tr><td>unseen_positions</td><td>64</td></tr>
+<tr><td>distinct_unseen_targets</td><td>62</td></tr>
+<tr><td>unseen_positions_strict_metadata</td><td>63</td></tr>
+<tr><td>unseen_positions_positive_tags</td><td>55</td></tr>
+<tr><td>distinct_unseen_strict_metadata</td><td>61</td></tr>
+<tr><td>distinct_unseen_positive_tags</td><td>53</td></tr>
+</tbody></table></div>
+<h3>Availability ceilings</h3>
+<div class="scroll"><table><thead><tr><th>eligibility</th><th>positions</th><th>total_positions</th><th>position_fraction</th><th>both_available</th><th>queries</th><th>joint_fraction</th></tr></thead><tbody>
+<tr><td>behavioral</td><td>836</td><td>900</td><td>0.92889</td><td>390</td><td>450</td><td>0.86667</td></tr>
+<tr><td>expanded_strict</td><td>899</td><td>900</td><td>0.99889</td><td>449</td><td>450</td><td>0.99778</td></tr>
+<tr><td>expanded_positive_tag_target_support</td><td>891</td><td>900</td><td>0.99</td><td>441</td><td>450</td><td>0.98</td></tr>
+</tbody></table></div>
+<p>Full metadata source singleton track-ID agreement, independent of validation targets. Original behavioral universe retained; metadata-only ID catalog stored privately. Original raw panel replay exactly matches encoded panel. Only after catalog construction were original unseen target identities inspected for strict agreement and positive tags.</p>
+<p>The positive-tag row is a target-support diagnostic, not a proposed retrieval universe or measured recall. No candidate admission based on targets, no model scoring, no name repair. Tags not yet filtered against training vocabulary for unseen tracks; positive tags do not guarantee useful overlap. Metadata is retrospective and historical availability unproven. Full expanded retrieval and calibration pending. No new cohort/test scoring or AWS.</p></section>
 <section id="registry"><h2>Experiment roadmap</h2><p>Registry status describes implementation readiness, not proof that a new run succeeded.</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1939,8 +1969,15 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-53</td>
       <td>8+</td>
       <td>Latent feature masked transformer</td>
-      <td>code ready</td>
+      <td>verified development</td>
       <td>Fixed feature cosine versus endpoint MLP versus bidirectional masked encoder on original development cohort</td>
+    </tr>
+    <tr>
+      <td>EXP-54</td>
+      <td>8+</td>
+      <td>Genuine unseen-item catalog audit</td>
+      <td>code ready</td>
+      <td>Independent strict metadata universe; original raw panel replay; availability not retrieval</td>
     </tr>
   </tbody>
 </table></div></section>

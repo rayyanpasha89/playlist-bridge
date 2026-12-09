@@ -1,0 +1,16 @@
+{
+  "mapping_rows": 1000000,
+  "strict_metadata_song_ids": 998160,
+  "strict_training_song_ids": 84758,
+  "metadata_only_song_ids": 913402,
+  "training_catalog": 85051,
+  "expanded_catalog": 998453,
+  "development_queries": 450,
+  "hidden_positions": 900,
+  "unseen_positions": 64,
+  "distinct_unseen_targets": 62,
+  "unseen_positions_strict_metadata": 63,
+  "unseen_positions_positive_tags": 55,
+  "distinct_unseen_strict_metadata": 61,
+  "distinct_unseen_positive_tags": 53
+}

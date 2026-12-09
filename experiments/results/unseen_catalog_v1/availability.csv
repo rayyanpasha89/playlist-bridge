@@ -1,0 +1,4 @@
+eligibility,positions,total_positions,position_fraction,both_available,queries,joint_fraction
+behavioral,836,900,0.9288888888888889,390,450,0.8666666666666667
+expanded_strict,899,900,0.9988888888888889,449,450,0.9977777777777778
+expanded_positive_tag_target_support,891,900,0.99,441,450,0.98
