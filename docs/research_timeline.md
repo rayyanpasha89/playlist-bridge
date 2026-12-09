@@ -173,3 +173,7 @@ Code ready; execution pending. Fixed quotas5/10/20%, exact cold-only tag rank an
 ## T17a — defense readiness and connected local baseline prototype
 
 [Readiness checkpoint](defense_readiness.md) as of measured commit 03ae99c: 61.2% weighted planning readiness, 74.7% research subtotal. Code ready: local Streamlit track search and verified classical AA+DF3 tags policy, independent rank-product pair selection and observed transition counts. No claims of musical coherence or final model, no cloud/feedback writes. Test locally and capture real examples; freeze independent evaluation and improve decoder next. No final slides yet. Ingestion permission and sandbox status outstanding.
+
+## T17b — reproducible neural serving and ordered ranking
+
+Code ready, execution pending. User screenshot confirms UI startup only. Train fixed MLP configuration on MPS, export private checksummed features/model weights, reload and verify scores. Compare independent rank product with learned directed middle compatibility and fixed MMR at equal K500, decoder depths100/500, original development only. Report actual pair metrics and beyond-accuracy results, deterministic smoke cases, local timing. No final-test access or cloud writes. Readiness unchanged until measured results.

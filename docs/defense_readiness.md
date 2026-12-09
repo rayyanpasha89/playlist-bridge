@@ -37,3 +37,6 @@ Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 10.4/32
 4. Dec 16–18: actual service timings (if deployed), final deck and appendix, demo fallback, rehearsal and AI-use disclosure. Dates from execution plan, not a guarantee of completion.
 
 Original development best MLP fusion recall@100 17.56%, @500 33.56%, joint74/450, exact top10 zero. Original candidate recall@100 target85% not met. Local timing not deployed p95. Genuine unseen recovery6/64 for expanded tags; quotas trade warm/cold hits. These prevent a production-ready claim. 
+
+## Subsequent progress
+User screenshot verifies local Streamlit startup; no generated result shown. T17b snapshot/ordered ranking code added; not executed yet. No checkpoint score change. Pending application generation, model parity and ranking quality evidence.
