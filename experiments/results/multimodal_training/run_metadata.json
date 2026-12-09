@@ -1,0 +1,9 @@
+{
+  "commit": "ef2852aef625b515a91736561d8f4abbbe254e7b",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "strict_catalog_sha256": "d90ad96d2b55f4f5a148e3f3bcb55829bcea8f3d192dcb02e707a8d7a48ec5af",
+  "hdf5_sha256": "c245d348eac4d80380e561b147234acf0094228e8d0c0b969ac807641b987c06",
+  "lastfm_sha256": "2bf7d84d44612ab775afbc97d85e752fb2c9dfa75d357cc4fcd50b5d6c9fe6e5",
+  "local_catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "scope": "training behavioral catalog, retrospective supplementary sources; validation support diagnostic"
+}
