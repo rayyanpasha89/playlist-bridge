@@ -1,0 +1,10 @@
+{
+  "warm_catalog": 85051,
+  "metadata_only_catalog": 913402,
+  "expanded_catalog": 998453,
+  "training_vocabulary": 65629,
+  "cold_tracks_with_training_vocab_tags": 416252,
+  "cold_tag_nnz": 4673940,
+  "index_preparation_seconds": 7.306227667024359,
+  "cpu_threads": 8
+}
