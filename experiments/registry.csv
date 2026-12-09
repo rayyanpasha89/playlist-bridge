@@ -1,0 +1,34 @@
+id,day,experiment,status,evidence_or_next_step
+EXP-00,1,Comprehensive EDA,partial runner,Training-only aggregate audit and long-tail plot; full metadata joins and graph EDA pending
+EXP-01,1,Random baseline,code ready,Local validation retrieval
+EXP-02,1,MostPop,pilot and runner,Day6 notebook and local retrieval
+EXP-03,2,TF-IDF content,code ready,Training-only artist/title text
+EXP-04,2,Cosine and content representations,partial runner,TF-IDF cosine; semantic embeddings pending
+EXP-05,3,Transition counts,pilot and runner,Opener baseline
+EXP-06,3,Dual endpoint retrieval,pilot and runner,Paired recall intervals
+EXP-07,4,UserKNN,planned,Define endpoint-conditioned curator proxy without leakage
+EXP-08,4,ItemKNN,pilot,Compare unshrunk and shrunk
+EXP-09,4,Shrinkage,pilot,Sweep beta and neighborhood
+EXP-10,6,SVD,pilot,Rank and regularization grid
+EXP-11,6,WMF ALS,pilot,Confidence weighting and multi seed
+EXP-12,6,BPR,pilot,Compare negative sampling and seeds
+EXP-13,7,Hybrid RRF,partial runner,Local lexical graph; semantic and cloud pending
+EXP-14,8,Neptune graph retrieval,planned,Cloud traversal and graph baseline
+EXP-15,5,MMR,pilot and audit code,Validation lambda sweep
+EXP-16,5,Popularity bias,partial audit code,Raw norms and popularity scaling; bias audit
+EXP-17,6,Cold start,partial audit code,Endpoint folding in; true cold cohorts pending
+EXP-18,5,IPS,planned,Actual logging policy with propensities; distinguish heuristic
+EXP-19,5,Bandits,planned,Seeded simulation then controlled live feedback
+EXP-20,7+,Advanced model tournament,planned,Residual peeling and FM where appropriate; sequential models after data audit
+EXP-21,7+,Ablations,planned,Remove each signal with same split and candidates
+EXP-22,6+,Production benchmarking,partial audit code,Storage projections and scoring kernels; AWS service pending
+EXP-23,4,Similarity variants and clustering,planned,Pearson and centering only with defensible implicit formulation; nprobe recall
+EXP-24,6,SVT and spectral energy,planned,Matrix completion diagnostic and rank analysis
+EXP-25,6,Explicit SVD PMF benchmark,planned separate lab,MovieLens ratings only; no fake playlist ratings
+EXP-26,7,BM25 and field boosts,partial runner,Local BM25; title artist field weighting and AWS pending
+EXP-27,7,Semantic MiniLM and HNSW,planned,Exact semantic versus approximate recall and latency
+EXP-28,7,Normalization and weighted hybrid,planned,Min max z score alpha sweep
+EXP-29,7,Residual peeling and ridge,planned,Define implicit objective before comparison
+EXP-30,7,Metadata fallback and explanations,planned,Unknown endpoints and missing collaborative score
+EXP-31,5,Artist constraints and Pareto frontier,partial audit code,MMR alpha sweep; explicit artist caps pending
+EXP-32,6,Day6 MovieLens lab comparison,blocked,Original lab notebook outputs not yet accessible
