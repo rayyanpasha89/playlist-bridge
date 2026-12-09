@@ -84,7 +84,7 @@ def main():
             if path.name=="day6_tradeoffs":
                 if not (path/"run_metadata.json").is_file(): raise FileNotFoundError("run metadata missing")
                 lines=report.day6(path)
-            elif path.name.startswith(("catalog_fusion_","sprint_journey_","day8_graph_","foundation_audit_","metadata_join_")):
+            elif path.name.startswith(("catalog_fusion_","sprint_journey_","day8_graph_","foundation_audit_","metadata_join_","data_quality_")):
                 lines=(path/"REPORT.md").read_text(encoding="utf-8").splitlines()
             elif path.name.startswith("retrieval_"):
                 lines=report.retrieval(path)
