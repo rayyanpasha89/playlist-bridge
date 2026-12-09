@@ -1,0 +1,9 @@
+{
+  "queries": 450,
+  "queries_with_observed_path": 447,
+  "median_observed_paths": 21.0,
+  "max_observed_paths": 347,
+  "true_pair_among_observed_paths": 1,
+  "observed_path_exact_hit5": 1,
+  "observed_path_exact_hit10": 1
+}

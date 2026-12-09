@@ -1,0 +1,7 @@
+{
+  "commit": "078cf12b521e28326fcb611e47cdcea395736969",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "scope": "reused validation only; sparse observed paths and joint decoding"
+}
