@@ -1,0 +1,6 @@
+{
+  "commit": "55f0e30b2d4657f5f0551da22521a7cf049dd018",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "scope": "training-only behavioral contrasts"
+}

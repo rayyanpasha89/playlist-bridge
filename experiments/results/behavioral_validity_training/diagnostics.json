@@ -1,0 +1,23 @@
+{
+  "playlists": 70940,
+  "matched_positions": 622152,
+  "repeat_matched_positions": 1125,
+  "windows": 81330,
+  "unique_windows": 80161,
+  "unique_endpoint_pairs": 79677,
+  "endpoint_pairs_with_multiple_distinct_bridges": 462,
+  "tracks_in_valid_windows": 42901,
+  "tracks_without_valid_window": 42150,
+  "curators": 12298,
+  "curator_playlist_count_quantiles": [
+    1.0,
+    1.0,
+    2.0,
+    4.0,
+    22.0,
+    68.0,
+    768.0
+  ],
+  "top_1pct_curator_playlist_share": 0.21053299313494692,
+  "matched_contrast_playlists": 44997
+}

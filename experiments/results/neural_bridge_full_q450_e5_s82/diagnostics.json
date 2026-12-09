@@ -1,0 +1,8 @@
+{
+  "unique_windows": 80161,
+  "window_supported_tracks": 42901,
+  "tag_supported_tracks": 67083,
+  "epochs": 5,
+  "seed": 82,
+  "torch_version": "2.15.0"
+}
