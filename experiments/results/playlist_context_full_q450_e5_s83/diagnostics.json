@@ -1,0 +1,16 @@
+{
+  "playlist_rows": 68312,
+  "playlist_track_nnz": 621027,
+  "curator_track_nnz": 541138,
+  "matched_positive_pairs_per_model": 446882,
+  "local_distinct_pairs": 431645,
+  "broad_distinct_pairs": 439974,
+  "identical_context_draw_fraction": 0.11088161975644577,
+  "epochs": 5,
+  "seed": 83,
+  "torch_version": "2.15.0",
+  "item2vec_local_supported_tracks": 69670,
+  "item2vec_local_parameters": 10886528,
+  "item2vec_playlist_supported_tracks": 75896,
+  "item2vec_playlist_parameters": 10886528
+}
