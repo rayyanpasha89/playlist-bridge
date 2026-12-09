@@ -1,0 +1,25 @@
+{
+  "training_cutoff": "2004-12-13T14:34:00",
+  "training_song_ids": 85051,
+  "training_matched_positions": 622152,
+  "mapping_scan": {
+    "rows": 1000000
+  },
+  "metadata_scan": {
+    "rows": 1000000
+  },
+  "exact_name_probe": {
+    "known_name_positions": 618096,
+    "ambiguous": 95409,
+    "no_match": 270159,
+    "unique_name_match": 252528,
+    "agrees_with_existing_id": 242353
+  },
+  "unmatched_name_candidates": {
+    "unmatched_positions": 771499,
+    "no_match": 756413,
+    "unique_candidate": 10852,
+    "ambiguous": 4234
+  },
+  "note": "Name agreement is a diagnostic, not proof of recording identity. No unmatched track was repaired."
+}

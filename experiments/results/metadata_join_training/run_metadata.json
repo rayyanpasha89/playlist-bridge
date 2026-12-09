@@ -1,0 +1,7 @@
+{
+  "commit": "cc4b62849ff214d5daa09c747bccac9118183ac5",
+  "aotm_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "msd_metadata_sha256": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+  "msd_mapping_sha256": "f9bb19e7f5d39b22c958a3653f0fac60411fb0e4f0405f5a547d613d81adaa3a",
+  "scope": "aggregate audit; training IDs only; no name rescue"
+}
