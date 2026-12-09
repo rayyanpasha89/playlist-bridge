@@ -1,0 +1,35 @@
+{
+  "git_commit": "2ffea1ae22d964dcdcdea6c229ab9ba1e3016392",
+  "notebook_sha256": "3b081c21e5ef13211b1b63525c019fcd7332150473c6f224673e58c4a4a4bf31",
+  "data_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "python": "3.12.16",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "cornac": "3.3.1",
+    "implicit": "0.7.3",
+    "ijson": "3.6.0"
+  },
+  "catalog": 2500,
+  "curators": 10763,
+  "selected_als_factors": 32,
+  "knn_actual_array_bytes": 25000000,
+  "knn_dtype": "float32",
+  "als_actual_factor_bytes": 1697664,
+  "interaction_nnz": 193217,
+  "interaction_density": 0.007180786026200874,
+  "validation_queries": 450,
+  "test_queries": 1000,
+  "notes": [
+    "100x storage projections are analytical; 100x score timings are synthetic.",
+    "Scoring kernel timing excludes retrieval, pair decoding, networking and deployment.",
+    "Folding-in is a known-endpoint profile experiment, not a true cold-start evaluation.",
+    "Rerank sweeps use validation only; historical test panel was already inspected.",
+    "No explicit ratings or valid historical exposure propensities exist.",
+    "Original MovieLens lab output and true new-song cold-start are not verified by this run."
+  ]
+}

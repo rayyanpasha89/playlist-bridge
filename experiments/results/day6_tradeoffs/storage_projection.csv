@@ -1,0 +1,4 @@
+,catalog,curators,factors,dense_knn_float32_bytes,mf_float32_bytes,scope
+0,2500,10763,32,25000000,1697664,estimate; model arrays only
+1,250000,10763,32,250000000000,33377664,estimate; model arrays only
+2,250000,1076300,32,250000000000,169766400,estimate; model arrays only

@@ -1,0 +1,2 @@
+,cohort,queries,fold_in_p50_ms,fold_in_p95_ms,fold_in_ndcg,endpoint_only_als_ndcg
+0,validation known endpoints; simulated request profile,450,0.02154201501980424,0.023064538254402574,0.01886776515521915,0.01752005381386877
