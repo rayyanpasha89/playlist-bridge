@@ -41,4 +41,6 @@ EXP-38,8,Temporal Page matrices and mSSA,planned,Chronological historical track 
 EXP-39,8,Dynamic tensors and residual peeling,planned applicability,Track/curator/time/signal sparse representation; no fabricated measurements
 EXP-40,8,Synthetic controls,planned applicability,Controlled simulation or valid intervention data; no causal claim from playlists alone
 
-EXP-41,7+,Full-catalog modality ablation,code ready,Fixed validation cohort and budgets; graph versus metadata BM25 tags audio and RRF; subgroup recall and latency
+EXP-41,7+,Full-catalog modality ablation,verified local validation,Fixed validation cohort and budgets; graph versus metadata BM25 tags audio and RRF; subgroup recall and latency
+
+EXP-42,7+,Retrieval confound controls,code ready,Popularity and graph backfill controls; tag quality; artist strata and joint recovery

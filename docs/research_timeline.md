@@ -45,3 +45,11 @@ Problem → preliminary assumptions → initial baselines → surprising failure
 ## T14 — Full-catalog modality ablation: implementation checkpoint
 
 Status: code ready; local execution pending. Hypothesis: independently keyed content features can recover targets that transition retrieval misses, particularly tail tracks. Freeze existing catalog hash and 450-query panel; compare legacy graph/BM25 and positive-evidence graph/text/tag/acoustic channels with equal candidate budgets of 100 and 500 per slot. Record unconditional and conditional recall, joint availability, isolated/tail support, overlap, paired bootstrap intervals and local timing. Tags and acoustic similarity are hypotheses, not established musical compatibility. No final test or AWS use. Append measured outcomes after student push.
+
+### T14 — measured outcome (928afd3)
+
+Graph+Tags K500 recall 25.67% vs legacy 19.11%, graph 21.44%, MostPop 19.44%; graph+metadata+tags joint retrieval 52/450 vs graph+tags 50/450. Acoustic retrieval failed; all methods 0/8 isolated targets. Smoothed graph advantage may reflect prior backfill. [Detailed review](html_evidence_review.md). [Actual results](https://github.com/rayyanpasha89/playlist-bridge/tree/928afd3e2a54af29b129d26d200ddf76fc7dd2c6/experiments/results/modality_ablation_full_q450).
+
+## T14b — confound audit and retrieval decision gate
+
+Code ready, measured outcomes pending. Before new graph models or AWS: compare popularity+tags to graph+tags, evidence-ranked graph with explicit popularity fill, rare-tag filtering and binary tag weighting, using same catalog/panel and K100/500. Audit raw rejected Last.fm weight reasons, report conditional same/different-artist performance, paired effects against strong controls, and retrieval-only exact top-five bridge at depth 20. Retain results even if no improvement. Do not tune many thresholds on reused validation. After this gate, prioritize joint retrieval/ranking and freeze a candidate configuration before fresh confirmation; do not perpetually expand EDA.
