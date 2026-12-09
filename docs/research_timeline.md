@@ -177,3 +177,11 @@ Code ready; execution pending. Fixed quotas5/10/20%, exact cold-only tag rank an
 ## T17b — reproducible neural serving and ordered ranking
 
 Code ready, execution pending. User screenshot confirms UI startup only. Train fixed MLP configuration on MPS, export private checksummed features/model weights, reload and verify scores. Compare independent rank product with learned directed middle compatibility and fixed MMR at equal K500, decoder depths100/500, original development only. Report actual pair metrics and beyond-accuracy results, deterministic smoke cases, local timing. No final-test access or cloud writes. Readiness unchanged until measured results.
+
+### T17b — measured outcome (f5ed028)
+
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/f5ed028e9fb0b74bc0add947fdee77aac4f83af6/experiments/results/serving_rank_e10_s86_mps_b512): seed86 MLP snapshot reload parity, four backend smoke cases, K500 302/900 and74 joint replay. All pair rankers zero exact top10; learned middle and MMR no clear partial-match gain. Latent ILD/track Gini not original charter artist metrics. Reject middle default. Readiness remains61.2%.
+
+## T17c — master completion plan (planning only)
+
+[End-to-end plan](master_completion_plan.md) reconciles charter, actual evidence, P0–P10 task dependencies, metric definitions, scope/stop rules, dates, security and final defense. No new experiment in this checkpoint. P1 shared charter metrics/evaluator next; P4 access confirmation parallel. 

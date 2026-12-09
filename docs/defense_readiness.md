@@ -40,3 +40,6 @@ Original development best MLP fusion recall@100 17.56%, @500 33.56%, joint74/450
 
 ## Subsequent progress
 User screenshot verifies local Streamlit startup; no generated result shown. T17b snapshot/ordered ranking code added; not executed yet. No checkpoint score change. Pending application generation, model parity and ranking quality evidence.
+
+## T17b review (f5ed028)
+Snapshot round-trip and four backend smoke cases passed; retrieval replay verified. No browser recommendation smoke or full rebuild, no independent confirmation, and final ranking quality/charter metrics unresolved. Keep 61.2%. See [master completion plan](master_completion_plan.md) for P0–P10 dependencies and acceptance criteria. Do not count newly planned work as completed.

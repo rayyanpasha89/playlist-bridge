@@ -98,5 +98,9 @@ Expanded exact tags K500 recover6/64 unseen positions; AA+tags recover4/64 but w
 K500 warm AA+tags 276/900, unrestricted expanded246/900; fixed5% quota274/900 (1/64 unseen),10%268/900 (2/64),20%257/900 (3/64). Joint counts59,58,57,58,57 respectively. Five-percent delta -.22 pp [-.67,+.22] vs warm, not proof of equivalence. Exact top10 zero for all hybrids; exact cold scan p95 ~105ms including shared work. Visual: quota versus warm/unseen recovery. Keep controlled allocation as challenger, no final adoption.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/03ae99cf323a58ce5118397bf1d1b79fc4a45899/experiments/results/cold_quota_v1)
 
+## F23 — Better candidate availability does not rescue final ranking
+T17b seed86 MLP replay302/900,74/450 joint and snapshot round-trip. Decoder depth100→500 raises joint pool support36→74 but exact top10 stays0/450 across independent, directed middle and MMR. Middle discounted slot-match .007662 vs .007332, paired interval [-.000452,.001132] for delta. Latent ILD middle+MMR .27910 vs independent .28074. Visual: retrieval-to-ranking funnel and negative result. Metrics are not charter NDCG/artist diversity; no musical-coherence claim or proof of equivalence from zero hits.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/f5ed028e9fb0b74bc0add947fdee77aac4f83af6/experiments/results/serving_rank_e10_s86_mps_b512)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

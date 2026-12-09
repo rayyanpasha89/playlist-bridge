@@ -72,6 +72,6 @@ EXP-55,8+,Expanded-universe cold retrieval,verified development,Training-fitted 
 
 EXP-56,8+,Warm cold quota comparison,verified development,Fixed allocation at equal total K and warm displacement controls
 
-EXP-57,8+,Local connected baseline prototype,code ready,Real track lookup and measured classical retrieval policy; manual smoke test pending
+EXP-57,8+,Local connected baseline prototype,UI startup observed; recommendation browser smoke pending,Real track lookup and measured classical retrieval policy; manual smoke test pending
 
-EXP-58,9+,Neural serving snapshot and ordered ranker,code ready,Private round-trip artifact; fixed pair scoring and diversity controls; development-only evaluation
+EXP-58,9+,Neural serving snapshot and ordered ranker,verified development and local snapshot,Private round-trip artifact; fixed pair scoring and diversity controls; development-only evaluation

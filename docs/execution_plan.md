@@ -27,3 +27,6 @@ Assistant: write/review code and documentation, literature review, analyze pushe
 
 ## Security and evidence
 No passwords, access keys, tokens, private raw data, endpoints or account identifiers in public Git. Use authorized local credentials and in-VPC roles. Do not create or modify shared cloud resources without explicit permission. Commit aggregate CSV/JSON, charts, code and reports only.
+
+## Current master schedule
+The scheduling and current-sprint sections above are historical. Follow [master completion plan v1](master_completion_plan.md) for the Dec 9–18 critical path. Original KPI commitments and research contract remain preserved.

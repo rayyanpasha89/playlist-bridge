@@ -54,3 +54,7 @@ The offline pilot is complete. AWS ingestion, the deployed ranking service, new-
 ### Research history
 
 See the [chronological research timeline](docs/research_timeline.md) and [decision journal](docs/research_journal.md) for measured experiments, rejected hypotheses and remaining gates.
+
+### Defense completion
+
+[Master completion plan](docs/master_completion_plan.md) · [Readiness tracker](docs/defense_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). Latest verified MLP snapshot and ranking run is T17b; local UI startup observed, full browser generation and cloud deployment pending. Historical pilot figures above are not current full-catalog results.
