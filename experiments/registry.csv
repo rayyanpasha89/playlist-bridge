@@ -53,5 +53,7 @@ EXP-45,8,Full-catalog graph retrieval controls,verified local validation,Day8 st
 
 EXP-46,8,Versioned graph export and parity fixtures,verified local,Local CSV integrity and aggregate counts; AWS ingestion pending authorization
 
-EXP-47,8+,Behavioral validity and learnability audit,code ready,Matched training-only sequence contrasts and support/ambiguity diagnostics
-EXP-48,8+,Neural endpoint retrieval,code ready,Sampled training classification on all distinct windows; ID-only versus content-aware neural retrieval
+EXP-47,8+,Behavioral validity and learnability audit,verified training audit,Matched training-only sequence contrasts and support/ambiguity diagnostics
+EXP-48,8+,Neural endpoint retrieval,verified local validation,Sampled training classification on all distinct windows; ID-only versus content-aware neural retrieval
+
+EXP-49,8+,Playlist context and Item2Vec retrieval,code ready,Matched anchor exposures; local vs broad context; playlist versus curator AA and semantic fusion
