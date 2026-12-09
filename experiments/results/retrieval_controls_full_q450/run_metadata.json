@@ -1,0 +1,7 @@
+{
+  "commit": "8c5b26920eb074f1e07ef6d2e1a4fabbcdb0f5ef",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "lastfm_sha256": "2bf7d84d44612ab775afbc97d85e752fb2c9dfa75d357cc4fcd50b5d6c9fe6e5",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "scope": "reused validation; fixed controls; retrieval-only decoder"
+}

@@ -1,0 +1,20 @@
+{
+  "vocab_all": 221438,
+  "vocab_df3": 65629,
+  "tracks_with_tags_df3": 67083,
+  "weight_rejection_reasons": {
+    "empty_tag": 2,
+    "positive": 1987010,
+    "zero": 292127
+  },
+  "group_denominators": {
+    "all": 900,
+    "known": 836,
+    "head": 657,
+    "tail": 179,
+    "isolated": 8,
+    "same_endpoint_artist": 64,
+    "different_endpoint_artist": 722,
+    "artist_unknown_or_unseen": 114
+  }
+}
