@@ -133,3 +133,11 @@ Code ready, no scores yet. Primary comparison curator AA+DF3 tags vs popularity+
 ## T16h — compute acceleration checkpoint (Dec 9)
 
 User reports 20 GPU cores on Mac. Add explicit auto/cpu/mps/cuda device selection, dense Adam on GPU (not equivalent to CPU SparseAdam), batch-size and CPU-thread controls; keep original results and frozen cross-cohort code unchanged. Synthetic identical dense workload and batched full-catalog scoring benchmark with numerical parity and synchronized GPU timings. No measured GPU speedup yet; sparse CPU operations remain CPU. Record backend, optimizer, batch, parameter counts, throughput and driver allocation (not peak). Compare actual device variants separately; no automatic CPU fallback for explicitly requested MPS. Code ready, Mac test pending. No AWS.
+
+### T16g/h — measured outcomes (d09faa7)
+
+[Cross-cohort benchmark](https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/cross_cohort_v1): preregistered broad joint delta curator AA+tags vs popularity+tags +2.33 pp [1.00,3.67], 47 vs 33/600; additional head +3.67 pp [2.00,5.50]. Broad playlist AA+tags 49 joint, 70/376 tail; tags 5/24 isolated. Exact bridge recovery still rare. [Compute](https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/compute_backend_v1): MPS +7.33% synthetic dense training throughput, slower batch64 score p95, numerical parity. Further neural tuning restricted to original development panel; new cohorts already exposed.
+
+## T16i — latent features and masked transformer architecture control
+
+Code ready, execution pending. Fit 64D playlist-membership SVD and 64D weighted tag SVD on training catalog only; compare fixed cosine, endpoint MLP and two-block four-head bidirectional masked transformer using identical frozen features, sampled classification positives/negatives and training windows. Both heads predict hidden slots; no claim of fully joint likelihood. Dense MPS training and full-catalog scan; stable CPU sorting and common rank-product decoder. Fixed fusion with AA+tags challenger, report K100/500, conditional recall, joint hits, exact hits, support, training curves, latency and parameter counts. No new cohort tuning, no test, no AWS. Real unseen-item catalog and joint decoding remain pending.

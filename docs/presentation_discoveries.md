@@ -70,5 +70,17 @@ Original head cohort: 836/900 catalog-known targets, 390/450 jointly available; 
 Visual: three aligned composition bars and availability ceilings. Caveat: differently selected cohorts, same validation period; not a randomized causal contrast or representative population sample. No performance conclusion yet.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d8556874678656f2e3585dfc198dd95565d001a6/experiments/results/cohort_design_v1)
 
+## F16 — Collaborative signal survives a predefined harder comparison
+Primary broad cohort joint@500: 47/600 curator AA+tags vs 33/600 popularity+tags, +2.33 pp [1.00,3.67]; secondary additional head 85 vs 63/600, +3.67 pp [2.00,5.50]. Broad playlist AA+tags 49 joint and 68.54% candidate coverage; curator hybrid 22% individual recall. Exact top5 for both hybrids zero. Visual: paired intervals and cohort-specific joint recall. Predeclared validation contrast, not final test or superiority among hybrids.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/cross_cohort_v1)
+
+## F17 — Tail and isolated retrieval benefit from semantic evidence
+On broad cohort, tags alone recover 68/376 tail and 5/24 graph-isolated known positions; playlist AA+tags 70/376 tail, curator AA alone 15/376. On original cohort all methods missed 8 isolated positions. Visual: subgroup counts with denominators. Graph isolation is not catalog-unseen cold start; small support and secondary comparison.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/cross_cohort_v1)
+
+## F18 — GPU acceleration is workload-dependent
+Synthetic same dense Adam CPU/MPS training throughput 182,613 vs 196,001 examples/s (+7.33%); batch64 full-catalog score p95 .692 vs .958 ms, max recorded absolute scoring error zero. Driver allocation after workload 1.087 GB, not peak. Visual: training throughput vs score latency. Short synthetic benchmark, not real end-to-end performance or full GPU utilization.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d09faa76e86fb0a0062b18151041872117627b3f/experiments/results/compute_backend_v1)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
