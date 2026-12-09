@@ -61,3 +61,7 @@ Graph+Tags vs Pop+Tags at K500: 231 vs 227 hits, interval includes zero; joint 5
 ## T15a — joint bridge retrieval and decoding (implementation checkpoint)
 
 Fixed full catalog, same development queries; compare tags, popularity+tags and graph+filtered tags; enumerate observed directed three-hop paths using training transitions only and augment fixed K=500 slot pools with up to 100 distinct path-derived candidates. Compare independent rank product, legacy decoder, smoothed Markov conditional path likelihood and rank-product plus middle-edge lift on shared candidate pools at depths 100 and 500. Report joint recall, exact ordered hit@5/10, MRR@10, observed path support and local latency; no hidden labels supplied to candidate generation. Code ready, results pending. Exact recovery is historical reconstruction, not proof of listener satisfaction. Day 8 structural/PPR experiment remains separately pending. No final test or cloud provisioning.
+
+### T15a — implementation correction
+
+First local test gate: 21 passed, 1 failed (Python lists indexed by NumPy array in rank_scores); SciPy broadcast-array FutureWarning also reported. Experiment correctly not started. Normalize pair IDs to arrays, validate aligned inputs, handle zero budget, copy broadcast indices before sparse indexing. Retain original failing regression and add stable-sort/nonfinite checks. Targeted equivalent ranking and sparse-index checks passed in assistant environment, including 250,000 scores; full Mac test and experiment pending. No metrics or model-policy changes.

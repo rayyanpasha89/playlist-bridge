@@ -4,8 +4,11 @@ import numpy as np
 def rank_scores(scores,b,c,k=10):
     """Stable top-k by descending score, then input order; mask invalid pairs."""
     scores=np.asarray(scores,dtype=float)
+    b=np.asarray(b,dtype=int);c=np.asarray(c,dtype=int)
+    if scores.ndim!=1 or b.shape!=scores.shape or c.shape!=scores.shape:raise ValueError("scores and pair IDs must be aligned 1D arrays")
+    if k<0:raise ValueError("k must be nonnegative")
     valid=np.flatnonzero(np.isfinite(scores))
-    if not len(valid):return np.empty((0,2),dtype=int)
+    if not len(valid) or k==0:return np.empty((0,2),dtype=int)
     if len(valid)>k:
         cutoff=np.partition(scores[valid],len(valid)-k)[len(valid)-k]
         better=valid[scores[valid]>cutoff]
@@ -22,7 +25,7 @@ class MarkovBridge:
         self.alpha=alpha
     def prob(self,src,dst):
         src,dst=np.broadcast_arrays(src,dst)
-        counts=np.asarray(self.edges[src.ravel(),dst.ravel()]).ravel().reshape(src.shape)
+        counts=np.asarray(self.edges[src.ravel().copy(),dst.ravel().copy()]).ravel().reshape(src.shape)
         return (counts+self.alpha*self.prior[dst])/(self.total[src]+self.alpha)
     def observed_paths(self,a,d):
         """Enumerate observed a->b->c->d paths. Unseen edges not fabricated."""

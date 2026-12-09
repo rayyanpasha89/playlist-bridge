@@ -12,3 +12,12 @@ def test_observed_path_and_markov():
 def test_budget_and_ties():
     assert augment([3,2,1],np.array([[1,2],[2,3]]),0,3,1).tolist()==[1,3,2]
     assert rank_scores([1,1,1],[0,1,2],[3,3,3],2).tolist()==[[0,3],[1,3]]
+
+def test_invalid_scores_and_empty_budget():
+    assert rank_scores([np.nan,2,-np.inf,2],[0,1,2,3],[4]*4,3).tolist()==[[1,4],[3,4]]
+    assert rank_scores([1],[0],[1],0).shape==(0,2)
+    rng=np.random.default_rng(42)
+    s=rng.integers(0,10,1000).astype(float);s[::13]=-np.inf
+    idx=np.arange(len(s));expected=idx[np.argsort(-s,kind="stable")]
+    expected=expected[np.isfinite(s[expected])][:10]
+    assert np.array_equal(rank_scores(s,idx,idx,10)[:,0],expected)
