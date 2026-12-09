@@ -1,0 +1,28 @@
+{
+  "index_build_seconds": {
+    "legacy_indexes_s": 0.562863000028301,
+    "metadata_index_s": 0.19421854196116328,
+    "tag_index_s": 1.4776926250196993,
+    "audio_index_s": 0.0021154999849386513
+  },
+  "tag_vocabulary_size": 221438,
+  "tag_document_frequency_quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    3.0,
+    94.0,
+    26872.0
+  ],
+  "audio_log_tempo_iqr": 0.38758305082995204,
+  "audio_loudness_iqr": 5.74175,
+  "group_denominators": {
+    "all": 900,
+    "known": 836,
+    "head_10k": 657,
+    "tail_10k": 179,
+    "unseen": 64,
+    "isolated": 8,
+    "connected": 828
+  }
+}
