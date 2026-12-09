@@ -81,3 +81,11 @@ Code ready; results pending. Split original training period internally: early 80
 ## T15c — Day 8 graph candidate generation gate
 
 Code ready; local results pending. Run existing structural (common neighbors, Jaccard, Adamic–Adar), directed walks and PPR at full 85,051 catalog and K500, with full-history graph+filtered tags and popularity+filtered tags controls, fixed PPR restart .2 fusion challenger and matched-fill diagnostic. Measure joint retrieval, tail/isolated targets, coverage and local p95. Same reused validation cohort; no final test. Do not assume graph utility. After reviewing these results, prepare versioned graph node/edge exports and parity workload for the course ingestion milestone. Neptune provisioning deferred pending explicit cost-controlled deployment decision. No AWS changes.
+
+### T15c — measured outcome (814ed0a)
+
+AA 29.56% individual recall@500, 51/450 joint, zero tail hits; PPR+DF3 27%, 56/450 joint, no reliable joint improvement vs direct+DF3 and 3.8x local p95. [Results](https://github.com/rayyanpasha89/playlist-bridge/tree/814ed0a4ec8c7fa3396411dbfe6adafbc4c2e030/experiments/results/day8_graph_c85051_q450_k500_multimodal). Retain AA as challenger and PPR for demonstration only. No final test.
+
+## T16a — graph export and parity preparation
+
+Code ready, local validation pending. Freeze exact catalog checksum for ingestion snapshot; export Track, snapshot-local Curator, Artist and DF>=3 Tag nodes, directed NEXT_TRACK and SKIP_TRACK, SELECTED, PERFORMED_BY, HAS_TAG edges with numeric weights. Local-only CSVs, checksums, endpoint referential validation, deterministic parity fixtures for direct transitions and single-anchor AA. No real user names, raw tag text or title text in graph CSV. Playlist/position layer deferred because benchmark uses aggregated graphs; this export is not a full raw playlist archive. No AWS resources or uploads yet. Review export counts, costs, permissions and dataset terms before provisioning.
