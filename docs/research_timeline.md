@@ -65,3 +65,11 @@ Fixed full catalog, same development queries; compare tags, popularity+tags and 
 ### T15a — implementation correction
 
 First local test gate: 21 passed, 1 failed (Python lists indexed by NumPy array in rank_scores); SciPy broadcast-array FutureWarning also reported. Experiment correctly not started. Normalize pair IDs to arrays, validate aligned inputs, handle zero budget, copy broadcast indices before sparse indexing. Retain original failing regression and add stable-sort/nonfinite checks. Targeted equivalent ranking and sparse-index checks passed in assistant environment, including 250,000 scores; full Mac test and experiment pending. No metrics or model-policy changes.
+
+### T15a — measured outcome (168171b)
+
+447/450 queries have observed three-hop paths, only one contains the true pair. Path augmentation gives no additional K500 candidate hits. Markov recovers 1/450 exact top5 vs tags-only independent 2/450; no demonstrated improvement. [Measured results](https://github.com/rayyanpasha89/playlist-bridge/tree/168171bd35b2004872624f9b1baeb7b221b92932/experiments/results/joint_bridge_full_q450). Reject fixed Markov/path augmentation as default.
+
+## T15b — supervised ranking checkpoint
+
+Code ready; results pending. Split original training period internally: early 80% of training playlists build fixed transition and popularity features; late 20% generate deduplicated historical query examples, excluding early windows. Use the same early behavioral snapshot at validation to avoid feature leakage or train/serve mismatch. Full training song universe and retrospective metadata are held fixed (transductive, not strict as-of metadata). Compare original pool rank, logistic regression and histogram gradient boosting on the same graph+filtered-tag K500 pool. Sample negatives only from retrieved non-targets; no injection of labels. Report training support, position ranking, joint depth and exact top-five, including paired effects; test simple learned slot product and middle-edge feature as separate challenger. No independent test accessed, no AWS. Day 8 PPR remains pending.

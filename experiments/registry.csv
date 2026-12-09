@@ -45,4 +45,6 @@ EXP-41,7+,Full-catalog modality ablation,verified local validation,Fixed validat
 
 EXP-42,7+,Retrieval confound controls,verified local validation,Popularity and graph backfill controls; tag quality; artist strata and joint recovery
 
-EXP-43,8+,Joint bridge retrieval and decoding,code ready,Observed three-hop paths and smoothed Markov vs independent pair ranking with fixed candidate budgets
+EXP-43,8+,Joint bridge retrieval and decoding,verified local validation,Observed three-hop paths and smoothed Markov vs independent pair ranking with fixed candidate budgets
+
+EXP-44,8+,Chronological supervised slot ranking,code ready,Prefix-only behavioral features; logistic and gradient boosting versus same-pool baseline; ordered pair evaluation
