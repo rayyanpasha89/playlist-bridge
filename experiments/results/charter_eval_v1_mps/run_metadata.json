@@ -1,0 +1,8 @@
+{
+  "commit": "020cf6392c43739c2f50bf992ace466792d95b64",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "snapshot_manifest_sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+  "device": "mps",
+  "scope": "original development only; charter-aligned metrics and matched destination diagnostic"
+}
