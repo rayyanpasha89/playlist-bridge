@@ -73,3 +73,11 @@ First local test gate: 21 passed, 1 failed (Python lists indexed by NumPy array 
 ## T15b — supervised ranking checkpoint
 
 Code ready; results pending. Split original training period internally: early 80% of training playlists build fixed transition and popularity features; late 20% generate deduplicated historical query examples, excluding early windows. Use the same early behavioral snapshot at validation to avoid feature leakage or train/serve mismatch. Full training song universe and retrospective metadata are held fixed (transductive, not strict as-of metadata). Compare original pool rank, logistic regression and histogram gradient boosting on the same graph+filtered-tag K500 pool. Sample negatives only from retrieved non-targets; no injection of labels. Report training support, position ranking, joint depth and exact top-five, including paired effects; test simple learned slot product and middle-edge feature as separate challenger. No independent test accessed, no AWS. Day 8 PPR remains pending.
+
+### T15b — measured outcome (89d523d)
+
+806/3,000 training hidden positions naturally retrieved, 40,300 sampled non-targets. On shared prefix pools, baseline/logistic/boosting recall@10 3.11/2.89/2.00%, joint depth100 25/13/12; zero exact top5 or top10 for every tested decoder. Reject current learned rankers as defaults. [Measured results](https://github.com/rayyanpasha89/playlist-bridge/tree/89d523dcf6c241263fe01f9f9faaa753b047216a/experiments/results/supervised_bridge_full_q450). Candidate-conditioned training selection is a plausible limitation, not experimentally established causality.
+
+## T15c — Day 8 graph candidate generation gate
+
+Code ready; local results pending. Run existing structural (common neighbors, Jaccard, Adamic–Adar), directed walks and PPR at full 85,051 catalog and K500, with full-history graph+filtered tags and popularity+filtered tags controls, fixed PPR restart .2 fusion challenger and matched-fill diagnostic. Measure joint retrieval, tail/isolated targets, coverage and local p95. Same reused validation cohort; no final test. Do not assume graph utility. After reviewing these results, prepare versioned graph node/edge exports and parity workload for the course ingestion milestone. Neptune provisioning deferred pending explicit cost-controlled deployment decision. No AWS changes.

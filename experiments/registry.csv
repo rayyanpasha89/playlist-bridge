@@ -47,4 +47,6 @@ EXP-42,7+,Retrieval confound controls,verified local validation,Popularity and g
 
 EXP-43,8+,Joint bridge retrieval and decoding,verified local validation,Observed three-hop paths and smoothed Markov vs independent pair ranking with fixed candidate budgets
 
-EXP-44,8+,Chronological supervised slot ranking,code ready,Prefix-only behavioral features; logistic and gradient boosting versus same-pool baseline; ordered pair evaluation
+EXP-44,8+,Chronological supervised slot ranking,verified local validation,Prefix-only behavioral features; logistic and gradient boosting versus same-pool baseline; ordered pair evaluation
+
+EXP-45,8,Full-catalog graph retrieval controls,code ready,Day8 structural and PPR comparisons with filtered tags and popularity controls
