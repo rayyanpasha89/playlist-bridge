@@ -65,5 +65,10 @@ At K500 curator AA+tags 30.67% position recall, 59 pairs; playlist common neighb
 175,722 vertices, 2,868,316 edges, 293,336,165 CSV bytes, six private parity fixtures. Local integrity only, not deployed Neptune. Visual: schema and edge composition. No cloud claim before load/parity.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/main/experiments/results/graph_export_v1)
 
+## F15 — Endpoint selection changes the difficulty of evaluation
+Original head cohort: 836/900 catalog-known targets, 390/450 jointly available; additional head: 1096/1200 and 507/600; additional broad: 990/1200 and 410/600. Long-tail share rises 19.89%→31.33% and unseen share 7.11%→17.50% (original vs broad). The broad cohort has a 68.33% exact-pair availability ceiling, before any model scoring.
+Visual: three aligned composition bars and availability ceilings. Caveat: differently selected cohorts, same validation period; not a randomized causal contrast or representative population sample. No performance conclusion yet.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d8556874678656f2e3585dfc198dd95565d001a6/experiments/results/cohort_design_v1)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

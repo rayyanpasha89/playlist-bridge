@@ -58,4 +58,6 @@ EXP-48,8+,Neural endpoint retrieval,verified local validation,Sampled training c
 
 EXP-49,8+,Playlist context and Item2Vec retrieval,verified local validation,Matched anchor exposures; local vs broad context; playlist versus curator AA and semantic fusion
 
-EXP-50,8+,Validation cohort design,code ready,Reconstruct old panel and disjoint additional cohorts; aggregate support audit only
+EXP-50,8+,Validation cohort design,verified composition,Reconstruct old panel and disjoint additional cohorts; aggregate support audit only
+
+EXP-51,8+,Frozen cross-cohort classical benchmark,code ready,Predeclared broad joint recall comparison with fixed candidate policies

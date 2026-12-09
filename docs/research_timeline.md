@@ -121,3 +121,11 @@ Code ready, execution pending. Use full training playlist membership matrix (dis
 ## T16f — validation cohort design
 
 Code ready; no scores yet. Reconstruct original fixed 450-query panel from raw validation playlists and verify exact hash; exclude its source playlists from new cohorts. Sample up to 600 additional head-endpoint queries and up to 600 queries with at least one endpoint outside top2500, disjoint by playlist and raw window. Report availability, tail, artist, isolated and window support; store private encoded panels locally. No test period scoring or labels used for model fitting. Same validation time range, not independent external confirmation; unknown earlier panel usage remains a limitation. Freeze cohort definitions and primary comparisons before further model tuning.
+
+### T16f — measured outcome (d855687)
+
+Original panel hash replay verified; 600 additional head and 600 broad queries. Availability 92.89/91.33/82.50%; pair ceilings 86.67/84.50/68.33%; broad tail share 31.33% vs original 19.89%. [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/d8556874678656f2e3585dfc198dd95565d001a6/experiments/results/cohort_design_v1). Disjoint playlist/window design, same validation period; not untouched final test.
+
+## T16g — frozen cross-cohort classical benchmark
+
+Code ready, no scores yet. Primary comparison curator AA+DF3 tags vs popularity+DF3 tags on broad joint recall@500; fixed RRF constant60, per-channel 2K pools, endpoint weights 2:1, no tuning. Secondary playlist common, playlist AA+DF3, curator AA, tags, MostPop. Same rank-product depth100 decoder; K100/500, conditional and unconditional recall, exact hit5/10, paired intervals, tail/isolated and local timing. Report original and new cohorts separately. Do not use new cohorts as repeatedly tuned development panels. [Frozen protocol](cross_cohort_protocol.md). No final test or AWS.
