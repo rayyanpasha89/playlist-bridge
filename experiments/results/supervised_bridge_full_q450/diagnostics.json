@@ -1,0 +1,18 @@
+{
+  "prefix_playlists": 56752,
+  "example_period_playlists": 14188,
+  "eligible_example_playlists": 2111,
+  "sampled_examples": 1500,
+  "prefix_cutoff": "2004-02-05T23:28:00",
+  "validation_start": "2004-12-13T14:34:00",
+  "prefix_known_tracks": 74520,
+  "prefix_edges": 230051,
+  "retrieved_training_positive_slots": 806,
+  "training_rows": 41106,
+  "training_positives": 806,
+  "training_negatives": 40300,
+  "logistic_fit_seconds": 0.016037499997764826,
+  "hist_gradient_boosting_fit_seconds": 0.2316089590312913,
+  "validation_pool_recall500": 0.26,
+  "validation_pool_both": 50
+}

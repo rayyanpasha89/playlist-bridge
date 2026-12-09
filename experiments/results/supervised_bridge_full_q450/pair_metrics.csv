@@ -1,0 +1,7 @@
+ranker,decoder,exact_hit5_count,exact_hit10_count,pair_mrr10,local_combined_p95_ms
+pool_order,independent,0,0,0.0,39.86178266350179
+pool_order,middle_edge,0,0,0.0,40.087538113584735
+logistic,independent,0,0,0.0,40.21603766304906
+logistic,middle_edge,0,0,0.0,40.542243616073385
+hist_gradient_boosting,independent,0,0,0.0,41.72417899244465
+hist_gradient_boosting,middle_edge,0,0,0.0,41.98089504498057

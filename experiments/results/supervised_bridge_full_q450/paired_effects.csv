@@ -1,0 +1,10 @@
+comparison,metric,delta,lo,hi
+pool_order,slot_recall10,0.0,0.0,0.0
+logistic,slot_recall10,-0.0022222222222222222,-0.015555555555555555,0.011111111111111112
+hist_gradient_boosting,slot_recall10,-0.011111111111111112,-0.025555555555555557,0.0033333333333333335
+pool_order/independent,exact_hit5,0.0,0.0,0.0
+pool_order/middle_edge,exact_hit5,0.0,0.0,0.0
+logistic/independent,exact_hit5,0.0,0.0,0.0
+logistic/middle_edge,exact_hit5,0.0,0.0,0.0
+hist_gradient_boosting/independent,exact_hit5,0.0,0.0,0.0
+hist_gradient_boosting/middle_edge,exact_hit5,0.0,0.0,0.0
