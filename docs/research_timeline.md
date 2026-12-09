@@ -141,3 +141,11 @@ User reports 20 GPU cores on Mac. Add explicit auto/cpu/mps/cuda device selectio
 ## T16i — latent features and masked transformer architecture control
 
 Code ready, execution pending. Fit 64D playlist-membership SVD and 64D weighted tag SVD on training catalog only; compare fixed cosine, endpoint MLP and two-block four-head bidirectional masked transformer using identical frozen features, sampled classification positives/negatives and training windows. Both heads predict hidden slots; no claim of fully joint likelihood. Dense MPS training and full-catalog scan; stable CPU sorting and common rank-product decoder. Fixed fusion with AA+tags challenger, report K100/500, conditional recall, joint hits, exact hits, support, training curves, latency and parameter counts. No new cohort tuning, no test, no AWS. Real unseen-item catalog and joint decoding remain pending.
+
+### T16i — measured outcome (54ec357)
+
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/54ec357a7f99597b9e58ed2651b4b8cdd9189ff2/experiments/results/masked_bridge_full_q450_e10_s86_mps_b512). MLP+AA+tags K500 33.56%, 74/450 joint; AA+tags 30.67%, 59 joint. Paired joint gain +3.33 pp [1.33,5.56]. Transformer hybrid 33.11%, 71 joint; lower training loss, no reliable standalone gain over MLP. Exact top10 zero for both neural hybrids. Single seed original development only. Retain MLP hybrid for subsequent confirmation, no production selection.
+
+## T16j — genuine unseen-item catalog audit
+
+Code ready, no results. Build strict full-MSD catalog from independent source mapping and SQLite agreement, not from validation targets; keep original behavioral universe, append eligible metadata-only songs. Store local candidate catalog, hash it; replay raw original panel against existing checksum, audit newly available target positions and pair ceilings, positive tag support on original unseen IDs. No validation labels used for catalog admission, no new cohort or test scoring, no AWS. Retrospective metadata availability only, not proof of historical release-time availability. This is an eligibility audit, not cold-start retrieval performance.
