@@ -165,3 +165,11 @@ Code ready, execution pending. Train-only tag DF3 vocabulary/IDF, exact sparse c
 ## T16l — warm/cold allocation control
 
 Code ready; execution pending. Fixed quotas5/10/20%, exact cold-only tag rank and existing warm AA+tags, stable interleave, same K100/500, fill shortfalls where possible. Replay original expanded controls; report realized cold-slot fraction, unseen/known/tail hits and paired intervals vs warm hybrid. No additional cohort or test tuning, no AWS writes. OpenSearch sanitized preflight result still outstanding.
+
+### T16l — measured outcome (03ae99c)
+
+[Quota results](https://github.com/rayyanpasha89/playlist-bridge/tree/03ae99cf323a58ce5118397bf1d1b79fc4a45899/experiments/results/cold_quota_v1): K500 warm/5%/10%/20% recall30.67/30.44/29.78/28.56%, joint59/57/58/57, genuine unseen0/1/2/3 of64. Unrestricted hybrid27.33%,58 joint,4 unseen. Five-percent allocation limits warm displacement but not proof of equivalence; all hybrid exact top10 zero. Local exact scan remains ~105ms p95.
+
+## T17a — defense readiness and connected local baseline prototype
+
+[Readiness checkpoint](defense_readiness.md) as of measured commit 03ae99c: 61.2% weighted planning readiness, 74.7% research subtotal. Code ready: local Streamlit track search and verified classical AA+DF3 tags policy, independent rank-product pair selection and observed transition counts. No claims of musical coherence or final model, no cloud/feedback writes. Test locally and capture real examples; freeze independent evaluation and improve decoder next. No final slides yet. Ingestion permission and sandbox status outstanding.

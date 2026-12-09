@@ -1,0 +1,39 @@
+# Defense readiness checkpoint — December 9, 2026
+
+Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan Pasha. Planning estimate, not grade, accuracy or percentage of code. Each gate has five equal binary evidence checkpoints; 20 points each. Weights are proposed project priorities, not official instructor rubric. Completed checkpoint means evidence exists, not that model quality is sufficient. No credit for newly written but unexecuted code. Historical pilot evidence is distinguished from current full-catalog results.
+
+| Gate | Weight | Satisfied | Score | Weighted contribution |
+|---|---:|---:|---:|---:|
+| EDA | 8 | 4/5 | 80% | 6.4 |
+| Preprocessing | 10 | 4/5 | 80% | 8.0 |
+| Feature engineering | 8 | 4/5 | 80% | 6.4 |
+| Model development | 12 | 4/5 | 80% | 9.6 |
+| Retrieval research | 12 | 4/5 | 80% | 9.6 |
+| Statistical evaluation | 10 | 3/5 | 60% | 6.0 |
+| Cold start | 8 | 3/5 | 60% | 4.8 |
+| Final ranking/reranking | 12 | 2/5 | 40% | 4.8 |
+| App and AWS | 12 | 1/5 | 20% | 2.4 |
+| Final presentation/defense | 8 | 2/5 | 40% | 3.2 |
+| Total | 100 | | | 61.2 |
+
+Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 10.4/32 = 32.5%.
+
+## Evidence checklist
+- G1 pass: source/missingness; popularity/curator distributions; graph structure; paired feature contrasts. Open: deeper temporal drift.
+- G2 pass: checksums and strict identity; chronological split/gap handling; missing masks/DF filtering; independently constructed metadata universe and hashed cohorts. Open: final frozen serving snapshot and end-to-end rebuild.
+- G3 pass: multimodal integration; feature validity contrasts; ablations; learned latent representations. Open: selected feature policy replicated/frozen.
+- G4 pass: classical controls; neural baselines; matched architecture comparison; exploratory fusion gain. Open: multi-seed/independent confirmation and model freeze.
+- G5 pass: equal-budget full warm catalog; expanded sparse retrieval; hybrid ablations; local timing/subgroups. Open: final retrieval policy with service parity and acceptance targets.
+- G6 pass: paired intervals; deterministic disjoint supplementary validation; predeclared broad comparison. Open: protected independent final confirmation; multiple-seed robustness. Historical pilot test exposed, cannot call it untouched.
+- G7 pass: known/unseen distinction; independent expanded eligibility; measured unseen retrieval and quotas. Open: meaningful unseen recovery without unacceptable warm displacement; independent cold evaluation.
+- G8 pass: measured independent/Markov and learned ranker comparisons; historical pilot diversity and bias trade-offs. Open: improved ordered decoding; full-catalog final reranking and beyond-accuracy metrics; coherence evaluation/target accountability.
+- G9 pass: validated local graph snapshot/read-only AWS preparation. Open: authorized OpenSearch indexing/parity; Neptune load/parity; connected local app smoke test; deployed app end-to-end latency and operational checks. Current app at reviewed commit is a placeholder.
+- G10 pass: chronological journal and evidence register; generated HTML with aggregate reports. Open: curated deck; real demo and rehearsal; final report with limitations, KPI reconciliation and AI disclosure.
+
+## Critical path
+1. Dec 9–10: Day 6 submission, local connected prototype; demonstrate real outputs and known limitations. No more indiscriminate algorithm breadth.
+2. Dec 10–14: confirm sandbox namespace, quotas, approved data, Neptune course environment and zero-out-of-pocket constraints. Synthetic smoke tests and authorized ingestion/parity; do not infer access from credentials. If not authorized, explicitly report offline-only scope.
+3. Dec 14–16: focused ordered pair/reranking work and independent confirmation protocol. Freeze model and objectives before confirmation, reconcile original aspirational KPIs with instructor; no claims of achieved targets without measurements.
+4. Dec 16–18: actual service timings (if deployed), final deck and appendix, demo fallback, rehearsal and AI-use disclosure. Dates from execution plan, not a guarantee of completion.
+
+Original development best MLP fusion recall@100 17.56%, @500 33.56%, joint74/450, exact top10 zero. Original candidate recall@100 target85% not met. Local timing not deployed p95. Genuine unseen recovery6/64 for expanded tags; quotas trade warm/cold hits. These prevent a production-ready claim. 

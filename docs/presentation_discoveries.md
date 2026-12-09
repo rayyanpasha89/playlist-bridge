@@ -94,5 +94,9 @@ Original development K500: MLP+AA+tags 302/900 positions, 74/450 joint vs AA+tag
 Expanded exact tags K500 recover6/64 unseen positions; AA+tags recover4/64 but warm hits276→242 and total276→246 (delta -3.33 pp [-4.78,-2.00]). Joint59→58, interval includes zero. Cold feature support416,252/913,402 metadata-only songs; local hybrid p95 31.64→100.72ms. Visual: warm/cold displacement waterfall and latency versus eligibility. Genuine catalog-unseen under retrospective metadata, not historical availability; development only. Decision: evaluate separate allocations rather than unrestricted fusion.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/2a55c9caeb2e29b3eee49da036a4b92079574198/experiments/results/cold_retrieval_v1)
 
+## F22 — Separate candidate budgets mitigate warm displacement, but do not solve cold start
+K500 warm AA+tags 276/900, unrestricted expanded246/900; fixed5% quota274/900 (1/64 unseen),10%268/900 (2/64),20%257/900 (3/64). Joint counts59,58,57,58,57 respectively. Five-percent delta -.22 pp [-.67,+.22] vs warm, not proof of equivalence. Exact top10 zero for all hybrids; exact cold scan p95 ~105ms including shared work. Visual: quota versus warm/unseen recovery. Keep controlled allocation as challenger, no final adoption.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/03ae99cf323a58ce5118397bf1d1b79fc4a45899/experiments/results/cold_quota_v1)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
