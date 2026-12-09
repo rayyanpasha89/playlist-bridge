@@ -41,3 +41,7 @@ For each significant event record the sequence/date when known, research questio
 ## Presentation structure
 
 Problem → preliminary assumptions → initial baselines → surprising failures → diagnosis → improved data → modality and algorithm ablations → selected architecture → deployment evidence → limitations. Every claimed result must link to a measured artifact. Advanced methods remain challengers, not presumed winners.
+
+## T14 — Full-catalog modality ablation: implementation checkpoint
+
+Status: code ready; local execution pending. Hypothesis: independently keyed content features can recover targets that transition retrieval misses, particularly tail tracks. Freeze existing catalog hash and 450-query panel; compare legacy graph/BM25 and positive-evidence graph/text/tag/acoustic channels with equal candidate budgets of 100 and 500 per slot. Record unconditional and conditional recall, joint availability, isolated/tail support, overlap, paired bootstrap intervals and local timing. Tags and acoustic similarity are hypotheses, not established musical compatibility. No final test or AWS use. Append measured outcomes after student push.
