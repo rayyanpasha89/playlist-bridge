@@ -1,0 +1,9 @@
+{
+  "raw_sources_verified": 5,
+  "catalog_hash_matches": 3,
+  "matrix_fingerprint_matches": 4,
+  "catalog_rows": 85051,
+  "cold_catalog_rows": 913402,
+  "wall_seconds": 53.27462237502914,
+  "stages_passed": 6
+}

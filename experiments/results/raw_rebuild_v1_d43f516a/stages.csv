@@ -1,0 +1,7 @@
+stage,seconds,status
+raw_source_integrity,0.8030961250187829,passed
+strict_identity_rebuild,19.687918665993493,passed
+multimodal_rebuild,21.45980008301558,passed
+independent_cold_catalog_rebuild,4.407331500027794,passed
+feature_fingerprint_replay,1.7367397079942748,passed
+raw_source_integrity_after_rebuild,0.6683630410116166,passed

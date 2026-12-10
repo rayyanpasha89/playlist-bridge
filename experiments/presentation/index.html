@@ -14,8 +14,8 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 @media print{body{padding:0;background:white}section{break-before:page;border:0}img{max-height:150mm;object-fit:contain}table{font-size:9px}nav{display:none}}
 </style></head><body>
 <header><h1>Playlist Bridge</h1><p>Research evidence and architecture decisions · Rayyan Pasha</p></header>
-<p>29 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
-<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">app_integration_v1_mps</a> · <a href="#run1">app_ui_regression_real_mps_66aef81e</a> · <a href="#run2">behavioral_validity_training</a> · <a href="#run3">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run4">charter_eval_v1_mps</a> · <a href="#run5">cohort_design_v1</a> · <a href="#run6">cold_quota_v1</a> · <a href="#run7">cold_retrieval_v1</a> · <a href="#run8">compute_backend_v1</a> · <a href="#run9">cross_cohort_v1</a> · <a href="#run10">data_quality_q450</a> · <a href="#run11">day6_tradeoffs</a> · <a href="#run12">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run13">foundation_audit_c10000_q450</a> · <a href="#run14">graph_export_v1</a> · <a href="#run15">joint_bridge_full_q450</a> · <a href="#run16">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run17">metadata_join_training</a> · <a href="#run18">modality_ablation_full_q450</a> · <a href="#run19">multimodal_training</a> · <a href="#run20">neural_bridge_full_q450_e5_s82</a> · <a href="#run21">playlist_context_full_q450_e5_s83</a> · <a href="#run22">retrieval_c2500_q450_k100</a> · <a href="#run23">retrieval_controls_full_q450</a> · <a href="#run24">serving_rank_e10_s86_mps_b512</a> · <a href="#run25">sprint_journey_c10000_q450</a> · <a href="#run26">supervised_bridge_full_q450</a> · <a href="#run27">temporal_drift_v1</a> · <a href="#run28">unseen_catalog_v1</a> · <a href="#registry">Research registry</a></nav>
+<p>31 readable experiment reports. Results are generated from saved run artifacts, not invented values.</p>
+<nav><a href="#discoveries">Key discoveries</a> · <a href="#run0">app_integration_v1_mps</a> · <a href="#run1">app_ui_regression_real_mps_66aef81e</a> · <a href="#run2">behavioral_validity_training</a> · <a href="#run3">catalog_fusion_2500-5000-10000_q450_k100</a> · <a href="#run4">charter_eval_v1_mps</a> · <a href="#run5">cohort_design_v1</a> · <a href="#run6">cold_quota_v1</a> · <a href="#run7">cold_retrieval_v1</a> · <a href="#run8">compute_backend_v1</a> · <a href="#run9">cross_cohort_v1</a> · <a href="#run10">data_quality_q450</a> · <a href="#run11">day6_tradeoffs</a> · <a href="#run12">day8_graph_c85051_q450_k500_multimodal</a> · <a href="#run13">foundation_audit_c10000_q450</a> · <a href="#run14">graph_export_v1</a> · <a href="#run15">joint_bridge_full_q450</a> · <a href="#run16">masked_bridge_full_q450_e10_s86_mps_b512</a> · <a href="#run17">metadata_join_training</a> · <a href="#run18">modality_ablation_full_q450</a> · <a href="#run19">multimodal_training</a> · <a href="#run20">neural_bridge_full_q450_e5_s82</a> · <a href="#run21">pipeline_bundle_v1_772dbdc9_mps</a> · <a href="#run22">playlist_context_full_q450_e5_s83</a> · <a href="#run23">raw_rebuild_v1_d43f516a</a> · <a href="#run24">retrieval_c2500_q450_k100</a> · <a href="#run25">retrieval_controls_full_q450</a> · <a href="#run26">serving_rank_e10_s86_mps_b512</a> · <a href="#run27">sprint_journey_c10000_q450</a> · <a href="#run28">supervised_bridge_full_q450</a> · <a href="#run29">temporal_drift_v1</a> · <a href="#run30">unseen_catalog_v1</a> · <a href="#registry">Research registry</a></nav>
 <p class="note">Historical test panels, validation runs, synthetic scaling workloads and deployed measurements are different evidence types. Read each report’s scope before making comparisons.</p>
 <section id="discoveries"><h2>Presentation discovery register</h2>
 <p>Owner: Rayyan Pasha. Initial register: December 9, 2026. This living register is the curated narrative for the final defense; it complements the full reports and chronological timeline. All findings below are measured, exploratory unless noted. Do not call a candidate metric final recommendation accuracy.</p>
@@ -105,6 +105,12 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <h3>F26 — Retrieval dominates actual local request latency</h3>
 <p>Actual checksum-verified local app: 10/10 AppTest functional cases, 84/84 backend policy parity cases with five valid alternatives, 200 warm requests. Total p50/p95/p99 42.78/46.70/47.85ms, retrieval median41.30ms (~96.5% of total median), ranking .95ms, explanation .18ms, initial load8.50s. Visual: latency stage breakdown and parity gate. Stage medians are not additive; excludes browser/network and AWS, and no independent recommendation quality claim. Prioritize retrieval/index performance and startup over ranking micro-optimization.</p>
 <p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/e8cfaea4d1c8bf7042f6a20957e3fa3698f75e68/experiments/results/app_integration_v1_mps">Backend evidence</a> · <a href="https://github.com/rayyanpasha89/playlist-bridge/tree/e8cfaea4d1c8bf7042f6a20957e3fa3698f75e68/experiments/results/app_ui_regression_real_mps_66aef81e">UI evidence</a></p>
+<h3>F27 — Temporal drift does not automatically justify recency weighting</h3>
+<p>Internal chronological training split, 1,000 queries. Primary graph decay both K100 6.75% vs static7.05%, difference -.30pp [-.75,+.15]; retain static. Recent365 reduces track support74,520→44,740 and directed edge support230,051→86,284. Secondary K500 decayed prior22.20% vs static21.15%, not primary confirmation. Annual transition divergence near1 bit can reflect sparse support and observation volume, not preference change alone. Visual: support versus predictive recall. No original validation/test scoring.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/676b309083763bb5aba3bf3cba8cf76c10ec2630/experiments/results/temporal_drift_v1">Evidence</a></p>
+<h3>F28 — Standalone model artifacts remove the need to rebuild training features at inference initialization</h3>
+<p>P3b: 14/14 checks,60/60 candidate and pair parity, maximum neural score error0; 2.208GB input artifacts audited,172.818MB warm bundle. Feature reconstruction7.376s vs standalone bundle loading0.291s, ~25.3x ratio of different measured stages, not controlled total startup acceleration. Visual: source→feature→bundle lineage and reload checks. Bundle excludes cold catalog/graph export; not compression ratio, full raw rebuild, retraining or cloud portability proof.</p>
+<p><a href="https://github.com/rayyanpasha89/playlist-bridge/tree/5efa2fd604917f7f3d56ac765d7817e098c68997/experiments/results/pipeline_bundle_v1_772dbdc9_mps">Evidence</a></p>
 <h3>Maintenance rule</h3>
 <p>After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.</p></section>
 <section id="run0"><h2>P2 — Local application integration</h2>
@@ -1393,7 +1399,37 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <tr><td>neural_hybrid</td><td>5</td><td>2.2721</td><td>0.48692</td></tr>
 </tbody></table></div>
 <p>All distinct valid chronological training windows; endpoints condition two separate query embeddings. Sampled softmax over one positive and up to 256 uniform alternatives, masking all four known window IDs. Sampled classification loss not full-catalog likelihood. ID-only restricts to window-supported IDs; hybrid includes tag-supported items using fixed 64D truncated-SVD tags. Not a transformer or fully joint likelihood. All methods use same full universe and max K, except evidence-only methods may underfill; report fill. Equal rank-product decoder depth100. Timing includes exact score scan and top500 sorting even at K100; no AWS/ANN claims. Unseen catalog targets remain misses; window-unseen is not true cold start. Paired effects and subgroup support in CSV. No final test.</p></section>
-<section id="run21"><h2>T16e — Playlist context and Item2Vec-style retrieval</h2>
+<section id="run21"><h2>P3b — Candidate model bundle and data lineage</h2>
+<div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
+<tr><td>catalog_rows</td><td>85051</td></tr>
+<tr><td>checks_passed</td><td>14</td></tr>
+<tr><td>parity_cases</td><td>60</td></tr>
+<tr><td>max_score_error</td><td>0</td></tr>
+<tr><td>input_bytes_audited</td><td>2.2082e+09</td></tr>
+<tr><td>bundle_bytes</td><td>1.7282e+08</td></tr>
+<tr><td>source_integrity_seconds</td><td>0.89834</td></tr>
+<tr><td>feature_rebuild_seconds</td><td>7.3758</td></tr>
+<tr><td>bundle_write_seconds</td><td>0.90637</td></tr>
+<tr><td>bundle_load_seconds</td><td>0.29144</td></tr>
+<tr><td>check</td><td>passed</td></tr>
+<tr><td>---</td><td>---</td></tr>
+<tr><td>aotm integrity</td><td>True</td></tr>
+<tr><td>msd_metadata integrity</td><td>True</td></tr>
+<tr><td>msd_mapping integrity</td><td>True</td></tr>
+<tr><td>msd_audio_summary integrity</td><td>True</td></tr>
+<tr><td>lastfm integrity</td><td>True</td></tr>
+<tr><td>strict_catalog integrity</td><td>True</td></tr>
+<tr><td>multimodal_catalog integrity</td><td>True</td></tr>
+<tr><td>cold_identity_catalog integrity</td><td>True</td></tr>
+<tr><td>neural_manifest integrity</td><td>True</td></tr>
+<tr><td>Graph export integrity</td><td>True</td></tr>
+<tr><td>Training IDs, counts, degree and tag records</td><td>True</td></tr>
+<tr><td>Sparse feature support and numeric contracts</td><td>True</td></tr>
+<tr><td>Standalone bundle verified without source refit</td><td>True</td></tr>
+<tr><td>60 candidate/pair parity cases; no served validation labels</td><td>True</td></tr>
+</tbody></table></div>
+<p>Warm behavioral reconstruction and refit of tags from hash-verified multimodal catalog; not a raw MSD/Last.fm join rebuild or SVD/MLP retrain. Verify input hashes, graph files, numeric contracts, private weights, standalone reload and candidate/rank parity. Environment inventory is not a lockfile. No quality scoring, final-test access, UI changes, promotion or cloud. Cold catalog/graph exports audited but not packaged.</p></section>
+<section id="run22"><h2>T16e — Playlist context and Item2Vec-style retrieval</h2>
 <p>Rayyan Pasha · reused validation only</p>
 <h3>Training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1458,7 +1494,26 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Playlist AA uses playlist degree; curator AA uses curator degree. Embeddings normalized input+context vectors; exact cosine dot product, fixed endpoint weighting, equal candidate budgets and fixed rank-product decoder depth100. Local timing includes shared channel work and max-depth sorting, no deployed latency. Subgroups and paired intervals in CSV; candidate coverage not displayed-slate coverage. Single seed and reused validation; no independent confirmation. No true catalog-unseen retrieval yet, no AWS.</p>
 <h3>Gate</h3>
 <p>Compare broad/local context, AA+tags and simple controls before selecting further neural work. Do not adopt a model on training loss or small exploratory differences alone.</p></section>
-<section id="run22"><h2>EDA and candidate retrieval — validation report</h2>
+<section id="run23"><h2>P3c — Isolated raw preprocessing reproducibility</h2>
+<div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
+<tr><td>raw_sources_verified</td><td>5</td></tr>
+<tr><td>catalog_hash_matches</td><td>3</td></tr>
+<tr><td>matrix_fingerprint_matches</td><td>4</td></tr>
+<tr><td>catalog_rows</td><td>85051</td></tr>
+<tr><td>cold_catalog_rows</td><td>9.134e+05</td></tr>
+<tr><td>wall_seconds</td><td>53.275</td></tr>
+<tr><td>stages_passed</td><td>6</td></tr>
+<tr><td>stage</td><td>seconds</td><td>status</td></tr>
+<tr><td>---</td><td>---</td><td>---</td></tr>
+<tr><td>raw_source_integrity</td><td>0.8031</td><td>passed</td></tr>
+<tr><td>strict_identity_rebuild</td><td>19.688</td><td>passed</td></tr>
+<tr><td>multimodal_rebuild</td><td>21.46</td><td>passed</td></tr>
+<tr><td>independent_cold_catalog_rebuild</td><td>4.4073</td><td>passed</td></tr>
+<tr><td>feature_fingerprint_replay</td><td>1.7367</td><td>passed</td></tr>
+<tr><td>raw_source_integrity_after_rebuild</td><td>0.66836</td><td>passed</td></tr>
+</tbody></table></div>
+<p>Re-execute original strict and multimodal joins in an isolated working directory; rebuild the independent cold identity catalog; compare byte-level catalog hashes and four semantic sparse fingerprints against P3b. Existing private artifacts untouched. Same observed package versions and platform required, not a portable dependency lock. Legacy multimodal audit replays existing development metadata coverage, no new model scores or final evaluation. No model retraining, AWS or deployment.</p></section>
+<section id="run24"><h2>EDA and candidate retrieval — validation report</h2>
 <p>Rayyan Pasha · Playlist Bridge</p>
 <h3>Data audit</h3>
 <p>Catalog: 2,500; training catalog universe: 85,051; curators: 10,763.</p>
@@ -1482,7 +1537,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Exact local lexical/graph search is not a deployed OpenSearch/Neptune measurement.</li>
 <li>Next decision: inspect channel complementarity and catalog misses before selecting a retrieval strategy.</li>
 </ul></section>
-<section id="run23"><h2>T14b — Retrieval confound controls</h2>
+<section id="run25"><h2>T14b — Retrieval confound controls</h2>
 <p>Rayyan Pasha · frozen reused validation; no new final test</p>
 <h3>Source tag quality</h3>
 <div class="scroll"><table><thead><tr><th>reason</th><th>associations</th></tr></thead><tbody>
@@ -1660,7 +1715,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>All paired effects in CSV. Unadjusted query bootstrap intervals exploratory. Timing is summed shared local channel work, not service latency. Exact top five uses the old retrieval-order decoder at depth 20, not a trained ranker. No AWS operations.</p>
 <h3>Gate</h3>
 <p>Retain graph only if it improves on popularity controls or provides justified pair/coverage gains. Select tag representation on actual gains, not vocabulary size. If exact recovery remains low, move to a joint bridge retrieval/ranking experiment rather than more superficial channel additions.</p></section>
-<section id="run24"><h2>T17b — Serving snapshot and ordered-pair ranking</h2>
+<section id="run26"><h2>T17b — Serving snapshot and ordered-pair ranking</h2>
 <p>Local development only; no final test or deployment.</p>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
 <tr><td>catalog_rows</td><td>85051</td></tr>
@@ -1687,7 +1742,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <tr><td>4</td><td>500</td><td>500</td><td>5</td></tr>
 </tbody></table></div>
 <p>Rebuilt MLP+AA+tags, private checksum-verified serving snapshot. Independent rank product vs directed learned middle similarity (weight2), depth100/500, fixed MMR penalty .25 on top100 pair shortlist. Directed middle training uses all valid windows and sampled alternatives; no validation fitting. Pair recovery, normalized discounted slot matches (not NDCG), latent pair ILD, catalog-wide exposure Gini, novelty and local combined timings. Gini includes zero-exposure tracks. No listener coherence claims. Smoke cases are deterministic catalog-index endpoints, not UI/browser testing. No new cohort or test scores. Snapshot remains private.</p></section>
-<section id="run25"><h2>Sprint 6 · Day 1–7 research journey</h2>
+<section id="run27"><h2>Sprint 6 · Day 1–7 research journey</h2>
 <p>Rayyan Pasha · Playlist Bridge · reused validation cohort</p>
 <h3>Day 1 — Data and baselines</h3>
 <p>Catalog 10,000; curators 11,517; interaction density 0.301%; hidden catalog availability 73.00%.</p>
@@ -1770,7 +1825,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <li>Original charter still requires AWS ingestion, real cold-start tests, actual exposure logging and deployed p95. No simulated reward or projected latency substitutes for these.</li>
 <li>Next: inspect the measured outputs, write evidence-based decisions, then evaluate a frozen configuration on a fresh cohort.</li>
 </ul></section>
-<section id="run26"><h2>T15b — Chronological supervised ranking</h2>
+<section id="run28"><h2>T15b — Chronological supervised ranking</h2>
 <p>Rayyan Pasha · fixed reused validation cohort</p>
 <h3>Split and training support</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1823,7 +1878,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>The independent decoder adds slot ranking scores; learned scores are uncalibrated log odds. Middle-edge challenger adds a fixed .25 log(1+count) from the prefix graph. All pair searches limited to top100 per slot. Compare within this run: earlier full-history pools have more behavioral information. Timing is local and excludes startup. No final test or AWS.</p>
 <h3>Decision gate</h3>
 <p>Require meaningful improvement over same-pool ranker and inspect training support. If retrieval still dominates, prioritize candidate generation using collaborative/sequence signals rather than deeper pair decoding. Freeze before independent confirmation.</p></section>
-<section id="run27"><h2>P3a — Temporal drift and recency intelligence</h2>
+<section id="run29"><h2>P3a — Temporal drift and recency intelligence</h2>
 <p>Original training only; prefix fit, later internal evaluation.</p>
 <h3>Design</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>value</th></tr></thead><tbody>
@@ -1947,7 +2002,7 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
 <p>Calendar-year membership counts are per playlist; artist counts are matched normalized raw names, not canonical artist IDs. First and last calendar years may be partial, and changing observation volume and support affect JSD. Track order uses original segments. Annual summaries cover original training only, including the internal later period; do not feed these diagnostics into fixed recency parameters.</p>
 <p>Fit catalog and rank from prefix only. Recent365 includes events within 365 days; decay365 gives half weight after 365 days. Scale edge weights to equal global playlist mass; local support still differs. Prior is separately normalized. Fixed weight policies compare graph-only, prior-only and combined; no future behavior features, no tag/neural effects measured here. Same known head endpoint policy and K; unknown targets misses. Paired query bootstrap intervals exploratory; primary graph_decay_both versus graph_static at K100. Timing includes exact top500 sorting even for K100. No actual music release/listening timestamps. No original validation/test scores, no AWS.</p>
 <p>Decision rule: do not adopt temporal weighting solely on drift. Retain static if primary interval includes zero or favors static, unless separately justified and evaluated. No tuning on later internal panel after this run for confirmation claims.</p></section>
-<section id="run28"><h2>T16j — Genuine unseen-item catalog audit</h2>
+<section id="run30"><h2>T16j — Genuine unseen-item catalog audit</h2>
 <p>Rayyan Pasha · original development cohort only</p>
 <h3>Independent universe</h3>
 <div class="scroll"><table><thead><tr><th>check</th><th>count</th></tr></thead><tbody>
@@ -2423,8 +2478,22 @@ code{overflow-wrap:anywhere}footer{font-size:13px;color:#536778}
       <td>EXP-62</td>
       <td>9+</td>
       <td>Temporal drift and recency ablation</td>
-      <td>code ready</td>
+      <td>verified internal</td>
       <td>Prefix-only universe and internal chronological evaluation; fixed recent and decay policies</td>
+    </tr>
+    <tr>
+      <td>EXP-63</td>
+      <td>9+</td>
+      <td>Immutable candidate bundle and data lineage</td>
+      <td>verified local</td>
+      <td>Private model and sparse features; standalone reload parity</td>
+    </tr>
+    <tr>
+      <td>EXP-64</td>
+      <td>9+</td>
+      <td>Isolated raw preprocessing replay</td>
+      <td>code ready</td>
+      <td>Three independent catalog hash checks and four matrix fingerprints; no cloud</td>
     </tr>
   </tbody>
 </table></div></section>
