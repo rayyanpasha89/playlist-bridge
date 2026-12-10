@@ -1,0 +1,17 @@
+{
+  "original_training_playlists": 70940,
+  "prefix_playlists": 56752,
+  "internal_late_playlists": 14188,
+  "prefix_cutoff": "2004-02-05T23:28:00",
+  "original_validation_start": "2004-12-13T14:34:00",
+  "prefix_catalog": 74520,
+  "eligible_internal_playlists": 1876,
+  "sampled_queries": 1000,
+  "known_positions": 1893,
+  "both_known": 897,
+  "known_not_recent_positions": 51,
+  "timestamped_source_playlists": 101343,
+  "panel_sha256": "5cc2f08e0913277f59d8759038b97c4edd811452ac8f50300176767bbf662a3b",
+  "half_life_days": 365,
+  "recent_window_days": 365
+}

@@ -1,0 +1,4 @@
+weighting,nonzero_track_support,directed_edges,skip_edges,total_playlist_weight_before_scaling,effective_playlist_sample_size,global_rescale
+static,74520,230051,117504,56752.0,56752.0,1.0
+recent365,44740,86284,44389,20920.0,20920.0,2.712810707456979
+decay365,74520,230051,117504,23763.989705627384,41132.18098181611,2.3881511776013333
