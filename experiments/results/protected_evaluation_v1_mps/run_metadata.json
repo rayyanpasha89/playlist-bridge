@@ -1,0 +1,8 @@
+{
+  "freeze_sha256": "0f4d2b3427007569244fa332eca2307af35eb451f23040784cdc0a95cbdce2b4",
+  "panel_sha256": "2afa08a821f204e4bd32027d1ce1a17e8bb14065ea401f44b17b1526a3692137",
+  "queries": 1000,
+  "device": "mps",
+  "scope": "later-period confirmation excluding reconstructed Day6 pilot sources; no model scores",
+  "scored": true
+}

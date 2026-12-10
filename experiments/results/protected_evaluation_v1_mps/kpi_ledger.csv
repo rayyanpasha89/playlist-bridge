@@ -1,0 +1,8 @@
+metric,observed,target,direction,status
+recall gain vs opener,0.069,0.05,>=,met
+NDCG gain vs stronger simple,0.007874936660933267,0.01,>=,missed
+coverage,0.07218022127899731,0.05,>=,met
+artist Gini reduction,0.0,0.02,>=,missed
+artist ILD gain,0.17138333333333333,0.05,>=,met
+NDCG loss,0.0001735793542890652,0.01,<=,met
+deployed warm p95 ms,,150.0,<,not measured
