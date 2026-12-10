@@ -1,5 +1,5 @@
 # Model-first MLOps architecture
-Current: candidate bundle implemented, not executed. No UI changes or production deployment.
+Current: candidate bundle verified locally (5efa2fd). No UI changes or production deployment.
 
 1. Source contracts: verified raw checksums, chronological behavior cutoff, strict identity and missingness; retrospective tags explicitly marked.
 2. Feature build: deterministic item order, sparse curator/transition matrices, weighted DF3 TF-IDF. P3b reconstructs behavior and tags from existing verified catalog, not full raw metadata joins.
@@ -10,3 +10,5 @@ Current: candidate bundle implemented, not executed. No UI changes or production
 7. Monitoring: aggregate candidate fill, fallback, exposure, latency, errors, drift; no fabricated online quality. Feedback only if consented and adequate.
 
 Next: full raw-to-derived rebuild with dependency lock and stage DAG, candidate-aware ranking, multi-seed robustness, cold feature transfer, protected evaluation, promotion/rollback and operational monitoring. Existing bundle validates known inputs and warm feature reconstruction only; does not establish bitwise independent training reproducibility. No AWS writes. No external tool claims until implemented.
+
+P3c isolated raw-source rebuild pending. Cloud MLOps deferred to deployment week; local preprocessing and model research remain priority.

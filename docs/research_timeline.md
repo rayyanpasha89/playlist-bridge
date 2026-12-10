@@ -225,3 +225,11 @@ Code ready, execution pending. User accepts AWS MLOps architecture; no resource 
 ### A0 — student-reported measured outcome
 
 All five read-only probes succeeded in Mumbai (754d74c). [Sanitized record](evidence/aws_preflight_2026-12-10.json). No writes; permissions for creation, cost/credits and data transfer remain open. P3b results locally untracked, pending publication and review.
+
+### P3b — measured outcome (5efa2fd)
+
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/5efa2fd604917f7f3d56ac765d7817e098c68997/experiments/results/pipeline_bundle_v1_772dbdc9_mps): 14 checks and60 parity cases passed, zero score error; 2.21GB audited,172.82MB warm bundle, feature reconstruction7.376s, standalone reload0.291s. Different stages, not a controlled startup comparison.
+
+## P3c — isolated raw preprocessing replay
+
+Code ready; execution pending. Rebuild strict/multimodal/cold catalogs from verified raw inputs in isolated directory; compare three byte hashes and four sparse fingerprints. Same-platform version checks, no overwrite, no new model scores, no cloud. User defers AWS MLOps provisioning until deployment week, target one short active window.

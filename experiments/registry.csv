@@ -84,4 +84,6 @@ EXP-61,9+,Streamlit UI regression,verified actual catalog AppTest,Nine synthetic
 
 EXP-62,9+,Temporal drift and recency ablation,verified internal,Prefix-only universe and internal chronological evaluation; fixed recent and decay policies
 
-EXP-63,9+,Immutable candidate bundle and data lineage,code ready,Private model and sparse features; standalone reload parity
+EXP-63,9+,Immutable candidate bundle and data lineage,verified local,Private model and sparse features; standalone reload parity
+
+EXP-64,9+,Isolated raw preprocessing replay,code ready,Three independent catalog hash checks and four matrix fingerprints; no cloud
