@@ -1,0 +1,15 @@
+check,passed
+aotm integrity,True
+msd_metadata integrity,True
+msd_mapping integrity,True
+msd_audio_summary integrity,True
+lastfm integrity,True
+strict_catalog integrity,True
+multimodal_catalog integrity,True
+cold_identity_catalog integrity,True
+neural_manifest integrity,True
+Graph export integrity,True
+"Training IDs, counts, degree and tag records",True
+Sparse feature support and numeric contracts,True
+Standalone bundle verified without source refit,True
+60 candidate/pair parity cases; no served validation labels,True

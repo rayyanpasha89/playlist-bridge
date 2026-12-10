@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "aotm": {
+      "sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+      "bytes": 52200612
+    },
+    "msd_metadata": {
+      "sha256": "a29aff0bca1ccac8a9ba699ba6f4d41509a64ced6d6dcfd5573567244db375b4",
+      "bytes": 746180608
+    },
+    "msd_mapping": {
+      "sha256": "f9bb19e7f5d39b22c958a3653f0fac60411fb0e4f0405f5a547d613d81adaa3a",
+      "bytes": 84046293
+    },
+    "msd_audio_summary": {
+      "sha256": "c245d348eac4d80380e561b147234acf0094228e8d0c0b969ac807641b987c06",
+      "bytes": 316104481
+    },
+    "lastfm": {
+      "sha256": "2bf7d84d44612ab775afbc97d85e752fb2c9dfa75d357cc4fcd50b5d6c9fe6e5",
+      "bytes": 594083840
+    },
+    "strict_catalog": {
+      "sha256": "d90ad96d2b55f4f5a148e3f3bcb55829bcea8f3d192dcb02e707a8d7a48ec5af",
+      "bytes": 14950116
+    },
+    "multimodal_catalog": {
+      "sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+      "bytes": 71715705
+    },
+    "cold_identity_catalog": {
+      "sha256": "6722c978a823357e0e9318909c5368043b86958fa0c1d87b806e7dcf12e8a8cf",
+      "bytes": 35622696
+    },
+    "neural_manifest": {
+      "sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+      "bytes": 401
+    }
+  },
+  "matrices": {
+    "interactions": {
+      "shape": [
+        11916,
+        85051
+      ],
+      "nnz": 541138,
+      "semantic_sha256": "310f49a0daab20920483e92ad5eca959c8d922c75b6db2ff618b330b5f59a598"
+    },
+    "edges": {
+      "shape": [
+        85051,
+        85051
+      ],
+      "nnz": 290087,
+      "semantic_sha256": "f21e07b81b30211dc391ecfc9278fbff3a317df9690a9c953f75849960f15a5e"
+    },
+    "skips": {
+      "shape": [
+        85051,
+        85051
+      ],
+      "nnz": 149148,
+      "semantic_sha256": "b1cca7e62912f9b77abe25f4261eb6c6e066435f6529b00b1c01b032dd9feafb"
+    },
+    "tags": {
+      "shape": [
+        85051,
+        65629
+      ],
+      "nnz": 1803185,
+      "semantic_sha256": "40f68f6b4c27c4be6408d931b9e6e2ce013cb3d24b79a2b0e62697fe3c1efd47"
+    }
+  },
+  "tag_support": {
+    "vocab_all": 221438,
+    "vocab_df3": 65629,
+    "tracks_with_tags_df3": 67083
+  }
+}

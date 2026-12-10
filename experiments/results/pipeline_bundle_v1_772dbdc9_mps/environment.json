@@ -1,0 +1,19 @@
+{
+  "python": "3.12.16",
+  "architecture": "arm64",
+  "platform": "Darwin",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "ijson": "3.6.0",
+    "h5py": "3.16.0",
+    "threadpoolctl": "3.8.0",
+    "matplotlib": "3.11.2",
+    "implicit": "0.7.3",
+    "cornac": "3.3.1",
+    "pytest": "9.2.0"
+  }
+}

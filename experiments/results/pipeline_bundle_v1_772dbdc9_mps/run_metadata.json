@@ -1,0 +1,9 @@
+{
+  "commit": "772dbdc9a7f4d34c81737f3b3945fdc4eaf1a861",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "model_manifest_sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+  "bundle_manifest_sha256": "1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "device": "mps",
+  "scope": "private provisional warm-model bundle"
+}

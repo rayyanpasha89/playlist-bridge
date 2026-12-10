@@ -1,0 +1,12 @@
+{
+  "catalog_rows": 85051,
+  "checks_passed": 14,
+  "parity_cases": 60,
+  "max_score_error": 0.0,
+  "input_bytes_audited": 2208240917,
+  "bundle_bytes": 172818372,
+  "source_integrity_seconds": 0.8983440410229377,
+  "feature_rebuild_seconds": 7.375813124992419,
+  "bundle_write_seconds": 0.906368708005175,
+  "bundle_load_seconds": 0.29143533296883106
+}
