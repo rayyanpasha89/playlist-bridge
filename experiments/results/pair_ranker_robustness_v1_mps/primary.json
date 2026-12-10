@@ -1,0 +1,8 @@
+{
+  "primary": "hgb_natural vs independent K100 NDCG10; mean across fixed seeds",
+  "delta": -0.009558313515776911,
+  "lo": -0.01651459458588678,
+  "hi": -0.002704980865671041,
+  "positive_seed_count": 0,
+  "scope": "paired query bootstrap conditional on these seeds; not uncertainty over arbitrary seeds"
+}

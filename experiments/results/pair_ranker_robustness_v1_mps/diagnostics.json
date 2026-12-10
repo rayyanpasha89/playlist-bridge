@@ -1,0 +1,49 @@
+{
+  "prefix_cutoff": "2004-02-05T23:28:00",
+  "original_validation_start": "2004-12-13T14:34:00",
+  "prefix_catalog": 74520,
+  "training_example_support": {
+    "queries": 1500,
+    "known_slots": 2834,
+    "natural_slots": 535,
+    "natural_joint": 117,
+    "natural_groups": 418,
+    "natural_rows": 62181,
+    "natural_exact_rows": 117,
+    "natural_partial_rows": 8560,
+    "injected_groups": 1356,
+    "injected_rows": 218061,
+    "injected_exact_rows": 1341,
+    "injected_partial_rows": 43152,
+    "injected_groups_missing_natural_joint": 1239
+  },
+  "seeds": [
+    86,
+    87,
+    88
+  ],
+  "features": [
+    "log_rank_left",
+    "log_rank_right",
+    "neural_left",
+    "neural_right",
+    "log_pop_left",
+    "log_pop_right",
+    "tag_left",
+    "tag_right",
+    "latent_middle",
+    "tag_middle",
+    "same_middle_artist",
+    "same_open_artist",
+    "same_dest_artist",
+    "log_edge_ab",
+    "log_edge_bc",
+    "log_edge_cd",
+    "log_skip_ac",
+    "log_skip_bd",
+    "markov_log_path",
+    "middle_lift"
+  ],
+  "decoder_depth": 100,
+  "seed86_reference_replay": true
+}

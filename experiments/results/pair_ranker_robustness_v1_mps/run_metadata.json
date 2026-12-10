@@ -1,0 +1,19 @@
+{
+  "commit": "d0c48efdd5c03566e9b23ba91fc204707391b301",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "prefix_catalog_id_hash": "42eec82e513c2f1c1df931e939ece9c3a54f628b7f093fb2b034cef07da1c319",
+  "artifact_hashes": {
+    "prefix86": "a1ab37c9f617ce69ace240b6e7cca64cfedf70a4c17d6299548f9245037d6c2c",
+    "linear_natural": "e147148919205f5dd40e0f78cabd443b0a8a6701c6950a2515839af5cdda8a26",
+    "hgb_natural": "625c222bf74197761e5be2974d9c695ef6cb441bdf90b5cc914655140d1183b2",
+    "hgb_injected": "32fbaf44005ea6e3d141ecf160244a303225d1ee31130fced858156f09050a00",
+    "full86": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+    "full87": "e6f7b3657a7b517c2aafa38684f5565690aa8add2c4cea2c778b899a65e9d177",
+    "full88": "295139a2b16e7a506a9681e277f722a49956dc4ca34300a25094923c6a1c1f6a"
+  },
+  "scope": "training chronological ranker fit; original development only",
+  "device": "mps",
+  "python": "3.12.16",
+  "torch": "2.15.0"
+}
