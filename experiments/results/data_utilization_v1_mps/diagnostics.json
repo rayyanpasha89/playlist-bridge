@@ -1,0 +1,11 @@
+{
+  "prefix_catalog": 74520,
+  "prefix_unique_windows": 62796,
+  "aux_all_supported_edges": 229904,
+  "aux_window_supported_edges": 117453,
+  "internal_queries": 1500,
+  "prefix_cutoff": "2004-02-05T23:28:00",
+  "auxiliary_weight": 0.25,
+  "same_main_updates": true,
+  "original_development_scored": false
+}

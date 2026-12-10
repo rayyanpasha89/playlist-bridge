@@ -1,0 +1,15 @@
+{
+  "commit": "6b7b7ed8f6e153bf49e37c959de536d57ab8d413",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "prefix_catalog_id_hash": "42eec82e513c2f1c1df931e939ece9c3a54f628b7f093fb2b034cef07da1c319",
+  "internal_panel_hash": "50b9b0b629a3f002bc01cec951551c442191b352761bb8c3a35a41f474a5810c",
+  "artifact_manifest_hashes": {
+    "unique_reference": "a1ab37c9f617ce69ace240b6e7cca64cfedf70a4c17d6299548f9245037d6c2c",
+    "frequency": "ec2f1ef8908d5774219ff03f4a9faaefd44ed45ddb657a8deec2b74fd1476de2",
+    "curator_playlist_balanced": "94e598de7bd58eb1df4e35c651b3c6514e85708be55e644fe06e483ee86a2cb5",
+    "aux_window_edges": "111a6e412548ae84c0eec416082b0d4b710a565e6c52a58013844bc9bd99c56b",
+    "aux_all_edges": "229412a7e76023bf10e7adbff4cf59882f38422005d2342b408e58b1fbacc93e"
+  },
+  "scope": "internal original training only; no original development or protected test scoring",
+  "device": "mps"
+}
