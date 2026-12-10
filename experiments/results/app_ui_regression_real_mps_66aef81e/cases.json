@@ -1,0 +1,52 @@
+[
+  {
+    "case": "test_startup_and_empty_search",
+    "status": "passed",
+    "seconds": 0.167
+  },
+  {
+    "case": "test_same_endpoints_blocked",
+    "status": "passed",
+    "seconds": 0.074
+  },
+  {
+    "case": "test_generate_neural_and_evidence",
+    "status": "passed",
+    "seconds": 0.251
+  },
+  {
+    "case": "test_switch_model_and_clear_stale_result",
+    "status": "passed",
+    "seconds": 0.121
+  },
+  {
+    "case": "test_mmr_and_opener_comparison",
+    "status": "passed",
+    "seconds": 0.099
+  },
+  {
+    "case": "test_classical_fallback_controls",
+    "status": "passed",
+    "seconds": 0.094
+  },
+  {
+    "case": "test_no_positive_evidence",
+    "status": "passed",
+    "seconds": 0.09
+  },
+  {
+    "case": "test_loading_failure",
+    "status": "passed",
+    "seconds": 0.065
+  },
+  {
+    "case": "test_request_failure_clears_previous_result",
+    "status": "passed",
+    "seconds": 0.089
+  },
+  {
+    "case": "test_real_catalog_and_neural_ui",
+    "status": "passed",
+    "seconds": 9.68
+  }
+]

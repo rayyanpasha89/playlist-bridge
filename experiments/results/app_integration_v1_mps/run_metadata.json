@@ -1,0 +1,6 @@
+{
+  "commit": "f5ec8df42604d1d2509c5312e5dd374afed0d426",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "snapshot_manifest_sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+  "scope": "local backend only; no new quality scores"
+}

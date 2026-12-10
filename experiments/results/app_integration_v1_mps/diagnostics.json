@@ -1,0 +1,10 @@
+{
+  "catalog_rows": 85051,
+  "model_device": "mps",
+  "initial_load_seconds": 8.504969750007149,
+  "policy_parity_cases": 84,
+  "cases_with_five_bridges": 84,
+  "warm_requests": 200,
+  "invalid_endpoint_cases_rejected": 3,
+  "browser_tested": false
+}

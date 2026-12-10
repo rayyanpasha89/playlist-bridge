@@ -1,0 +1,14 @@
+{
+  "commit": "66aef81e800405f1ec5f35de95f917cc3ea90e28",
+  "streamlit_version": "1.68.0",
+  "scope": "real_mps",
+  "tests": 10,
+  "passed": 10,
+  "failure": 0,
+  "error": 0,
+  "skipped": 0,
+  "browser_rendering_tested": false,
+  "cloud_tested": false,
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "snapshot_manifest_sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1"
+}
