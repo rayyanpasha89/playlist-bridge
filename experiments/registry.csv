@@ -98,3 +98,5 @@ EXP-68,9+,Data utilization and short-context supervision,verified internal,Raw/s
 
 EXP-69,9+,Release freeze and pilot exposure audit,verified no scoring,No scoring; historical replay and private panel hash
 EXP-70,9+,Frozen later-period evaluation,verified later-period,1000 queries; four of six measured charter targets met; historical exposure caveat; no retuning
+
+EXP-71,9+,Local deployment rehearsal,code ready,CPU MPS parity and loopback API; synthetic activation rollback; no protected scoring or AWS

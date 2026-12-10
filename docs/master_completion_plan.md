@@ -112,3 +112,6 @@ P3d no reliable gain; retain unique windows. Freeze seed86 MLP+AA+DF3 K100/depth
 
 ## P8 measured and research release decision
 Frozen warm v1 evaluated (e853943); see [model card](model_card_warm_v1.md). Four of six measured signed relative charter targets met, NDCG and Gini targets missed, deployed latency unmeasured. Absolute exact top5 zero; no production claim or further tuning on final panel. Model selection and local data/model lineage complete for v1. Next work: curate report/defense evidence and prepare authorized deployment-window runbook, without additional cloud costs this week. Final evaluation caveat: replayed exposures excluded, undocumented exposure cannot be ruled out. No new model experiments against protected panel.
+
+## P9a local rehearsal
+Add separate deployment package, do not alter frozen code. Verify CPU/MPS parity and loopback request behavior, operational counters, local sequential and contention timings, synthetic artifact activation/rollback. One-command aggregate-only publish. Cloud deployment conditional on runbook gates; no AWS spending this week. [Runbook](deployment_window_runbook.md).

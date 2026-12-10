@@ -1,0 +1,22 @@
+# P9 deployment window runbook — warm v1 research release
+No infrastructure is created by this document or local rehearsal. User requested short (~24h) AWS active window in Dec14–18 and no out-of-pocket spend. Exact dates and approved cost still pending. Do not provision now.
+
+## Local P9a acceptance
+Run scripts/deployment_rehearsal.sh. Verify bundle and frozen code, compare CPU/MPS exact candidate order and five alternatives across200 label-free endpoints. Local CPU latency and loopback latency are not EC2 timings. If parity differs, preserve evidence and investigate numerical ties without altering frozen evaluation. Do not promote a remote backend if parity is unverified. Local lifecycle rehearsal uses two synthetic artifacts, not a second trained model. Reference HTTP API binds loopback only, serial and unauthenticated; use private network/authenticated proxy for any approved remote demo, never expose this server publicly. No raw archive or protected panel required for service; no new scoring. Observed Mac package versions recorded; Linux install/build and exact environment lock remain pending.
+
+## Go/no-go before the 24h window
+- Confirm instructor's ingestion review Dec14 vs defense Dec18; one 24h live window cannot cover both. Agree which requires live service and which may use recorded evidence.
+- Verify AWS credit balance/expiry/eligible services and quotas privately; agree explicit maximum estimated costs, teardown owner and scope. Alerts are not hard caps.
+- Confirm assigned OpenSearch namespace, rotated credentials, allowed mappings/version/vector support and storage limits. GET-only preflight is not data-plane write authorization.
+- Confirm Neptune lab/private access and loader role, S3 prefix and permitted source-derived data. Do not upload real artifacts without applicable dataset terms and authorization. Synthetic smoke only if unresolved.
+- Record project-owned resource IDs privately, start/end times and approved cleanup list. No shared-resource deletion or unapproved networking changes.
+
+## Within approved window
+1. Synthetic S3, OpenSearch and Neptune smoke; verify scoped read/write and loader permissions. If not permitted, use local evidence and report blocker.
+2. Only after permissions, ingest private approved versioned bundle and graph/index artifacts. Verify counts/checksums and exact retrieval parity; ANN recall vs exact separately. Do not substitute a different retrieval algorithm and call it the evaluated model.
+3. Run bounded SageMaker processing/pipeline and pending-manual-approval registration if approved; no persistent endpoint needed. Preserve model manifest, code/config, environment and final report. No automatic approval: two quality targets missed. No protected panel in training pipeline.
+4. Run EC2 inference on private loopback, authorized connection only. Verify CPU/cloud parity on label-free fixture set, 200 sequential warm requests, p50/p95/p99, cold start, candidate fill, errors, bounded contention; record real deployed p95 scope. No quality claims from operational metrics.
+5. Collect aggregate evidence, model card and monitoring counters. Teardown project-owned dedicated jobs/resources per approved inventory; verify residual storage, logs, snapshots, EBS, networking and billing. Do not delete shared resources. Preserve only explicitly authorized artifacts and record retention costs. If a step fails, stop rather than escalating instance size or permissions without approval.
+
+## Stop conditions
+Missing permissions/data terms, credit eligibility uncertain, unexpected spend/resource creation, integrity/parity failure, unsafe network exposure. Keep frozen v1 locally and document incomplete cloud scope. No real cloud writes authorized here.

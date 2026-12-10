@@ -269,3 +269,6 @@ Release candidate fixed seed86 K100 MMR.25 alpha0. Freeze/audit code ready; sepa
 
 ### P8 — frozen later-period evaluation measured (e853943)
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/e853943963833a5bbe407983f2fc00c65bb76dea/experiments/results/protected_evaluation_v1_mps): 1000 queries, 983 broad endpoint, release K100 recall9.95%, NDCG .013184, joint33, exact top5 zero/top10 one; K50020.45%, joint91. Four measured charter targets met, two missed, cloud latency pending. Known-target ceiling74.35%, 513 unseen misses. MMR diversity improvement without rank-slot Gini reduction. No repeated scoring or post-test tuning. [Model card](model_card_warm_v1.md). AWS deferred.
+
+## P9a — local deployment rehearsal
+Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests, aggregate monitoring, synthetic activation/rollback, local loopback latency and contention. No protected scoring, no cloud writes. See [deployment window runbook](deployment_window_runbook.md). Evidence will be published separately from frozen research dashboard.
