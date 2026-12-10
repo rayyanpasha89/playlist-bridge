@@ -263,3 +263,6 @@ Code ready, pending execution. Audit raw vs supplied segments, duplicate/missing
 
 ## P6/P8 protocol
 Release candidate fixed seed86 K100 MMR.25 alpha0. Freeze/audit code ready; separate later panel construction with historical Day6 replay and source/window exclusion. No scores until explicit confirmation after review. No AWS.
+
+### P6 — measured release freeze and historical exposure audit (8428defc)
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/8428defcd87152752afa8c6d6734336fee1b7a8c/experiments/results/release_freeze_v1): 1000 exposed pilot sources recovered/excluded, 3226 eligible sources, 1000 new queries; head17/broad983; zero overlaps against replayed exposures and earlier sources. No scoring. Undocumented exposures cannot be ruled out. P8 explicit one-time scoring wrapper ready, frozen code unchanged, no AWS.

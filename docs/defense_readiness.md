@@ -64,3 +64,6 @@ Raw-to-catalog replay exact, three catalog hashes and four sparse fingerprints. 
 
 ## P5b/P6a verified
 Three full seeds evaluated, close G6 multiple-seed checkpoint only (67.2% planning). Ranking quality remains unresolved; no final model freeze or independent evaluation. Cold/exposure code pending.
+
+## P6 freeze verified (8428defc)
+Private bundle/panel and code hashes verified. P3c exact raw replay and P5b/P6a seed robustness already measured. Release configuration fixed; final later-period scores pending. Historical exposure exclusion audit passed against reconstructable pilot, but undocumented exposures cannot be ruled out. Maintain planning score until full final evaluation and release evidence reviewed together.
