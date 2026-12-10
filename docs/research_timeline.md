@@ -239,3 +239,9 @@ Code ready; execution pending. Rebuild strict/multimodal/cold catalogs from veri
 
 ## P5a — matched negative sampling and order-sensitive objective
 Code ready; fixed frozen latent features, architecture, seed86, epochs10 and shared sampled candidate pool; uniform256 vs hard256 with common observed-positive masks; hard256 plus swapped-order softplus contrast. Original development only. Private candidate artifacts, replay existing reference metrics, report signed metrics and paired intervals; no promotion or final test.
+
+### P5a — measured outcome (6e6d716)
+Hard256 vs uniform256 K100 -.56pp [-1.44,+.33]; swap auxiliary NDCG +.00035 [-.00117,+.00195]. All exact top10 zero; retain full reference. [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/6e6d716954bd8f2699c098285e9f1d397cbf17ca/experiments/results/objective_tournament_v1_mps).
+
+## P5b/P6a — candidate-aware ranking and seed robustness batch
+Code ready; prefix-only retrieval model fit, natural vs injected training groups, linear/HGB pair utility, rank-product/Markov/lift controls, fixed K100/500/depth100, artist MMR comparison, three full seeds (86 reference,87/88 refit), seed/query conditional paired analysis. One command tests and publishes completed aggregate results. No final test or cloud. No readiness change before execution.

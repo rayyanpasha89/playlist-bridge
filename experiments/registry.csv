@@ -88,4 +88,6 @@ EXP-63,9+,Immutable candidate bundle and data lineage,verified local,Private mod
 
 EXP-64,9+,Isolated raw preprocessing replay,verified local,Three independent catalog hash checks and four matrix fingerprints; no cloud
 
-EXP-65,9+,Matched negative sampling and order-sensitive objective,code ready,Uniform256 versus hard256 versus hard256_swap; frozen MLP features and development only
+EXP-65,9+,Matched negative sampling and order-sensitive objective,verified development,Uniform256 versus hard256 versus hard256_swap; frozen MLP features and development only
+
+EXP-66,9+,Candidate-aware ranking and seed robustness,code ready,Prefix trained retrieval; linear and HGB natural/injected; three full seeds; no final test

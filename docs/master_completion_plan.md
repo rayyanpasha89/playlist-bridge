@@ -94,3 +94,6 @@ User requests defer all billable AWS MLOps provisioning until deployment week (D
 
 ## P3c measured; P5a design
 Exact raw replay in same environment (16e488c). Preserve existing source/catalog/feature version; no final model freeze yet. P5a fixes latent basis and MLP architecture; three new matched-sample variants isolate hard negatives and swap auxiliary objective; full prior reference separate. Primary hard256 vs uniform256 Recall@100, secondary hard+swap vs hard NDCG@10. No final test, no AWS until deployment window. Do not tune architecture on supplementary cohorts.
+
+## Larger goal-oriented batch (Dec 10)
+P5a negative primary result, retain full reference. P5b/P6a combines chronological prefix candidate-aware ranker training, natural/injected support audit, fixed ranker/heuristic tournament, independent full seeds87/88 plus seed86 reference, paired query seed-average primary and fixed MMR controls. Run scripts/research_batch.sh to synchronize/test/execute/publish only completed aggregate outputs. No automatic promotion; exact ordered recovery and quality constraints still open. Keep AWS deferred and protected final test unopened. No additional development cohort tuning after selecting the final challenger without explicit protocol revision.

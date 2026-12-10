@@ -73,11 +73,12 @@ class Corpus:
     validation: list
     summary: dict
 
-def load_corpus(path, catalog_size=2500, validation_size=450, seed=42, endpoint_catalog_size=None):
+def load_corpus(path, catalog_size=2500, validation_size=450, seed=42, endpoint_catalog_size=None, cutoffs=None):
     dates = sorted((p["timestamp"], p["mix_id"]) for p in playlists(path) if p.get("timestamp"))
     if len(dates) < 10:
         raise ValueError("Not enough timestamped playlists")
-    val_start, test_start = dates[int(.7*len(dates))][0], dates[int(.85*len(dates))][0]
+    val_start, test_start = (dates[int(.7*len(dates))][0], dates[int(.85*len(dates))][0]) if cutoffs is None else cutoffs
+    if not val_start < test_start:raise ValueError("Invalid chronological cutoffs")
     freq, counts, transitions, skips = Counter(), Counter(), Counter(), Counter()
     labels, lengths = defaultdict(Counter), Counter()
     splits, missing, repeated = Counter(), Counter(), Counter()

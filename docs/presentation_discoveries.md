@@ -126,5 +126,9 @@ P3b: 14/14 checks,60/60 candidate and pair parity, maximum neural score error0; 
 Isolated P3c replay: five raw sources verified, three byte-exact catalog hashes and four semantic sparse fingerprints, six stages passed in53.275s (strict join19.688s, multimodal21.460s, cold catalog4.407s, fingerprint replay1.737s; wall includes extra stages). 85,051 behavioral and913,402 metadata-only tracks. Visual: raw-to-feature lineage and stage timing. Same observed platform/dependencies; not cross-platform determinism or independent model retraining.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/16e488cdee9db0547dab81331f512f3098dbd36b/experiments/results/raw_rebuild_v1_d43f516a)
 
+## F30 — More difficult negatives and swapped-order loss do not improve the current retrieval objective
+Matched hard256 vs uniform256 K100 delta -.56pp [-1.44,+.33], swap vs hard NDCG +.000350 [-.001169,.001948]. Original full reference17.56% K100/33.56% K500 remains provisional; all exact top10 zero. At K500 hard tail15/179 vs reference12/179, secondary descriptive, isolated0/8. Visual: controlled negative objective table and retrieval-to-ranking funnel. Losses across negative sampling objectives not comparable. Single seed, original development only; no equivalence or listening-quality claim.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/6e6d716954bd8f2699c098285e9f1d397cbf17ca/experiments/results/objective_tournament_v1_mps)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
