@@ -58,3 +58,6 @@ See the [chronological research timeline](docs/research_timeline.md) and [decisi
 ### Defense completion
 
 [Master completion plan](docs/master_completion_plan.md) · [Readiness tracker](docs/defense_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). Latest verified MLP snapshot and ranking run is T17b; local UI startup observed, full browser generation and cloud deployment pending. Historical pilot figures above are not current full-catalog results.
+
+### P2 local research application
+With the existing verified local datasets and T17b private seed86 snapshot, run `.venv/bin/python -m streamlit run app/app.py`. Use the model selector, candidate budget and artist MMR controls. Missing/invalid snapshot explicitly limits the app to classical models. Run `.venv/bin/python -m experiments.app_integration --device mps` for local backend parity and 200 warm requests. No browser or AWS benchmark is implied. The initial Python 3.11 setup above is historical; current runs use Python 3.12 and requirements-experiments.txt plus requirements-neural.txt and Streamlit.

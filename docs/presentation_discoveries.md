@@ -102,5 +102,13 @@ K500 warm AA+tags 276/900, unrestricted expanded246/900; fixed5% quota274/900 (1
 T17b seed86 MLP replay302/900,74/450 joint and snapshot round-trip. Decoder depth100→500 raises joint pool support36→74 but exact top10 stays0/450 across independent, directed middle and MMR. Middle discounted slot-match .007662 vs .007332, paired interval [-.000452,.001132] for delta. Latent ILD middle+MMR .27910 vs independent .28074. Visual: retrieval-to-ranking funnel and negative result. Metrics are not charter NDCG/artist diversity; no musical-coherence claim or proof of equivalence from zero hits.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/f5ed028e9fb0b74bc0add947fdee77aac4f83af6/experiments/results/serving_rank_e10_s86_mps_b512)
 
+## F24 — The destination contributes predictive information
+Matched substituted destination: neural hybrid K100 17.56→10.56%, paired true-minus-substitute +7.00pp [5.00,9.33]; classical hybrid15.44→11.33%, +4.11pp [2.44,5.89]. All450 matched, zero incidental target exclusions. Visual: paired correct/substituted bars and intervals. Original development diagnostic with same exclusions and rank/tag-support matching; no causal or listening claim.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/5410f7c05c949bc26eb95bb27ecdd2aa799a0fb3/experiments/results/charter_eval_v1_mps)
+
+## F25 — Within-list diversity does not guarantee exposure fairness
+MLP hybrid K100 artist ILD .40659→.58270 with MMR .25 (+.17611); NDCG .025252→.024850 (loss .000402); rank-slot coverage2.53% and artist Gini .98837 unchanged. Local p95 44.63→45.27ms. Visual: relevance-diversity-exposure trade-off. Gini over fixed training fallback artist universe including zeros, rank-slot exposure differs from five displayed pairs. Development only, not final KPI pass.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/5410f7c05c949bc26eb95bb27ecdd2aa799a0fb3/experiments/results/charter_eval_v1_mps)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

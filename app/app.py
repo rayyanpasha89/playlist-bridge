@@ -1,57 +1,85 @@
-"""Local baseline demo; current research challenger not yet served."""
-import json
-from pathlib import Path
-import pandas as pd
+"""Playlist Bridge: local research application, using the measured P1 policy."""
 import streamlit as st
-from threadpoolctl import threadpool_limits
-from data_pipeline.aotm import get_archive,load_corpus,file_hash
-from experiments.retrieval_controls import tag_indexes
-from retrieval.demo_service import DemoService
+import pandas as pd
+from retrieval.application import load_application,POLICIES
 
 st.set_page_config(page_title="Playlist Bridge",page_icon="🎵",layout="wide")
 st.title("Playlist Bridge")
-st.caption("Local research prototype · Curator Adamic–Adar + weighted tags · independent pair decoder")
-st.info("Historical candidate retrieval, not a validated musical-coherence predictor. No AWS or listener feedback connected.")
-
+st.caption("Two endpoints. Two missing tracks. Multiple possible musical journeys.")
 @st.cache_resource
 def load():
-    cp=Path("data/processed/multimodal_catalog_v1.csv")
-    meta=json.loads(Path("experiments/results/multimodal_training/run_metadata.json").read_text())
-    if file_hash(cp)!=meta["local_catalog_sha256"]:raise ValueError("Catalog checksum mismatch")
-    c=load_corpus(get_archive(),1000000,450,endpoint_catalog_size=2500)
-    frame=pd.read_csv(cp,dtype={"song_id":str})
-    if frame.song_id.tolist()!=c.songs:raise ValueError("Catalog order mismatch")
-    with threadpool_limits(limits=1):tags=tag_indexes(frame.tags_json.fillna("{}"))[0]["tags_df3"]
-    labels=[]
-    for i,row in enumerate(frame.itertuples(index=False)):
-        title=getattr(row,"title",None);artist=getattr(row,"artist_name",None)
-        labels.append(f"{title} — {artist}" if pd.notna(title) and pd.notna(artist) else c.documents[i])
-    return DemoService(c,tags),labels,[s.casefold() for s in labels]
+    return load_application()
 try:
-    with st.spinner("Loading local training catalog and sparse indexes"):service,labels,search=load()
-except (FileNotFoundError,ValueError) as exc:
-    st.error(str(exc));st.stop()
+    with st.spinner("Verifying catalog and loading local models"):app=load()
+except (FileNotFoundError,ValueError,RuntimeError) as exc:
+    st.error(f"Local application could not load: {exc}");st.stop()
+
+with st.sidebar:
+    st.header("Research controls")
+    choices=list(POLICIES) if app.service.snapshot is not None else [p for p in POLICIES if p!="mlp_aa_tags"]
+    policy=st.selectbox("Recommendation model",choices,format_func=POLICIES.get)
+    budget=st.radio("Candidates per slot",[100,500],horizontal=True)
+    diversity=st.select_slider("Artist diversity penalty",options=[0.,.25,.5],value=.25,disabled=policy!="mlp_aa_tags")
+    if policy!="mlp_aa_tags":diversity=0.
+    compare=st.checkbox("Compare with opening-track baseline",value=False)
+    st.caption(app.snapshot_status)
+    st.caption(f"Local device: {app.device} · {app.service.n:,} known tracks")
+    with st.expander("Version and limitations"):
+        st.code(app.catalog_sha256)
+        if app.snapshot_sha256:st.code(app.snapshot_sha256)
+        st.write("Warm catalog only. Retrospective tags. Independent pair ranking, not validated listening quality. No cloud calls or feedback collection.")
 
 def choose(label,key):
-    text=st.text_input(label,key=key+"_query",placeholder="Type song or artist")
-    words=text.casefold().split()
-    if not words or len(text.strip())<2:return None
-    matches=[i for i,s in enumerate(search) if all(w in s for w in words)][:30]
-    if not matches:st.caption("No matching training-catalog tracks.");return None
-    return st.selectbox("Select track",matches,format_func=lambda i:f"{labels[i]} · #{i+1}",key=key+"_select")
+    q=st.text_input(label,key=key+"_query",placeholder="Search song or artist")
+    matches=app.search(q)
+    if not matches:
+        if len(q.strip())>=2:st.caption("No matching training-catalog tracks.")
+        return None
+    return st.selectbox("Select track",matches,format_func=lambda i:f"{app.labels[i]} · #{i+1}",key=key+"_select")
 
 left,right=st.columns(2)
-with left:a=choose("Opening track","a")
-with right:d=choose("Destination track","d")
-if st.button("Generate bridges",disabled=a is None or d is None):
-    if a==d:st.warning("Select two distinct tracks.")
-    else:
-        with threadpool_limits(limits=1):out=service.recommend(a,d)
-        st.metric("Local retrieval + pair decoding",f"{out['local_ms']:.1f} ms")
-        st.caption(f"Candidates per slot: {out['candidate_counts']}. Excludes initial index load and UI/network.")
-        if not out["bridges"]:st.warning("Insufficient positive evidence for a distinct bridge.")
-        for i,r in enumerate(out["bridges"],1):
-            st.subheader(f"Alternative {i}")
-            st.write(" → ".join(labels[x] for x in r["tracks"]))
-            st.caption("Observed directed training transition counts: "+" / ".join(map(str,r["observed_transition_counts"]))+". Zero means not observed, not incompatible.")
-st.caption("Prototype uses the evaluated classical policy; MLP fusion, cold-item search, diversity controls and deployed services remain separate work.")
+with left:a=choose("Opening track", "a")
+with right:d=choose("Destination track", "d")
+signature=(a,d,policy,budget,diversity,compare)
+if st.button("Generate bridges",type="primary",disabled=a is None or d is None or a==d):
+    try:
+        result=app.recommend(a,d,policy,budget,diversity)
+        baseline=app.recommend(a,d,"opener",budget,0.) if compare else None
+        st.session_state["bridge_result"]=(signature,result,baseline)
+    except (ValueError,RuntimeError) as exc:
+        st.session_state.pop("bridge_result",None);st.error(str(exc))
+if a is not None and d is not None and a==d:st.warning("Choose two distinct tracks.")
+saved=st.session_state.get("bridge_result")
+if saved and saved[0]==signature:
+    _,result,baseline=saved
+    st.divider()
+    cols=st.columns(4)
+    cols[0].metric("Local request",f"{result['timing']['total_ms']:.1f} ms")
+    cols[1].metric("Candidate pools"," / ".join(map(str,result["candidate_counts"])))
+    cols[2].metric("Artist-set diversity",f"{result['artist_ild5']:.3f}")
+    cols[3].metric("Distinct middle tracks",result["distinct_middle_tracks"])
+    st.caption("Request timing includes retrieval, ranking and explanation construction; excludes initial load, browser and network. Diversity is not accuracy.")
+    if not result["bridges"]:st.warning("Insufficient candidate evidence for a valid bridge.")
+    for i,bridge in enumerate(result["bridges"],1):
+        with st.container(border=True):
+            st.subheader(f"Bridge {i}")
+            cols=st.columns(4)
+            for j,(col,track) in enumerate(zip(cols,bridge["tracks"])):
+                col.caption(("Opening","Suggested 1","Suggested 2","Destination")[j]);col.write(app.labels[track])
+            st.caption("Observed directed training transitions: "+" / ".join(map(str,bridge["observed_transition_counts"]))+" · Zero means unobserved, not incompatible.")
+            with st.expander("Why these candidates?"):
+                rows=[]
+                for ev in bridge["evidence"]:
+                    for ch,rank in ev["channel_ranks"].items():
+                        rows.append({"Track":app.labels[ev["track"]],"Candidate rank":ev["candidate_rank"],"Evidence channel":ch,"Channel rank":rank,"RRF contribution":ev["rrf_contributions"].get(ch)})
+                st.dataframe(pd.DataFrame(rows),hide_index=True)
+                st.caption("Channel ranks and reciprocal-rank contributions are actual retrieval evidence, not causal or calibrated confidence.")
+    with st.expander("Latency breakdown"):
+        st.bar_chart(pd.DataFrame({"milliseconds":{k:v for k,v in result["timing"].items() if k!="total_ms"}}))
+    if baseline is not None:
+        st.subheader("Opening-only comparison")
+        st.caption("Different recommendations are not proof of better listening quality.")
+        for i,r in enumerate(baseline["bridges"],1):st.write(f"{i}. "+" → ".join(app.labels[x] for x in r["tracks"]))
+elif saved:st.caption("Settings changed. Generate bridges again to update results.")
+st.divider()
+st.caption("Research prototype by Rayyan Pasha · evidence and limitations in the repository.")

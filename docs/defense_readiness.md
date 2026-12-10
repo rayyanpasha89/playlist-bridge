@@ -43,3 +43,6 @@ User screenshot verifies local Streamlit startup; no generated result shown. T17
 
 ## T17b review (f5ed028)
 Snapshot round-trip and four backend smoke cases passed; retrieval replay verified. No browser recommendation smoke or full rebuild, no independent confirmation, and final ranking quality/charter metrics unresolved. Keep 61.2%. See [master completion plan](master_completion_plan.md) for P0–P10 dependencies and acceptance criteria. Do not count newly planned work as completed.
+
+## P1 review (5410f7c)
+Charter metrics measured on development; destination diagnostic positive; MMR improves ILD but Gini unchanged, coverage below target at 450 queries. Final reranking policy and protected evaluation pending. P2 code ready, no verified backend/browser run for shared application yet. Maintain existing 61.2% planning score until full checkpoints close.

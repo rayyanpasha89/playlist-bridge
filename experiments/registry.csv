@@ -76,4 +76,6 @@ EXP-57,8+,Local connected baseline prototype,UI startup observed; recommendation
 
 EXP-58,9+,Neural serving snapshot and ordered ranker,verified development and local snapshot,Private round-trip artifact; fixed pair scoring and diversity controls; development-only evaluation
 
-EXP-59,9+,Charter metrics and destination awareness,code ready,Matched substitute destination and shared policy; original development only
+EXP-59,9+,Charter metrics and destination awareness,verified development,Matched substitute destination and shared policy; original development only
+
+EXP-60,9+,Shared local application and parity,code ready,Actual evidence traces and 200 warm backend requests
