@@ -257,3 +257,9 @@ Code ready; reconstruct seed86 tag basis, ridge content-to-collab mapping, warm 
 
 ## P3d — data utilization and short-context supervision
 Code ready, pending execution. Audit raw vs supplied segments, duplicate/missingness strata and support. Prefix-only matched frequency/curator weights and window-edge vs all-edge auxiliary training. Internal later training panel, no original dev/test scores. Separate one-command runner. No cloud or UI.
+
+### P3d measured (38e78ea)
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/38e78ead5b433db08d6cbae91f0e003b2bc05e6b/experiments/results/data_utilization_v1_mps): exact segment fidelity, 26,769 extra adjacent-only tracks, matched auxiliary K100 -.033pp [-.267,+.200]. Retain unique objective. F34.
+
+## P6/P8 protocol
+Release candidate fixed seed86 K100 MMR.25 alpha0. Freeze/audit code ready; separate later panel construction with historical Day6 replay and source/window exclusion. No scores until explicit confirmation after review. No AWS.

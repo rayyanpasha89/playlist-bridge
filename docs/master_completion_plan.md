@@ -103,3 +103,6 @@ Three-seed reference reasonably stable; learned HGB/linear and injected pair pos
 
 ## Data-centric refinement
 P5c/d cold projection rejected; exposure penalties measured, no promotion. P3d audit and matched auxiliary supervision investigate underutilized behavioral tracks, without changing frozen catalog or scoring original development/final test. Run separate scripts/data_research_batch.sh. Review before any full training adoption, then freeze release and protected evaluation. AWS deferred.
+
+## P3d decision and release freeze protocol
+P3d no reliable gain; retain unique windows. Freeze seed86 MLP+AA+DF3 K100/depth100 MMR.25 alpha0 in configs/release_v1.json; reference reproducibility instead of best seed. P6 exact bundle/code checks and pilot-disjoint panel construction only. P8 separate explicit frozen invocation after review, no further tuning or promotion based on later outcomes. All original targets remain, report misses and separate local/cloud. Known pilot exclusions verified by aggregate replay, not original stored ID hash; unknown exposures remain possible. No AWS until authorized deployment window.

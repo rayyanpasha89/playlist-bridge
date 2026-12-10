@@ -1,0 +1,31 @@
+{
+  "release_id": "playlist-bridge-warm-v1",
+  "bundle_manifest_sha256": "1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3",
+  "seed": 86,
+  "policy": "mlp_aa_tags",
+  "candidate_budget": 100,
+  "diagnostic_budget": 500,
+  "decoder_depth": 100,
+  "artist_mmr": 0.25,
+  "popularity_alpha": 0,
+  "primary": "position_ndcg10_delta_vs_stronger_simple",
+  "secondary": [
+    "recall_delta_vs_opener",
+    "joint_recall",
+    "exact5",
+    "coverage10",
+    "artist_gini10",
+    "artist_ild5",
+    "novelty_bits10"
+  ],
+  "thresholds": {
+    "recall_gain_vs_opener": 0.05,
+    "ndcg_gain_vs_stronger_simple": 0.01,
+    "coverage10": 0.05,
+    "gini_reduction": 0.02,
+    "ild_gain": 0.05,
+    "max_ndcg_loss": 0.01,
+    "coverage_required_queries": 1000
+  },
+  "selection_reason": "Retain reference seed86 for exact reproducibility rather than selecting the luckiest seed. Independent decoder beats learned challengers. MMR .25 substantially improves diversity with limited relevance loss. Popularity penalty .7 meets Gini reduction on reused development but loses more than .01 NDCG versus MMR-only; moderate penalties do not meet Gini target. Preserve alpha0 as simpler reference and report missed exposure targets."
+}

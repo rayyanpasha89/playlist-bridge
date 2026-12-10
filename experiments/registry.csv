@@ -94,4 +94,7 @@ EXP-66,9+,Candidate-aware ranking and seed robustness,verified development,Prefi
 
 EXP-67,9+,Cold content transfer and exposure control,verified development,Fixed quota comparison plus warm rank penalty and actual display exposure; original development only
 
-EXP-68,9+,Data utilization and short-context supervision,code ready,Raw/segment audit; prefix frequency/curator weights and matched auxiliary edge supervision
+EXP-68,9+,Data utilization and short-context supervision,verified internal,Raw/segment audit; prefix frequency/curator weights and matched auxiliary edge supervision
+
+EXP-69,9+,Release freeze and pilot exposure audit,code ready,No scoring; historical replay and private panel hash
+EXP-70,9+,Frozen later-period evaluation,code ready not authorized to score,Explicit separate invocation after audit
