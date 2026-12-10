@@ -58,3 +58,6 @@ Close existing temporal EDA checkpoint only; G1 5/5 and overall65.2%. This means
 
 ## P3b verified
 14/14 checks,60/60 reload parity, zero score error. Provisional warm model, not final frozen serving snapshot or full raw rebuild. Score65.2% unchanged; P3c pending. AWS billable provisioning deferred per user until short deployment-week window.
+
+## P3c verified
+Raw-to-catalog replay exact, three catalog hashes and four sparse fingerprints. G2 combined final snapshot/end-to-end rebuild checkpoint remains open until final serving model/policy frozen. No readiness increase. P5a new objective experiment unexecuted.

@@ -122,5 +122,9 @@ Internal chronological training split, 1,000 queries. Primary graph decay both K
 P3b: 14/14 checks,60/60 candidate and pair parity, maximum neural score error0; 2.208GB input artifacts audited,172.818MB warm bundle. Feature reconstruction7.376s vs standalone bundle loading0.291s, ~25.3x ratio of different measured stages, not controlled total startup acceleration. Visual: source→feature→bundle lineage and reload checks. Bundle excludes cold catalog/graph export; not compression ratio, full raw rebuild, retraining or cloud portability proof.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/5efa2fd604917f7f3d56ac765d7817e098c68997/experiments/results/pipeline_bundle_v1_772dbdc9_mps)
 
+## F29 — Raw preprocessing reproduces the exact catalog and sparse feature state
+Isolated P3c replay: five raw sources verified, three byte-exact catalog hashes and four semantic sparse fingerprints, six stages passed in53.275s (strict join19.688s, multimodal21.460s, cold catalog4.407s, fingerprint replay1.737s; wall includes extra stages). 85,051 behavioral and913,402 metadata-only tracks. Visual: raw-to-feature lineage and stage timing. Same observed platform/dependencies; not cross-platform determinism or independent model retraining.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/16e488cdee9db0547dab81331f512f3098dbd36b/experiments/results/raw_rebuild_v1_d43f516a)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

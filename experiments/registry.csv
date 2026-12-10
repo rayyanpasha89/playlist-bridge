@@ -86,4 +86,6 @@ EXP-62,9+,Temporal drift and recency ablation,verified internal,Prefix-only univ
 
 EXP-63,9+,Immutable candidate bundle and data lineage,verified local,Private model and sparse features; standalone reload parity
 
-EXP-64,9+,Isolated raw preprocessing replay,code ready,Three independent catalog hash checks and four matrix fingerprints; no cloud
+EXP-64,9+,Isolated raw preprocessing replay,verified local,Three independent catalog hash checks and four matrix fingerprints; no cloud
+
+EXP-65,9+,Matched negative sampling and order-sensitive objective,code ready,Uniform256 versus hard256 versus hard256_swap; frozen MLP features and development only

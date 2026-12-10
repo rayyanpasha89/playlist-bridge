@@ -233,3 +233,9 @@ All five read-only probes succeeded in Mumbai (754d74c). [Sanitized record](evid
 ## P3c — isolated raw preprocessing replay
 
 Code ready; execution pending. Rebuild strict/multimodal/cold catalogs from verified raw inputs in isolated directory; compare three byte hashes and four sparse fingerprints. Same-platform version checks, no overwrite, no new model scores, no cloud. User defers AWS MLOps provisioning until deployment week, target one short active window.
+
+### P3c — measured outcome (16e488c)
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/16e488cdee9db0547dab81331f512f3098dbd36b/experiments/results/raw_rebuild_v1_d43f516a): five raw sources, three byte hashes, four matrix fingerprints and six stages matched,53.275s total. Same environment. No model retraining.
+
+## P5a — matched negative sampling and order-sensitive objective
+Code ready; fixed frozen latent features, architecture, seed86, epochs10 and shared sampled candidate pool; uniform256 vs hard256 with common observed-positive masks; hard256 plus swapped-order softplus contrast. Original development only. Private candidate artifacts, replay existing reference metrics, report signed metrics and paired intervals; no promotion or final test.
