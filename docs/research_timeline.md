@@ -221,3 +221,7 @@ Code ready, execution pending. Raw/derived hash and graph integrity checks; reco
 ## A0 — AWS MLOps planning and read-only probes
 
 Code ready, execution pending. User accepts AWS MLOps architecture; no resource writes or costs authorized. See [AWS MLOps plan](aws_mlops_plan.md). Local P3b result not yet visible in main; do not mark as verified. Run sanitized probes in approved profile, verify credit and data permissions before synthetic job. No model quality or readiness change.
+
+### A0 — student-reported measured outcome
+
+All five read-only probes succeeded in Mumbai (754d74c). [Sanitized record](evidence/aws_preflight_2026-12-10.json). No writes; permissions for creation, cost/credits and data transfer remain open. P3b results locally untracked, pending publication and review.

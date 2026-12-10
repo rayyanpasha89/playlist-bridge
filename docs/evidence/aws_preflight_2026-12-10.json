@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "code_commit": "754d74cc8667526efb131ac2eca88a906803ff74",
+  "region": "ap-south-1",
+  "scope": "read-only control-plane probes; no writes",
+  "checks": {
+    "identity": "read_ok",
+    "pipeline_list": "read_ok",
+    "model_registry_list": "read_ok",
+    "training_job_list": "read_ok",
+    "processing_job_list": "read_ok"
+  },
+  "create_permissions_verified": false,
+  "credits_verified": false,
+  "data_upload_authorized": false,
+  "provenance": "Student-provided terminal output; not independently executed against AWS by assistant."
+}

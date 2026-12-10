@@ -30,3 +30,6 @@ Only after local bundle validation and source terms approval. Refactor full raw 
 - https://aws.amazon.com/sagemaker/ai/pricing/
 - https://aws.amazon.com/sagemaker/ai/faqs/
 - https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html
+
+## A0 measured access evidence — 2026-12-10
+Student provided successful terminal output from the preflight at commit 754d74c: STS identity and four SageMaker list APIs returned read_ok in ap-south-1. Sanitized evidence: [preflight record](evidence/aws_preflight_2026-12-10.json). No AWS resources created or data uploaded by this probe. Create permissions, role, quotas, credit balance/expiry/eligibility and upload authorization remain unverified. P3b local report directory exists but is untracked; remote results not verified. Do not rerun solely to publish. Next: publish aggregate P3b evidence and review, then design bounded synthetic cloud pipeline after permissions/cost approval. No model quality or readiness increase.

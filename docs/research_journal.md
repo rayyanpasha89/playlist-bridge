@@ -149,3 +149,7 @@ P3a prefix 56,752 playlists, 74,520 songs; later 14,188 playlists, 1,000 queries
 ## Decision 033 — AWS MLOps direction (Dec 10)
 
 User accepts AWS MLOps. Preserve local MPS training reference and zero-out-of-pocket constraint. Add read-only sanitized SageMaker probes and staged plan (S3 artifacts, Processing/Training, Pipelines, Model Registry with manual approval, optional ECR/EC2 and CloudWatch). No AWS provisioning/upload, no spend authorization inferred. P3b results not visible on main at 772dbdc after two checks; no measured bundle success claimed. Require measured local artifact validation before real cloud work; synthetic cloud smoke only after permission and cost approval. Keep model-quality research priority, no UI changes.
+
+## Decision 034 — AWS read-only access confirmed
+
+Student provided successful terminal output from the preflight at commit 754d74c: STS identity and four SageMaker list APIs returned read_ok in ap-south-1. Sanitized evidence: [preflight record](evidence/aws_preflight_2026-12-10.json). No AWS resources created or data uploaded by this probe. Create permissions, role, quotas, credit balance/expiry/eligibility and upload authorization remain unverified. P3b local report directory exists but is untracked; remote results not verified. Do not rerun solely to publish. Next: publish aggregate P3b evidence and review, then design bounded synthetic cloud pipeline after permissions/cost approval. No model quality or readiness increase.
