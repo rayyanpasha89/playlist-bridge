@@ -78,6 +78,8 @@ EXP-58,9+,Neural serving snapshot and ordered ranker,verified development and lo
 
 EXP-59,9+,Charter metrics and destination awareness,verified development,Matched substitute destination and shared policy; original development only
 
-EXP-60,9+,Shared local application and parity,code ready,Actual evidence traces and 200 warm backend requests
+EXP-60,9+,Shared local application and parity,verified local backend,Actual evidence traces and 200 warm backend requests
 
-EXP-61,9+,Streamlit UI regression,code ready,Nine synthetic cases and one opt-in real catalog case; aggregate only
+EXP-61,9+,Streamlit UI regression,verified actual catalog AppTest,Nine synthetic cases and one opt-in real catalog case; aggregate only
+
+EXP-62,9+,Temporal drift and recency ablation,code ready,Prefix-only universe and internal chronological evaluation; fixed recent and decay policies

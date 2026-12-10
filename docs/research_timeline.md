@@ -201,3 +201,11 @@ Code ready, execution pending. Use the verified seed86 snapshot, P1 retrieval/de
 ## P2b — automated Streamlit regression
 
 Code ready, not executed. Nine fixture UI tests, one opt-in actual-catalog UI test (seven configurations), stable widget keys, stale-result invalidation, sanitized aggregate evidence. AppTest simulates widgets; does not render browser pixels. Assistant dependency installation blocked; student runs one regression command plus pending backend benchmark. No readiness credit until verified.
+
+### P2/P2b — measured outcome (e8cfaea)
+
+[UI regression](https://github.com/rayyanpasha89/playlist-bridge/tree/e8cfaea4d1c8bf7042f6a20957e3fa3698f75e68/experiments/results/app_ui_regression_real_mps_66aef81e) 10/10 passed, actual snapshot; [backend benchmark](https://github.com/rayyanpasha89/playlist-bridge/tree/e8cfaea4d1c8bf7042f6a20957e3fa3698f75e68/experiments/results/app_integration_v1_mps) 84/84 parity and five valid alternatives, 200 warm requests p95 46.70ms, initial load8.50s. Functional UI verified, browser pixels/cloud not tested. G9 local smoke checkpoint closed; readiness63.6%.
+
+## P3a — Temporal drift and recency ablation
+
+Code ready, execution pending. Annual playlist/track/artist/curator/edge support, adjacent-year Jensen-Shannon drift and top1000 Jaccard. Original training only; earlier 80% prefix fit and later internal panel up to1000 known-head endpoint queries, prefix-only catalog, raw window dedup. Static, recent365 and half-life365 weighting separated into graph/prior components, same budget100/500, fixed smoothing, paired intervals. Primary exploratory contrast graph decay both vs static recall@100; no automatic temporal adoption, no original validation/test scoring, no cloud.

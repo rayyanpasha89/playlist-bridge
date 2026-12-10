@@ -79,3 +79,6 @@ Only one next executable package at a time; review and commit measured evidence 
 
 ## P1 quality-first refinement
 User explicitly prioritizes novelty, research quality and process over completion percentages. Add matched substituted-destination diagnostic to test endpoint sensitivity using common exclusions and matched popularity-rank bands and tag support. This is task-specific research, not claimed novel in literature without a systematic review. Preserve no-target selection, reporting of incidental exclusions, and observational caveats. Use the same shared policy for later serving; avoid unverified novelty/quality claims.
+
+## P2 measured update (Dec 10)
+Local functional smoke and shared policy parity satisfied: 10/10 AppTest, 84/84 backend cases, 200 warm requests local p95 46.70ms. Visual browser inspection and deployment remain pending. Readiness63.6%. P3a isolates temporal graph/prior weighting on prefix-only catalog and original-training internal split; annual drift is descriptive, not a sufficient reason for adoption. Data freeze follows evidence review.

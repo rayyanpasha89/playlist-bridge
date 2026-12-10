@@ -12,11 +12,11 @@ Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan 
 | Statistical evaluation | 10 | 3/5 | 60% | 6.0 |
 | Cold start | 8 | 3/5 | 60% | 4.8 |
 | Final ranking/reranking | 12 | 2/5 | 40% | 4.8 |
-| App and AWS | 12 | 1/5 | 20% | 2.4 |
+| App and AWS | 12 | 2/5 | 40% | 4.8 |
 | Final presentation/defense | 8 | 2/5 | 40% | 3.2 |
-| Total | 100 | | | 61.2 |
+| Total | 100 | | | 63.6 |
 
-Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 10.4/32 = 32.5%.
+Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 12.8/32 = 40.0%.
 
 ## Evidence checklist
 - G1 pass: source/missingness; popularity/curator distributions; graph structure; paired feature contrasts. Open: deeper temporal drift.
@@ -27,7 +27,7 @@ Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 10.4/32
 - G6 pass: paired intervals; deterministic disjoint supplementary validation; predeclared broad comparison. Open: protected independent final confirmation; multiple-seed robustness. Historical pilot test exposed, cannot call it untouched.
 - G7 pass: known/unseen distinction; independent expanded eligibility; measured unseen retrieval and quotas. Open: meaningful unseen recovery without unacceptable warm displacement; independent cold evaluation.
 - G8 pass: measured independent/Markov and learned ranker comparisons; historical pilot diversity and bias trade-offs. Open: improved ordered decoding; full-catalog final reranking and beyond-accuracy metrics; coherence evaluation/target accountability.
-- G9 pass: validated local graph snapshot/read-only AWS preparation. Open: authorized OpenSearch indexing/parity; Neptune load/parity; connected local app smoke test; deployed app end-to-end latency and operational checks. Current app at reviewed commit is a placeholder.
+- G9 pass: validated local graph snapshot/read-only AWS preparation; connected local app functional smoke (e8cfaea). Open: authorized OpenSearch indexing/parity; Neptune load/parity; deployed app end-to-end latency and operational checks. Browser visual inspection/rehearsal remains pending under G10.
 - G10 pass: chronological journal and evidence register; generated HTML with aggregate reports. Open: curated deck; real demo and rehearsal; final report with limitations, KPI reconciliation and AI disclosure.
 
 ## Critical path
@@ -49,3 +49,6 @@ Charter metrics measured on development; destination diagnostic positive; MMR im
 
 ## P2b automation
 AppTest suite and aggregate runner added; no tests executed in assistant environment (Streamlit unavailable). Actual UI functional verification and local backend timing still pending. Browser visual quality and AWS are separate gates. No score change.
+
+## P2/P2b review (e8cfaea, Dec 10)
+Actual-catalog AppTest10/10 and backend parity84/84 verified, five valid alternatives per backend case. 200 warm requests local p95 46.70ms. Close only G9 local connected-app checkpoint: 40% G9, 63.6% overall. Browser rendering and cloud remain unverified; no independent quality or final ranking credit. Original historical checkpoint paragraphs above retained for chronology.
