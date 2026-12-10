@@ -1,0 +1,2 @@
+# Streamlit application and its official AppTest framework.
+streamlit>=1.40,<2

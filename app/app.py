@@ -17,11 +17,11 @@ except (FileNotFoundError,ValueError,RuntimeError) as exc:
 with st.sidebar:
     st.header("Research controls")
     choices=list(POLICIES) if app.service.snapshot is not None else [p for p in POLICIES if p!="mlp_aa_tags"]
-    policy=st.selectbox("Recommendation model",choices,format_func=POLICIES.get)
-    budget=st.radio("Candidates per slot",[100,500],horizontal=True)
-    diversity=st.select_slider("Artist diversity penalty",options=[0.,.25,.5],value=.25,disabled=policy!="mlp_aa_tags")
+    policy=st.selectbox("Recommendation model",choices,format_func=POLICIES.get,key="recommendation_policy")
+    budget=st.radio("Candidates per slot",[100,500],horizontal=True,key="candidate_budget")
+    diversity=st.select_slider("Artist diversity penalty",options=[0.,.25,.5],value=.25,disabled=policy!="mlp_aa_tags",key="diversity_penalty")
     if policy!="mlp_aa_tags":diversity=0.
-    compare=st.checkbox("Compare with opening-track baseline",value=False)
+    compare=st.checkbox("Compare with opening-track baseline",value=False,key="compare_opener")
     st.caption(app.snapshot_status)
     st.caption(f"Local device: {app.device} · {app.service.n:,} known tracks")
     with st.expander("Version and limitations"):
@@ -41,7 +41,7 @@ left,right=st.columns(2)
 with left:a=choose("Opening track", "a")
 with right:d=choose("Destination track", "d")
 signature=(a,d,policy,budget,diversity,compare)
-if st.button("Generate bridges",type="primary",disabled=a is None or d is None or a==d):
+if st.button("Generate bridges",type="primary",disabled=a is None or d is None or a==d,key="generate_bridges"):
     try:
         result=app.recommend(a,d,policy,budget,diversity)
         baseline=app.recommend(a,d,"opener",budget,0.) if compare else None
@@ -80,6 +80,8 @@ if saved and saved[0]==signature:
         st.subheader("Opening-only comparison")
         st.caption("Different recommendations are not proof of better listening quality.")
         for i,r in enumerate(baseline["bridges"],1):st.write(f"{i}. "+" → ".join(app.labels[x] for x in r["tracks"]))
-elif saved:st.caption("Settings changed. Generate bridges again to update results.")
+elif saved:
+    st.session_state.pop("bridge_result",None)
+    st.caption("Settings changed. Generate bridges again to update results.")
 st.divider()
 st.caption("Research prototype by Rayyan Pasha · evidence and limitations in the repository.")

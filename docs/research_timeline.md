@@ -197,3 +197,7 @@ Code ready, execution pending. Use existing private seed86 snapshot (no retraini
 ## P2 — Shared local application and serving parity
 
 Code ready, execution pending. Use the verified seed86 snapshot, P1 retrieval/decoder/MMR, actual channel rank and RRF evidence, explicit classical fallback, user controls, search and latency breakdown. Backend smoke across six deterministic cases and all supported modes plus 200 warm requests; manual browser check remains required. No cloud or cold serving claims. P3 temporal/data freeze follows after review.
+
+## P2b — automated Streamlit regression
+
+Code ready, not executed. Nine fixture UI tests, one opt-in actual-catalog UI test (seven configurations), stable widget keys, stale-result invalidation, sanitized aggregate evidence. AppTest simulates widgets; does not render browser pixels. Assistant dependency installation blocked; student runs one regression command plus pending backend benchmark. No readiness credit until verified.

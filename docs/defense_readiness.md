@@ -46,3 +46,6 @@ Snapshot round-trip and four backend smoke cases passed; retrieval replay verifi
 
 ## P1 review (5410f7c)
 Charter metrics measured on development; destination diagnostic positive; MMR improves ILD but Gini unchanged, coverage below target at 450 queries. Final reranking policy and protected evaluation pending. P2 code ready, no verified backend/browser run for shared application yet. Maintain existing 61.2% planning score until full checkpoints close.
+
+## P2b automation
+AppTest suite and aggregate runner added; no tests executed in assistant environment (Streamlit unavailable). Actual UI functional verification and local backend timing still pending. Browser visual quality and AWS are separate gates. No score change.

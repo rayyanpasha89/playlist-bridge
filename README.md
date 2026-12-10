@@ -61,3 +61,7 @@ See the [chronological research timeline](docs/research_timeline.md) and [decisi
 
 ### P2 local research application
 With the existing verified local datasets and T17b private seed86 snapshot, run `.venv/bin/python -m streamlit run app/app.py`. Use the model selector, candidate budget and artist MMR controls. Missing/invalid snapshot explicitly limits the app to classical models. Run `.venv/bin/python -m experiments.app_integration --device mps` for local backend parity and 200 warm requests. No browser or AWS benchmark is implied. The initial Python 3.11 setup above is historical; current runs use Python 3.12 and requirements-experiments.txt plus requirements-neural.txt and Streamlit.
+
+### Automated UI regression
+
+Install `.venv/bin/python -m pip install -r requirements-ui.txt` if needed. Run `.venv/bin/python -m experiments.app_ui_regression` for fixture-only UI tests, or `.venv/bin/python -m experiments.app_ui_regression --real --device mps` for the fixture suite plus actual local dataset/model test. The real case exercises seven configurations and shared ranking parity without a browser or live server. Successful aggregate reports go to `experiments/results/app_ui_regression_*`; failing runs exit nonzero and keep failure details local. This complements (not replaces) `experiments.app_integration` latency benchmarking and a final visual browser check.
