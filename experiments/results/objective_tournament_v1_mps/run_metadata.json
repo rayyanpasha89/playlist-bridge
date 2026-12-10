@@ -1,0 +1,12 @@
+{
+  "commit": "c422d207517cc1a39f54769be1478e9d513e1f26",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "panel_sha256": "76e7e77e70f30a2a24d63ad0fc429fe8d773e5fc7d0874afc3a4fcefe649dd54",
+  "reference_snapshot_manifest_sha256": "e7b7146911940c2c08e4ee384757c2ca4e8f912a2208616bea8dafaf31ebb5f1",
+  "candidate_manifest_hashes": {
+    "uniform256": "039f70bf0a3120fdbf2c62d9e4d7fefadf559b6bcd3a698dcab90161dbe06a5c",
+    "hard256": "3b286024d8ca2cff4b5a42c05dc8c54525b72a6fd9f0794bc1669bde5c53ef88",
+    "hard256_swap": "37406adc61be805cb99653b0195b92240baa96a4f4a6c538c9c2e75d8739a71d"
+  },
+  "scope": "original development only; frozen seed86 features"
+}

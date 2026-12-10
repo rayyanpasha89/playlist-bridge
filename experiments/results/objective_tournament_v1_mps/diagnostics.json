@@ -1,0 +1,14 @@
+{
+  "training_windows": 80161,
+  "swap_eligible_windows": 80096,
+  "observed_endpoint_pairs": 79677,
+  "epochs": 10,
+  "seed": 86,
+  "batch": 512,
+  "shared_uniform_pool": 2048,
+  "selected_negatives_per_slot": 256,
+  "swap_weight": 0.1,
+  "catalog_rows": 85051,
+  "device": "mps",
+  "reference_replay": true
+}
