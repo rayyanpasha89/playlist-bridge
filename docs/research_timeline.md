@@ -251,3 +251,9 @@ Code ready; prefix-only retrieval model fit, natural vs injected training groups
 
 ## P5c/d — cold transfer and exposure batch
 Code ready; reconstruct seed86 tag basis, ridge content-to-collab mapping, warm mapping-only holdout, full independent metadata-only supported universe; fixed quota sparse/neural/projected fusion. Separate warm popularity penalty x MMR with display and charter exposure, paired quality trade-offs. Original development only, no AWS/final test. One command.
+
+### P5c/d — measured (c607ffe)
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/c607ffe95881baa35a990d492e574698fbb37d22/experiments/results/cold_transfer_exposure_v1_mps): mapping cosine .38857 vs .28170 mean, no cold retrieval improvement; retain warm. Strong alpha .7 improves Gini but substantial relevance cost, moderate penalty remains candidate, no promotion. F32/F33.
+
+## P3d — data utilization and short-context supervision
+Code ready, pending execution. Audit raw vs supplied segments, duplicate/missingness strata and support. Prefix-only matched frequency/curator weights and window-edge vs all-edge auxiliary training. Internal later training panel, no original dev/test scores. Separate one-command runner. No cloud or UI.

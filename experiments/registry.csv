@@ -92,4 +92,6 @@ EXP-65,9+,Matched negative sampling and order-sensitive objective,verified devel
 
 EXP-66,9+,Candidate-aware ranking and seed robustness,verified development,Prefix trained retrieval; linear and HGB natural/injected; three full seeds; no final test
 
-EXP-67,9+,Cold content transfer and exposure control,code ready,Fixed quota comparison plus warm rank penalty and actual display exposure; original development only
+EXP-67,9+,Cold content transfer and exposure control,verified development,Fixed quota comparison plus warm rank penalty and actual display exposure; original development only
+
+EXP-68,9+,Data utilization and short-context supervision,code ready,Raw/segment audit; prefix frequency/curator weights and matched auxiliary edge supervision

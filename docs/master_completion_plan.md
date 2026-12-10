@@ -100,3 +100,6 @@ P5a negative primary result, retain full reference. P5b/P6a combines chronologic
 
 ## P5b/P6a decision; next goal-driven batch
 Three-seed reference reasonably stable; learned HGB/linear and injected pair positives do not justify promotion. Keep independent with optional MMR; P5c/d isolates content-to-collab cold transfer and fixed-budget exposure control. Primary genuine-unseen recovery at 5% K500 projected fusion vs sparse tag, inspect warm displacement; warm penalties and actual displayed exposure separate. Original dev only. No final test or AWS. After this bounded round prioritize release selection/freeze and protected evaluation rather than repeated tuning.
+
+## Data-centric refinement
+P5c/d cold projection rejected; exposure penalties measured, no promotion. P3d audit and matched auxiliary supervision investigate underutilized behavioral tracks, without changing frozen catalog or scoring original development/final test. Run separate scripts/data_research_batch.sh. Review before any full training adoption, then freeze release and protected evaluation. AWS deferred.

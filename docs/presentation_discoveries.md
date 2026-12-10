@@ -134,5 +134,13 @@ Matched hard256 vs uniform256 K100 delta -.56pp [-1.44,+.33], swap vs hard NDCG 
 Three seeds86/87/88, same450 dev queries. Independent K100 recall17.11% ±.51pp SD, NDCG .025745 ±.000833; HGB natural .016187, paired seed-average delta -.009558 [-.016515,-.002705], 0/3 improve. Natural exact positives117 vs injected1341, injected NDCG .013020. K500 jointly retrieved74/73/72, decoder depth100 retains36/35/37. One exact hit each for injected seed88 K100 and lift seed87 K500, not robust. MMR mean ILD .4070→.5834 with NDCG .025745→.025139 and unchanged coverage/Gini. Visual: seed variation, failure funnel, ranker comparison. Same queries, conditional paired bootstrap, not independent external validation; latency excludes MMR. Retain independent reference.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/7e6aec9fea387ebb8f8986f5cfa81a418f9d7d12/experiments/results/pair_ranker_robustness_v1_mps)
 
+## F32 — Cold latent reconstruction does not imply better retrieval
+Warm mapping-only holdout cosine .38857 vs .28170 mean baseline, but genuine unseen K500 fixed 5% quota fused projection1/64 = sparse tag1/64, projected alone0; warm296/836 vs302 reference. 10% tag2/64 and warm293. No promotion, not equivalence, retrospective tags, small cold denominator. Visual: representation metric versus actual target recovery.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/c607ffe95881baa35a990d492e574698fbb37d22/experiments/results/cold_transfer_exposure_v1_mps)
+
+## F33 — Popularity penalties alter global exposure, unlike MMR alone
+K100 MMR-only NDCG .024850, coverage .025302, Gini .988372, displayed head share .92333. Alpha .35+MMR NDCG .021667, coverage .034615, Gini .981927. Alpha .7+MMR NDCG .014535, coverage .047313, Gini .962782, displayed head share .51756. Strong penalty sacrifices relevance; no automatic promotion, no causal IPS or fairness claim, 450 development queries, charter coverage at1000 not established. Visual: Pareto trade-off and actual display exposure.
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/c607ffe95881baa35a990d492e574698fbb37d22/experiments/results/cold_transfer_exposure_v1_mps)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
