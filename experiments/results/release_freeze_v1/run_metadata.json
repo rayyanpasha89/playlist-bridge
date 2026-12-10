@@ -1,0 +1,60 @@
+{
+  "release_id": "playlist-bridge-warm-v1",
+  "commit": "43d3206f46df348a70b47bb9c64097383ff026be",
+  "bundle_manifest_sha256": "1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3",
+  "catalog_sha256": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "source_sha256": "bafd7329784201d874be6b4f440d832b243d011dc6f1d51f99a78b7465e4c83b",
+  "policy": {
+    "release_id": "playlist-bridge-warm-v1",
+    "bundle_manifest_sha256": "1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3",
+    "seed": 86,
+    "policy": "mlp_aa_tags",
+    "candidate_budget": 100,
+    "diagnostic_budget": 500,
+    "decoder_depth": 100,
+    "artist_mmr": 0.25,
+    "popularity_alpha": 0,
+    "primary": "position_ndcg10_delta_vs_stronger_simple",
+    "secondary": [
+      "recall_delta_vs_opener",
+      "joint_recall",
+      "exact5",
+      "coverage10",
+      "artist_gini10",
+      "artist_ild5",
+      "novelty_bits10"
+    ],
+    "thresholds": {
+      "recall_gain_vs_opener": 0.05,
+      "ndcg_gain_vs_stronger_simple": 0.01,
+      "coverage10": 0.05,
+      "gini_reduction": 0.02,
+      "ild_gain": 0.05,
+      "max_ndcg_loss": 0.01,
+      "coverage_required_queries": 1000
+    },
+    "selection_reason": "Retain reference seed86 for exact reproducibility rather than selecting the luckiest seed. Independent decoder beats learned challengers. MMR .25 substantially improves diversity with limited relevance loss. Popularity penalty .7 meets Gini reduction on reused development but loses more than .01 NDCG versus MMR-only; moderate penalties do not meet Gini target. Preserve alpha0 as simpler reference and report missed exposure targets."
+  },
+  "code_hashes": {
+    "data_pipeline/aotm.py": "edd2b5868edb500408bbf23706294906477a73ce528134df158b0dc124e88a21",
+    "evaluation/protected_panel.py": "2bd24462132ab29ca8e043d8612ac6d1d0ab2ea190cac5902b2c098625018d0c",
+    "evaluation/charter_metrics.py": "49203108f176539ff0fad029803e51f11770328a536030dc2683202ecbf005fc",
+    "retrieval/release_policy.py": "655022a19aa6abdf4d29d503779409cbb260c2df3a0d6f2cc8a7b028713242f9",
+    "retrieval/serving.py": "bcb07dbc8a1a1d471b174efecd016c666c3d4302b8b8e3d4d7c86298c6dc484c",
+    "retrieval/offline.py": "ec3d3aa5e0d32d740c487e8f73104cc40a7178dd5fd4ce24b6177ed8142e52c8",
+    "retrieval/modalities.py": "c930329e0f53491ad98d56b3abc3d7e95132514122f3e4472690e62cf1876adc",
+    "retrieval/playlist_context.py": "6ed4102718d308fbb3460feaea5d05819da7cc377ab91106b1e0cc430f337ec6",
+    "retrieval/joint_bridge.py": "f11303a20f47c1d73e5286111afae839989efaad89d2070b99927ead73b6385a",
+    "retrieval/pair_policy.py": "1b72f158284e3d3025a03c1da66a3d67110759a17f08721e9a509dd93778f1e7",
+    "retrieval/masked_bridge.py": "e5230bf2b23f1432e5dd179fdc9fb04aa197b2cc31715224b18993018244d6e0",
+    "mlops/bundle.py": "ddf5c1d9484651f038b84d941dbad4f403b02e6976b34e7fd5464a9ea843b24d",
+    "experiments/release_freeze.py": "c682fa399f0942d33aa2ccc1879433acd852029fd4815de5d1a5cdef0bb29a2d",
+    "experiments/protected_evaluation.py": "0fef21ef48061f21a5a343c40f9e3b4fcede84f9eaec7e85192978efdd1dc155",
+    "configs/release_v1.json": "d2f9851ce030b74da316160579d0b77605f42a1e1213b689a04a34529f490220"
+  },
+  "panel_sha256": "2afa08a821f204e4bd32027d1ce1a17e8bb14065ea401f44b17b1526a3692137",
+  "queries": 1000,
+  "test_start": "2006-08-09T01:30:00",
+  "scope": "later-period confirmation excluding reconstructed Day6 pilot sources; no model scores",
+  "limitations": "Historical replay verified by source/notebook hashes and saved aggregate checks, not a stored original per-query ID hash. Other undocumented exposures cannot be ruled out; retrospective metadata."
+}
