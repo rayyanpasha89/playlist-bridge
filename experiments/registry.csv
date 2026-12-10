@@ -90,4 +90,6 @@ EXP-64,9+,Isolated raw preprocessing replay,verified local,Three independent cat
 
 EXP-65,9+,Matched negative sampling and order-sensitive objective,verified development,Uniform256 versus hard256 versus hard256_swap; frozen MLP features and development only
 
-EXP-66,9+,Candidate-aware ranking and seed robustness,code ready,Prefix trained retrieval; linear and HGB natural/injected; three full seeds; no final test
+EXP-66,9+,Candidate-aware ranking and seed robustness,verified development,Prefix trained retrieval; linear and HGB natural/injected; three full seeds; no final test
+
+EXP-67,9+,Cold content transfer and exposure control,code ready,Fixed quota comparison plus warm rank penalty and actual display exposure; original development only

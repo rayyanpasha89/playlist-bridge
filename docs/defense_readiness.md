@@ -9,14 +9,14 @@ Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan 
 | Feature engineering | 8 | 4/5 | 80% | 6.4 |
 | Model development | 12 | 4/5 | 80% | 9.6 |
 | Retrieval research | 12 | 4/5 | 80% | 9.6 |
-| Statistical evaluation | 10 | 3/5 | 60% | 6.0 |
+| Statistical evaluation | 10 | 4/5 | 80% | 8.0 |
 | Cold start | 8 | 3/5 | 60% | 4.8 |
 | Final ranking/reranking | 12 | 2/5 | 40% | 4.8 |
 | App and AWS | 12 | 2/5 | 40% | 4.8 |
 | Final presentation/defense | 8 | 2/5 | 40% | 3.2 |
-| Total | 100 | | | 65.2 |
+| Total | 100 | | | 67.2 |
 
-Research subtotal 52.4/68 = 77.1%. Final ranking, deployment and defense 12.8/32 = 40.0%.
+Research subtotal 54.4/68 = 80.0%. Final ranking, deployment and defense 12.8/32 = 40.0%.
 
 ## Evidence checklist
 - G1 pass: source/missingness; popularity/curator distributions; graph structure; paired feature contrasts. Pass: temporal drift and fixed recency experiment (676b309).
@@ -24,7 +24,7 @@ Research subtotal 52.4/68 = 77.1%. Final ranking, deployment and defense 12.8/32
 - G3 pass: multimodal integration; feature validity contrasts; ablations; learned latent representations. Open: selected feature policy replicated/frozen.
 - G4 pass: classical controls; neural baselines; matched architecture comparison; exploratory fusion gain. Open: multi-seed/independent confirmation and model freeze.
 - G5 pass: equal-budget full warm catalog; expanded sparse retrieval; hybrid ablations; local timing/subgroups. Open: final retrieval policy with service parity and acceptance targets.
-- G6 pass: paired intervals; deterministic disjoint supplementary validation; predeclared broad comparison. Open: protected independent final confirmation; multiple-seed robustness. Historical pilot test exposed, cannot call it untouched.
+- G6 pass: paired intervals; deterministic disjoint supplementary validation; predeclared broad comparison. Pass: multiple-seed robustness (7e6aec9). Open: protected independent final confirmation. Historical pilot test exposed, cannot call it untouched.
 - G7 pass: known/unseen distinction; independent expanded eligibility; measured unseen retrieval and quotas. Open: meaningful unseen recovery without unacceptable warm displacement; independent cold evaluation.
 - G8 pass: measured independent/Markov and learned ranker comparisons; historical pilot diversity and bias trade-offs. Open: improved ordered decoding; full-catalog final reranking and beyond-accuracy metrics; coherence evaluation/target accountability.
 - G9 pass: validated local graph snapshot/read-only AWS preparation; connected local app functional smoke (e8cfaea). Open: authorized OpenSearch indexing/parity; Neptune load/parity; deployed app end-to-end latency and operational checks. Browser visual inspection/rehearsal remains pending under G10.
@@ -61,3 +61,6 @@ Close existing temporal EDA checkpoint only; G1 5/5 and overall65.2%. This means
 
 ## P3c verified
 Raw-to-catalog replay exact, three catalog hashes and four sparse fingerprints. G2 combined final snapshot/end-to-end rebuild checkpoint remains open until final serving model/policy frozen. No readiness increase. P5a new objective experiment unexecuted.
+
+## P5b/P6a verified
+Three full seeds evaluated, close G6 multiple-seed checkpoint only (67.2% planning). Ranking quality remains unresolved; no final model freeze or independent evaluation. Cold/exposure code pending.

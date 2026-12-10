@@ -245,3 +245,9 @@ Hard256 vs uniform256 K100 -.56pp [-1.44,+.33]; swap auxiliary NDCG +.00035 [-.0
 
 ## P5b/P6a — candidate-aware ranking and seed robustness batch
 Code ready; prefix-only retrieval model fit, natural vs injected training groups, linear/HGB pair utility, rank-product/Markov/lift controls, fixed K100/500/depth100, artist MMR comparison, three full seeds (86 reference,87/88 refit), seed/query conditional paired analysis. One command tests and publishes completed aggregate results. No final test or cloud. No readiness change before execution.
+
+### P5b/P6a — measured (7e6aec9)
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/7e6aec9fea387ebb8f8986f5cfa81a418f9d7d12/experiments/results/pair_ranker_robustness_v1_mps): three full seeds, independent mean K10017.11% recall, .025745 NDCG, HGB -.009558 [-.016515,-.002705], reject. Injected positives did not help. K500 decoder depth100 excludes ~half jointly retrieved queries. MMR stable diversity gain without exposure reduction.
+
+## P5c/d — cold transfer and exposure batch
+Code ready; reconstruct seed86 tag basis, ridge content-to-collab mapping, warm mapping-only holdout, full independent metadata-only supported universe; fixed quota sparse/neural/projected fusion. Separate warm popularity penalty x MMR with display and charter exposure, paired quality trade-offs. Original development only, no AWS/final test. One command.

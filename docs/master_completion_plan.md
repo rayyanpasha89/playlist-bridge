@@ -97,3 +97,6 @@ Exact raw replay in same environment (16e488c). Preserve existing source/catalog
 
 ## Larger goal-oriented batch (Dec 10)
 P5a negative primary result, retain full reference. P5b/P6a combines chronological prefix candidate-aware ranker training, natural/injected support audit, fixed ranker/heuristic tournament, independent full seeds87/88 plus seed86 reference, paired query seed-average primary and fixed MMR controls. Run scripts/research_batch.sh to synchronize/test/execute/publish only completed aggregate outputs. No automatic promotion; exact ordered recovery and quality constraints still open. Keep AWS deferred and protected final test unopened. No additional development cohort tuning after selecting the final challenger without explicit protocol revision.
+
+## P5b/P6a decision; next goal-driven batch
+Three-seed reference reasonably stable; learned HGB/linear and injected pair positives do not justify promotion. Keep independent with optional MMR; P5c/d isolates content-to-collab cold transfer and fixed-budget exposure control. Primary genuine-unseen recovery at 5% K500 projected fusion vs sparse tag, inspect warm displacement; warm penalties and actual displayed exposure separate. Original dev only. No final test or AWS. After this bounded round prioritize release selection/freeze and protected evaluation rather than repeated tuning.
