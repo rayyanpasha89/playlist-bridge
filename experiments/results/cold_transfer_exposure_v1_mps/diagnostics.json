@@ -1,0 +1,12 @@
+{
+  "warm_catalog": 85051,
+  "cold_catalog": 913402,
+  "expanded_catalog": 998453,
+  "cold_tag_supported": 416252,
+  "tag_basis_cosine_p01": 0.9999998807907104,
+  "mapping_fit_items": 53667,
+  "mapping_holdout_items": 13416,
+  "holdout_cosine_mean": 0.3885667622089386,
+  "holdout_mean_vector_cosine": 0.28169742226600647,
+  "preparation_seconds": 9.102868124959059
+}
