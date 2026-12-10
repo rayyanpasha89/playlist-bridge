@@ -82,4 +82,6 @@ EXP-60,9+,Shared local application and parity,verified local backend,Actual evid
 
 EXP-61,9+,Streamlit UI regression,verified actual catalog AppTest,Nine synthetic cases and one opt-in real catalog case; aggregate only
 
-EXP-62,9+,Temporal drift and recency ablation,code ready,Prefix-only universe and internal chronological evaluation; fixed recent and decay policies
+EXP-62,9+,Temporal drift and recency ablation,verified internal,Prefix-only universe and internal chronological evaluation; fixed recent and decay policies
+
+EXP-63,9+,Immutable candidate bundle and data lineage,code ready,Private model and sparse features; standalone reload parity

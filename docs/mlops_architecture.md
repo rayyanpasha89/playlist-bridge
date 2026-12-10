@@ -1,0 +1,12 @@
+# Model-first MLOps architecture
+Current: candidate bundle implemented, not executed. No UI changes or production deployment.
+
+1. Source contracts: verified raw checksums, chronological behavior cutoff, strict identity and missingness; retrospective tags explicitly marked.
+2. Feature build: deterministic item order, sparse curator/transition matrices, weighted DF3 TF-IDF. P3b reconstructs behavior and tags from existing verified catalog, not full raw metadata joins.
+3. Training: version configuration, seed, objective, negative sampling, feature hashes, environment, weights and metrics. Candidate model selection remains pending.
+4. Evaluation: development-only tuning, common charter metrics, protected later evaluation after freeze.
+5. Artifact registry: manifest and external expected hash, staged atomic publication, immutable private model/features, semantic matrix fingerprints, no silent overwrite. Candidate is not active automatically.
+6. Release: later explicit promotion/rollback with prior version retained, validate integrity and parity before activation.
+7. Monitoring: aggregate candidate fill, fallback, exposure, latency, errors, drift; no fabricated online quality. Feedback only if consented and adequate.
+
+Next: full raw-to-derived rebuild with dependency lock and stage DAG, candidate-aware ranking, multi-seed robustness, cold feature transfer, protected evaluation, promotion/rollback and operational monitoring. Existing bundle validates known inputs and warm feature reconstruction only; does not establish bitwise independent training reproducibility. No AWS writes. No external tool claims until implemented.

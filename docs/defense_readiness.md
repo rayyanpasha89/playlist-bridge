@@ -4,7 +4,7 @@ Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan 
 
 | Gate | Weight | Satisfied | Score | Weighted contribution |
 |---|---:|---:|---:|---:|
-| EDA | 8 | 4/5 | 80% | 6.4 |
+| EDA | 8 | 5/5 | 100% | 8.0 |
 | Preprocessing | 10 | 4/5 | 80% | 8.0 |
 | Feature engineering | 8 | 4/5 | 80% | 6.4 |
 | Model development | 12 | 4/5 | 80% | 9.6 |
@@ -14,12 +14,12 @@ Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan 
 | Final ranking/reranking | 12 | 2/5 | 40% | 4.8 |
 | App and AWS | 12 | 2/5 | 40% | 4.8 |
 | Final presentation/defense | 8 | 2/5 | 40% | 3.2 |
-| Total | 100 | | | 63.6 |
+| Total | 100 | | | 65.2 |
 
-Research subtotal 50.8/68 = 74.7%. Final ranking, deployment and defense 12.8/32 = 40.0%.
+Research subtotal 52.4/68 = 77.1%. Final ranking, deployment and defense 12.8/32 = 40.0%.
 
 ## Evidence checklist
-- G1 pass: source/missingness; popularity/curator distributions; graph structure; paired feature contrasts. Open: deeper temporal drift.
+- G1 pass: source/missingness; popularity/curator distributions; graph structure; paired feature contrasts. Pass: temporal drift and fixed recency experiment (676b309).
 - G2 pass: checksums and strict identity; chronological split/gap handling; missing masks/DF filtering; independently constructed metadata universe and hashed cohorts. Open: final frozen serving snapshot and end-to-end rebuild.
 - G3 pass: multimodal integration; feature validity contrasts; ablations; learned latent representations. Open: selected feature policy replicated/frozen.
 - G4 pass: classical controls; neural baselines; matched architecture comparison; exploratory fusion gain. Open: multi-seed/independent confirmation and model freeze.
@@ -52,3 +52,6 @@ AppTest suite and aggregate runner added; no tests executed in assistant environ
 
 ## P2/P2b review (e8cfaea, Dec 10)
 Actual-catalog AppTest10/10 and backend parity84/84 verified, five valid alternatives per backend case. 200 warm requests local p95 46.70ms. Close only G9 local connected-app checkpoint: 40% G9, 63.6% overall. Browser rendering and cloud remain unverified; no independent quality or final ranking credit. Original historical checkpoint paragraphs above retained for chronology.
+
+## P3a measured review
+Close existing temporal EDA checkpoint only; G1 5/5 and overall65.2%. This means the defined checklist is met, not that all possible EDA is exhausted. P3b pending. No credit for unrun code.

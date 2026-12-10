@@ -82,3 +82,6 @@ User explicitly prioritizes novelty, research quality and process over completio
 
 ## P2 measured update (Dec 10)
 Local functional smoke and shared policy parity satisfied: 10/10 AppTest, 84/84 backend cases, 200 warm requests local p95 46.70ms. Visual browser inspection and deployment remain pending. Readiness63.6%. P3a isolates temporal graph/prior weighting on prefix-only catalog and original-training internal split; annual drift is descriptive, not a sufficient reason for adoption. Data freeze follows evidence review.
+
+## Model-first refinement (Dec 10)
+Defer UI polish; retain functional regression. P3a negative primary result: keep static. P3b immutable warm candidate artifact and feature/source integrity checks; not a full rebuild or final promotion. Next candidate-aware objective/negative sampling, seed robustness, protected final evaluation, explicit model registry/promotion/rollback, automated pipeline DAG and monitored data/serving contracts. Introduce orchestration tools only if useful, no unverified claims. Cloud authorization remains separate. Prioritize model and pipeline evidence over presentation percentages.

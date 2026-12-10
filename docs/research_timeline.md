@@ -209,3 +209,11 @@ Code ready, not executed. Nine fixture UI tests, one opt-in actual-catalog UI te
 ## P3a — Temporal drift and recency ablation
 
 Code ready, execution pending. Annual playlist/track/artist/curator/edge support, adjacent-year Jensen-Shannon drift and top1000 Jaccard. Original training only; earlier 80% prefix fit and later internal panel up to1000 known-head endpoint queries, prefix-only catalog, raw window dedup. Static, recent365 and half-life365 weighting separated into graph/prior components, same budget100/500, fixed smoothing, paired intervals. Primary exploratory contrast graph decay both vs static recall@100; no automatic temporal adoption, no original validation/test scoring, no cloud.
+
+### P3a — measured outcome (676b309)
+
+[Results](https://github.com/rayyanpasha89/playlist-bridge/tree/676b309083763bb5aba3bf3cba8cf76c10ec2630/experiments/results/temporal_drift_v1): 1,000 later internal queries; primary graph decay K100 6.75 vs7.05% static, delta -.30pp [-.75,+.15]. Keep static. Recent window reduces track support74,520→44,740 and edge support230,051→86,284. No original validation/test scoring.
+
+## P3b — immutable candidate bundle and data lineage
+
+Code ready, execution pending. Raw/derived hash and graph integrity checks; reconstruct warm behavior and DF3 tag features, numeric/identity contracts, private immutable bundle, 60 candidate/rank parity cases without raw rebuild at reload. Environment inventory, no final promotion, model retraining or cloud. User prioritizes ML quality and MLOps; defer UI.
