@@ -217,3 +217,7 @@ Code ready, execution pending. Annual playlist/track/artist/curator/edge support
 ## P3b — immutable candidate bundle and data lineage
 
 Code ready, execution pending. Raw/derived hash and graph integrity checks; reconstruct warm behavior and DF3 tag features, numeric/identity contracts, private immutable bundle, 60 candidate/rank parity cases without raw rebuild at reload. Environment inventory, no final promotion, model retraining or cloud. User prioritizes ML quality and MLOps; defer UI.
+
+## A0 — AWS MLOps planning and read-only probes
+
+Code ready, execution pending. User accepts AWS MLOps architecture; no resource writes or costs authorized. See [AWS MLOps plan](aws_mlops_plan.md). Local P3b result not yet visible in main; do not mark as verified. Run sanitized probes in approved profile, verify credit and data permissions before synthetic job. No model quality or readiness change.

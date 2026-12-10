@@ -85,3 +85,6 @@ Local functional smoke and shared policy parity satisfied: 10/10 AppTest, 84/84 
 
 ## Model-first refinement (Dec 10)
 Defer UI polish; retain functional regression. P3a negative primary result: keep static. P3b immutable warm candidate artifact and feature/source integrity checks; not a full rebuild or final promotion. Next candidate-aware objective/negative sampling, seed robustness, protected final evaluation, explicit model registry/promotion/rollback, automated pipeline DAG and monitored data/serving contracts. Introduce orchestration tools only if useful, no unverified claims. Cloud authorization remains separate. Prioritize model and pipeline evidence over presentation percentages.
+
+## AWS MLOps refinement
+See [AWS MLOps plan](aws_mlops_plan.md). Local training and private bundles remain reference; SageMaker orchestration and registry are staged extensions, conditional on verified permissions, data terms and bounded cost approval. Read-only probes now; synthetic smoke before real ingestion/training. No automatic retraining or deployment against protected evaluation. P3b results pending verification, no UI work.
