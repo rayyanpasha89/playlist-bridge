@@ -30,3 +30,6 @@ Fixed seeds and epochs; sample candidate classification using uniform alternativ
 For weighted presentation readiness (planning only), see [defense readiness](defense_readiness.md). Gate closure still requires evidence, not a numeric threshold.
 
 P2/P2b: actual local functional UI and backend parity verified (10/10 and84/84); deployed service still unverified. P3a temporal drift and fixed-weight internal evaluation code ready, results pending.
+
+## Frozen P8 review
+Model/data freeze verified and 1000-query later-period evaluation measured. Four measured signed targets met, NDCG and Gini missed, deployed latency pending. Neural retrieval gains over AA+tags, ranking gain inconclusive. Exact top5 zero; warm-catalog-unseen513/2000 all misses. See [model card](model_card_warm_v1.md). Historical exposure caveat remains; do not tune or claim external validation, listening quality or causal fairness. Deployment and final defense remain open.

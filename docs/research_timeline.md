@@ -266,3 +266,6 @@ Release candidate fixed seed86 K100 MMR.25 alpha0. Freeze/audit code ready; sepa
 
 ### P6 — measured release freeze and historical exposure audit (8428defc)
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/8428defcd87152752afa8c6d6734336fee1b7a8c/experiments/results/release_freeze_v1): 1000 exposed pilot sources recovered/excluded, 3226 eligible sources, 1000 new queries; head17/broad983; zero overlaps against replayed exposures and earlier sources. No scoring. Undocumented exposures cannot be ruled out. P8 explicit one-time scoring wrapper ready, frozen code unchanged, no AWS.
+
+### P8 — frozen later-period evaluation measured (e853943)
+[Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/e853943963833a5bbe407983f2fc00c65bb76dea/experiments/results/protected_evaluation_v1_mps): 1000 queries, 983 broad endpoint, release K100 recall9.95%, NDCG .013184, joint33, exact top5 zero/top10 one; K50020.45%, joint91. Four measured charter targets met, two missed, cloud latency pending. Known-target ceiling74.35%, 513 unseen misses. MMR diversity improvement without rank-slot Gini reduction. No repeated scoring or post-test tuning. [Model card](model_card_warm_v1.md). AWS deferred.

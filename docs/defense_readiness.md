@@ -67,3 +67,6 @@ Three full seeds evaluated, close G6 multiple-seed checkpoint only (67.2% planni
 
 ## P6 freeze verified (8428defc)
 Private bundle/panel and code hashes verified. P3c exact raw replay and P5b/P6a seed robustness already measured. Release configuration fixed; final later-period scores pending. Historical exposure exclusion audit passed against reconstructable pilot, but undocumented exposures cannot be ruled out. Maintain planning score until full final evaluation and release evidence reviewed together.
+
+## P8 measured outcome (e853943)
+Frozen research candidate and local evaluation complete, see model card. Four of six measured charter targets met; two missed and deployed latency unmeasured. Exact displayed top5 recovery zero; cold targets all misses under warm release. Local final metrics and KPI accountability are available. Remaining gaps: acceptance targets, coherence/user evidence, cloud parity/deployed p95/monitoring and final defense artifacts. Prior numerical checklist retained as historical planning estimate rather than treating missed quality gates as complete. No retuning or scoring again.

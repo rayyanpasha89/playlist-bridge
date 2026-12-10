@@ -97,4 +97,4 @@ EXP-67,9+,Cold content transfer and exposure control,verified development,Fixed 
 EXP-68,9+,Data utilization and short-context supervision,verified internal,Raw/segment audit; prefix frequency/curator weights and matched auxiliary edge supervision
 
 EXP-69,9+,Release freeze and pilot exposure audit,verified no scoring,No scoring; historical replay and private panel hash
-EXP-70,9+,Frozen later-period evaluation,ready for explicit local invocation,Verified freeze and pilot exposure audit; no scoring yet
+EXP-70,9+,Frozen later-period evaluation,verified later-period,1000 queries; four of six measured charter targets met; historical exposure caveat; no retuning
