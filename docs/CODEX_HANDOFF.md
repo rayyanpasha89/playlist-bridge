@@ -1,0 +1,41 @@
+# Codex continuation handoff — December 12, 2026
+
+## Starting point
+Repository: https://github.com/rayyanpasha89/playlist-bridge (public). Local checkout: ~/playlist-bridge. Owner: Rayyan Pasha; instructor: Shubham Sharma. Solo project. Prior workflow was ChatGPT commits code, student executes on Mac and pushes aggregate reports, then ChatGPT reviews. New desired workflow: Codex works directly in the local checkout, runs the actual tests and experiments, and minimizes manual commands. The user is moving to Codex; do not assume chat history or tools/credentials are transferred.
+
+Last confirmed remote implementation commit before handoff: 66eee58e8a0d55292c2db435c56224bae590e1f0 (P9a local deployment rehearsal). No rehearsal report was present on remote at handoff. Local state unknown; inspect first, do not assume a missing remote report means training is unfinished.
+
+## First task: P9a
+1. Inspect git status, git log and remote head. Preserve untracked local configurations and any completed/private artifacts. Confirm the existing Python environment and MPS.
+2. Read deployment/service.py, deployment/registry.py, deployment/rehearse.py, tests/test_deployment_rehearsal.py and scripts/deployment_rehearsal.sh. Verify the actual script before execution (do not assume it works).
+3. If experiments/results/deployment_rehearsal_v1 has a complete report and run metadata, review it instead of rerunning. If partial, diagnose and preserve it. If absent, run the existing batch (bash scripts/deployment_rehearsal.sh), or execute tests and rehearsal separately if needed to avoid auto-publishing before review. Do not modify frozen dependencies to fix deployment tooling.
+4. Verify CPU/MPS exact candidate and displayed-order parity (200 label-free queries), full-score errors (24), local loopback p50/p95/p99, 24 direct/HTTP comparisons and nine invalid inputs per device, contention (4 clients/40 requests per device), candidate fill, errors, synthetic rollback. If cross-device parity fails, report and diagnose, not automatically promote. Synthetic pointer rollback is not two real trained releases. Reference server is loopback-only, serial and unauthenticated.
+5. Publish sanitized aggregate evidence only after review, log meaningful findings, and continue to P9b local ingestion/infrastructure preparation. Do not start AWS or rescore final evaluation.
+
+## Authoritative reference documents
+- docs/master_completion_plan.md — research sequence, decisions and deployment constraints.
+- docs/research_journal.md and docs/research_timeline.md — decision trail, positive and negative findings.
+- docs/presentation_discoveries.md — 37 documented presentation findings as of handoff; preserve evidence links.
+- experiments/registry.csv and experiments/results/ — individual experiment status, configs and measured aggregate results.
+- docs/model_card_warm_v1.md — release architecture, limitations, frozen outcomes and charter ledger.
+- configs/release_v1.json and experiments/results/release_freeze_v1/run_metadata.json — frozen configuration and hashes.
+- docs/deployment_window_runbook.md, docs/aws_mlops_plan.md, docs/aws_readiness.md, docs/neptune_preflight.md, docs/opensearch_sandbox.md — cloud conditions and limits.
+- docs/mlops_architecture.md, data_pipeline/README.md, docs/multimodal_data_contract.md — data and artifact contracts.
+- experiments/presentation/index.html — accumulated presentation evidence, not final slides.
+
+## Research state (verified aggregate evidence)
+Raw preprocessing uses AOTM playlists/order, strict MSD identities and retrospective Last.fm semantic tags. 70,940 training playlists; 1,393,651 raw positions, 622,152 matched, 613,454 strict metadata, 540,366 tagged; 81,330 valid four-track windows, 80,161 unique. 85,051 warm tracks and 913,402 metadata-only tracks (998,453 combined, not the release serving universe). 42,901 warm tracks appear in valid windows; 26,769 additional tracks have adjacent transitions but no window support. No raw/provided contiguous segment discrepancies. Missing song identities are the major bottleneck. Raw replay verified 5 sources, 3 exact catalog hashes and 4 sparse fingerprints in 53.27s on same local environment. Bundle 172.82 MB, 14/14 checks and 60/60 reload parity, zero neural score error. Do not confuse same-platform reproducibility with cross-platform portability.
+
+Frozen release: seed86 MLP, 64D collaborative SVD + 64D tag SVD, normalized 128D features, 10 epochs, sampled CE, Adamic–Adar + DF3 TF-IDF + neural retrieval with RRF, K100 per slot, depth100 independent rank-product, artist MMR .25, alpha0. K500 diagnostic. Private bundle: data/processed/pipeline_bundles/warm_v1_772dbdc9a7f4_mps. Expected bundle manifest SHA-256 1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3. Load verified bundle, not raw data rebuild. Freeze manifest/code hashes must remain unchanged.
+
+Rejected/deferred variants: complex graph/learned pair rankers, transformer over MLP, fixed recency decay, hard-negative and swap auxiliary, frequency/curator weighting and extra adjacent-edge supervision, cold content-to-collab projection. These are evidence-based decisions rather than proof those techniques never work. MMR improves within-list diversity, not global Gini; strong popularity penalties reduced exposure inequality but sacrificed relevance. See discoveries and precise reports. Three seed robustness measured on same dev cohort, not three independent datasets.
+
+Final frozen later-period evaluation: commit e853943963833a5bbe407983f2fc00c65bb76dea, experiments/results/protected_evaluation_v1_mps. 1,000 queries (17 both-head, 983 broader endpoints); 1,000 previously exposed pilot source playlists reconstructed/excluded; historical replay caveat (original per-query ID hash unavailable, other undocumented exposure not ruled out). No final test tuning. K100 release recall 9.95% vs opener 3.05%, AA+tags 9.10%; neural recall gain vs AA+tags +0.85pp [0.15,1.60]. K500 release 20.45%. K100 NDCG .013184; exact top5 0/1000, top10 1/1000; 513/2000 targets outside warm catalog, all misses. Four of six measured relative charter goals met (recall gain +6.90pp, coverage 7.218%, ILD gain .17138, NDCG loss .000174); missed NDCG gain .007875 vs .01 and Gini reduction 0 vs .02. Deployed p95 <150ms remains unmeasured; local final p95 45.558ms is not deployed. Low absolute exact recovery and no subjective coherence validation: research prototype, not production/SOTA. Do not silently replace earlier aspirational absolute goals or misrepresent them as met.
+
+## Remaining work
+P9a local engineering checks -> P9b prepare approved OpenSearch/Neptune ingestion, vector/graph parity and reproducible deployment tooling -> P9c/d authorized AWS MLOps, actual service benchmark, cost and cleanup evidence -> P10 technical report, evidence-driven slides, viva and demonstration. No UI enhancements unless needed for a functional demo.
+
+AWS Mumbai ap-south-1: five read-only checks previously passed (STS + four SageMaker list APIs); no writes authorized. Earlier educational credit estimate not verified now; check privately before spend. OpenSearch assigned namespace/version/quota/terms and Neptune data-plane route/load role not verified. Do not use or retain credentials from past chat; rotate any exposed sandbox credentials. Project graph export private data/processed/neptune_v1/csv (175,722 vertices, 2,868,316 edges, ~293 MB); not loaded to cloud. Use synthetic fixtures before real uploads, only after authorization. Avoid always-on endpoints, NAT and unnecessary resources. Target ~24h activation window, instructor ingestion review Dec14 and defense Dec18 need coordination. No guarantee of zero cost; cleanup and residual charges matter.
+
+## Reporting expectations
+Always distinguish implemented, executed, verified, and pending. Log hypotheses, exact configurations, data lineage, timings, uncertainty, failures, limitations and decisions. Use actual repository evidence and local execution, not guesses. Preserve AI-use disclosure for course. Final defense should narrate why experiments were run and why alternatives failed, not just showcase a UI.
