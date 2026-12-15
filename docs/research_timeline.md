@@ -278,3 +278,7 @@ Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests
 - 5883515 records [P9a](../experiments/results/deployment_rehearsal_v1/REPORT.md). CPU and MPS agreed for 200/200 label-free orders. Contention pushed local p95 above 150 ms on both. Preserve the serial server for reference checks only.
 - 7cca2fd and a8091fe implement isolated training lineage checks, graph conversion and Workbench, hybrid mapping and bulk streams, then development comparisons. The [aggregate evidence](day11_data_report.md) reconciles the graph self-links and supports inner product over cosine. MLP + lexical + transitions failed to beat the frozen diagnostic. Local FAISS at 99.811% neighbour recall@500 is a diagnostic on reused validation queries.
 - 85869da strengthens scope checks, loader receipts and failure reporting. Local tests passed. [Service evidence](../experiments/results/day11_stage1_v1/integration_gates.json) distinguishes the missing loopback service from the intentionally disabled cloud client. Await independent prefix assignments, terms, capacity and scoped approval for classroom smoke testing. No protected scoring or live ingestion.
+
+### 15 December 2026 · Authenticated classroom preflight
+
+26b5634 isolates GET / from index operations. The [read-only check](../experiments/results/day11_stage1_v1/classroom_preflight.json) confirmed OpenSearch 2.19.0. The assigned Neptune writer was available and Workbench was stopped. Role metadata was restricted. No ingestion, service start or retrieval timing occurred in this check.

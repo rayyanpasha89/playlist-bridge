@@ -170,5 +170,8 @@ At depth 500, single-thread local FAISS matched 99.811% of exact neighbours with
 ## F41 — A count discrepancy can reflect edge semantics
 Reconciliation of 290,087 exported NEXT_TRACK edges against 289,909 distinct non-self links found 178 self-links. Every exported weight and endpoint matched the training-derived source. The gap check found zero mismatches across 101,343 playlists. Show how an unknown position cuts a run while a known repeat retains an observed transition. This deterministic lineage check says nothing about listener preferences. [Schema](../SCHEMA.md) · [Audit](day11_data_report.md)
 
+## F42 — Service availability has separate checks
+The instructor OpenSearch endpoint returned HTTP 200 with version 2.19.0. Reading the authenticated role definition returned 403. The Neptune writer was available while its Workbench was stopped. Show separate indicators for authentication, execution access, scoped ingestion and retrieval proof. This point-in-time observation cannot establish query latency or uptime. [Read-only preflight](../experiments/results/day11_stage1_v1/classroom_preflight.json)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

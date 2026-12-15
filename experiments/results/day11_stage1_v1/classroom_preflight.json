@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-15T07:12:55.685846+00:00",
+  "finished": "2026-12-15T07:12:56.061676+00:00",
+  "commit": "26b563451392fe32a56a92049f727b41e6e684e5",
+  "command": ".venv/bin/python verify_day11.py --catalog synthetic --target search --version-only --cloud-verification",
+  "checks": {
+    "data": "PENDING",
+    "graph": "PENDING",
+    "local_search": "PENDING",
+    "cloud_search": "PENDING",
+    "cloud_neptune": "PENDING",
+    "tournament": "PENDING",
+    "mapping_contract": "PASSED",
+    "cloud_search_version": "PASSED"
+  },
+  "code": {
+    "deployment/day11/__init__.py": "1e3f395547b8c0e5dfc2d6365e6587091d9a124112e463d2f04dc1abcdc6371f",
+    "deployment/day11/audit.py": "0c0536e009c8df7898b2152accb664849d37e8c043c93c82e9b3fad25daf06bf",
+    "deployment/day11/catalog.py": "cd132954368ab4ca0b1b40035599535605d6165c26291499c20b979421c13b81",
+    "deployment/day11/graph.py": "9231e79fcdbfb960d1bccba2092558bcf0dc9a7de0197ce9af1269031e75035e",
+    "deployment/day11/search.py": "c2a65aa5d2f86e3846c7537512030448c582a6feca4edbe47fd4f9b74707c5cc",
+    "deployment/day11/tournament.py": "194dc71790b49bfdc949b06ca268dc43c6173e61e0a9ad0da90bf02d05f97137",
+    "deployment/day11/vector_audit.py": "34862a16349f1711a5119efee94e21c00c4a555bf1c4b95ef86a6fdcace4c2a8",
+    "deployment/day11/workbench.py": "42bb3248d82b48b575e6548a338fadcb097e92e9ea6f9b0ca843232f3f10bd21",
+    "verify_day11.py": "8a432d07ffacfe068c4b4c33c240f6e8cc6e98966e722afd41b1ffe3d47307b8"
+  },
+  "mapping_sha256": "ecf4bf72124def75e0f8cff5ad675e81e38cd62025fb1ba9b163fbcf05403a4b",
+  "cloud_search_version": {
+    "major": 2,
+    "minor": 19,
+    "patch": 0
+  },
+  "wall_seconds": 0.3558905840036459,
+  "scope": "Read-only instructor environment preflight. Wall time includes verifier overhead.",
+  "observed_separately": {
+    "opensearch_information_http": 200,
+    "authenticated_self_http": 200,
+    "own_role_definition_http": 403,
+    "neptune_console_region": "ap-south-1",
+    "neptune_cluster": "Available",
+    "neptune_writer": "Available",
+    "workbench": "Stopped"
+  },
+  "namespace_confirmation": "PENDING",
+  "service_requests_timed": false,
+  "ingestion_attempted": false
+}
