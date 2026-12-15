@@ -1,0 +1,15 @@
+{
+  "queries_per_device": 200,
+  "cpu_mps_candidate_order_matches": 200,
+  "cpu_mps_display_order_matches": 200,
+  "display_pair_jaccard_mean": 1.0,
+  "max_neural_score_abs_error_24_queries": 4.172325134277344e-07,
+  "exact_cross_device_parity": true,
+  "synthetic_lifecycle": {
+    "synthetic_activation": true,
+    "synthetic_rollback": true,
+    "corrupt_candidate_rejected": true
+  },
+  "cloud_tested": false,
+  "protected_panel_scored": false
+}

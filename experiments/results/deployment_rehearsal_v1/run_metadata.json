@@ -1,0 +1,18 @@
+{
+  "commit": "9b58d57ac4779f7a08453804c60141612447fc2b",
+  "freeze_sha256": "0f4d2b3427007569244fa332eca2307af35eb451f23040784cdc0a95cbdce2b4",
+  "bundle_manifest_sha256": "1d1519ca09532820d672e6e68cf864e8e23aff8dd6c87da46f1582b950db27c3",
+  "python": "3.12.16",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "ijson": "3.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "scope": "local label-free deployment rehearsal; no cloud; no final evaluation"
+}

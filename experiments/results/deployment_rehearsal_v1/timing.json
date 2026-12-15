@@ -1,0 +1,48 @@
+{
+  "cpu": {
+    "device": "cpu",
+    "requests": 200,
+    "api_parity_cases": 24,
+    "invalid_requests_rejected": 9,
+    "concurrent_requests": 40,
+    "concurrent_clients": 4,
+    "concurrent_p95_ms": 165.05087260738946,
+    "concurrent_throughput_rps": 26.284641309154495,
+    "http_ms": {
+      "p50": 38.45727100269869,
+      "p95": 44.842108670854934,
+      "p99": 47.147614097339094
+    },
+    "compute_ms": {
+      "p50": 37.93739600223489,
+      "p95": 44.315961896791116,
+      "p99": 46.521086266729974
+    },
+    "candidate_fill_fraction": 1.0,
+    "underfilled_requests": 0,
+    "verified_load_ms": 333.60183401964605
+  },
+  "mps": {
+    "device": "mps",
+    "requests": 200,
+    "api_parity_cases": 24,
+    "invalid_requests_rejected": 9,
+    "concurrent_requests": 40,
+    "concurrent_clients": 4,
+    "concurrent_p95_ms": 187.90656464116182,
+    "concurrent_throughput_rps": 23.764749775714566,
+    "http_ms": {
+      "p50": 42.90466700331308,
+      "p95": 49.97162502550054,
+      "p99": 51.221311411354684
+    },
+    "compute_ms": {
+      "p50": 42.30029199970886,
+      "p95": 49.41583369218279,
+      "p99": 50.66429603903088
+    },
+    "candidate_fill_fraction": 1.0,
+    "underfilled_requests": 0,
+    "verified_load_ms": 752.0040000090376
+  }
+}
