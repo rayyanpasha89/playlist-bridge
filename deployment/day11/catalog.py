@@ -144,16 +144,16 @@ def documents(mode, service=None, selection=None):
     require(mode in MODES, "Catalog mode")
     if mode == "synthetic":
         for i in range(4):
-            row = dict(
-                song_id=f"demo{i}",
-                track_id=f"track{i}",
-                artist_id=f"artist{i}",
-                artist_name="Fixture",
-                title=["Orchid", "Copper", "Violet", "Forest"][i],
-                release="Demo",
-                year=2000,
-                playlist_count=1,
-            )
+            row = {
+                "song_id": f"demo{i}",
+                "track_id": f"track{i}",
+                "artist_id": f"artist{i}",
+                "artist_name": "Fixture",
+                "title": ["Orchid", "Copper", "Violet", "Forest"][i],
+                "release": "Demo",
+                "year": 2000,
+                "playlist_count": 1,
+            }
             doc = document(
                 row, ["instrumental"], np.eye(1, DIM, i)[0] if i < 3 else None
             )

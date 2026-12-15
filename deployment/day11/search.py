@@ -317,7 +317,8 @@ def send_batch(call, batch, attempts=4):
                 failed.update(dict.fromkeys(pending, status))
             continue
         if status != 200:
-            raise BulkFailure(dict.fromkeys(pending, status))
+            failed.update(dict.fromkeys(pending, status))
+            raise BulkFailure(failed)
         require(len(data["items"]) == len(pending), "Bulk response length")
         again = {}
         for key, entry in zip(pending, data["items"]):
@@ -428,10 +429,16 @@ class Search:
             allow_redirects=False,
             timeout=(4, 30),
         )
-        return (
-            response.status_code,
-            response.json() if response.status_code == 200 else {},
-        )
+        data = response.json() if response.status_code == 200 else {}
+        if path == "/_bulk":
+            require(
+                all(
+                    item["index"]["_index"] == self.index
+                    for item in data.get("items", [])
+                ),
+                "Unexpected bulk response index",
+            )
+        return response.status_code, data
 
     def checked(self, method, path="", body=None):
         status, data = self.call(
@@ -470,7 +477,11 @@ class Search:
     def search(self, body):
         start = perf_counter()
         data = self.checked("POST", "/_search", body)
-        ids = [hit["_id"] for hit in data["hits"]["hits"]]
+        hits = data["hits"]["hits"]
+        require(
+            all(hit["_index"] == self.index for hit in hits), "Unexpected search index"
+        )
+        ids = [hit["_id"] for hit in hits]
         elapsed = (perf_counter() - start) * 1000
         require(
             len(set(ids)) == len(ids) and len(ids) <= body["size"],

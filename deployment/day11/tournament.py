@@ -181,7 +181,8 @@ def tournament(service, cohort, search=None, graph=None):
     errors = Counter()
     score_errors = []
     with threadpool_limits(limits=1):
-        for a, _, _, d in cohort:
+
+        def process_query(a, d):
             exclude = (a, d)
             sides = endpoints(a, d)
 
@@ -281,7 +282,7 @@ def tournament(service, cohort, search=None, graph=None):
                     route = "os_" + variant
                     ranks[route] = run(
                         route,
-                        lambda: remote(
+                        lambda route=route, variant=variant: remote(
                             route,
                             [
                                 lexical(
@@ -337,12 +338,16 @@ def tournament(service, cohort, search=None, graph=None):
                         done.add(combo)
                         run(
                             "+".join(combo),
-                            lambda: [
+                            lambda combo=combo: [
                                 fuse([ranks[ch][slot] for ch in combo], n, 500, exclude)
                                 for slot in (0, 1)
                             ],
                             combo,
                         )
+            return groups
+
+        for a, _, _, d in cohort:
+            groups = process_query(a, d)
     require(max(score_errors) < 1e-5, "Projection parity")
     routes = {
         key: summarize(
@@ -350,8 +355,8 @@ def tournament(service, cohort, search=None, graph=None):
         )
         for key, rows in results.items()
     }
-    for key in routes:
-        routes[key]["failure_rate"] = errors[key] / len(cohort)
+    for key, metrics in routes.items():
+        metrics["failure_rate"] = errors[key] / len(cohort)
     require(
         routes["frozen_diagnostic"]["500"]["hits"] == 302
         and routes["frozen_k100"]["100"]["hits"] == 158,

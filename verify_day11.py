@@ -10,7 +10,7 @@ import platform
 import resource
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -23,6 +23,7 @@ from deployment.day11.audit import GRAPH_RECORD, audit, frozen_service
 from deployment.day11.catalog import (
     MODEL,
     MODES,
+    VERSION,
     documents,
     projections,
     queries,
@@ -56,6 +57,20 @@ def verify_search(client, mode, service, selection):
         vector_count == min(count, 85051 if mode != "synthetic" else 3),
         "Vector flag count drift",
     )
+    catalog = "synthetic" if mode == "synthetic" else VERSION
+    model = "unit-fixture" if mode == "synthetic" else MODEL
+    for cold, expected_count in ((False, vector_count), (True, count - vector_count)):
+        fields = {
+            "catalog_version": catalog,
+            "representation_version": "metadata-only" if cold else model,
+            "cold_start": cold,
+            "embedding_available": not cold,
+        }
+        filters = [{"term": {k: v}} for k, v in fields.items()]
+        actual = client.checked(
+            "POST", "/_count", {"query": {"bool": {"filter": filters}}}
+        )
+        require(actual["count"] == expected_count, "Indexed representation drift")
     if mode == "synthetic":
         text = "Orchid"
         expected = "demo0"
@@ -95,6 +110,11 @@ def verify_search(client, mode, service, selection):
         }
         if variant == "vector":
             metrics[variant]["ann_recall"] = len(exact.intersection(ids)) / len(exact)
+    if mode == "synthetic":
+        filtered, _ = client.search(vector(q, 2, excluded=["demo0"]))
+        require(set(filtered) == exact - {"demo0"}, "ANN exclusion drift")
+        cold, _ = client.search(lexical("Forest"))
+        require(cold == ["demo3"], "Metadata-only search drift")
     status, stats = client.call("GET", "/_stats/store")
     size = (
         stats["indices"][client.index]["primaries"]["store"]["size_in_bytes"]
@@ -104,6 +124,8 @@ def verify_search(client, mode, service, selection):
     return {
         "count": count,
         "vector_flags": vector_count,
+        "catalog_version": catalog,
+        "representation_version": model,
         "primary_store_bytes": size,
         "queries": metrics,
     }
@@ -183,7 +205,7 @@ def parse(argv=None):
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def save(out, report):
@@ -270,6 +292,9 @@ def run(args, out, report):
     checks["mapping_contract"] = "PASSED"
     service = None
     mode = args.catalog
+    graph = None
+    if args.with_neptune:
+        graph = (workbench.gremlin, workbench.benchmark_scope(args.with_neptune))
     if args.mode in ("local-integration", "cloud-verification"):
         cloud = args.mode == "cloud-verification"
         label = "cloud_search" if cloud else "local_search"
@@ -315,7 +340,7 @@ def run(args, out, report):
             return
         for catalog in MODES if service else ["synthetic"]:
 
-            def stream():
+            def stream(catalog=catalog):
                 result = dry_run(documents(catalog, service))
                 require(
                     result["documents"] == COUNTS[catalog]
@@ -345,30 +370,13 @@ def run(args, out, report):
         )
     step(label, lambda: verify_search(client, mode, service, selection))
     if args.benchmark:
-        graph = None
-        if args.with_neptune:
-            manifest = json.loads((args.with_neptune / "manifest.json").read_text())
-            require(
-                manifest["mode"] == "warm"
-                and os.getenv("PB_IN_VPC") == "yes"
-                and os.getenv("PB_GRAPH_BENCHMARK") == manifest["scope"],
-                "Graph tournament disabled",
-            )
-            require(
-                manifest["scope"]
-                == workbench.scope_name(
-                    os.environ["PB_GRAPH_PREFIX"], os.environ["PB_RUN"]
-                ),
-                "Graph scope",
-            )
-            graph = (workbench.gremlin, manifest["scope"])
         step("tournament", lambda: tournament(service, cohort, client, graph))
 
 
 def main(argv=None):
     args = parse(argv)
     out = Path("artifacts/day11") / (
-        args.mode + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        args.mode + "-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     )
     out.mkdir(mode=0o700, parents=True)
     checks = dict.fromkeys(
@@ -430,7 +438,7 @@ def main(argv=None):
     code = 0
     try:
         run(args, out, report)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - sanitize the CLI failure report and return a nonzero exit
         blocked = isinstance(exc, requests.ConnectionError) or (
             args.mode == "cloud-verification" and not os.getenv("PB_APPROVE")
         )

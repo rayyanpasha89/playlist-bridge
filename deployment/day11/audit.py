@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import itertools
 import json
 import subprocess
 from collections import Counter
@@ -63,7 +64,7 @@ def source_hashes():
 
 
 def check_boundaries(ranges):
-    for left, right in zip(ranges, ranges[1:]):
+    for left, right in itertools.pairwise(ranges):
         require(max(left) < min(right), "Chronology overlap")
 
 

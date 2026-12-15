@@ -4,7 +4,7 @@ import csv
 import hashlib
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -165,7 +165,7 @@ def compare_scores(service, cohort, tiny):
 
 
 def main():
-    time = datetime.now(timezone.utc)
+    time = datetime.now(UTC)
     out = Path("artifacts/day11") / time.strftime("norms-%Y%m%dT%H%M%S%fZ")
     out.mkdir(parents=True)
     start = perf_counter()

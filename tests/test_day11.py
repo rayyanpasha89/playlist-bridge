@@ -111,7 +111,19 @@ def test_mock_index_roundtrip(monkeypatch):
             return 200, {client.index: search.mapping()}
         if path == "/_count":
             if body:
-                assert json.loads(body)["query"]["term"]["embedding_available"]
+                query = json.loads(body)["query"]
+                if "bool" in query:
+                    fields = {
+                        k: v
+                        for item in query["bool"]["filter"]
+                        for k, v in item["term"].items()
+                    }
+                    return 200, {
+                        "count": sum(
+                            fields.items() <= row.items() for row in docs.values()
+                        )
+                    }
+                assert query["term"]["embedding_available"]
                 return 200, {
                     "count": sum(d["embedding_available"] for d in docs.values())
                 }
@@ -124,15 +136,24 @@ def test_mock_index_roundtrip(monkeypatch):
         if path == "/_search":
             query = json.loads(body)["query"]
             if "knn" in query:
-                q = query["knn"]["embedding"]["vector"]
+                body = query["knn"]["embedding"]
+                q = body["vector"]
+                excluded = (
+                    body["filter"]["bool"]["must_not"][0]["ids"]["values"]
+                    if "filter" in body
+                    else []
+                )
                 keys = sorted(
-                    (k for k in docs if "embedding" in docs[k]),
+                    (k for k in docs if "embedding" in docs[k] and k not in excluded),
                     key=lambda k: -np.dot(q, docs[k]["embedding"]),
                 )
             else:
                 term = query["bool"]["should"][0]["multi_match"]["query"]
                 keys = [k for k, d in docs.items() if term == d["title"]]
-            return 200, {"took": 1, "hits": {"hits": [{"_id": k} for k in keys]}}
+            return 200, {
+                "took": 1,
+                "hits": {"hits": [{"_id": k, "_index": client.index} for k in keys]},
+            }
         if path == "/_stats/store":
             return 403, {}
         assert path == "/_refresh"
@@ -154,6 +175,9 @@ def test_mock_index_roundtrip(monkeypatch):
     )
     with pytest.raises(ValueError):
         client.inspect(3)
+    docs["demo0"]["representation_version"] = "stale"
+    with pytest.raises(ValueError, match="representation drift"):
+        verify_search(client, "synthetic", None, None)
 
 
 def test_disabled(monkeypatch):
@@ -276,14 +300,14 @@ def test_loader(monkeypatch):
     role = "arn:aws:iam::" + "0" * 12 + ":role/fixture"
     payload = workbench.loader_request("fixture", "run/csv/", role, "ap-south-1")
     assert payload["source"] == source and payload["failOnError"] == "TRUE"
-    status = dict(
-        fullUri=source,
-        status="LOAD_COMPLETED",
-        parsingErrors=0,
-        datatypeMismatchErrors=0,
-        insertErrors=0,
-        totalRecords=15,
-    )
+    status = {
+        "fullUri": source,
+        "status": "LOAD_COMPLETED",
+        "parsingErrors": 0,
+        "datatypeMismatchErrors": 0,
+        "insertErrors": 0,
+        "totalRecords": 15,
+    }
 
     def read(path):
         assert path.startswith("loader/") and "errors=true" in path
@@ -329,7 +353,7 @@ def test_approved_version_and_safe_routes(monkeypatch):
         return SimpleNamespace(status_code=200, json=lambda: info)
 
     monkeypatch.setattr(client.session, "get", root)
-    assert client.version() == dict(major=2, minor=19, patch=0)
+    assert client.version() == {"major": 2, "minor": 19, "patch": 0}
     info["version"]["number"] = "2.8.9"
     with pytest.raises(ValueError):
         client.version()
@@ -377,7 +401,7 @@ def test_notebook_offline(tmp_path, monkeypatch, capsys):
     assert code[0].strip() == source
     state = {}
     for cell in code:
-        exec(compile(cell, "workbench", "exec"), state)
+        exec(compile(cell, "workbench", "exec"), state)  # noqa: S102 - exercise the reviewed notebook offline
     assert capsys.readouterr().out.count("PENDING") == 3
     root = tmp_path / "pb-example"
     expected = graph.stage(tmp_path / "original", "FIX", "example")
@@ -386,6 +410,11 @@ def test_notebook_offline(tmp_path, monkeypatch, capsys):
         expected["files"], key=lambda x: x["name"]
     )
     assert real["fixtures"] == expected["fixtures"]
+    state["prepare"]()
+    real["files"][0]["bytes"] += 1
+    (root / "manifest.json").write_text(json.dumps(real))
+    with pytest.raises(ValueError, match="Unexpected synthetic"):
+        state["prepare"]()
 
 
 def test_loopback_http_transport(monkeypatch):
@@ -399,7 +428,9 @@ def test_loopback_http_transport(monkeypatch):
             assert "knn" in body["query"]
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(b'{"took":1,"hits":{"hits":[{"_id":"demo0"}]}}')
+            self.wfile.write(
+                b'{"took":1,"hits":{"hits":[{"_id":"demo0","_index":"pb_local_day11_v1_synthetic"}]}}'
+            )
 
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
         thread = Thread(target=server.handle_request, daemon=True)
@@ -496,3 +527,75 @@ def test_unexpected_versions_and_keys():
     ):
         with pytest.raises(ValueError):
             list(search.batches([{**doc, key: ""}]))
+
+
+def test_bulk_keeps_prior_failure(monkeypatch):
+    monkeypatch.setattr(search, "sleep", lambda _: None)
+    replies = iter(
+        [
+            (
+                200,
+                {
+                    "items": [
+                        {"index": {"_id": "a", "status": 400}},
+                        {"index": {"_id": "b", "status": 429}},
+                    ]
+                },
+            ),
+            (403, {}),
+        ]
+    )
+    with pytest.raises(search.BulkFailure) as exc:
+        search.send_batch(lambda *args: next(replies), {"a": b"a", "b": b"b"})
+    assert exc.value.failed == {"a": 400, "b": 403}
+
+
+def test_search_response_scope(monkeypatch):
+    from types import SimpleNamespace
+
+    client = search.Search("synthetic", write=True)
+    hit = {"_index": "wrong", "_id": "demo0"}
+    response = SimpleNamespace(
+        status_code=200,
+        json=lambda: {"hits": {"hits": [hit]}, "items": [{"index": hit}], "took": 2},
+    )
+    monkeypatch.setattr(client.session, "request", lambda *a, **kw: response)
+    with pytest.raises(ValueError, match="search index"):
+        client.search(search.lexical("orchid"))
+    with pytest.raises(ValueError, match="bulk response index"):
+        client.call("POST", "/_bulk", b"")
+
+
+def test_graph_benchmark_requires_verified_receipt(tmp_path, monkeypatch):
+    import hashlib
+
+    raw = json.dumps({"mode": "warm", "scope": "FIX_unit"}).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    (tmp_path / "manifest.json").write_bytes(raw)
+    (tmp_path / "load.private").write_text(
+        json.dumps({"manifest": digest, "id": str(uuid4())})
+    )
+    for k, v in {
+        "PB_RUN": "unit",
+        "PB_GRAPH_PREFIX": "FIX",
+        "PB_S3_PREFIX": "demo",
+        "PB_BUCKET": "fixture",
+        "AWS_REGION": "ap-south-1",
+        "PB_IN_VPC": "yes",
+        "PB_APPROVE": "verify/warm/FIX_unit/demo",
+        "PB_GRAPH_BENCHMARK": "FIX_unit",
+        "PB_MANIFEST_SHA256": digest,
+        "NEPTUNE_ENDPOINT": "dummy",
+    }.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(workbench, "monitor", lambda *args: {})
+    monkeypatch.setattr(workbench, "gremlin", lambda q: [{}])
+    with pytest.raises(KeyError):
+        workbench.execute("verify", tmp_path)
+    assert not (tmp_path / "verified.private").exists()
+    monkeypatch.setattr(workbench, "verify_graph", lambda q, m: {"path_checks": 3})
+    assert workbench.execute("verify", tmp_path)["path_checks"] == 3
+    assert workbench.benchmark_scope(tmp_path) == "FIX_unit"
+    monkeypatch.setenv("NEPTUNE_ENDPOINT", "changed")
+    with pytest.raises(ValueError, match="matching graph"):
+        workbench.benchmark_scope(tmp_path)

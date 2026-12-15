@@ -46,6 +46,7 @@ def settings(manifest, action):
     scope = scope_name(env["PB_GRAPH_PREFIX"], run)
     check(
         manifest["scope"] == scope
+        and manifest["mode"] in {"synthetic", "warm"}
         and env["PB_GRAPH_PREFIX"] != "LOCAL"
         and re.fullmatch("[a-z][a-z0-9_-]{1,39}", prefix),
         "Scope mismatch",
@@ -257,7 +258,17 @@ def collaborative(query, scope, anchor):
         for r in sorted(rows, key=lambda x: x["user"]):
             items = r["items"]
             check(
-                len(items) <= 4700 and len(set(items)) == len(items), "Membership cap"
+                1 <= len(items) <= 4700
+                and len(set(items)) == len(items)
+                and graph_id(scope, anchor) in items,
+                "Membership cap or missing anchor",
+            )
+            prefix, run = scope.split("_")
+            check(
+                all(
+                    re.fullmatch(f"{prefix}_T_{run}_[0-9]{{6}}", item) for item in items
+                ),
+                "Membership outside scope",
             )
             if len(items) > 1:
                 weight = 1 / math.log(len(items))
@@ -346,14 +357,46 @@ def verify_graph(query, manifest):
     }
 
 
-def execute(action, root, call=request):
+def approved_manifest(root):
     raw = (root / "manifest.json").read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     check(
         digest == os.getenv("PB_MANIFEST_SHA256"),
         "Confirm the private staging manifest checksum",
     )
-    manifest = json.loads(raw)
+    return json.loads(raw), digest
+
+
+def verification_key(digest, job):
+    # Bind the successful readback to this run, writer and load receipt.
+    target = [os.environ[k] for k in ("NEPTUNE_ENDPOINT", "PB_BUCKET", "PB_S3_PREFIX")]
+    return hashlib.sha256(
+        json.dumps([digest, job, target], sort_keys=True).encode()
+    ).hexdigest()
+
+
+def benchmark_scope(root):
+    manifest, digest = approved_manifest(root)
+    scope = scope_name(os.environ["PB_GRAPH_PREFIX"], os.environ["PB_RUN"])
+    check(
+        scope == manifest["scope"] == os.getenv("PB_GRAPH_BENCHMARK")
+        and manifest["mode"] == "warm"
+        and os.getenv("PB_IN_VPC") == "yes"
+        and os.getenv("AWS_REGION") == "ap-south-1"
+        and os.environ["PB_GRAPH_PREFIX"] != "LOCAL",
+        "Graph tournament disabled",
+    )
+    job = json.loads((root / "load.private").read_text())
+    check(
+        job["manifest"] == digest
+        and (root / "verified.private").read_text() == verification_key(digest, job),
+        "Missing matching graph verification",
+    )
+    return scope
+
+
+def execute(action, root, call=request):
+    manifest, digest = approved_manifest(root)
     bucket, key = settings(manifest, action)
     if action in {"stage", "load"}:
         import boto3
@@ -382,7 +425,15 @@ def execute(action, root, call=request):
     job = json.loads((root / "load.private").read_text())
     check(job["manifest"] == digest, "Loader receipt mismatch")
     result = monitor(call, job["id"], f"s3://{bucket}/{key}")
-    return {"loader": result, **verify_graph(gremlin, manifest)}
+    evidence = {"loader": result, **verify_graph(gremlin, manifest)}
+    proof = verification_key(digest, job)
+    marker = root / "verified.private"
+    if marker.exists():
+        check(marker.read_text() == proof, "Different graph verification receipt")
+    else:
+        with marker.open("x") as f:
+            f.write(proof)
+    return evidence
 
 
 if __name__ == "__main__":
@@ -392,5 +443,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(execute(args.action, args.root)))
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - keep private service errors out of console logs
         raise SystemExit(type(error).__name__ + " during " + args.action) from None
