@@ -599,3 +599,51 @@ def test_graph_benchmark_requires_verified_receipt(tmp_path, monkeypatch):
     monkeypatch.setenv("NEPTUNE_ENDPOINT", "changed")
     with pytest.raises(ValueError, match="matching graph"):
         workbench.benchmark_scope(tmp_path)
+
+
+def test_cloud_version_only_requires_host_and_cannot_query(monkeypatch):
+    from types import SimpleNamespace
+
+    host = "fixture.ap-south-1.es." + "amazonaws.com"
+    for name in ("PB_SEARCH_PREFIX", "PB_RUN"):
+        monkeypatch.delenv(name, raising=False)
+    for name, value in {
+        "OPENSEARCH_ENDPOINT": host,
+        "OPENSEARCH_USERNAME": "demo",
+        "OPENSEARCH_PASSWORD": "demo",
+        "PB_APPROVE": "version/" + host,
+    }.items():
+        monkeypatch.setenv(name, value)
+    client = search.Search("synthetic", cloud=True, version_only=True)
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        assert not kwargs["allow_redirects"]
+        return SimpleNamespace(
+            status_code=200,
+            json=lambda: {
+                "version": {"number": "2.19.0", "distribution": "opensearch"}
+            },
+        )
+
+    monkeypatch.setattr(client.session, "get", get)
+    assert client.version()["minor"] == 19
+    for method, route in (
+        ("GET", ""),
+        ("GET", "/_count"),
+        ("POST", "/_search"),
+        ("POST", "/_bulk"),
+    ):
+        with pytest.raises(ValueError, match="cannot access"):
+            client.call(method, route)
+    assert calls == ["https://" + host + "/"]
+    with pytest.raises(ValueError, match="read-only"):
+        search.Search("synthetic", cloud=True, version_only=True, write=True)
+    monkeypatch.setenv("PB_SEARCH_PREFIX", "fixture")
+    monkeypatch.setenv("PB_RUN", "unit")
+    with pytest.raises(ValueError, match="disabled"):
+        search.Search("synthetic", cloud=True, write=True)
+    monkeypatch.setenv("PB_APPROVE", "version/wrong")
+    with pytest.raises(ValueError, match="disabled"):
+        search.Search("synthetic", cloud=True, version_only=True)

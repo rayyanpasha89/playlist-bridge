@@ -337,31 +337,36 @@ def send_batch(call, batch, attempts=4):
 
 
 class Search:
-    def __init__(self, mode, cloud=False, write=False):
+    def __init__(self, mode, cloud=False, write=False, *, version_only=False):
         require(mode in MODES, "Mode")
+        require(not (version_only and write), "Version probe is read-only")
+        self.version_only = version_only
         self.session = requests.Session()
         self.session.trust_env = False
         if cloud:
             require(os.getenv("PB_APPROVE"), "Cloud operation disabled")
-            prefix = os.environ["PB_SEARCH_PREFIX"]
-            run = os.environ["PB_RUN"]
-            require(
-                re.fullmatch("[a-z][a-z0-9]{0,31}", prefix)
-                and re.fullmatch("[a-z][a-z0-9]{0,19}", run),
-                "Assigned index scope",
-            )
             host = os.environ["OPENSEARCH_ENDPOINT"]
             require(
                 re.fullmatch(r"[a-z0-9.-]+\.ap-south-1\.es\.amazonaws\.com", host),
                 "Expected Mumbai hostname",
             )
             base = "https://" + host
-            self.index = f"{prefix}_playlist_bridge_v1_{mode}_{run}"
-            action = "index" if write else "search"
-            require(
-                os.getenv("PB_APPROVE") == action + "/" + self.index,
-                "Cloud operation disabled",
-            )
+            if version_only and os.getenv("PB_APPROVE") == "version/" + host:
+                self.index = ""
+            else:
+                prefix = os.environ["PB_SEARCH_PREFIX"]
+                run = os.environ["PB_RUN"]
+                require(
+                    re.fullmatch("[a-z][a-z0-9]{0,31}", prefix)
+                    and re.fullmatch("[a-z][a-z0-9]{0,19}", run),
+                    "Assigned index scope",
+                )
+                self.index = f"{prefix}_playlist_bridge_v1_{mode}_{run}"
+                action = "index" if write else "search"
+                require(
+                    os.getenv("PB_APPROVE") == action + "/" + self.index,
+                    "Cloud operation disabled",
+                )
             self.session.auth = (
                 os.environ["OPENSEARCH_USERNAME"],
                 os.environ["OPENSEARCH_PASSWORD"],
@@ -397,6 +402,7 @@ class Search:
         return {"major": major, "minor": minor, "patch": int(match[3])}
 
     def call(self, method, path="", body=None):
+        require(not self.version_only, "Version probe cannot access an index")
         require(
             (method, path)
             in {

@@ -299,7 +299,7 @@ def run(args, out, report):
         cloud = args.mode == "cloud-verification"
         label = "cloud_search" if cloud else "local_search"
         checks[label + "_version"] = "RUNNING"
-        client = Search(mode, cloud, args.ingest)
+        client = Search(mode, cloud, args.ingest, version_only=args.version_only)
         step(label + "_version", client.version)
         if args.version_only:
             return
