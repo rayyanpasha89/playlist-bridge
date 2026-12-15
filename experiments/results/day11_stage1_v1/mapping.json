@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "index": {
+      "knn": true,
+      "knn.algo_param.ef_search": 1024,
+      "number_of_shards": 1,
+      "similarity": {
+        "pb_bm25": {
+          "type": "BM25",
+          "k1": 1.2,
+          "b": 0.75
+        }
+      },
+      "analysis": {
+        "analyzer": {
+          "pb_text": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": [
+              "lowercase",
+              "asciifolding"
+            ]
+          }
+        },
+        "normalizer": {
+          "pb_exact": {
+            "type": "custom",
+            "filter": [
+              "lowercase",
+              "asciifolding"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "_meta": {
+      "schema": "playlist-bridge-v1"
+    },
+    "properties": {
+      "song_id": {
+        "type": "keyword"
+      },
+      "track_id": {
+        "type": "keyword"
+      },
+      "artist_id": {
+        "type": "keyword"
+      },
+      "catalog_version": {
+        "type": "keyword"
+      },
+      "representation_version": {
+        "type": "keyword"
+      },
+      "embedding_available": {
+        "type": "boolean"
+      },
+      "metadata_available": {
+        "type": "boolean"
+      },
+      "cold_start": {
+        "type": "boolean"
+      },
+      "year": {
+        "type": "integer"
+      },
+      "training_popularity": {
+        "type": "integer"
+      },
+      "artist_name": {
+        "type": "text",
+        "analyzer": "pb_text",
+        "similarity": "pb_bm25",
+        "fields": {
+          "exact": {
+            "type": "keyword",
+            "ignore_above": 256,
+            "normalizer": "pb_exact"
+          }
+        }
+      },
+      "title": {
+        "type": "text",
+        "analyzer": "pb_text",
+        "similarity": "pb_bm25",
+        "fields": {
+          "exact": {
+            "type": "keyword",
+            "ignore_above": 256,
+            "normalizer": "pb_exact"
+          }
+        }
+      },
+      "release": {
+        "type": "text",
+        "analyzer": "pb_text",
+        "similarity": "pb_bm25",
+        "fields": {
+          "exact": {
+            "type": "keyword",
+            "ignore_above": 256,
+            "normalizer": "pb_exact"
+          }
+        }
+      },
+      "tags": {
+        "type": "text",
+        "analyzer": "pb_text",
+        "similarity": "pb_bm25",
+        "fields": {
+          "exact": {
+            "type": "keyword",
+            "ignore_above": 256,
+            "normalizer": "pb_exact"
+          }
+        }
+      },
+      "embedding": {
+        "type": "knn_vector",
+        "dimension": 128,
+        "method": {
+          "name": "hnsw",
+          "engine": "faiss",
+          "space_type": "innerproduct",
+          "parameters": {
+            "m": 16,
+            "ef_construction": 128
+          }
+        }
+      }
+    }
+  }
+}

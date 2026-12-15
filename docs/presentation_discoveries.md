@@ -158,5 +158,17 @@ Freeze audit replays1000 historical Day6 pilot queries, excludes1000 distinct so
 K100 coverage7.218% across1000 queries meets5%; ILD .45805→.629433, delta .171383 [.162133,.180617]; NDCG .013357→.013184, loss .000174 meets guardrail. Rank-slot artist Gini .965871 unchanged; .02 reduction missed. Four of six measured signed targets met, two missed (NDCG gain .007875 <.01; Gini), deployed p95 unmeasured. Local p95 45.558ms; not cloud. Rank-slot exposure is not actual impressions. Visual: target ledger and MMR relevance-diversity plot. No automatic production promotion.
 [Evidence](https://github.com/rayyanpasha89/playlist-bridge/tree/e853943963833a5bbe407983f2fc00c65bb76dea/experiments/results/protected_evaluation_v1_mps)
 
+## F38 — Agreement across devices does not guarantee low latency under contention
+Across 200 label-free endpoint pairs the CPU and MPS returned identical candidate and display orders. Sequential HTTP p95 of 44.84 and 49.97 ms rose to 165.05 and 187.91 ms with four clients on the serial loopback server. Show paired bars and the 150 ms application objective. Only 40 contended requests per device, no deployment measurement. [Rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md)
+
+## F39 — Normalization leaves a measurable exception
+All 260 subunit learned vectors lacked DF3 features. The projection norm floor explained every exception. Cosine amplified the median magnitude 18.67× and changed 51/900 K500 orders. Inner product matched all 76,545,900 CPU scores. Equal hit totals cannot validate the affected subgroup because it had zero targets. Show the log-norm distribution and rank shifts. [Vector diagnostic](../experiments/results/day11_stage1_v1/norms.json)
+
+## F40 — ANN fidelity and channel utility answer different questions
+At depth 500, single-thread local FAISS matched 99.811% of exact neighbours with warm p95 3.46 versus 14.38 ms. Both found 233/900 development targets. BM25, exact and directed channels added 16, 163 and 13 exclusive hits but three-way RRF retained only 208 against frozen diagnostic 302. At 100, three-way recall was 12.22% [9.78, 14.78] and native frozen 17.56% [14.89, 20.56]. Show recall against latency. Marginal query bootstrap intervals on the shared panel do not demonstrate superiority. [Tournament](day11_data_report.md)
+
+## F41 — A count discrepancy can reflect edge semantics
+Reconciliation of 290,087 exported NEXT_TRACK edges against 289,909 distinct non-self links found 178 self-links. Every exported weight and endpoint matched the training-derived source. The gap check found zero mismatches across 101,343 playlists. Show how an unknown position cuts a run while a known repeat retains an observed transition. This deterministic lineage check says nothing about listener preferences. [Schema](../SCHEMA.md) · [Audit](day11_data_report.md)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

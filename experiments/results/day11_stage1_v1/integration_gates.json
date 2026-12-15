@@ -1,0 +1,93 @@
+{
+  "synthetic": {
+    "started": "2026-12-15T06:53:23.778554+00:00",
+    "finished": "2026-12-15T06:53:23.803921+00:00",
+    "command": ".venv/bin/python verify_day11.py --catalog synthetic --target search --synthetic",
+    "commit": "85869da5dc7243aafc89b636659e9d5a148074aa",
+    "checks": {
+      "data": "PENDING",
+      "graph": "PENDING",
+      "local_search": "PENDING",
+      "cloud_search": "PENDING",
+      "cloud_neptune": "PENDING",
+      "tournament": "PENDING",
+      "mapping_contract": "PASSED",
+      "synthetic_graph": "PASSED",
+      "bulk_synthetic": "PASSED"
+    },
+    "synthetic_graph": {
+      "source_sha256": null,
+      "vertices": {
+        "Track": 4,
+        "Artist": 1,
+        "Curator": 1,
+        "Tag": 1
+      },
+      "edges": {
+        "NEXT_TRACK": 3,
+        "SKIP_TRACK": 1,
+        "SELECTED": 2,
+        "PERFORMED_BY": 1,
+        "HAS_TAG": 1
+      },
+      "converted_bytes": 1692,
+      "files": 9,
+      "fixtures": 1
+    },
+    "bulk_synthetic": {
+      "batches": 1,
+      "documents": 4,
+      "bytes": 2947,
+      "vectors": 3,
+      "tagged": 4,
+      "without_text": 0,
+      "seconds": 0.0003055419656448066,
+      "documents_per_s": 13091.491349014921,
+      "sha256": "477e5d6d32c3597a0457bac0ea8d610e2c2fcfce4547c494c75bcc617ba18358"
+    },
+    "verifier_sha256": "2993fa1df5da28970d8c00418d1f9a045b5905e876301b4bef4a8eef6b65556c"
+  },
+  "local-integration": {
+    "started": "2026-12-15T05:26:37.643770+00:00",
+    "finished": "2026-12-15T05:26:37.673911+00:00",
+    "command": ".venv/bin/python verify_day11.py --catalog synthetic --target search --version-only --local-integration",
+    "commit": "5883515e18f8600766cef2d78357908d29e74a25",
+    "checks": {
+      "data": "PENDING",
+      "graph": "PENDING",
+      "local_search": "PENDING",
+      "cloud_search": "PENDING",
+      "cloud_neptune": "PENDING",
+      "tournament": "PENDING",
+      "mapping_contract": "PASSED",
+      "local_search_version": "BLOCKED"
+    },
+    "failure": {
+      "step": "local_search_version",
+      "type": "ConnectionError"
+    },
+    "verifier_sha256": "4ee0a35de696bfc9b6dbdfd50048c8fd15f6b59fb17538a2a277aaf86099d822"
+  },
+  "cloud-verification": {
+    "started": "2026-12-15T06:53:24.810179+00:00",
+    "finished": "2026-12-15T06:53:24.833026+00:00",
+    "command": ".venv/bin/python verify_day11.py --catalog synthetic --target search --cloud-verification",
+    "commit": "85869da5dc7243aafc89b636659e9d5a148074aa",
+    "checks": {
+      "data": "PENDING",
+      "graph": "PENDING",
+      "local_search": "PENDING",
+      "cloud_search": "PENDING",
+      "cloud_neptune": "PENDING",
+      "tournament": "PENDING",
+      "mapping_contract": "PASSED",
+      "cloud_search_version": "BLOCKED"
+    },
+    "failure": {
+      "step": "cloud_search_version",
+      "type": "ValueError",
+      "reason": "Cloud operation disabled"
+    },
+    "verifier_sha256": "2993fa1df5da28970d8c00418d1f9a045b5905e876301b4bef4a8eef6b65556c"
+  }
+}

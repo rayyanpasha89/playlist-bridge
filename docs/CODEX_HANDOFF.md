@@ -1,5 +1,9 @@
 # Codex continuation handoff — December 12, 2026
 
+## Continuation checkpoint · 15 December 2026
+
+P9a is complete locally. Preserve the [rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md), [Day 11 evidence](day11_data_report.md) and protected evaluation. Skip the historical P9a instructions below. Do not rerun completed experiments or invoke auto-publishing wrappers. The next dependency is approved instructor-lab access with independently assigned service namespaces. Follow the [checklist](day11_readiness.md) and [operations](day11_operations.md). No classroom request, upload, service start or push has been authorized by this checkpoint.
+
 ## Starting point
 Repository: https://github.com/rayyanpasha89/playlist-bridge (public). Local checkout: ~/playlist-bridge. Owner: Rayyan Pasha; instructor: Shubham Sharma. Solo project. Prior workflow was ChatGPT commits code, student executes on Mac and pushes aggregate reports, then ChatGPT reviews. New desired workflow: Codex works directly in the local checkout, runs the actual tests and experiments, and minimizes manual commands. The user is moving to Codex; do not assume chat history or tools/credentials are transferred.
 

@@ -115,3 +115,11 @@ Frozen warm v1 evaluated (e853943); see [model card](model_card_warm_v1.md). Fou
 
 ## P9a local rehearsal
 Add separate deployment package, do not alter frozen code. Verify CPU/MPS parity and loopback request behavior, operational counters, local sequential and contention timings, synthetic artifact activation/rollback. One-command aggregate-only publish. Cloud deployment conditional on runbook gates; no AWS spending this week. [Runbook](deployment_window_runbook.md).
+
+## Current priority · 15 December 2026
+
+P9a is locally verified. P9b has local lineage, conversion, query and ingestion tooling, a [development tournament](day11_data_report.md) and a [solo instructor checklist](day11_readiness.md). The frozen candidate stays unchanged. Treat previous estimates and provisional architectures as historical. No new readiness percentage.
+
+1. Confirm independent service scopes, access rotation, licenses, budget and capacity. Use the existing lab only. Collect version and synthetic readback before any real transfer.
+2. Size the complete-playlist sample, then gate warm search and scoped graph ingestion, parity and service comparisons. Expansion requires its own decision. [Operational plan](day11_operations.md)
+3. Separate service hit timings from the application objective. Resolve instructor submission, live walkthrough, report and defense. Defer further model selection, external modalities, UI and slides. Retain all negative results and the original dashboard for historical comparison.

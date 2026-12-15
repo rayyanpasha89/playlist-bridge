@@ -1,5 +1,9 @@
 # Playlist Bridge
 
+**15 December 2026 · Day 11.** [Instructor checklist](docs/day11_readiness.md) · [Schema](SCHEMA.md) · [Data audit and retrieval results](docs/day11_data_report.md) · [Verification and cloud gates](docs/day11_operations.md) · [Defense notes](docs/day11_defense.md)
+
+The [warm-v1 model card](docs/model_card_warm_v1.md) describes the evaluated release. The original plan below records earlier design goals. Classroom OpenSearch and Neptune ingestion await authorization and live verification.
+
 Multi-modal, dual-endpoint music recommendation system — individual capstone by Rayyan Pasha.
 
 ## Objective

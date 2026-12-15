@@ -99,4 +99,8 @@ EXP-68,9+,Data utilization and short-context supervision,verified internal,Raw/s
 EXP-69,9+,Release freeze and pilot exposure audit,verified no scoring,No scoring; historical replay and private panel hash
 EXP-70,9+,Frozen later-period evaluation,verified later-period,1000 queries; four of six measured charter targets met; historical exposure caveat; no retuning
 
-EXP-71,9+,Local deployment rehearsal,code ready,CPU MPS parity and loopback API; synthetic activation rollback; no protected scoring or AWS
+EXP-71,9+,Local deployment rehearsal,locally verified,5883515 deployment_rehearsal_v1 CPU MPS 200/200 order parity. Four-client p95 165.05/187.91 ms. No deployed latency
+EXP-72,11,Lineage and train-only statistics,locally verified,day11_stage1_v1/report.json matched 5 sources and 3 catalogs and 4 sparse matrices. Ordered SVD digest and strict time gaps passed
+EXP-73,11,Neptune conversion and hybrid search payloads,local verified live blocked,day11_stage1_v1/integration_gates.json and report.json. Nine CSVs. Four NDJSON modes. Need scoped lab access
+EXP-74,11,Stage 1 development retrieval tournament,local routes measured,day11_stage1_v1/retrieval.csv. K500 RRF 208 vs frozen diagnostic 302 of 900. Local FAISS recall against exact 99.811%. Live comparisons pending
+EXP-75,11,Frozen projection norm and score audit,locally verified,day11_stage1_v1/norms.json. Epsilon floor explains 260 rows. Inner product matches 76545900 CPU scores. Cosine changes 51 top-500 orders

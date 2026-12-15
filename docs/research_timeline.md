@@ -272,3 +272,9 @@ Release candidate fixed seed86 K100 MMR.25 alpha0. Freeze/audit code ready; sepa
 
 ## P9a — local deployment rehearsal
 Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests, aggregate monitoring, synthetic activation/rollback, local loopback latency and contention. No protected scoring, no cloud writes. See [deployment window runbook](deployment_window_runbook.md). Evidence will be published separately from frozen research dashboard.
+
+### 15 December 2026 · P9a and Day 11 local evidence
+
+- 5883515 records [P9a](../experiments/results/deployment_rehearsal_v1/REPORT.md). CPU and MPS agreed for 200/200 label-free orders. Contention pushed local p95 above 150 ms on both. Preserve the serial server for reference checks only.
+- 7cca2fd and a8091fe implement isolated training lineage checks, graph conversion and Workbench, hybrid mapping and bulk streams, then development comparisons. The [aggregate evidence](day11_data_report.md) reconciles the graph self-links and supports inner product over cosine. MLP + lexical + transitions failed to beat the frozen diagnostic. Local FAISS at 99.811% neighbour recall@500 is a diagnostic on reused validation queries.
+- 85869da strengthens scope checks, loader receipts and failure reporting. Local tests passed. [Service evidence](../experiments/results/day11_stage1_v1/integration_gates.json) distinguishes the missing loopback service from the intentionally disabled cloud client. Await independent prefix assignments, terms, capacity and scoped approval for classroom smoke testing. No protected scoring or live ingestion.

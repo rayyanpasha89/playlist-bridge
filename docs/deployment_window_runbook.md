@@ -1,4 +1,10 @@
 # P9 deployment window runbook — warm v1 research release
+
+## Classroom route · 15 December 2026
+
+Use [Day 11 operations](day11_operations.md) for the existing shared lab. This supersedes dedicated infrastructure assumptions and the historical workflow below for the ingestion exercise. No service starts, IAM or network edits, provisioning, independent hosting, private bundle transfers or shared deletion. The [P9a rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md) has completed. Skip the auto-publishing shell wrapper. Retain the observed four-client latency miss. [Readiness matrix](day11_readiness.md)
+
+## Historical deployment proposal
 No infrastructure is created by this document or local rehearsal. User requested short (~24h) AWS active window in Dec14–18 and no out-of-pocket spend. Exact dates and approved cost still pending. Do not provision now.
 
 ## Local P9a acceptance

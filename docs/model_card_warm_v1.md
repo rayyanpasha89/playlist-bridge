@@ -7,6 +7,10 @@ Given two distinct known song endpoints A and D, suggest up to five ordered A-B-
 
 Training: 70,940 playlists before 2004-12-13T14:34:00; 80,161 unique four-track windows. Strict identity resolution, no missing-ID gap bridging, train-only behavior, DF>=3 weighted TF-IDF, 64D collaborative plus 64D tag SVD, normalized 128D features. MLP with two endpoint-conditioned slots, sampled cross-entropy, seed86, 10 epochs, batch512. Adamic–Adar, tag similarity and neural retrieval fused by RRF. K100 per slot, depth100 independent rank product, artist MMR .25, no popularity penalty. K500 is diagnostic, not release default. Frozen candidate chosen for reproducibility, not best observed random seed.
 
+### Serving clarification · 15 December 2026
+
+The learned item layer uses a normalization denominator floor of 1e−12. Exactly 260 of 85,051 output rows have norms below .99999. Preserve these finite nonzero magnitudes and the endpoint-specific queries when exporting the MLP channel. [Development analysis](../experiments/results/day11_stage1_v1/norms.json) found exact inner-product parity on CPU. Cosine changed rankings. ANN remains experimental. No weights, release policy or protected results changed.
+
 ## Evidence lineage
 - Exact raw-source rebuild: five source checks, three catalog hashes and four sparse fingerprints on same local environment.
 - Warm bundle: 14 checks,60 candidate/pair reload parity cases, zero score error; 172.82 MB; no raw source needed by loader.

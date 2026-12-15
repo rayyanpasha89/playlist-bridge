@@ -1,0 +1,12 @@
+check,status
+data,PASSED
+graph,PASSED
+local_search,PENDING
+cloud_search,PENDING
+cloud_neptune,PENDING
+tournament,PASSED
+mapping_contract,PASSED
+bulk_synthetic,PASSED
+bulk_sample,PASSED
+bulk_warm,PASSED
+bulk_expanded,PASSED
