@@ -72,22 +72,31 @@ class Cascade:
         self.hgb = hgb
         self.prior = clipped_prior(service.c.popularity)
 
-    def signals(self, a, d, pools):
+    def signals(self, a, d, pools, *, compact=False, neural=None):
         s = self.s
-        neural = s.snapshot.scores(a, d)
+        if neural is None:
+            neural = s.snapshot.scores(a, d)
         tags = []
         signals = []
         for j, (near, far) in enumerate(((a, d), (d, a))):
             ids = pools[j]
-            tag = (s.tags @ (2 * s.tags[near] + s.tags[far]).T).toarray().ravel()
-            tags.append(tag)
-            aa = s.aa.score(near, far, True)[ids]
+            query = (2 * s.tags[near] + s.tags[far]).T
+            if compact:
+                # Serving only needs the same 100 rows of both sparse products.
+                selected = (s.tags[ids] @ query).toarray().ravel()
+                x = 2 * s.aa.T[near].toarray().ravel() + s.aa.T[far].toarray().ravel()
+                aa = s.aa.T[ids] @ (s.aa.aa * x)
+            else:
+                tag = (s.tags @ query).toarray().ravel()
+                tags.append(tag)
+                selected = tag[ids]
+                aa = s.aa.score(near, far, True)[ids]
             cf = self.factors[ids] @ (2 * self.factors[near] + self.factors[far])
             mlp = np.where(s.snapshot.support[ids], neural[j, ids], np.nan)
             tag_valid = (s.tags[near].nnz + s.tags[far].nnz > 0) & (
                 np.diff(s.tags.indptr)[ids] > 0
             )
-            content = np.where(tag_valid, tag[ids], np.nan)
+            content = np.where(tag_valid, selected, np.nan)
             prior = 1 / (60 + np.arange(1, len(ids) + 1))
             mixed, parts = blend(
                 [mlp, aa, content, cf, prior], [0.35, 0.30, 0.15, 0.10, 0.10]
@@ -111,7 +120,7 @@ class Cascade:
                     supported,
                 )
             )
-        return signals, neural, np.asarray(tags)
+        return signals, neural, None if compact else np.asarray(tags)
 
     def run(self, a, d, pools):
         start = perf_counter()

@@ -158,7 +158,7 @@ class Demo:
             self.last_search = (key, perf_counter() + 30, rows)
         return rows, timings
 
-    def request(self, a, d, policy="mmr", *, reuse=False, parallel=True):
+    def request(self, a, d, policy="mmr", *, reuse=False, parallel=True, compact=True):
         start = perf_counter()
         require(
             policy in ("mmr", "capped", "debias_mmr", "blend", "switch", "logistic_mmr")
@@ -172,14 +172,16 @@ class Demo:
             graph = self.graph(a, d)
             graph_end = perf_counter()
             traces = []
+            prior_scores = None
             if self.clients:
                 rows, traces = self.remote(a, d, reuse=reuse, parallel=parallel)
                 channels = [[*pair, graph[j]] for j, pair in enumerate(rows)]
                 names = ("BM25", "HNSW", "NEXT_TRACK")
             else:
+                prior_scores = self.s.snapshot.scores(a, d)
                 channels = [
                     [topk(score, DEPTH, (a, d)), graph[j]]
-                    for j, score in enumerate(self.s.snapshot.scores(a, d))
+                    for j, score in enumerate(prior_scores)
                 ]
                 names = ("Exact MLP", "NEXT_TRACK")
             fusion_start = perf_counter()
@@ -199,7 +201,9 @@ class Demo:
                 pools = [fuse(c, self.s.n, 100, (a, d)) for c in channels]
             require(all(len(p) == 100 for p in pools), "Candidates underfilled")
             retrieval = perf_counter()
-            sig, neural, _ = self.cascade.signals(a, d, pools)
+            sig, neural, _ = self.cascade.signals(
+                a, d, pools, compact=compact, neural=prior_scores if compact else None
+            )
             features_done = perf_counter()
             choice = {"debias_mmr": "debias", "switch": "switch"}.get(policy, "blend")
             if policy == "logistic_mmr":
