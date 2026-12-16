@@ -184,11 +184,40 @@ def monitor(call, load_id, source, attempts=60):
     raise TimeoutError("Loader pending. Resume monitoring the same private load ID.")
 
 
+def graphson(value):
+    """Decode the response subset used by the scoped Gremlin queries."""
+    if isinstance(value, list):
+        return [graphson(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    if "@type" not in value:
+        return {k: graphson(v) for k, v in value.items()}
+    kind = value["@type"]
+    raw = value["@value"]
+    if kind in ("g:Int32", "g:Int64", "g:Float", "g:Double"):
+        check(type(raw) in (float, int) and math.isfinite(raw), "Invalid number")
+        return raw
+    if kind in ("g:List", "g:Set"):
+        check(isinstance(raw, list), "Invalid list")
+        return graphson(raw)
+    if kind == "g:Path":
+        check(isinstance(raw, dict), "Invalid path")
+        return graphson(raw)
+    check(
+        kind == "g:Map" and isinstance(raw, list) and len(raw) % 2 == 0,
+        "Unsupported GraphSON",
+    )
+    pairs = graphson(raw)
+    result = dict(zip(pairs[::2], pairs[1::2]))
+    check(len(result) * 2 == len(raw), "Duplicate keys")
+    return result
+
+
 def gremlin(query):
     response = request("gremlin", {"gremlin": query})
     check(response["status"]["code"] == 200, "Gremlin status")
-    data = response["result"]["data"]
-    check(isinstance(data, list), "Expected untyped GraphSON via application/json")
+    data = graphson(response["result"]["data"])
+    check(isinstance(data, list), "Expected GraphSON list")
     return data
 
 
