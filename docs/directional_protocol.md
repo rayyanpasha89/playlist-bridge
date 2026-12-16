@@ -1,0 +1,15 @@
+# EXP-93 · Directional transfer and local order · December 16
+
+Locked before fitting. Training diagnostic on the previously examined EXP-88 split. Keep the 56,752-playlist prefix, 3,963 supervision windows and 1,322 later training windows with the same source hashes and chronological boundary. Use neither EXP-84 weights nor any validation or protected labels. Unknowns stay misses.
+
+## One cross-artist test
+
+EXP-92 found only 405/1,433 different-artist targets even in the union. EXP-88 transferred **unordered** artist activity. Here pool prefix **directed** next and skip counts across the endpoint artist's recordings and the candidate artist's recordings. For each position combine the correct one-step near and two-step far directions. Sum artist-to-recording counts divided by square root of recording popularity plus three, and artist-to-artist counts times the EXP-88 recording scale divided by square root of artist popularity plus three. Exclude both endpoint artists, endpoints and missing artist IDs from expansion. Keep up to 200 highest positive scores per position, merged with the original eight channels. Supply directional counts, support, titles, tags and EXP-88 features with explicit original-list membership. No future information or inserted positives.
+
+Fit one fixed EXP-88 tree configuration using all naturally retrieved positives and 1/8 negative sampling, seed 42. Compare with the archived EXP-88 restricted route. Also restrict the new model to the original union to isolate expansion at inference. Primary contrast is change in cross-artist hits at 100 divided by the fixed 1,968 eligible positions. Require a positive lower confidence limit with no observed reduction in joint recall or NDCG. Count both wins and losses.
+
+## One pair test
+
+Independent rank product placed only 13/72 reachable EXP-84 pairs on its first 100 rows. Learn a local order signal without having to retrieve a positive pair during training. Within each fully known supervision window, contrast the three adjacent forward transitions with two skips and the reversed middle transition. These are constructed comparisons, not explicit dislikes. Fit a standardized L2 logistic model (C=1) on forward and reverse training counts at track and artist levels, same artist, year distance with missing flag and tag cosine. Add the middle transition logit clipped to ±2 to log rank product for the first 100 raw valid pairs only. Keep the other pairs in order. Compare identical expanded pools with and without this term before artist MMR .25. Primary contrast is exact ordered recovery at five after MMR, requiring positive lower limit and no observed NDCG loss.
+
+Use whole-query paired bootstrap with 2,000 draws, seed 42. Use 97.5% two-sided intervals on the two primary tests (Bonferroni) and descriptive 95% intervals otherwise. Report candidate coverage, retention, diversity, latency and displacement. A sparse or zero-event interval cannot establish equivalence. No parameter search or promotion. Even a positive result would need fresh confirmation. Preserve the remaining validation sources.
