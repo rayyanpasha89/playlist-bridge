@@ -20,13 +20,31 @@ if os.getenv("PB_STUDY"):
 st.caption("Two endpoints. Two missing tracks. Multiple possible musical journeys.")
 
 
-@st.cache_resource
+@st.cache_resource(max_entries=2)
 def load(bundle_only):
     if bundle_only:
         from deployment.sprint.host import application
 
         return application()
     return load_application()
+
+
+def reset_session():
+    # This tab owns its widget values and slates. Shared models and logs stay intact.
+    st.session_state.clear()
+
+
+st.sidebar.button(
+    "Clear my session history",
+    key="clear_session",
+    on_click=reset_session,
+    help="Clear this tab’s song inputs, suggestions and options. Saved local timing and feedback events remain on this device.",
+)
+popular_only = st.sidebar.toggle(
+    "Non-personalized · popularity only",
+    key="popularity_only",
+    help="Use training playlist counts. Exclude the two chosen endpoints and bypass learned scores and remote search.",
+)
 
 
 bundle_only = os.getenv("PB_BUNDLE_ONLY") == "yes"
@@ -51,15 +69,19 @@ except (
 st.caption(
     "Local timing logs contain no search terms or song IDs. No personal listening history is used."
 )
-mode = st.sidebar.selectbox(
-    "Demo mode",
-    ["Reference", "Sprint cascade", "Cold start"]
-    + (
-        []
-        if bundle_only and os.getenv("PB_QUALITY_BUNDLE") != "yes"
-        else ["Quality experiment"]
-    ),
-    key="demo_mode",
+mode = (
+    "Popularity"
+    if popular_only
+    else st.sidebar.selectbox(
+        "Demo mode",
+        ["Reference", "Sprint cascade", "Cold start"]
+        + (
+            []
+            if bundle_only and os.getenv("PB_QUALITY_BUNDLE") != "yes"
+            else ["Quality experiment"]
+        ),
+        key="demo_mode",
+    )
 )
 if st.session_state.get("last_mode") != mode:
     for k in (
@@ -75,7 +97,13 @@ if st.session_state.get("last_mode") != mode:
 if mode == "Cold start":
     cold(app)
     st.stop()
-if mode == "Reference":
+if mode == "Popularity":
+    policy, budget, diversity, compare = "popularity", 100, 0.0, False
+    st.info(
+        "Ranking by training playlist counts only. Both endpoints are excluded. "
+        "Transition counts are shown for context."
+    )
+elif mode == "Reference":
     with st.sidebar:
         st.header("Research controls")
         choices = (

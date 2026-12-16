@@ -194,3 +194,36 @@ def test_request_failure_clears_previous_result(monkeypatch):
     assert any("fixture request failure" in e.value for e in at.error)
     assert "bridge_result" not in at.session_state
     assert len(at.metric)==0
+
+
+def test_popularity_override_and_session_reset(monkeypatch):
+    from deployment.sprint import telemetry, ui
+
+    app = fixture_application()
+    at = choose(start(monkeypatch, app))
+    generate(at)
+    at.selectbox(key="demo_mode").set_value("Sprint cascade").run()
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("No neural or remote scoring for the popularity override")
+
+    monkeypatch.setattr(app.service.snapshot, "scores", unexpected)
+    monkeypatch.setattr(ui, "demo_resource", unexpected)
+    at.toggle(key="popularity_only").set_value(True).run()
+    assert "sprint_result" not in at.session_state and not at.exception
+    result = generate(choose(at))
+    assert result["policy"] == "popularity"
+    assert all(
+        set(ev["channel_ranks"]) == {"popularity"}
+        for r in result["bridges"]
+        for ev in r["evidence"]
+    )
+    saved = telemetry.LOG.read_bytes()
+    at.button(key="clear_session").click().run()
+    assert not at.exception and not at.error
+    assert not at.toggle(key="popularity_only").value
+    assert at.selectbox(key="demo_mode").value == "Reference"
+    assert not any(at.text_input(key=k).value for k in ("a_query", "d_query"))
+    assert "impression" not in at.session_state and "bridge_result" not in at.session_state
+    assert not at.metric and at.button(key="generate_bridges").disabled
+    assert telemetry.LOG.read_bytes() == saved
