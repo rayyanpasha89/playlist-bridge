@@ -359,3 +359,22 @@ The earlier unseen-catalog work measured missing **answers**. Here one or both *
 **Use as a fallback only.** The 74,520 prefix songs supplied 197,886 text features and 60,254 tags. Setup after loading inputs took 2.48 seconds. CPU timing covers retrieval through pair selection and excludes explanation formatting, UI and network. The Mac demo uses the complete training catalog of 85,051 songs and also suppresses exact text matches for manually entered descriptions. Labels cannot resolve all aliases. The training study excluded endpoints by identity. Its results do not estimate performance on typed descriptions or listener satisfaction.
 
 The local UI exercise completed 18 interactions, including five successful generations with real metadata-only inputs on either side and both, unmatched text and optional typed tags. The first bridge request with index creation took 2.81 s. Rehearse once before projecting. CPU-only mode needs no raw histories for typed inputs. Use `.venv/bin/python -m deployment.quality.cold_endpoint` on the existing checkout to reduce the original private evidence without scoring. In a fresh private reproduction the same module builds the training check once under umask 077.
+
+## EXP-103 · Do frequent curators explain the gain?
+
+[Analysis plan](../../../docs/archived_checks_protocol.md) at ab19973 · [source](../../../deployment/quality/curator_audit.py) · [paired estimates](curator_sensitivity.json) · [tests](../../../tests/test_archived_checks.py)
+
+The two validation samples share **239 curator names** despite having no source playlist overlap. We recovered the exact original samples, checking the training map, earlier exclusions, both panel and ledger digests, query order and metrics. No new predictions. There were 1,131 distinct names, 349 with multiple playlists and a maximum of 26. Each bootstrap draw samples whole names with replacement and keeps both policies, both positions and all playlists for each draw. Each row uses 2,000 draws with seed 42. Both policies use artist MMR. The challenger uses its original fifth pair.
+
+| Sample | Playlists | Names | Reference → boosted Recall@100 | Change in points, cluster 95% interval | Both retrieved | Exact five |
+|---|---:|---:|---:|---:|---:|---:|
+| First | 1,000 | 679 | 11.00% → 15.85% | +4.85 [3.45, 6.32] | 41 → 72 | 0 → 2 |
+| Second | 1,000 | 691 | 12.60% → 16.05% | +3.45 [2.17, 4.73] | 47 → 69 | 0 → 2 |
+| Combined | 2,000 | 1,131 | 11.80% → 15.95% | +4.15 [3.17, 5.24] | 88 → 141 | 0 → 4 |
+| Present in training interactions | 1,017 | 511 | 10.32% → 15.00% | +4.67 [3.29, 6.04] | 37 → 69 | 0 → 2 |
+| Absent from training interactions | 983 | 620 | 13.33% → 16.94% | +3.61 [2.28, 5.05] | 51 → 72 | 0 → 2 |
+| Both target artists different from endpoints | 1,171 | 777 | 9.78% → 13.62% | +3.84 [2.78, 4.90] | 31 → 43 | 0 → 0 |
+
+There were 212 winning, 68 losing and 1,720 tied playlists for recall. The gain across 4,000 positions was 166. Dropping any one curator left a gain between 4.00 and 4.24 points. Equal weighting per name reduced the gain to +3.54 [2.57, 4.51] points. Pooled joint recovery gained 2.65 points [1.68, 3.70], P@10 gained .00230 [.00152, .00314] and NDCG@10 gained .01032 [.00643, .01433]. The different-artist subset cuts across curator groups. In the second sample alone, the different-artist joint change was +.86 points [−.34, 2.04].
+
+**Decision.** The primary sensitivity stayed positive. The result is consistent with better song retrieval beyond familiar curators. Four exact successes offer little support for a product claim. A name identifies a training interaction row, with possible aliases and collisions. Unseen names can refer to returning people. This retrospective audit shares the original development period and does not account for tuning, refit variance or drift. Model and serving costs are unchanged. Reproduce from the private archives with `.venv/bin/python -m deployment.quality.curator_audit`. Keep the 1,563 unused validation sources sealed.

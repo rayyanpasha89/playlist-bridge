@@ -179,3 +179,19 @@ One label-free comparison on 128 training-head requests, seed 9017, one warm-up 
 This is a 49% lower measured local p95 under the stated workload. No concurrency, browser, remote cache or network delay. Retain compact execution only for the sprint demo. The frozen reference and existing experiment defaults remain unchanged. Scope the saving to the tested CPU. Remote execution still needs a neural scoring pass.
 
 The same requests formed 16 alternating batches of eight. Full item scoring throughput alone rose from 972 to 6,965 pairs/s, without measuring batch-fill delay. Maximum absolute score error was 3.87e−7. All 256 K1000 sets matched, but only 146 matched in order. A set comparison misses changes to rank-based fusion. Keep unbatched online inference. Timings are descriptive on one machine. No fresh joint hosting claim.
+
+## EXP-104 · How much latency could scheduling remove?
+
+[Analysis plan](../../../docs/archived_checks_protocol.md) at ab19973 · [calculation](../../../deployment/sprint/schedule_audit.py) · [distributions](scheduling.json) · [checks](../../../tests/test_archived_checks.py)
+
+Checked all 4,500 successful records and their original digest. Used 1,800 durations from BM25 A and ANN on each of two slots, depth 1,000. These are hypothetical schedules computed from the 450-query retrieval tournament. The 531.06 ms live-search application profile used a separate workload. No new service calls or latency improvement were measured.
+
+| Schedule with fixed durations | Client p50 / p95 ms | Server p50 / p95 ms | Server p95 interval | Queries below 150 ms, client / server |
+|---|---:|---:|---:|---:|
+| Sum of four calls | 636.34 / 1,021.72 | 482.00 / 853.15 | 794.10–908.00 | 0 / 0 |
+| Parallel positions, sequential channels | 321.74 / 541.97 | 244.50 / 450.65 | 420.65–496.00 | 0 / 8 |
+| All four fully overlapped | 173.54 / 304.77 | 132.00 / 264.65 | 247.20–292.39 | 36 / 286 |
+
+For each query take the sum, the maximum of two within-slot sums or the maximum of all four timings, then summarize across queries. The server-only view uses reported processing time. Even with perfect overlap and no other cost, 164/450 reached or exceeded 150 ms. Lexical alone breached on 38, ANN alone on 41, and both on 85. Thus neither removing the network residual nor adding workers alone establishes a path to the target at this depth. Preserve the two-client limit. Test inside the approved network before changing the workload. Shallow prefixes already changed order in [EXP-87](../quality_v1/depth_audit.json).
+
+Resampling queries 2,000 times with seed 42 ignores load correlation, routing order and the collection interruption. Full overlap may change contention and server times. These are arithmetic scenarios on fixed measurements, excluding graph, ranking and UI. Keep the measured EXP-83 and EXP-91 profiles separate. Reproduce locally with `.venv/bin/python -m deployment.sprint.schedule_audit`.
