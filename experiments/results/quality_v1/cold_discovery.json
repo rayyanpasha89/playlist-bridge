@@ -1,0 +1,114 @@
+{
+  "binding": {
+    "docs/cold_discovery_protocol.md": "dcd1e62dfe39a91f86d56d13fd777a40fce2cae27bc178b69f98ea624969418a",
+    "deployment/quality/discovery_check.py": "27e4a07d9b2bba6bbd6e79c3e7e43920fda84334272eb0b000863d9ecd5c733e",
+    "deployment/quality/cold_discovery.py": "39b1373138653dcb3fdcb52bc1e2ac736f8de2b36a3c6270a90a4ad47113444d",
+    "experiments/cold_retrieval.py": "89f573c02ef9d7716225a8fcc6949f04d1851bf0d13295a2ee5a90332d3d9c15",
+    "experiments/results/raw_rebuild_v1_d43f516a/run_metadata.json": "28e7be62f4ffb0e2f87362b6c3c366bd1c43b46b48f0bdee91a083c50284721c",
+    "experiments/results/quality_v1/exposure.json": "cb7e083085a80dfd854d2873f54cbc79bdb7016c1e4d7ab3b9cfb8572410109a",
+    "experiments/results/quality_v1/curator_sensitivity.json": "54b17ed4197ef2adde2cb989a912913d7a98df4f084f001ef3f1a7e5e7b16239",
+    "experiments/results/quality_v1/visibility.json": "42e1cf6755d6db7760d77ffff9992a89cc6d5a710ea0710283bc7d9bd4d8b0e3"
+  },
+  "index_bytes": 52419728,
+  "prepared_s": 13.095274791994598,
+  "peak_rss_bytes": 1506000896,
+  "timestamp": "2026-12-16T18:57:50.225945+00:00",
+  "source": "2798be24cd0fc9ed6298fb502ff4da64bf6bfc189b5f8abfd2d3888ab9e28977",
+  "selections": "fd5e84050359b715dbb689f71537e311c2046cf01fd7e37d177a0b050230d1d3",
+  "playlists": 1000,
+  "cold_available": 329,
+  "unavailable": 6,
+  "reasons": {
+    "selected": 832,
+    "unknown_artist": 45,
+    "missing_tags": 118,
+    "no_repeat": 5
+  },
+  "routes": {
+    "original": {
+      "visible": 38,
+      "warm_hits": 38,
+      "cold_hits": 0,
+      "exact": 2,
+      "artist_ild": 0.7053666666666655,
+      "distinct": 5.142,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "unique_cold": 0
+    },
+    "endpoint": {
+      "visible": 38,
+      "warm_hits": 38,
+      "cold_hits": 0,
+      "exact": 2,
+      "artist_ild": 0.7716166666666656,
+      "distinct": 5.974,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "unique_cold": 692
+    },
+    "balanced": {
+      "visible": 38,
+      "warm_hits": 38,
+      "cold_hits": 0,
+      "exact": 2,
+      "artist_ild": 0.7717833333333325,
+      "distinct": 5.974,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "unique_cold": 614
+    }
+  },
+  "different_choices": 715,
+  "acoustics": {
+    "tempo": {
+      "complete": 817,
+      "missing": 15,
+      "clusters": 592,
+      "means": {
+        "original": 0.31746603300784,
+        "endpoint": 0.32139942949120165,
+        "balanced": 0.32470499356661253
+      },
+      "balanced_minus_endpoint": 0.00330556407541087,
+      "ci95": [
+        -0.006895330438091038,
+        0.013174432835468056
+      ],
+      "lower": 348,
+      "higher": 354,
+      "same": 115
+    },
+    "loudness": {
+      "complete": 817,
+      "missing": 15,
+      "clusters": 592,
+      "means": {
+        "original": 4.7992729498164035,
+        "endpoint": 5.375642594859244,
+        "balanced": 5.483402692778462
+      },
+      "balanced_minus_endpoint": 0.10776009791921662,
+      "ci95": [
+        -0.1667503580678581,
+        0.3698010237640881
+      ],
+      "lower": 335,
+      "higher": 367,
+      "same": 115
+    },
+    "meets_threshold": false
+  },
+  "both_selectors_ms": {
+    "p50": 8.48110401420854,
+    "p90": 12.260636949213222,
+    "p95": 13.172284796019083,
+    "p99": 16.339219772489738
+  },
+  "selected_ms": {
+    "p50": 9.224624984199181,
+    "p90": 12.417079193983227,
+    "p95": 13.864500005729493,
+    "p99": 16.633844266179945
+  }
+}
