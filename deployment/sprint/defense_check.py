@@ -21,6 +21,8 @@ from deployment.quality import (
     visibility,
 )
 from deployment.sprint import (
+    archive_trace,
+    classroom_display,
     defense,
     evidence,
     host,
@@ -152,6 +154,10 @@ def checks(servers):
     yield (
         "EXP-110 cold discovery and acoustic comparison",
         lambda: check_receipt(discovery_check.OUT, discovery_report.reduce),
+    )
+    yield (
+        "EXP-111 classroom ranks, explanations and visible results",
+        lambda: check_receipt(archive_trace.REPORT, classroom_display.reduce),
     )
     yield "Study assignments only", lambda: check_receipt(design.DESIGN, design.audit)
     if servers:

@@ -1,0 +1,398 @@
+{
+  "source": "d8b00e4a76eee74a2628cb8ea0110c03554a43ce869c8d23f81bd193489a4ec2",
+  "trace": "f01068dd349e793d9a60ffe20c94697c9ce2f3fdb086bcee265a88ef093c27f2",
+  "bindings": {
+    "docs/classroom_display_protocol.md": "f9aed815079f4cce7e52835ead8f2783f1babe8abbb6bc7291e4cc1cec700e44",
+    "experiments/results/sprint6_v1/evidence.json": "372c272776ccde00835ba51383141a424434d43eb474530bbefb5907b33d272e",
+    "experiments/results/release_freeze_v1/run_metadata.json": "0f4d2b3427007569244fa332eca2307af35eb451f23040784cdc0a95cbdce2b4",
+    "deployment/sprint/archive_trace.py": "aa677f4831829834bedb49788f71de09ea7d2f8e127e640d29706adc2c139ac2",
+    "deployment/sprint/serve.py": "207bf7cbde3cf44d2941a926d0d83bcf8ea4c62839d7aaa15777a6260b3e8b39",
+    "deployment/sprint/scorecard.py": "3eca6747d033cdb83b34723994b02b0c98c8b5394e0f605138132e28a4c3bb03",
+    "deployment/sprint/fusion.py": "a5e96f3e41537ebdc2d33fa5459f4c0096ee0626a6468e8354c8e7a8342d3f98",
+    "deployment/sprint/host.py": "5be61644826acbe0e63bc4002e64d9622c8560c61977d807f02203bda2916546",
+    "deployment/sprint/graph_probe.py": "fd36de341911e8bfea0af5c1e2b6073acdc41733bff11177d04f6306617cff1c",
+    "models/sprint_calibration.py": "e71c74eec3ce295e14c9f10963496beb2abcb8080a62429ee2fbc2b6175edac8",
+    "reranking/sprint.py": "a1b1694d5621c4e4a24bcd35fc6476e94ce753da2f6a1b3dec5c5484bb9c5223",
+    "retrieval/release_policy.py": "655022a19aa6abdf4d29d503779409cbb260c2df3a0d6f2cc8a7b028713242f9"
+  },
+  "pools_sha256": "675bfd53d18a2a1be0691cf4c689faa9873b5ad4227ffdf78779b18337b9d810",
+  "audit": {
+    "finished": "2026-12-16T19:17:19.219746+00:00",
+    "seconds": 10.811036541941576,
+    "peak_rss_bytes": 861601792
+  },
+  "requests": 1800,
+  "explanations": 18000,
+  "seed": 42,
+  "draws": 2000,
+  "all": {
+    "playlists": 450,
+    "clusters": 354,
+    "retrieval": {
+      "known": 836,
+      "union": 332,
+      "ann100": 112,
+      "kept100": 107,
+      "lost_ann": 38,
+      "gained_ann": 33,
+      "raw10": 31,
+      "known_joint": 390,
+      "union_joint": 83,
+      "ann100_joint": 22,
+      "kept100_joint": 24,
+      "raw10_joint": 2
+    },
+    "stage1": {
+      "by_1": 8,
+      "by_2": 12,
+      "by_3": 15,
+      "by_4": 15,
+      "by_5": 17,
+      "positions": 17,
+      "tail_positions": 0,
+      "wrong_side_only": 8,
+      "both_anywhere": 1,
+      "both_columns": 0,
+      "reversed_only": 1,
+      "exact": 0,
+      "tail_slates": 182,
+      "hits10": 29,
+      "ndcg10": 0.019658341726268555,
+      "middle_observed": 116,
+      "all_observed": 87,
+      "none_observed": 73,
+      "distinct": 5.895555555555555,
+      "artist_ild": 0.40540740740740794,
+      "shortlist": 4
+    },
+    "blend": {
+      "by_1": 8,
+      "by_2": 14,
+      "by_3": 16,
+      "by_4": 17,
+      "by_5": 19,
+      "positions": 19,
+      "tail_positions": 0,
+      "wrong_side_only": 10,
+      "both_anywhere": 1,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 14,
+      "hits10": 41,
+      "ndcg10": 0.024645724092592962,
+      "middle_observed": 404,
+      "all_observed": 135,
+      "none_observed": 363,
+      "distinct": 5.488888888888889,
+      "artist_ild": 0.4643333333333339,
+      "shortlist": 5
+    },
+    "mmr": {
+      "by_1": 8,
+      "by_2": 13,
+      "by_3": 14,
+      "by_4": 17,
+      "by_5": 18,
+      "positions": 18,
+      "tail_positions": 0,
+      "wrong_side_only": 10,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 12,
+      "hits10": 41,
+      "ndcg10": 0.02428631762727322,
+      "middle_observed": 408,
+      "all_observed": 149,
+      "none_observed": 302,
+      "distinct": 5.322222222222222,
+      "artist_ild": 0.6402222222222231,
+      "shortlist": 5
+    },
+    "capped": {
+      "by_1": 8,
+      "by_2": 11,
+      "by_3": 13,
+      "by_4": 14,
+      "by_5": 19,
+      "positions": 19,
+      "tail_positions": 0,
+      "wrong_side_only": 10,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 24,
+      "hits10": 41,
+      "ndcg10": 0.023569512253630843,
+      "middle_observed": 359,
+      "all_observed": 129,
+      "none_observed": 323,
+      "distinct": 6.6466666666666665,
+      "artist_ild": 0.6844444444444443,
+      "shortlist": 5
+    },
+    "logistic_mmr": {
+      "by_1": 8,
+      "by_2": 12,
+      "by_3": 14,
+      "by_4": 17,
+      "by_5": 19,
+      "positions": 19,
+      "tail_positions": 0,
+      "wrong_side_only": 5,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 10,
+      "hits10": 40,
+      "ndcg10": 0.02327700079568935,
+      "middle_observed": 345,
+      "all_observed": 83,
+      "none_observed": 477,
+      "distinct": 5.42,
+      "artist_ild": 0.5785185185185189,
+      "shortlist": 4
+    },
+    "contrasts": {
+      "mmr_minus_stage1": {
+        "wins": 10,
+        "losses": 9,
+        "ties": 431,
+        "delta": 0.0022222222222222222,
+        "ci95": [
+          -0.01598541758727353,
+          0.0200011135857461
+        ]
+      },
+      "blend_minus_stage1": {
+        "wins": 9,
+        "losses": 7,
+        "ties": 434,
+        "delta": 0.0044444444444444444,
+        "ci95": [
+          -0.011494252873563218,
+          0.020203726453726447
+        ]
+      },
+      "mmr_minus_blend": {
+        "wins": 2,
+        "losses": 3,
+        "ties": 445,
+        "delta": -0.0022222222222222222,
+        "ci95": [
+          -0.011911279110184218,
+          0.0068034958858258525
+        ]
+      },
+      "capped_minus_mmr": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 449,
+        "delta": 0.0022222222222222222,
+        "ci95": [
+          0.0,
+          0.0069767441860465115
+        ]
+      },
+      "logistic_mmr_minus_stage1": {
+        "wins": 10,
+        "losses": 8,
+        "ties": 432,
+        "delta": 0.0044444444444444444,
+        "ci95": [
+          -0.013275811209439528,
+          0.023209209397125067
+        ]
+      }
+    }
+  },
+  "both_different": {
+    "playlists": 327,
+    "clusters": 269,
+    "retrieval": {
+      "known": 654,
+      "union": 237,
+      "ann100": 67,
+      "kept100": 49,
+      "lost_ann": 35,
+      "gained_ann": 17,
+      "raw10": 5,
+      "known_joint": 327,
+      "union_joint": 50,
+      "ann100_joint": 8,
+      "kept100_joint": 3,
+      "raw10_joint": 0
+    },
+    "stage1": {
+      "by_1": 2,
+      "by_2": 2,
+      "by_3": 2,
+      "by_4": 2,
+      "by_5": 2,
+      "positions": 2,
+      "tail_positions": 0,
+      "wrong_side_only": 3,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 135,
+      "hits10": 5,
+      "ndcg10": 0.0048059494377514335,
+      "middle_observed": 66,
+      "all_observed": 48,
+      "none_observed": 65,
+      "distinct": 5.91131498470948,
+      "artist_ild": 0.42645259938837987,
+      "shortlist": 0
+    },
+    "blend": {
+      "by_1": 2,
+      "by_2": 4,
+      "by_3": 4,
+      "by_4": 4,
+      "by_5": 5,
+      "positions": 5,
+      "tail_positions": 0,
+      "wrong_side_only": 6,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 6,
+      "hits10": 16,
+      "ndcg10": 0.0118308071828655,
+      "middle_observed": 272,
+      "all_observed": 92,
+      "none_observed": 282,
+      "distinct": 5.541284403669724,
+      "artist_ild": 0.4920489296636087,
+      "shortlist": 0
+    },
+    "mmr": {
+      "by_1": 2,
+      "by_2": 4,
+      "by_3": 5,
+      "by_4": 7,
+      "by_5": 7,
+      "positions": 7,
+      "tail_positions": 0,
+      "wrong_side_only": 6,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 5,
+      "hits10": 16,
+      "ndcg10": 0.012042805476219038,
+      "middle_observed": 271,
+      "all_observed": 100,
+      "none_observed": 236,
+      "distinct": 5.36085626911315,
+      "artist_ild": 0.6682466870540265,
+      "shortlist": 0
+    },
+    "capped": {
+      "by_1": 2,
+      "by_2": 4,
+      "by_3": 5,
+      "by_4": 6,
+      "by_5": 7,
+      "positions": 7,
+      "tail_positions": 0,
+      "wrong_side_only": 7,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 15,
+      "hits10": 16,
+      "ndcg10": 0.011763798389533923,
+      "middle_observed": 234,
+      "all_observed": 85,
+      "none_observed": 257,
+      "distinct": 6.730886850152905,
+      "artist_ild": 0.7141692150866468,
+      "shortlist": 0
+    },
+    "logistic_mmr": {
+      "by_1": 2,
+      "by_2": 4,
+      "by_3": 4,
+      "by_4": 5,
+      "by_5": 6,
+      "positions": 6,
+      "tail_positions": 0,
+      "wrong_side_only": 3,
+      "both_anywhere": 0,
+      "both_columns": 0,
+      "reversed_only": 0,
+      "exact": 0,
+      "tail_slates": 6,
+      "hits10": 12,
+      "ndcg10": 0.009361622301157405,
+      "middle_observed": 230,
+      "all_observed": 52,
+      "none_observed": 369,
+      "distinct": 5.480122324159021,
+      "artist_ild": 0.613404689092762,
+      "shortlist": 0
+    },
+    "contrasts": {
+      "mmr_minus_stage1": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 322,
+        "delta": 0.01529051987767584,
+        "ci95": [
+          0.0031247566199376947,
+          0.02922339757017175
+        ]
+      },
+      "blend_minus_stage1": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 324,
+        "delta": 0.009174311926605505,
+        "ci95": [
+          0.0,
+          0.021149638377735046
+        ]
+      },
+      "mmr_minus_blend": {
+        "wins": 2,
+        "losses": 0,
+        "ties": 325,
+        "delta": 0.0061162079510703364,
+        "ci95": [
+          0.0,
+          0.015481078014729912
+        ]
+      },
+      "capped_minus_mmr": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 327,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "logistic_mmr_minus_stage1": {
+        "wins": 5,
+        "losses": 1,
+        "ties": 321,
+        "delta": 0.012232415902140673,
+        "ci95": [
+          -0.0029855228362691047,
+          0.027613772341354977
+        ]
+      }
+    }
+  }
+}
