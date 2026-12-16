@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlist Bridge · What reached the listener?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,CanvasText);--track:var(--secondary,light-dark(#e6eeef,#293238));--teal:var(--chart-2,light-dark(#08746b,#5ac7b6));--blue:var(--chart-1,light-dark(#3656a3,#90acf5));--line:var(--border,light-dark(#c9d6d6,#556269))}
+body{font:14px/1.5 var(--font-sans,system-ui);color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 17px}
+button,select{cursor:pointer;font:inherit;color:inherit;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:transparent}
+option{color:CanvasText;background:Canvas}
+button[aria-pressed=true]{background:var(--track);border-color:var(--ink);font-weight:650}
+button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h2{font-size:18px;line-height:1.25;margin:0 0 4px;letter-spacing:-.4px}
+p{margin:4px 0 12px}
+.note{font-size:13px;opacity:.84}
+.bar,.labels{display:grid;grid-template-columns:145px minmax(30px,1fr) 63px 58px;gap:12px;align-items:center;margin:10px 0}
+.labels{font-size:12px;opacity:.8;margin:16px 0 6px}
+strong,b,.num{text-align:right}
+.track{background:var(--track);border-radius:3px;height:15px}
+.fill{background:var(--teal);border-radius:3px;height:100%;min-width:2px}
+.fill[data-v="0"]{min-width:0}
+.alt{background:var(--blue)}
+aside{border-top:1px solid var(--line);margin-top:17px;padding:11px 0 4px}
+details{margin-top:14px;padding:7px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+td,th{text-align:right;padding:7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal}
+.scroll :is(td,th):first-child{position:sticky;left:0;background:var(--background,Canvas);min-width:120px;max-width:145px;overflow-wrap:anywhere}
+.scroll td:nth-child(9),.scroll th:nth-child(9){text-align:left}
+select{max-width:100%}
+label{display:block;margin:10px 0}
+@media(max-width:480px){.bar,.labels{grid-template-columns:98px 1fr 46px 44px;gap:6px;margin:9px 0;font-size:12px}button{font-size:12px;padding:5px 9px}h2{font-size:16px}body{font-size:13px}}
+</style>
+<main>
+<nav aria-label="Comparison">
+<button aria-pressed="true">Pair losses</button><button aria-pressed="false">Artist gap</button><button aria-pressed="false">Recall</button><button aria-pressed="false">Latency</button><button aria-pressed="false">Song losses</button>
+</nav>
+<section id="view" aria-live="polite"></section>
+<details><summary>Compare the 67 recorded results</summary>
+<label>Evaluation group <select id="panel"></select></label>
+<p class="note" id="basis"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Model tournament"><table>
+<thead><tr><th>Method</th><th>R@100</th><th>Joint@100</th><th>P@10</th><th>NDCG@10</th><th>Exact@5</th><th>ILD</th><th>p95 ms</th><th>Timing scope</th><th>Coverage</th><th>Tail</th><th>Gini</th></tr></thead>
+<tbody id="body"></tbody></table></div>
+<p class="note">Scroll across for timings and exposure. A dash means unreported. Joint counts both songs in their respective pools. Exact requires the ordered pair in the first five. ILD measures artist diversity within those five. Tail starts after training rank 10,000. Gini measures artist concentration. Only the frozen row is shown for the protected panel.</p>
+</details>
+<details><summary>Storage, memory and model size</summary>
+<table><thead><tr><th>Measurement</th><th>Bytes</th><th>MiB</th></tr></thead><tbody id="sizes"></tbody></table>
+<p class="note" id="footprint"></p>
+</details>
+</main>
+<script>
+const data=/*RECEIPTS*/;
+const $=id=>document.getElementById(id);
+const pct=(n,digits=1)=>(100*n).toFixed(digits)+'%';
+const small=n=>Number(n).toFixed(5);
+const num=n=>n.toLocaleString('en-US');
+const buttons=Array.from(document.querySelectorAll('button'));
+function bar(name,value,max,text,extra,alt=false){
+  return '<div class="bar"><span>'+name+'</span><div class="track" aria-hidden="true"><div class="fill '+(alt?'alt':'')+'" data-v="'+value+'" style="width:'+100*value/max+'%"></div></div><strong>'+text+'</strong><span class="num">'+extra+'</span></div>';
+}
+function draw(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  let title,sub,unit,delta,note,content='';
+  if(i===0){
+    title='Just 13 historical pairs reached the final shortlist';
+    sub='First validation sample · 1,000 playlists · challenger';
+    unit='Remain';delta='Lost';
+    let prior=data.pairs.n;
+    for(const [label,key] of [['All playlists','n'],['Both in catalog','known'],['Both retrieved','union'],['Both in top 100','boost100'],['Pairs formed','constructed'],['Top 100 pairs','shortlist100'],['Five displayed','mmr5']]){
+      const n=data.pairs[key];
+      content+=bar(label,n,data.pairs.n,num(n),key==='n'?'—':num(prior-n),key==='union');
+      prior=n;
+    }
+    note='The largest loss was retrieval. Of 707 eligible pairs, 575 never reached the scorer together. Three were in the raw five. Artist MMR displaced one and rescued none.';
+  }else if(i===1){
+    title='Different artists rarely survive the cut';
+    sub='Both hidden artists match either endpoint (52 playlists) or both differ from both endpoints (588). Each bar shows the share of its own group.';
+    unit='Pairs';delta='Share';
+    for(const [label,k] of [['Both retrieved','union'],['Both in top 100','joint'],['Shortlisted','shortlist'],['Five displayed','exact']]){
+      content+='<b>'+label+'</b>';
+      for(const key of ['same','different']){
+        const row=data.artist[key];
+        content+=bar(key==='same'?'Match':'Different',row[k],row.n,row[k]+'/'+row.n,pct(row[k]/row.n),key==='different');
+      }
+    }
+    note='The other 360 playlists have mixed, missing or out-of-catalog artist status. This is a descriptive subgroup analysis.';
+  }else if(i===2){
+    title='Retrieval improved on both development samples';
+    sub='Recall@100 · 2,000 hidden positions per sample · unknown songs count as misses';
+    unit='Recall';delta='Hits';
+    for(const panel of ['Validation 1','Validation 2']){
+      content+='<b>'+panel+'</b>';
+      for(const key of ['reference','boost']){
+        const r=data.rows.find(r=>r.panel===panel && r.method===key+(panel==='Validation 1'?'_mmr':''));
+        content+=bar(key==='reference'?'Warm-v1':'Challenger',+r.recall100,.2,pct(+r.recall100,2),Math.round(2000*r.recall100),key==='reference');
+      }
+    }
+    note='Bars run from 0 to 20%. Paired gains were 4.85 points [3.40, 6.20] and 3.45 [2.15, 4.70]. Both samples come from the same validation period.';
+  }else if(i===3){
+    title='Local scoring improved. Remote search missed the target.';
+    sub='Backend p95 · milliseconds · the first two rows use the same 128 Mac CPU requests';
+    unit='ms';delta='Warm n';
+    ['Prior CPU','Compact CPU','Remote search','Immediate hit'].forEach((label,j)=>{let ms=data.latency[j];content+=bar(label,ms,550,ms.toFixed(2),[128,128,200,6][j],j>=2);});
+    note='The 150 ms target remains unmet for remote search with a local graph. The six forced repeats bypassed search. Joint in-VPC latency is unknown.';
+  }else{
+    title='Where did the 2,000 hidden songs go?';
+    sub='First validation sample · mutually exclusive outcomes per position · a song in the wrong slot is a miss';
+    unit='Songs';delta='Share';
+    const p=data.positions;
+    for(const [label,n] of [['Outside catalog',p.n-p.known],['Never retrieved',p.known-p.union],['Rank 201+',p.rank_over200],['Rank 101–200',p.rank101_200],['Kept at 100',p.boost100]]){
+      content+=bar(label,n,p.n,num(n),pct(n/p.n,2),label==='Kept at 100');
+    }
+    note='The union placed an upper bound of '+pct(p.union/p.n,2)+' on recall. Against equal fusion on those same candidates, the booster added '+p.gain+' hits and displaced '+p.loss+'. Only '+p.display+' targets were visible in the five displayed pairs.';
+  }
+  $('view').innerHTML='<h2>'+title+'</h2><p class="note">'+sub+'</p><div class="labels"><span></span><span></span><span class="num">'+unit+'</span><span class="num">'+delta+'</span></div>'+content+'<aside>'+note+'</aside>';
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+draw(0);
+const group=r=>r.panel+' · '+r.stage;
+for(const panel of new Set(data.rows.map(r=>r.panel))){
+  for(const name of new Set(data.rows.filter(r=>r.panel===panel).map(group))) $('panel').add(new Option(name,name));
+}
+function listing(){
+  const rows=data.rows.filter(r=>group(r)===$('panel').value);
+  const head=rows[0];
+  const context={
+    'Retrieval':'Slot metrics precede pair decoding. A–D are OpenSearch BM25 variants. Graph order was checked separately.',
+    'Same pools':'All rankers inherit the same three-channel recall. Times exclude retrieval.',
+    'Historical':'Archived neural comparison with its original decoder.',
+    'Wider union':'The experimental union changes retrieval. Reference rows use the original pools.',
+    'Exposure':'Reserve changes only the fifth alternative when eligible.',
+    'Frozen':'Archived later evaluation. No challenger was scored here.'
+  };
+  $('basis').textContent=num(head.queries)+' playlists · Coverage over '+head.coverage_basis+'. '+context[head.stage];
+  $('body').replaceChildren();
+  for(const r of rows){
+    const row=$('body').insertRow();
+    for(const value of [r.method,pct(+r.recall100,2),pct(+r.joint100,2),r.precision10===''?'—':small(r.precision10),r.ndcg10===''?'—':small(r.ndcg10),r.exact5===''?'—':pct(+r.exact5,2),r.artist_ild5===''?'—':Number(r.artist_ild5).toFixed(3),Number(r.p95_ms).toFixed(2),r.timing_scope,pct(+r.coverage,2),r.tail_share===''?'—':pct(+r.tail_share,2),r.artist_gini===''?'—':Number(r.artist_gini).toFixed(4)]){
+      row.insertCell().textContent=value;
+    }
+  }
+}
+$('panel').onchange=listing;
+listing();
+for(const [name,bytes] of Object.entries(data.resources)){
+  const row=$('sizes').insertRow();
+  for(const cell of [name,num(bytes),(bytes/1048576).toFixed(2)]) row.insertCell().textContent=cell;
+}
+$('footprint').textContent='MLP '+num(data.parameters.mlp)+' parameters · Transformer '+num(data.parameters.transformer)+'. Peak RSS covers each whole Mac process. The index excludes replicas. CPU totals overlap and exclude the interpreter and packages.';
+</script>
+</html>
