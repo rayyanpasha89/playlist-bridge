@@ -1,0 +1,590 @@
+{
+  "fit": {
+    "protocol": "d198bf417413449224c641d3e33dfa1030502915bae46dc8fdbe93208fafacb1",
+    "source": "1b9dab0079e05966de5f0c8e297743ec18e6d7fffa7e9fc386cacb4e4841620b",
+    "fit_source": "9904194c97e4f67239aa4c0c6b7e528914c051d5a402a8cdc8c283179da0bbb4",
+    "control": "a14db7c5f22d20050ffb486ad64539804b169ba4d67c4e26d5ac8252e83ccded",
+    "started_utc": "2026-12-16T14:36:12.176239+00:00",
+    "features_added": [
+      "near_coef",
+      "far_coef",
+      "near_supported",
+      "far_supported",
+      "activity_score"
+    ],
+    "sampled": 1079119,
+    "hits": 2770,
+    "prefix_artists": 4235,
+    "supported_songs": 58380,
+    "artist_matrix_seconds": 0.5868560000089929,
+    "fit_including_features_seconds": 42.88641949999146,
+    "peak_rss_bytes": 3459940352,
+    "table_bytes_each": 71774784,
+    "private_bytes": 143878494,
+    "weights": "6eb481857f2f579f38f990da2586cc41e4904dbc88892f4fd7ce1aba7dd74e23"
+  },
+  "binding": {
+    "protocol": "d198bf417413449224c641d3e33dfa1030502915bae46dc8fdbe93208fafacb1",
+    "source": "1b9dab0079e05966de5f0c8e297743ec18e6d7fffa7e9fc386cacb4e4841620b",
+    "fit_source": "9904194c97e4f67239aa4c0c6b7e528914c051d5a402a8cdc8c283179da0bbb4",
+    "control": "a14db7c5f22d20050ffb486ad64539804b169ba4d67c4e26d5ac8252e83ccded",
+    "check_source": "952e53f6dfd3461a5e0fdfd59470583f1cff1f174d4a5c005170e3131536ad9d",
+    "fit": "3795390f61dbf6f69c568113a85fa63063867114da5c269ccbf743148a8e549e",
+    "control_ledger": "b16532fe1495e7a2463a5d06902d40678e6263ddf926b1f1a233e8cdccec9fe7",
+    "ranks_ledger": "e8edb4627d4476bc5b014ca53455c376dd73263a18d418d4acd61c0614207e62",
+    "artist_codes": "2f77e32684317d9a539f7ff4edf70deb26413dbe3c0c8d885654bde3e412eec8",
+    "decoder": "c4beba399645293490097e33e776ba267d0019b9dfe28bdde31b442ad5b3eae4",
+    "metrics": "f22b7f51ee29066c62fe3d5f2dc3da8352eea339fd43267bdc30f5db47e3eafc"
+  },
+  "ledger": "f19799348e56ccb46cfc3f5636aca91057ce7c0ba8a0ceeee446fec576ab3fc2",
+  "reducer": "764136e527d3adb2e07b17803be1005eb1abbafeb03b6c2f4a584241548bbe95",
+  "queries": 1322,
+  "cross_positions": 1968,
+  "bootstrap": {
+    "unit": "playlist",
+    "draws": 2000,
+    "seed": 42
+  },
+  "policies": {
+    "archive": {
+      "recall": 0.17360060514372164,
+      "joint": 0.07261724659606657,
+      "precision10": 0.005181543116490167,
+      "ndcg10": 0.025183731785969915,
+      "mrr10": 0.017224233364551065,
+      "exact5": 0.0022692889561270802,
+      "exact10": 0.0030257186081694403,
+      "artist_ild5": 0.6991301059001512,
+      "tail10": 0.058245083207261725,
+      "candidates": 2446043,
+      "known_positions": 2262,
+      "union_hits": 806,
+      "union_joint": 195,
+      "known_hits": 459,
+      "cross_hits": 294,
+      "cross_top10": 66,
+      "joint_count": 96,
+      "exact5_count": 3,
+      "hits10": 137,
+      "exposure_scope": "distinct top ten per slot",
+      "coverage10": 0.05865539452495974,
+      "artist_gini10": 0.97281591838454,
+      "exposed_artists": 1691,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 13.73608349240385,
+        "p90": 14.613008871674538,
+        "p95": 14.913221314782277,
+        "p99": 15.51425109617412
+      },
+      "single_kept": 53,
+      "single_top10": 2
+    },
+    "fixed": {
+      "recall": 0.17284417549167927,
+      "joint": 0.07337367624810892,
+      "precision10": 0.005030257186081695,
+      "ndcg10": 0.025195495591185824,
+      "mrr10": 0.01758308719352592,
+      "exact5": 0.0030257186081694403,
+      "exact10": 0.0037821482602118004,
+      "artist_ild5": 0.6982223903177004,
+      "tail10": 0.05919062027231468,
+      "candidates": 2446043,
+      "known_positions": 2262,
+      "union_hits": 806,
+      "union_joint": 195,
+      "known_hits": 457,
+      "cross_hits": 288,
+      "cross_top10": 61,
+      "channel_hits": 0,
+      "channel_size": 0,
+      "channel_underfill": 0,
+      "incremental_hits": 0,
+      "incremental_kept": 0,
+      "joint_count": 97,
+      "exact5_count": 4,
+      "hits10": 133,
+      "exposure_scope": "distinct top ten per slot",
+      "coverage10": 0.05768921095008051,
+      "artist_gini10": 0.9730033097685753,
+      "exposed_artists": 1662,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 14.562041964381933,
+        "p90": 15.555653558112681,
+        "p95": 15.913459553848952,
+        "p99": 16.59457240079064
+      },
+      "single_kept": 52,
+      "single_top10": 2
+    },
+    "marginal": {
+      "recall": 0.1720877458396369,
+      "joint": 0.07337367624810892,
+      "precision10": 0.004992435703479576,
+      "ndcg10": 0.02506959219589205,
+      "mrr10": 0.017526354969622744,
+      "exact5": 0.0030257186081694403,
+      "exact10": 0.0037821482602118004,
+      "artist_ild5": 0.6985249621785175,
+      "tail10": 0.0586232980332829,
+      "candidates": 2652193,
+      "known_positions": 2262,
+      "union_hits": 855,
+      "union_joint": 208,
+      "known_hits": 455,
+      "cross_hits": 287,
+      "cross_top10": 61,
+      "channel_hits": 299,
+      "channel_size": 503200,
+      "channel_underfill": 128,
+      "incremental_hits": 49,
+      "incremental_kept": 5,
+      "joint_count": 97,
+      "exact5_count": 4,
+      "hits10": 132,
+      "exposure_scope": "distinct top ten per slot",
+      "coverage10": 0.05752818035426731,
+      "artist_gini10": 0.9730997133696149,
+      "exposed_artists": 1658,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 15.691562031861395,
+        "p90": 16.751488542649895,
+        "p95": 17.16995277965907,
+        "p99": 17.82047982967924
+      },
+      "single_kept": 47,
+      "single_top10": 2
+    },
+    "conditional": {
+      "recall": 0.17170953101361575,
+      "joint": 0.07261724659606657,
+      "precision10": 0.005030257186081695,
+      "ndcg10": 0.025178920798886718,
+      "mrr10": 0.017564176452224863,
+      "exact5": 0.0030257186081694403,
+      "exact10": 0.0037821482602118004,
+      "artist_ild5": 0.6985123550176501,
+      "tail10": 0.05866111951588502,
+      "candidates": 2706115,
+      "known_positions": 2262,
+      "union_hits": 878,
+      "union_joint": 215,
+      "known_hits": 454,
+      "cross_hits": 286,
+      "cross_top10": 61,
+      "channel_hits": 303,
+      "channel_size": 503200,
+      "channel_underfill": 128,
+      "incremental_hits": 72,
+      "incremental_kept": 4,
+      "joint_count": 96,
+      "exact5_count": 4,
+      "hits10": 133,
+      "exposure_scope": "distinct top ten per slot",
+      "coverage10": 0.05755501878690285,
+      "artist_gini10": 0.9730698090786449,
+      "exposed_artists": 1660,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 15.726374957012013,
+        "p90": 16.7968294757884,
+        "p95": 17.16056039731484,
+        "p99": 17.826191422063857
+      },
+      "single_kept": 47,
+      "single_top10": 2
+    }
+  },
+  "contrasts": {
+    "fixed_minus_archive": {
+      "cross_hits": {
+        "mean": -0.003048780487804878,
+        "ci95": [
+          -0.010234434952845685,
+          0.004092228837365308
+        ],
+        "wins": 24,
+        "losses": 30,
+        "ties": 1268
+      },
+      "recall": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.00643910741301059,
+          0.00529500756429652
+        ],
+        "wins": 31,
+        "losses": 33,
+        "ties": 1258
+      },
+      "joint": {
+        "mean": 0.0007564296520423601,
+        "ci95": [
+          -0.0037821482602118004,
+          0.00529500756429652
+        ],
+        "wins": 5,
+        "losses": 4,
+        "ties": 1313
+      },
+      "precision10": {
+        "mean": -0.00015128593040847205,
+        "ci95": [
+          -0.0006060892586989412,
+          0.0003025718608169441
+        ],
+        "wins": 17,
+        "losses": 21,
+        "ties": 1284
+      },
+      "ndcg10": {
+        "mean": 1.1763805215915362e-05,
+        "ci95": [
+          -0.0023525467046036403,
+          0.0024591469790649022
+        ],
+        "wins": 59,
+        "losses": 53,
+        "ties": 1210
+      },
+      "exact5": {
+        "mean": 0.0007564296520423601,
+        "ci95": [
+          0.0,
+          0.0022692889561270802
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 1321
+      },
+      "artist_ild5": {
+        "mean": -0.0009077155824508332,
+        "ci95": [
+          -0.004387607160867374,
+          0.0025592536560766492
+        ],
+        "wins": 412,
+        "losses": 434,
+        "ties": 476
+      },
+      "tail10": {
+        "mean": 0.0009455370650529501,
+        "ci95": [
+          -0.0009833585476550681,
+          0.0029500756429652044
+        ],
+        "wins": 160,
+        "losses": 157,
+        "ties": 1005
+      },
+      "all_positions": {
+        "rescued": 31,
+        "displaced": 33
+      },
+      "cross_positions": {
+        "rescued": 24,
+        "displaced": 30
+      }
+    },
+    "marginal_minus_fixed": {
+      "cross_hits": {
+        "mean": -0.0005081300813008131,
+        "ci95": [
+          -0.004006109414748689,
+          0.002641619249769732
+        ],
+        "wins": 5,
+        "losses": 6,
+        "ties": 1311
+      },
+      "recall": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.00340393343419062,
+          0.0015223146747351981
+        ],
+        "wins": 5,
+        "losses": 7,
+        "ties": 1310
+      },
+      "joint": {
+        "mean": 0.0,
+        "ci95": [
+          -0.0022692889561270802,
+          0.0022692889561270802
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 1320
+      },
+      "precision10": {
+        "mean": -3.782148260211801e-05,
+        "ci95": [
+          -0.00011440998487140692,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "ndcg10": {
+        "mean": -0.00012590339529377432,
+        "ci95": [
+          -0.00039536071402539007,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 1320
+      },
+      "exact5": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "artist_ild5": {
+        "mean": 0.0003025718608169441,
+        "ci95": [
+          -2.521432173474533e-05,
+          0.0007312153303076146
+        ],
+        "wins": 9,
+        "losses": 4,
+        "ties": 1309
+      },
+      "tail10": {
+        "mean": -0.0005673222390317698,
+        "ci95": [
+          -0.0009077155824508318,
+          -0.00030162632375189616
+        ],
+        "wins": 0,
+        "losses": 14,
+        "ties": 1308
+      },
+      "all_positions": {
+        "rescued": 5,
+        "displaced": 7
+      },
+      "cross_positions": {
+        "rescued": 5,
+        "displaced": 6
+      }
+    },
+    "conditional_minus_fixed": {
+      "cross_hits": {
+        "mean": -0.0010162601626016261,
+        "ci95": [
+          -0.0041090439866334405,
+          0.002039775624681285
+        ],
+        "wins": 4,
+        "losses": 6,
+        "ties": 1312
+      },
+      "recall": {
+        "mean": -0.0011346444780635401,
+        "ci95": [
+          -0.0037821482602118004,
+          0.0011346444780635401
+        ],
+        "wins": 4,
+        "losses": 7,
+        "ties": 1311
+      },
+      "joint": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.0022692889561270802,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "precision10": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "ndcg10": {
+        "mean": -1.6574792299111736e-05,
+        "ci95": [
+          -4.972437689733521e-05,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "exact5": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "artist_ild5": {
+        "mean": 0.0002899646999495715,
+        "ci95": [
+          -6.303580433686311e-05,
+          0.0007189233484619247
+        ],
+        "wins": 9,
+        "losses": 4,
+        "ties": 1309
+      },
+      "tail10": {
+        "mean": -0.000529500756429652,
+        "ci95": [
+          -0.0008330181543116491,
+          -0.00026475037821482595
+        ],
+        "wins": 0,
+        "losses": 13,
+        "ties": 1309
+      },
+      "all_positions": {
+        "rescued": 4,
+        "displaced": 7
+      },
+      "cross_positions": {
+        "rescued": 4,
+        "displaced": 6
+      }
+    },
+    "conditional_minus_marginal": {
+      "cross_hits": {
+        "mean": -0.0005081300813008131,
+        "ci95": [
+          -0.0015512293897371006,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "recall": {
+        "mean": -0.00037821482602118004,
+        "ci95": [
+          -0.0011346444780635401,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "joint": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.0022692889561270802,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 1321
+      },
+      "precision10": {
+        "mean": 3.782148260211801e-05,
+        "ci95": [
+          0.0,
+          0.00011440998487140181
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 1321
+      },
+      "ndcg10": {
+        "mean": 0.00010932860299466259,
+        "ci95": [
+          0.0,
+          0.0003307190240588394
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 1321
+      },
+      "exact5": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "artist_ild5": {
+        "mean": -1.2607160867372623e-05,
+        "ci95": [
+          -0.00015128593040847197,
+          0.00011346444780635411
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 1320
+      },
+      "tail10": {
+        "mean": 3.782148260211799e-05,
+        "ci95": [
+          0.0,
+          0.00011346444780635398
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 1321
+      },
+      "all_positions": {
+        "rescued": 0,
+        "displaced": 1
+      },
+      "cross_positions": {
+        "rescued": 0,
+        "displaced": 1
+      }
+    }
+  },
+  "agreement": {
+    "single": 1742453,
+    "single_overlap": 1362373,
+    "single_hits": 267,
+    "single_top10": 2,
+    "single_matched_hits": 240,
+    "multi": 423452,
+    "multi_overlap": 378924,
+    "multi_hits": 327,
+    "multi_top10": 64,
+    "multi_matched_hits": 274,
+    "single_per_1000": 0.1532322536102839,
+    "multi_per_1000": 0.7722244788075153,
+    "single_matched_per_1000": 0.1761632093413478,
+    "multi_matched_per_1000": 0.4679040421072791,
+    "matched_difference_per_1000": {
+      "mean": 0.2917408327659313,
+      "ci95": [
+        0.1860611127394498,
+        0.417193024244036
+      ],
+      "wins": 221,
+      "losses": 210,
+      "ties": 891
+    }
+  },
+  "passed": false
+}
