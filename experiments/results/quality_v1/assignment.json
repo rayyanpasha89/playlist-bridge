@@ -1,0 +1,252 @@
+{
+  "source": "db5226bdceca3282e20fb06bb8cf0f295197989448f8bd4367e07b94f2f99a01",
+  "protocol": "5c5488b7d7bade1cee6175bcbfb457ce1908378fe934dd4daf826106ee05bf5f",
+  "input": "97396c4f9da79f3140fe150028687d09bed2bd9ef4db784086e82ae48b8150ea",
+  "pair_subgroups": {
+    "different_different": {
+      "n": 588,
+      "union": 65,
+      "joint": 22,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "different_same": {
+      "n": 18,
+      "union": 4,
+      "joint": 0,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "same_same": {
+      "n": 52,
+      "union": 52,
+      "joint": 43,
+      "shortlist": 13,
+      "exact": 2
+    },
+    "outside_catalog_outside_catalog": {
+      "n": 54,
+      "union": 0,
+      "joint": 0,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "different_outside_catalog": {
+      "n": 214,
+      "union": 0,
+      "joint": 0,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "different_missing_artist": {
+      "n": 25,
+      "union": 5,
+      "joint": 2,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "missing_artist_missing_artist": {
+      "n": 23,
+      "union": 5,
+      "joint": 4,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "outside_catalog_same": {
+      "n": 18,
+      "union": 0,
+      "joint": 0,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "missing_artist_outside_catalog": {
+      "n": 7,
+      "union": 0,
+      "joint": 0,
+      "shortlist": 0,
+      "exact": 0
+    },
+    "missing_artist_same": {
+      "n": 1,
+      "union": 1,
+      "joint": 1,
+      "shortlist": 0,
+      "exact": 0
+    }
+  },
+  "queries": 1000,
+  "cross_positions": 1433,
+  "archive": {
+    "visible": 42,
+    "cross": 14,
+    "exact": 2,
+    "ild": 0.6918833333333334,
+    "distinct": 5.124,
+    "ndcg": 0.025220539688405
+  },
+  "rank": {
+    "visible": 59,
+    "cross": 21,
+    "exact": 2,
+    "ild": 0.8032833333333336,
+    "distinct": 7.742,
+    "ndcg": 0.025255201409368305,
+    "unique_catalog": 2637,
+    "tail_share": 0.0855,
+    "display_ms": {
+      "p50": 0.012415985111147165,
+      "p90": 0.013708113692700863,
+      "p95": 0.013999990187585354,
+      "p99": 0.017459718510508537
+    }
+  },
+  "music": {
+    "visible": 59,
+    "cross": 21,
+    "exact": 0,
+    "ild": 0.8117333333333334,
+    "distinct": 7.742,
+    "ndcg": 0.02515534556109182,
+    "unique_catalog": 2637,
+    "tail_share": 0.0855,
+    "display_ms": {
+      "p50": 0.16170903109014034,
+      "p90": 0.17625000327825546,
+      "p95": 0.1821458165068179,
+      "p99": 0.2044004335766658
+    }
+  },
+  "music_minus_archive": {
+    "visible": {
+      "mean": 0.017,
+      "ci95": [
+        0.01,
+        0.026
+      ],
+      "wins": 17,
+      "losses": 0,
+      "rate": 0.0085,
+      "rate_ci95": [
+        0.005,
+        0.013
+      ]
+    },
+    "cross": {
+      "mean": 0.007,
+      "ci95": [
+        0.002,
+        0.013
+      ],
+      "wins": 7,
+      "losses": 0,
+      "rate": 0.004884856943475227,
+      "rate_ci95": [
+        0.0014244507665560299,
+        0.008790767759502596
+      ]
+    },
+    "exact": {
+      "mean": -0.002,
+      "ci95": [
+        -0.005,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 2
+    },
+    "ild": {
+      "mean": 0.11985,
+      "ci95": [
+        0.11483291666666666,
+        0.12496749999999997
+      ],
+      "wins": 857,
+      "losses": 52
+    },
+    "distinct": {
+      "mean": 2.618,
+      "ci95": [
+        2.548,
+        2.688
+      ],
+      "wins": 982,
+      "losses": 0
+    },
+    "ndcg": {
+      "mean": -6.51941273131803e-05,
+      "ci95": [
+        -0.0005972614662175718,
+        0.00041856647001149033
+      ],
+      "wins": 10,
+      "losses": 7
+    }
+  },
+  "music_minus_rank": {
+    "visible": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "rate": 0.0,
+      "rate_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cross": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "rate": 0.0,
+      "rate_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "exact": {
+      "mean": -0.002,
+      "ci95": [
+        -0.005,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 2
+    },
+    "ild": {
+      "mean": 0.008450000000000003,
+      "ci95": [
+        0.006400000000000002,
+        0.010666666666666666
+      ],
+      "wins": 251,
+      "losses": 139
+    },
+    "distinct": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "ndcg": {
+      "mean": -9.985584827648375e-05,
+      "ci95": [
+        -0.0006704502420218706,
+        0.00044110277103090684
+      ],
+      "wins": 9,
+      "losses": 8
+    }
+  },
+  "criterion": false
+}
