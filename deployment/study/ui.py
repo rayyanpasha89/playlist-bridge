@@ -5,7 +5,7 @@ import sqlite3
 
 import streamlit as st
 
-from deployment.study import deck, results
+from deployment.study import deck, design, results
 
 
 def show(mode):
@@ -20,15 +20,15 @@ def render(mode):
     if not preview and (mode != "collect" or os.getenv("PB_STUDY_APPROVED") != "yes"):
         st.error("Collection is disabled.")
         return
-    data, stamp = deck.load(deck.DECK)
+    data, stamp = design.verified(deck.DECK)
     if preview:
         st.info("Rehearsal only. No responses are stored.")
     if "study_person" not in st.session_state:
         st.header("Compare two ways to connect songs")
-        st.write(
-            "Ten comparisons, about 15 minutes. Each has the same opening and destination. The sources of the middle songs are hidden."
+        st.markdown(
+            "You can compare up to ten pairs of playlists. Each pair has the same opening and destination. The sources of the middle songs are hidden. Listening time depends on how much of each song you play."
         )
-        st.write(
+        st.markdown(
             "Taking part is voluntary. Skip any comparison or stop at any time. Submitted answers remain on this device for the capstone review under a random code. No names or contact details are collected. Only group summaries will be reported. Anonymous submissions cannot be retrieved by name."
         )
         st.caption(

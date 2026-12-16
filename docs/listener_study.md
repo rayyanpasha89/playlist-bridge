@@ -10,9 +10,21 @@ The [builder](../deployment/study/deck.py) checks the EXP-85 validation ledger a
 
 Each pack compares the first challenger pair with the first frozen pair four times, the opening-only baseline three times and the recorded historical pair three times. Order is randomized, challenger on each side five times. Sources and IDs stay hidden. Different people receive disjoint cases. Music familiarity can still reveal a historical order. Randomized display does not eliminate recognition, genre selection or convenience sampling bias.
 
+### Allocation audit before enrollment
+
+The [design check](../deployment/study/design.py) verified the [assignment summary](../experiments/results/quality_v1/study_design.json) against the saved builder, validation cohort and ledger. All 200 endpoint pairs are distinct. Each side shows four distinct identities with text. Collection, rehearsal and export verify the original deck digest. Stop on a mismatch and investigate the existing files. Never regenerate the deck to rebalance a realized comparison.
+
+| Challenger against | Challenger A | Challenger B | Assigned comparisons |
+|---|---:|---:|---:|
+| Frozen reference | 46 | 34 | 80 |
+| Opening only | 29 | 31 | 60 |
+| Historical pair | 25 | 35 | 60 |
+
+These are assignments. There are **zero listener observations** at this checkpoint. With full completion a consistent preference for the first side alone would give a net +0.15 in the reference contrast. Disclose actual side counts, show the four preference outcomes by side and treat disagreement between sides as a reason for caution. Keep the participant-weighted primary estimate unchanged. Do not choose a more favorable stratum after collection.
+
 ## Operation
 
-The deck already exists locally. Only for a new authorized checkout with the matching private inputs, run `.venv/bin/python -m deployment.study.deck` once under `umask 077`. It refuses replacement.
+The deck already exists locally. Verify it with `.venv/bin/python -m deployment.study.design`. This reads no responses. Only for a new authorized checkout with the matching private inputs, run `.venv/bin/python -m deployment.study.deck` once under `umask 077`. It refuses replacement.
 
 For rehearsal from the repository root use the following command. It uses pack one, skips model loading and never opens the response database.
 

@@ -10,7 +10,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from deployment.study.deck import DECK, GROUPS, ROOT, load
+from deployment.study.deck import DECK, GROUPS, ROOT
+from deployment.study.design import verified
 from mlops.bundle import require
 
 QUESTIONS = {
@@ -26,6 +27,7 @@ DB = ROOT / "answers.sqlite"
 
 def enroll(path, stamp):
     token = secrets.token_hex(16)
+    require(not path.is_symlink(), "Unexpected response file")
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("begin immediate")
         db.execute(
@@ -61,6 +63,7 @@ def validate(answer):
 
 def save(path, person, pos, answer):
     validate(answer)
+    require(path.is_file() and not path.is_symlink(), "Missing response file")
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("begin immediate")
         require(
@@ -78,6 +81,7 @@ def save(path, person, pos, answer):
 
 
 def extract(path, deck, stamp):
+    require(not path.is_symlink(), "Unexpected response file")
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("begin")
         consents = dict(
@@ -87,9 +91,20 @@ def extract(path, deck, stamp):
             len(consents) == db.execute("select count(*) from consent").fetchone()[0],
             "Study changed",
         )
+        require(
+            sorted(consents.values()) == list(range(len(consents)))
+            and len(consents) <= 20,
+            "Invalid pack assignment",
+        )
         rows = []
+        next_position = Counter()
         skipped = 0
         for pid, pos, payload in db.execute("select * from answer order by pid,pos"):
+            require(
+                pid in consents and next_position[pid] == pos and pos < 10,
+                "Invalid response sequence",
+            )
+            next_position[pid] += 1
             answer = json.loads(payload)
             validate(answer)
             if answer is None:
@@ -143,6 +158,14 @@ def analyze(rows):
                 "comparisons": len(data),
                 "preference": dict(Counter(r["preference"] for r in data)),
                 "boost_left": sum(r["boost_side"] == "A" for r in data),
+                "preference_by_boost_side": {
+                    side: dict(
+                        Counter(
+                            r["preference"] for r in data if r["boost_side"] == side
+                        )
+                    )
+                    for side in ("A", "B")
+                },
                 "paired_differences": {
                     k: {
                         "mean": float(means[:, j].mean()),
@@ -158,7 +181,7 @@ def export():
     if not DB.exists():
         print("No study database. No results to export.")
         return
-    rows, summary = extract(DB.absolute(), *load(DECK))
+    rows, summary = extract(DB.absolute(), *verified(DECK))
     target = ROOT / datetime.now(UTC).strftime("export-%Y%m%dT%H%M%S%f")
     target.mkdir(mode=0o700)
     with (target / "summary.json").open("x") as f:

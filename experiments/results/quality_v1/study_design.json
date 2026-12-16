@@ -1,0 +1,10 @@
+{
+  "deck_sha256": "bdc32d5204d6a3bffdf778ca766a4206625132f5d36894e5a7b79cb016c97e06",
+  "packs": 20,
+  "unique_endpoint_pairs": 200,
+  "assigned_challenger_side": {
+    "reference": {"A": 46, "B": 34},
+    "opener": {"A": 29, "B": 31},
+    "history": {"A": 25, "B": 35}
+  }
+}
