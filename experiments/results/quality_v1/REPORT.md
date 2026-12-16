@@ -278,3 +278,34 @@ Balanced scoring gained one shortlist answer and displaced two, −0.076 percent
 Convert only the training membership to the exact nonempty length-prefixed little-endian int64 representation hashed in the Day 11 audit. Drop 2,628 empty rows. Check the original digest, 68,312 nonempty rows, 621,027 memberships, catalog, support and canonical sparse format. The signed-off reference bundle stays intact. The optional private inference files add 5,710,381 bytes including the existing tree and fit summary. Membership contains sensitive co-occurrences. Keep it off Git, the classroom services and public hosts.
 
 Alternate the order of archive and bundle execution across 129 uniformly sampled distinct endpoint pairs from the whole warm catalog, seed 9018. The same CPU backend served both. Compare candidate counts, all five ordered paths, discovery position, explanations, ranks and directed counts. All 129 matched exactly, including 64 discovery requests. Archive initialization 2.15 s, bundle initialization .76 s, measured once after loading the host. First recommendation 10.77 versus 39.69 ms respectively. Warm p95 over 128 requests was 11.29 versus 11.28 ms. Ordering, library warm-up and shared caches confound startup comparisons. Claim portability on this Mac, no speed or deployment guarantee. A separate Streamlit loopback run with unavailable archive and forbidden playlist reader returned five explanations in both settings. No inference on an independent Linux host, ratings or protected queries.
+
+## EXP-100 · Does the improvement extend beyond familiar artists?
+
+[Analysis plan](../../../docs/artist_audit_protocol.md) at cc2b7ba · [aggregate evidence](artist_audit.json) · [reducer](../../../deployment/quality/artist_audit.py) · [checks](../../../tests/test_artist_audit.py)
+
+The earlier audit identified a gap. It left open whether better results on familiar artists explained the entire improvement. We joined the existing EXP-84 and EXP-92 records by query after verifying both digests. No model ran. The latency of the original comparison is unchanged. We compared both systems after artist MMR on the same 1,000 queries with 100 candidates per position. Each count goes from warm-v1 to challenger.
+
+| Relation of the two hidden artists to the two endpoint artists | Queries | Positions at 100 | Paired recall gain in points, 95% interval | Both at 100 | Hits at ten | NDCG@10 | Exact five |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Both differ from both endpoints | 588 | 106 → 148 | +3.57 [2.04, 5.10] | 15 → 22 | 17 → 33 | .00664 → .01266 | 0 → 0 |
+| Each matches an endpoint | 52 | 59 → 92 | +31.73 [18.27, 44.23] | 20 → 43 | 29 → 50 | .14023 → .23075 | 0 → 2 |
+| Mixed, missing or outside the catalog | 360 | 55 → 77 | +3.06 [1.39, 4.72] | 6 → 7 | 13 → 22 | .01076 → .01606 | 0 → 0 |
+
+**What improved.** For the 588 different-artist playlists, 106/1,176 (9.01%) became 148/1,176 (12.59%). There were 56 winning playlists, 17 losses and 515 ties for position recall. Joint recovery gained 1.19 points [0.34, 2.21] with eight wins and one loss. Precision@10 rose from .00145 to .00281, a gain of .00136 [.00051, .00221]. The NDCG difference was +.00601 [.00150, .01047]. These are exploratory 95% intervals from 2,000 paired whole-query resamples within each group, seed 42. The groups were defined after seeing earlier results. Repeated curators, model uncertainty, multiple comparisons and temporal drift remain outside the intervals. No evidence of exact-pair improvement here. Zero events on both sides cannot establish equivalence.
+
+**Where the gain concentrates.** Just 52 of 1,000 playlists contributed 23 of the net 31 additional jointly recovered pairs and both exact successes. The other 948 still gained eight jointly recovered pairs on balance. A target can also be considered individually regardless of its partner. In this broader view, 1,433 target artists differed from both endpoints. All 14 visible hits among those positions came from the 864 higher-frequency targets. Of 569 less frequent targets, 74 were generated, 18 survived K100, two reached ten and **zero** were visible. Among 70 less frequent targets matching an endpoint artist, the same stages retained 69, 55, 26 and ten. The artist gap persists within the broad popularity bands. These coarse comparisons leave residual support differences.
+
+| Contributor to the 405 retrieved different-artist targets | Any route overlap allowed | This route alone | Alone, kept at 100 | Both targets retrieved by route among 588 | Reachable pairs lost if removed without refill |
+|---|---:|---:|---:|---:|---:|
+| Learned projection | 143 | 53 | 12 | 10 | 8 |
+| Curator | 156 | 30 | 6 | 15 | 9 |
+| Tags | 124 | 47 | 7 | 14 | 11 |
+| Playlist | 77 | 12 | 0 | 7 | 3 |
+| Artist | 122 | 26 | 3 | 14 | 7 |
+| Next | 26 | 5 | 1 | 0 | 3 |
+| Skip | 11 | 3 | 0 | 0 | 0 |
+| Popularity | 96 | 26 | 4 | 5 | 4 |
+
+**The main discovery.** Of the 405 opportunities, 202 came from one route alone. Only 33 of those made K100, and none reached the distinct top ten. Among 203 supplied by multiple routes, 148 reached K100, 38 reached ten and 14 appeared in the five alternatives. Candidate evidence overlaps. Among 65 reachable different-artist pairs, 41 had at least one channel that supplied both songs. The remaining 24 required combining routes. Removing a uniquely supplying channel would break 38 of the 65 under fixed lists. These removals overlap across channels and ignore replacements and score changes.
+
+**Decision.** Keep complementary sources. Additional channels can introduce otherwise missing targets, yet early ranks overwhelmingly reward agreement. Comparing equally strong single-source and multi-source items would require controlling support and estimating opportunities among all candidates. Historical positives alone cannot justify a quota or prove the ranker unfair. Preserve unused data. Test listener value before changing discovery policy.
