@@ -1,0 +1,53 @@
+{
+  "support": {
+    "head": {
+      "positions": 993,
+      "union": 429,
+      "reference": 52,
+      "boost": 77
+    },
+    "tail": {
+      "positions": 660,
+      "union": 146,
+      "reference": 7,
+      "boost": 28
+    },
+    "unknown": {
+      "positions": 347,
+      "union": 0,
+      "reference": 0,
+      "boost": 0
+    }
+  },
+  "artist": {
+    "different": {
+      "positions": 1433,
+      "union": 405,
+      "reference": 20,
+      "boost": 38
+    },
+    "same": {
+      "positions": 141,
+      "union": 140,
+      "reference": 36,
+      "boost": 60
+    },
+    "unresolved": {
+      "positions": 426,
+      "union": 30,
+      "reference": 3,
+      "boost": 7
+    }
+  },
+  "first_positions": {
+    "neither": 1882,
+    "loss": 13,
+    "shared": 46,
+    "gain": 59
+  },
+  "second_query_top10": {
+    "tie": 998,
+    "gain": 1,
+    "loss": 1
+  }
+}

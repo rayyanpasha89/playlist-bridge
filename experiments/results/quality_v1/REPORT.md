@@ -1,0 +1,69 @@
+# Playlist Bridge · can the right songs reach the ranker?
+
+Rayyan Pasha · December 16, 2026 · local exploratory validation · EXP-84 and EXP-85
+
+**Decision.** Keep the frozen release. Show the new model as an optional experiment. It improved retrieval and top-ten ranking on two disjoint validation samples. On each, only **two of 1,000** playlists had the exact historical middle pair in the first five alternatives. Listener preference, later-period transfer and cloud performance remain unknown.
+
+[Interactive comparison](comparison.html) · [Original protocol](../../../docs/quality_protocol.md) · [Display protocol](../../../docs/exposure_protocol.md) · [Full metrics](scores.csv) · [First experiment](evidence.json) · [Second experiment](exposure.json) · [Error audit](diagnostics.json)
+
+## EXP-84 · recover more targets at the same final budget
+
+The [Day 13 exercise](../sprint6_v1/REPORT.md) could only reorder the 107 of 900 target positions available to its three-service fusion. The hypothesis was that retaining playlist and artist associations and learning a pointwise score over a larger union could improve the final K100 ceiling. This changes retrieval and leaves the original matched-pool comparison intact.
+
+| Validation sample and method | Hits@100 / 2,000 | Both slots@100 / 1,000 | Hits@10 / 2,000 | P@10 | NDCG@10 | Artist ILD@5 | Local p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First · frozen warm-v1 | 220 | 41 | 59 | .00295 | .01507 | .631 | 45.73 |
+| First · eight-channel RRF | 240 | 52 | 69 | .00345 | .01734 | .631 | 10.60 |
+| First · boosted | 317 | 72 | 105 | .00525 | .02522 | .692 | 13.94 |
+| Second · frozen warm-v1 | 252 | 47 | 64 | .00320 | .01608 | .638 | 44.39 |
+| Second · same boosted model | 321 | 69 | 110 | .00550 | .02657 | .705 | 13.40 |
+| Second · boosted + fifth-pair rule | 321 | 69 | 110 | .00550 | .02652 | .700 | 13.41 |
+
+All use two distinct known endpoints, 100 candidates per slot, rank product, .25 artist MMR, then up to ten distinct items per slot from the pair order. One observed target per slot makes P@10 equal to hits divided by 20,000 and caps it at .1. Two songs recovered separately need not appear as an ordered pair. Local times cover retrieval through decoding, excluding model load, UI, network and metric computation. The challenger uses sparse row products, partial selection and deterministic tie handling. Its MPS/CPU timing advantage also reflects different implementations. The RRF time includes feature generation shared with the challenger. The second intervention time adds its measured incremental compute.
+
+| Paired change | Recall@100, percentage points | P@10 | NDCG@10 |
+|---|---:|---:|---:|
+| First · boosted minus frozen | +4.85 [3.40, 6.20] | +.00230 [.00140, .00320] | +.01015 [.00533, .01527] |
+| First · boosted minus same-union RRF | +3.85 [2.75, 5.00] | +.00180 [.00095, .00265] | +.00788 [.00363, .01238] |
+| Second · boosted minus frozen | +3.45 [2.15, 4.70] | +.00230 [.00135, .00325] | +.01049 [.00526, .01563] |
+
+The primary EXP-84 contrast is the first row's recall difference. Its query counts were 113 wins, 30 losses and 857 ties. Intervals use 2,000 whole-query paired bootstrap draws, seed 42. They do not cover model refits, repeated curator dependence, temporal drift or multiple comparisons. Secondary effects are exploratory.
+
+### Validation boundaries
+
+Protocol commits eb8fd5d and 9f00e54 precede their respective runs. Both samples are from December 13, 2004 at 14:34 through just before August 9, 2006 at 01:30. Replayed all three previous cohort hashes, excluded 1,650 source playlists and removed raw training and earlier validation duplicates before sampling. Each eligible source contributes one contiguous window. The seed-42 permutation of 3,563 eligible sources supplies positions 1–1,000 then 1,001–2,000. No undocumented historical exposure can be ruled out. These are same-period validation samples. Neither replaces the [protected evaluation](../../../docs/model_card_warm_v1.md).
+
+All 347 and 335 unknown target positions stayed in their denominators. The first boosted conditional recall was 317/1,653 or 19.18%. With both endpoints in the top 2,500, boosted recovered 32/140 versus 27/140, a difference interval spanning zero. On broader endpoints the result was 285/1,860 versus 193/1,860. Separately on the original 450, boosted recovered 190/900, 56 at ten and NDCG .03054 versus the [archived reference](../charter_eval_v1_mps/metrics.csv) at 158, 45 and .02485. That comparison is descriptive. The archived reference was never rerun on the original sample.
+
+### Fit and evidence
+
+- Existing prefix86 encoder and 56,752 playlists before February 5, 2004 at 23:28. Constructed binary playlist membership, curator Adamic–Adar, DF3 tags, strict artist playlist membership, popularity and directed transitions on that prefix. Unmatched IDs never create sequence edges. Playlist co-membership can span segments. Static tags, artist and year are retrospective.
+- Supervision came from 5,285 eligible later **training** sources before validation began. Of 10,570 positions, 9,429 were known and 3,398 naturally retrievable. No positive injection. Retained every retrieved positive and sampled candidate negatives independently at .125, seeded by 42 and 250-query block offset. Used 1,227,164 of 9,793,355 candidate observations, equal fit weights. Ranking logits are uncalibrated. No interaction subsampling.
+- Up to 200 per source per slot, endpoints excluded. Neural inner product, curator, tags, playlist, artist, direct, skip and popularity. Near endpoint weight two and far weight one in blended channels. Membership and artist scores divide by the square root of candidate playlist count plus three. Direct evidence follows the adjacent slot, skip evidence the opposite endpoint. Score all unique candidates with the fixed 46-feature histogram gradient booster or RRF with constant 60. See [features](../../../deployment/quality/candidates.py) and [fit](../../../deployment/quality/fit.py). Eighty iterations, rate .08, 15 leaves, minimum 100 rows per leaf, L2 of two, seed 42, no early stopping. Preparation 46.11 s, total 51.60 s. No search over settings.
+- First sample averaged 939.38 distinct candidates per slot. The union found 575/2,000. Of 1,683 final misses, 347 were unknown, 1,078 were known but outside the union and 258 fell below K100. Artist affinity supplied 59 exclusive hits, neural 55 and tags 52. Exclusive counts measure list overlap, never causal feature importance.
+- The [post hoc audit](../../../deployment/quality/diagnose.py) reconstructed every first-sample top-ten hit and discounted gain from stored lists. Boosted gained 59 positions, lost 13 and shared 46 with the reference. Tail targets improved from 7 to 28 of 660 despite lower tail exposure. Strict same-endpoint artist targets improved from 36 to 60 of 141. Different artists improved from 20 to 38 of 1,433. The remaining 426 positions had unresolved identity for this grouping. Cross-artist recovery is still weak.
+
+## EXP-85 · give the fifth alternative a discovery role
+
+The first sample's distinct top-ten tail share fell from 16.94% to 9.475%, coverage from 7.05% to 4.85%, and artist Gini rose from .9647 to .9730. The second protocol held the fitted model fixed and tested **displayed pairs**, counting repeats among ten displayed slots. These exposure denominators differ.
+
+If none of the first five pairs contains a track beyond training rank 10,000, move the first eligible pair from positions 6–100 to fifth. Preserve all other relative order. Of 1,000 slates, 225 already had one, 396 changed and 379 had no eligible alternative. The median promoted rank was 27. First four pairs matched on every query.
+
+- Primary outcome rose from 22.5% to 62.1% of slates with a tail track, +39.6 points [36.70, 42.50]. Displayed tail share rose from 7.16% to 11.12%, coverage from 2.27% to 2.57%, and artist Gini fell from .9778 to .9757. Frozen coverage remained higher at 3.07%.
+- ILD fell .00533 [−.00730, −.00345]. P@10 was unchanged in aggregate with one query gaining and one losing a hit. NDCG moved −.000056 [−.000511, +.000541]. This does not establish equivalence. The extra p95 was .011 ms. Exact pair counts remain too sparse to conclude benefit.
+- This measures training popularity exposure. No demographic fairness, listener utility or causal preference effect was measured. Keep discovery optional. Future work should test cross-artist alternatives with new independent evidence and consented listening judgments before any model promotion.
+
+## Reproduce without replacing evidence
+
+The measured environment is the project's Python 3.12 environment on Apple Silicon, MPS for neural scoring and CPU for sparse and tree work. See [demo guide](../../../docs/sprint_demo.md) for private requirements. The aggregate [regressions](../../../tests/test_quality.py) run without private records except the opt-in app case. In the existing checkout use `.venv/bin/python -m deployment.quality.diagnose` to reconcile saved ledgers without rescoring. The JSON and CSV reduction reproduced byte for byte in a separate directory.
+
+Only in a **fresh authorized copy** with the verified private raw archive, bundle and prefix86, use the following commands. Outputs stay under ignored artifacts. Never download or unpickle a third-party model. The demo pins the original local bytes to the committed aggregate digest. A new fit can differ across machines and needs separate review.
+
+```bash
+export PB_QUALITY_REPLAY=1
+.venv/bin/python -m deployment.quality.fit
+.venv/bin/python -m deployment.quality.evaluate
+.venv/bin/python -m deployment.quality.report
+.venv/bin/python -m deployment.quality.exposure
+.venv/bin/python -m deployment.quality.diagnose
+```

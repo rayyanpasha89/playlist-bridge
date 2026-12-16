@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlist Bridge · validation comparison</title>
+<style>
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,inherit)}
+section{margin:12px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+button{border:1px solid var(--border,#bbb);color:inherit;font:inherit;border-radius:20px;background:transparent;padding:5px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--foreground,#263141);color:var(--background,white)}
+.row{display:grid;align-items:center;grid-template-columns:84px 1fr 67px;gap:8px;margin:6px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.track{height:13px;background:var(--secondary,#edf0f3);border-radius:3px}
+.bar{height:100%;border-radius:3px;background:var(--chart-2,#258273)}
+.ref{background:var(--chart-1,#5875bc)}
+strong{font-size:14px}
+.value{text-align:right;font-weight:600}
+small{display:block;font-size:12px;margin:4px 0;line-height:1.45}
+h2{font-size:16px;margin:0 0 4px}
+</style>
+<body>
+<h2>How many hidden songs did we recover?</h2>
+<small>Two disjoint validation samples · 1,000 playlists and 2,000 hidden songs each</small>
+<nav aria-label="Choose comparison metric">
+<button aria-pressed="true">Recall@100</button><button aria-pressed="false">Precision@10</button><button aria-pressed="false">NDCG@10</button></nav>
+<div aria-live="polite" id="results"></div>
+<small>Paired 95% intervals use 2,000 playlist resamples. Both samples come from the same validation period. The protected test remains sealed for this comparison.</small>
+<script>
+const data=[
+[['11.00%','15.85%','+4.85 points [3.40, 6.20]'],['12.60%','16.05%','+3.45 points [2.15, 4.70]']],
+[['0.00295','0.00525','+0.00230 [0.00140, 0.00320]'],['0.00320','0.00550','+0.00230 [0.00135, 0.00325]']],
+[['0.01507','0.02522','+0.01015 [0.00533, 0.01527]'],['0.01608','0.02657','+0.01049 [0.00526, 0.01563]']]];
+const buttons=[...document.querySelectorAll("button")];
+function show(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const scale=[20,.006,.03][i];
+ document.getElementById('results').innerHTML=data[i].map(([a,b,c],j)=>
+ '<section><strong>Sample '+(j+1)+'</strong>'+[a,b].map((v,k)=>
+ '<div class="row"><span>'+(k?'Challenger':'Warm-v1')+'</span><div class="track"><div class="bar '+(k?'':'ref')+'" style="width:'+100*parseFloat(v)/scale+'%"></div></div><span class="value">'+v+'</span></div>').join('')+'<small>Paired gain '+c+'</small></section>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script>
+</body></html>

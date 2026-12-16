@@ -42,6 +42,8 @@ def event(
         "debias_mmr",
         "switch",
         "logistic_mmr",
+        "exp84",
+        "exp85",
     }:
         raise ValueError("Unsupported model")
     key = str(UUID(identifier)) if identifier else str(uuid4())

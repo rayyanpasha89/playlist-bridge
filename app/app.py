@@ -27,10 +27,18 @@ st.caption(
     "Local timing logs contain no search terms or song IDs. No personal listening history is used."
 )
 mode = st.sidebar.selectbox(
-    "Demo mode", ["Reference", "Sprint cascade", "Cold start"], key="demo_mode"
+    "Demo mode",
+    ["Reference", "Sprint cascade", "Cold start", "Quality experiment"],
+    key="demo_mode",
 )
 if st.session_state.get("last_mode") != mode:
-    for k in ("impression", "bridge_result", "sprint_result", "rescue_result"):
+    for k in (
+        "impression",
+        "bridge_result",
+        "sprint_result",
+        "rescue_result",
+        "quality_result",
+    ):
         st.session_state.pop(k, None)
     st.session_state["last_mode"] = mode
 if mode == "Cold start":
@@ -96,6 +104,11 @@ with left:
     a = choose("Opening track", "a")
 with right:
     d = choose("Destination track", "d")
+if mode == "Quality experiment":
+    from deployment.quality.ui import quality
+
+    quality(app, a, d)
+    st.stop()
 if mode == "Sprint cascade":
     sprint(app, a, d)
     st.stop()

@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -17,7 +18,11 @@ from deployment.sprint.scorecard import paired
 from evaluation.charter_metrics import exposure_summary
 from mlops.bundle import require
 
-OUT = Path("experiments/results/quality_v1")
+OUT = (
+    ROOT / "reproduction"
+    if os.getenv("PB_QUALITY_REPLAY") == "1"
+    else Path("experiments/results/quality_v1")
+)
 METRICS = (
     "recall",
     "joint",
@@ -115,7 +120,7 @@ def report():
         )
         f.write("\n")
     with (OUT / "scores.csv").open("x", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
             [
                 "cohort",
