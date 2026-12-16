@@ -1,5 +1,22 @@
 # P9 deployment window runbook — warm v1 research release
 
+## Joint profile approval boundary
+
+**December 16 evening.** Existing OpenSearch and Neptune loads are complete. The [separate-service evidence](../experiments/results/sprint6_v1/REPORT.md) and the [offline CPU demonstration](sprint_demo.md) are sufficient for a fallback. No operational need for additional infrastructure, expanded indexing or service starts.
+
+If a joint profile is required, use the following single bounded scope with the instructor. Keep service names and credentials in private configuration. Rotate any previously shared temporary secrets through the instructor before reuse.
+
+| Gate | Exact scope |
+|---|---|
+| Existing host | Obtain the designated, already-running SSM-managed host and authorized session workflow privately. Confirm classroom coverage at zero personal cost, private routing to OpenSearch HTTPS 443 and Neptune TLS 8182, and permission to handle the data. Use the [minimum session permissions](#december-16--minimum-classroom-access) below. |
+| Runtime files | Approve a private transfer or mount of the 14 verified baseline assets, 183,705,971 bytes (175.20 MiB), plus approved source, Git history for the freeze check, dependencies and the three existing Workbench receipts. Confirm their exact size and hashes privately before transfer. The receipt set comprises manifest.json, load.private and verified.private. It is required for scope validation. No raw archives, held-out examples, study data or optional 5,710,381-byte challenger extension. |
+| Read scope | Only the existing named warm index and corresponding project-scoped warm graph. Use the previously confirmed distinct prefixes and run IDs. Never use an account name, folder name or wildcard as a target. No S3 access or data-plane writes. |
+| Workload | One CPU profile with 201 label-free endpoint requests, seed 42, no search cache. Two clients each check version, mapping and count once (six startup reads). Up to 804 searches, 402 bounded weighted graph queries and a local metadata fallback check per request. Search returns up to 1,000 hits per channel per position. The directional graph cap rejects overflow above 320. No ingestion or repeated profile on failure. |
+| Verification | Validate the 85,051-document mapping and count, project scope, and live directed results against sorted local weights and IDs. Require five four-distinct-track alternatives with the requested endpoints and ten finite fallback suggestions. Report first request separately, 200 warm caller percentiles and failure rate. Any error voids the target, three stop the run. Measure against 150 ms p95. Retain only reviewed aggregates outside the private host. |
+| Costs and shutdown | Requests use shared CPU, memory, storage, I/O and possible data transfer. Cost is unverified. Require confirmed coverage for all operations, a retention owner and a weekday slot within 09:00–19:00 IST through December 18. End the session promptly. No provisioning, public bindings, service state changes, IAM changes or resource deletion. |
+
+If any prerequisite is missing, leave joint latency unmeasured. The [profile implementation](../deployment/sprint/latency.py) uses the default sprint MMR policy. The experimental boost model is outside this profile. Classroom Workbench inactivity timeout is reported as 60 minutes. Reconnect only within the approved window and confirm state before any action.
+
 ## Classroom route · 15 December 2026
 
 Use [Day 11 operations](day11_operations.md) for the existing shared lab. This supersedes dedicated infrastructure assumptions and the historical workflow below for the ingestion exercise. No service starts, IAM or network edits, provisioning, independent hosting, private bundle transfers or shared deletion. The [P9a rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md) has completed. Skip the auto-publishing shell wrapper. Retain the observed four-client latency miss. [Readiness matrix](day11_readiness.md)

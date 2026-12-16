@@ -6,6 +6,8 @@ Rayyan Pasha · December 16, 2026 · local exploratory validation · EXP-84 and 
 
 [Interactive comparison](comparison.html) · [Original protocol](../../../docs/quality_protocol.md) · [Display protocol](../../../docs/exposure_protocol.md) · [Full metrics](scores.csv) · [First experiment](evidence.json) · [Second experiment](exposure.json) · [Error audit](diagnostics.json)
 
+**Defense materials.** The [offline dashboard](defense.html) and [67 recorded comparisons](tournament.csv) group results by cohort, stage, coverage denominator and timing boundary. Reproduce with `python3.12 -m deployment.sprint.defense` from the checkout root. The [classroom report](../sprint6_v1/REPORT.md) and [frozen model card](../../../docs/model_card_warm_v1.md) define the earlier workloads. Only the frozen row from the later panel is included. The separate [listener study](../../../docs/listener_study.md) is prepared, with zero participants.
+
 ## EXP-84 · recover more targets at the same final budget
 
 The [Day 13 exercise](../sprint6_v1/REPORT.md) could only reorder the 107 of 900 target positions available to its three-service fusion. The hypothesis was that retaining playlist and artist associations and learning a pointwise score over a larger union could improve the final K100 ceiling. This changes retrieval and leaves the original matched-pool comparison intact.
@@ -282,6 +284,8 @@ Alternate the order of archive and bundle execution across 129 uniformly sampled
 ## EXP-100 · Does the improvement extend beyond familiar artists?
 
 [Analysis plan](../../../docs/artist_audit_protocol.md) at cc2b7ba · [aggregate evidence](artist_audit.json) · [reducer](../../../deployment/quality/artist_audit.py) · [checks](../../../tests/test_artist_audit.py)
+
+The original code and result are at a67e721. The [verification record](artist_audit_verification.json) pins the report, original source and subsequent read-only verifier after a type annotation correction. With the two private ledgers, `.venv/bin/python -m deployment.quality.artist_audit` verifies all statistics without writing. Public tests verify totals and hashes.
 
 The earlier audit identified a gap. It left open whether better results on familiar artists explained the entire improvement. We joined the existing EXP-84 and EXP-92 records by query after verifying both digests. No model ran. The latency of the original comparison is unchanged. We compared both systems after artist MMR on the same 1,000 queries with 100 candidates per position. Each count goes from warm-v1 to challenger.
 

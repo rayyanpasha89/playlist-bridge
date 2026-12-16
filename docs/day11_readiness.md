@@ -2,6 +2,18 @@
 
 > **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
 
+## Current Day 11 evidence
+
+| Requirement | State on December 16 | What can be shown |
+|---|---|---|
+| Solo repository and reproducibility | Implemented and locally verified | [Schema](../SCHEMA.md), [requirements](../requirements.txt), [environment example](../.env.example), [audit](day11_data_report.md), [retro](day11_retro.md), [verification](../verify_day11.py), [tests](../tests/test_day11.py). Five raw and three derived hashes, strict times, no null retained IDs, no unknown-gap transitions, 913,402 cold songs excluded from training |
+| Hybrid index and load | Cloud verified | [Search report](../experiments/results/sprint6_v1/REPORT.md). OpenSearch 2.19.0. Synthetic, representative and warm counts 4, 21,409 and 85,051. A–D BM25 and filtered 128D FAISS HNSW inner product. 99.90% ANN overlap at 100 |
+| Sample retrieval latency | Cloud executed · target missed | Zero of 55 warm-index smoke calls below 20 ms on the client. Artist/title and vector warm smoke p95 were 51.78 and 54.69 ms. Local OpenSearch had no listening service |
+| Training graph | Cloud verified | Nine converted CSVs, successful loader with zero reported errors, 175,722 vertices and 2,868,316 edges. Label counts, three bounded paths, six fixtures and 900 ordered weighted directions verified in private Workbench |
+| Remaining dependencies | Pending or blocked | Submission and acceptance are instructor decisions. No expanded ingestion approval. Joint application latency requires a [designated host](deployment_window_runbook.md#joint-profile-approval-boundary). No further ingestion is required for the existing demonstration |
+
+The [current matrix](sprint_readiness.md) records the latest test result, later ranking work and deployment boundaries. The status below describes December 15 only.
+
 ## Historical checkpoint
 
 Rayyan Pasha · solo · 15 December 2026 · defense December 18

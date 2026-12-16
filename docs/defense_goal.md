@@ -4,7 +4,13 @@
 
 Rayyan Pasha · solo Sprint 6 capstone · revised December 16, 2026
 
-## The decision to make
+## Defense recommendation
+
+Show the frozen reference, demonstrate the experimental bridge ranker and request a consented pilot. The preselection question below was closed by EXP-89. Full-pool joint compatibility in EXP-98 also missed its criterion. On 1,322 training checks the original shortlist retained 16 historical answers, the balanced score retained 15 and both displayed three. Keep independent selection.
+
+Use the [dashboard](../experiments/results/quality_v1/defense.html) to explain why stronger song retrieval still rarely reconstructs an ordered pair. In the [artist audit](../experiments/results/quality_v1/artist_audit.json), the challenger improved retrieval even when neither target artist appeared at the endpoints. All 22 correct pairs that survived K100 in that subgroup fell out before MMR. The [blinded pilot](listener_study.md) is ready for supervised rehearsal. It contains no ratings. The [deployment gate](deployment_window_runbook.md#joint-profile-approval-boundary) remains open.
+
+## Original decision question
 
 Can a scorer that considers the two middle songs together retain more complete bridges than scoring each position separately? Keep 100 candidates per position and five displayed alternatives. A song in the wrong position is a miss. A bridge must contain four distinct songs. Report how often the recorded pair appears together in the right order. Only a separate consented listener comparison could establish which alternatives people prefer.
 

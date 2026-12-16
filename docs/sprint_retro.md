@@ -19,3 +19,9 @@
 **Guardrail.** Both scorecards share a hash of all ordered pools. Report the 31 raw position hits and 29 distinct pair-decoded position hits separately. Keep the three-way candidates unchanged even when ANN alone recovered more. No winner selection using the protected panel.
 
 **Next.** Measure listener preference and exposure on an independently defined cohort. Confirm deployment timing, failure rates and the cost of operating inside the VPC before calling a demo production-ready.
+
+## Follow-up · December 16 evening
+
+Moving beyond the fixed Day 12 lists improved recall on both additional validation samples. A [full failure audit](../experiments/results/quality_v1/REPORT.md) identified two distinct problems. Many hidden songs never entered the candidate union. Then 59 of 72 reachable pairs fell outside the shortlist. On 588 playlists with two different-artist targets the new ranker gained 42 position hits and seven joint hits over the reference. All 22 pairs available in the new pools still disappeared before display. The [full-matrix compatibility test](coupling_protocol.md) failed on the internal check. Keep the simpler policy.
+
+The most useful engineering change was candidate-only sparse scoring on CPU. It preserved every measured output. Batched neural inference changed ordering despite matching sets. The [comparison](../experiments/results/sprint6_v1/REPORT.md) also shows why immediate cache hits cannot establish remote latency. A covered private host and real [listener judgments](listener_study.md) remain the two external evidence gaps.

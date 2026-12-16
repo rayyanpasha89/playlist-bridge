@@ -2,7 +2,9 @@
 
 Rayyan Pasha · solo · December 16, 2026 · defense December 18
 
-**Decision.** Demonstrate the frozen reference and the three-stage research prototype. Both classroom data stores passed scoped verification. The measured search route misses the latency objectives. The Mac demonstration calls live OpenSearch and uses a local graph snapshot. Neptune ran separately in the authorized Workbench. A jointly hosted service, presentation delivery and instructor acceptance remain open. The reviewed baseline reached GitHub at d686916. The [optional challenger](../experiments/results/quality_v1/REPORT.md) and its documentation remain local.
+**Decision.** Demonstrate the frozen reference and three-stage prototype on loopback. Both classroom data stores passed scoped verification. The measured remote route used live OpenSearch and a local graph snapshot. It missed the latency objectives. Neptune ran separately in the authorized Workbench. A jointly hosted service, presentation delivery and instructor acceptance remain open. The reviewed baseline reached GitHub at d686916. The [optional challenger](../experiments/results/quality_v1/REPORT.md) and its documentation remain local.
+
+[Interactive defense dashboard](../experiments/results/quality_v1/defense.html) · [67 comparison rows](../experiments/results/quality_v1/tournament.csv) · [Artist and channel analysis](../experiments/results/quality_v1/artist_audit.json) · [Listener protocol](listener_study.md)
 
 [Complete scorecard](../experiments/results/sprint6_v1/REPORT.md) · [Machine-readable evidence](../experiments/results/sprint6_v1/evidence.json) · [Walkthrough](sprint_demo.md) · [Speaking notes](sprint_defense.md) · [Retrospective](sprint_retro.md)
 
@@ -45,9 +47,34 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | SLA and deployment | Locally executed, blocked for joint deployment | [Profiles](../deployment/sprint/latency.py). Two 201-request profiles, zero errors. Local p95 37.07 ms, live search with local graph 531.06 ms | Neither a deployed p95 nor an availability guarantee. Private host, licenses, access controls and cost coverage required |
 | New retrieval quality | Implemented, locally executed and verified | [EXP-84](../experiments/results/quality_v1/evidence.json) found 317 vs 220 of 2,000 at K100. [EXP-85](../experiments/results/quality_v1/exposure.json) found 321 vs 252 on the next 2,000. Both NDCG gain intervals above zero | Same validation period. No independent confirmation or cloud timing for this option |
 | Optional discovery | Locally verified | Fifth-pair rule lifted slates showing a tail track from 225 to 621 of 1,000. First four preserved. Loopback agent and real app test passed | Small ILD drop, 379 unavailable, no listener judgments |
+| Loss attribution and joint ranking | Locally executed and verified | [Stage audit](../experiments/results/quality_v1/stage_losses.json) tracked 707 eligible, 132 retrieved, 72 constructed, 13 shortlisted and two displayed answers. [Full joint score](../experiments/results/quality_v1/coupling.json) reproduced 1,322 training controls, lost one net shortlist hit | EXP-89, 93, 94, 96 and 98 failed their gates. No model promotion |
+| Cross-artist discovery | Locally verified | [Paired ledger audit](../experiments/results/quality_v1/artist_audit.json) and [reconciliation tests](../tests/test_artist_audit.py). On 588 queries recall rose from 9.01% to 12.59%. Joint gains eight, losses one | No exact hits in this group. No visible hits among 569 less popular different-artist targets. Exploratory only |
+| Listening pilot | Implemented and locally verified for rehearsal · collection pending | [Study](../deployment/study/ui.py), [allocation](../experiments/results/quality_v1/study_design.json) and [tests](../tests/test_bridge_study.py). Twenty packs of ten comparisons. Runtime preview stored no responses | Zero participants, no authorized clips. Owner and institutional approval, consent and retention terms required |
+| CPU without training archive | Locally verified | [Reference](../experiments/results/sprint6_v1/cpu_serving.json) returned 201 valid slates. [Challenger](../experiments/results/quality_v1/cpu_portability.json) matched 129/129 requests. Five explained paths with and without discovery | Mac only. No Linux or remote challenger claim. Derived membership remains private |
+| Runtime improvements | Locally verified · cloud search measured | [Compact CPU](../experiments/results/sprint6_v1/compact_cpu.json) p95 32.99 → 16.82 ms over 128 matched requests. [Remote comparison](../experiments/results/sprint6_v1/transport.json) showed 27.90 ms p95 on six forced cache hits | Cache misses remain slow. Batch ordering changed 110/256 lists. Joint profile blocked on [host and authority](deployment_window_runbook.md#joint-profile-approval-boundary) |
+| Evidence portability | Implemented and locally verified | [Generator](../deployment/sprint/defense.py) and [tests](../tests/test_defense_evidence.py) reproduced HTML and CSV byte for byte. Only the frozen row is shown for the protected period | Public checkout supports aggregate verification. Private model assets needed to serve |
 | Git and oral deliverables | Earlier publication verified, later work and oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Confirm scope before publishing further commits. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
 ## Current local verification
+
+December 16 evening. `PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q` passed **187 tests in 31.34 s** with no skips. Package compatibility, type checks on the application, study and new reporting code, the transitive Git comparison against 43d3206, and the check for new untracked frozen files passed. Protected and freeze evidence matched d686916. The [study preflight](../deployment/study/design.py) matched every allocation. The real Streamlit preview exercised consent, skip and exit on a temporary loopback process. Only isolated fixtures exercised submission and export. No new model scoring or AWS run contributed to the archive audit.
+
+Ruff passed on the new dashboard, study and artist audit sources and tests. The broader scan retains three style suggestions in source files bound to existing experiments. Two are in cohorts.py (C401, C408) and one in directional.py (C408). Preserve those hashes. The strong checks concern model and data integrity. They provide no independent listening or concurrent-host evidence.
+
+### Resource measurements
+
+| Resource | Measurement | Scope |
+|---|---:|---|
+| Warm OpenSearch index | 576,095,037 bytes | Primary store only. 88.54 s to ingest, 960.54 documents/s. Replicas and native graph memory excluded |
+| Ingestion client | 1,331,806,208 bytes | Peak Mac process RSS |
+| Cascade replay | 1,683,800,064 bytes | Peak Mac process RSS for the shared ranking run |
+| Cornac BPR | 10,886,528 bytes | Item factors only, fit 1.05 s |
+| MLP and masked Transformer | 164,352 and 298,752 parameters | [Historical comparison](../experiments/results/masked_bridge_full_q450_e10_s86_mps_b512/diagnostics.json). Parameter counts exclude feature stores |
+| CPU runtime data | 183,705,971 bytes, or 189,416,352 with the challenger | Overlapping asset totals. Interpreter, code, receipts and packages excluded |
+
+The [aggregate service record](../experiments/results/sprint6_v1/evidence.json) supports the store and process measurements. No per-model peak memory estimate can be inferred by dividing shared RSS. No dollar estimate or classroom invoice was observed.
+
+### Earlier verification after EXP-85
 
 The additional [quality tests](../tests/test_quality.py) brought the full suite to **141 passed in 25.41 s** with the real UI enabled. The ledger reduction reproduced the numeric CSV and JSON byte for byte. Type checks passed on the changed UI and demo. Two Ruff style suggestions (C401 and C408) remain in the exact hash-bound cohort source from 4c13fcc. The transitive freeze guard and package compatibility check passed. The private host remains unidentified after the restricted student role denied instance discovery. No model was transferred.
 

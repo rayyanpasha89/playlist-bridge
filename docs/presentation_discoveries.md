@@ -230,3 +230,23 @@ The [directional intervention](../experiments/results/quality_v1/directional.jso
 ## F57 · Fast scoring can change ordering
 
 [CPU shortlist computation](../experiments/results/sprint6_v1/compact_cpu.json) preserved 128 slates and cut local p95 by 16.18 ms. Batching retained all top-1,000 sets and changed 110/256 orders. [Forced cache hits](../experiments/results/sprint6_v1/transport.json) bypass search. Live server medians alone exceeded 150 ms at full depth.
+
+## F58 · A better median rank can leave shortlist recovery unchanged
+
+The [full ordered matrix](../experiments/results/quality_v1/coupling.json) moved the median reachable answer from rank 1,104.5 to 883 with an unconstrained compatibility term. Sixteen still reached the top 100. Fixing the original slot weights retained 15. A useful rank change must cross a decision boundary.
+
+## F59 · The CPU demonstration can leave the archive behind
+
+[EXP-99](../experiments/results/quality_v1/cpu_portability.json) kept 621,027 training memberships in their audited format. On this Mac all 129 paths, rankings and explanations agreed with archive-backed CPU inference. The extra 5.71 MB remains sensitive. Removing raw histories does not make the artifacts public.
+
+## F60 · Retrieval gains survive a harder artist comparison
+
+In [588 different-artist cases](../experiments/results/quality_v1/artist_audit.json), the challenger recovered 148/1,176 hidden positions against 106 for warm-v1. The exploratory gain was 3.57 points [2.04, 5.10]. Both recovered zero exact top-five pairs. The 52 cases where both hidden artists matched an endpoint still accounted for 23 of 31 net joint gains.
+
+## F61 · Complementary retrieval and useful display are different outcomes
+
+Of 65 reachable different-artist pairs, 24 needed different channels for the two slots. Across all 1,433 individual different-artist positions, one channel alone supplied 202 of the 405 targets found. None of those 202 reached ten. All 14 visible correct positions came from the 864 targets in the top 10,000 by training popularity. [Availability bounds and caveats](../experiments/results/quality_v1/REPORT.md#exp-100--does-the-improvement-extend-beyond-familiar-artists)
+
+## F62 · Balance depends on which comparison you inspect
+
+The [blinded design](listener_study.md) has 100 challenger placements per side. Against warm-v1 alone the split is 46/34. A first-side preference could bias a small sample. Keep the planned comparisons, show counts by side and disclose zero listener observations until actual responses exist.

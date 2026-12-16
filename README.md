@@ -1,38 +1,45 @@
 # Playlist Bridge
 
+Rayyan Pasha · solo recommender systems capstone · December 18, 2026
+
+**Start with the [offline defense dashboard](experiments/results/quality_v1/defense.html)** or its [67-row CSV](experiments/results/quality_v1/tournament.csv). Download the HTML and open it locally. It needs no credentials, dataset, network or Python. The first chart follows 1,000 playlists from catalog eligibility to five displayed bridges.
+
+The experimental ranker raised position Recall@100 from 11.00% to 15.85% and from 12.60% to 16.05% on disjoint samples from the same validation period. Each sample had **two exact pairs in 1,000 queries**. On 588 first-sample playlists where both hidden artists differed from both endpoints, recall rose from 9.01% to 12.59%. Neither approach recovered an exact pair at five in that subgroup. The [analysis](experiments/results/quality_v1/REPORT.md) explains why. Listener preference remains unmeasured. The protected release remains warm-v1.
+
 **December 16 · Sprint 6** [Readiness and rubric](docs/sprint_readiness.md) · [New quality results](experiments/results/quality_v1/REPORT.md) · [Measured tournament](experiments/results/sprint6_v1/REPORT.md) · [Live demo](docs/sprint_demo.md) · [Defense narrative](docs/sprint_defense.md)
 
 **15 December 2026 · Day 11.** [Instructor checklist](docs/day11_readiness.md) · [Schema](SCHEMA.md) · [Data audit and retrieval results](docs/day11_data_report.md) · [Verification and cloud gates](docs/day11_operations.md) · [Defense notes](docs/day11_defense.md)
 
 The [warm-v1 model card](docs/model_card_warm_v1.md) describes the evaluated release. The original plan below records earlier design goals. Warm OpenSearch and Neptune ingestion passed scoped verification. The classroom search route missed the client latency target. The app uses a local graph on the Mac.
 
-Multi-modal, dual-endpoint music recommendation system — individual capstone by Rayyan Pasha.
-
 ## Objective
 Given an opening track A and a destination track D, recommend two intermediate tracks B and C to produce a coherent A → B → C → D sequence. Compare dual-endpoint retrieval against single-endpoint and popularity baselines.
 
-## Planned architecture
-1. **Data:** Art of the Mix playlists, Million Song Dataset metadata, and available Last.fm tags; join by validated identifiers.
-2. **Retrieval:** Amazon OpenSearch hybrid BM25/vector search and RRF; Amazon Neptune transition graph.
-3. **Ranking:** Cornac collaborative filtering plus sequence-level transition scoring and cold-start fallback.
-4. **Reranking:** MMR, novelty and popularity audit; clipped IPS only where valid exposure propensities are logged; optional bandit exploration.
-5. **UI:** Streamlit on in-VPC EC2, with explanations and feedback logging.
+## Implemented architecture
+1. Join Art of the Mix playlists, Million Song Dataset metadata and Last.fm tags by validated identifiers. Use chronological training histories.
+2. Retrieve candidates with OpenSearch BM25 and learned vectors, plus directed graph evidence. Verify the private Neptune graph separately. Combine ranks with reciprocal rank fusion.
+3. Compare the neural scorer, Cornac factors, normalized blends and a fitted logistic model on the same pools. The separate eight-channel challenger changes the candidate union.
+4. Rerank with artist MMR and measure exposure. Historical popularity is a proxy. Logged assignment probabilities are unavailable.
+5. Serve a private Streamlit demonstration with explanations and a cold-input fallback. Joint hosting still needs a designated classroom host.
 
 ## Get started
-Use Python 3.11 as an initial environment (verify dependency compatibility before pinning versions).
+The public aggregate check runs with Python 3.12 from the repository root. It reconstructs the dashboard and CSV in memory and refuses to overwrite changed evidence.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-streamlit run app/app.py
+python3.12 -m deployment.sprint.defense
 ```
+
+For model inference, use the [private demo guide](docs/sprint_demo.md) and [tested requirements](requirements-sprint.txt). The public repository excludes weights, histories, evaluation cases, personal data and service configuration. With the verified local assets, `scripts/sprint_demo.sh quality` starts the CPU demo on loopback. The [blinded study](docs/listener_study.md) is a separate, consent-gated application mode.
 
 ## Repository layout
 | Directory | Responsibility |
 |---|---|
 | data_pipeline/ | Dataset acquisition, cleaning, ID joins, train/test split |
-| retrieval/ | OpenSearch, RRF, Neptune and candidate generation |
+| retrieval/ | Frozen local candidate generation, features and reference policy |
+| deployment/day11/ | Data audit, OpenSearch ingestion and private graph tools |
+| deployment/sprint/ | Service integration, profiling, matched ranking and dashboard |
+| deployment/quality/ | Isolated challengers, archive diagnostics and CPU portability |
+| deployment/study/ | Blinded comparisons and private participant-level analysis |
 | models/ | Cornac models, sequence scoring and cold start |
 | reranking/ | MMR, novelty, propensity logging, bias analysis |
 | app/ | Streamlit UI and explanation/feedback integration |

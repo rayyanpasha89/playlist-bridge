@@ -1,5 +1,19 @@
 # Model-first MLOps architecture
-Current: candidate bundle verified locally (5efa2fd). No UI changes or production deployment.
+
+## Operating architecture · December 16
+
+| Path | Data and computation | Boundary |
+|---|---|---|
+| Frozen reference | Pinned warm-v1 bundle, seed-86 neural query and item projections, curator Adamic–Adar, filtered tags, RRF, independent pair order and artist MMR | Original CPU/MPS scorer retained for parity. Protected panel sealed |
+| Classroom cascade | Live BM25 and filtered HNSW inner product in one index, weighted next-track graph lists, RRF, two 100-song pools, selectable ranking and diversity rules | Mac uses snapshot edges. Private Workbench matched 900 lists. Joint client tested with simulated transport |
+| Quality challenger | Training-prefix encoder, eight-channel union, pointwise tree, rank product, optional fifth-pair discovery | Local research only. Archive or the independently checked binary training membership |
+| Listener evaluation | Blinded cached comparisons from the second validation sample, consented anonymous SQLite allocation, private export | Separate launch mode before ordinary model loading. No production feedback or training connection |
+
+[Compact scoring](../deployment/sprint/serve.py) reuses the local neural scores and computes sparse candidate features on the retained IDs. Unbatched ordering is deliberate. An optional short cache stores only validated search IDs. It is disabled by default. Explanations report actual retrieval ranks, displayed path counts and blend contributions where available. The experimental tree reports evidence sources without causal attribution. A graph mismatch or service error discards the stale slate and exposes fallback. Deployment still depends on the [private host](deployment_window_runbook.md#joint-profile-approval-boundary).
+
+The [CPU runtime](../deployment/sprint/host.py) verifies the release bundle and Cornac and logistic artifacts. The [optional membership reader](../deployment/quality/storage.py) additionally checks the training membership digest, shape and canonical sparse structure. Empty histories carry no membership mass. The private artifacts and software environment are separately versioned. The Mac test leaves clean Linux installation and concurrent behavior open.
+
+## Historical design at 5efa2fd
 
 1. Source contracts: verified raw checksums, chronological behavior cutoff, strict identity and missingness; retrospective tags explicitly marked.
 2. Feature build: deterministic item order, sparse curator/transition matrices, weighted DF3 TF-IDF. P3b reconstructs behavior and tags from existing verified catalog, not full raw metadata joins.

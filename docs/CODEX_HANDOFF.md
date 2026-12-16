@@ -1,4 +1,15 @@
-# Codex continuation handoff — December 12, 2026
+# Codex continuation handoff · December 16, 2026
+
+## Current checkpoint after EXP-100
+
+Begin with the [defense dashboard](../experiments/results/quality_v1/defense.html), [current checklist](sprint_readiness.md), [speaker guide](sprint_defense.md) and [operating guide](sprint_demo.md). The default demonstration is local. Check loopback health before launching anything on 8501 or 8502. Use the completed [classroom evidence](../experiments/results/sprint6_v1/REPORT.md). No fresh AWS state follows from saved results.
+
+- **Preserve the evidence.** Warm-v1, its protected panel and the transitive source guard remain sealed. All runs through EXP-100 have decisions or explicit limitations in the [journal](research_journal.md) and [quality report](../experiments/results/quality_v1/REPORT.md). EXP-97 is prepared only. No listener observations. No rerunning P9a, scoring earlier samples, refitting models or resubmitting cloud loads.
+- **Research decision.** Keep EXP-84 optional. EXP-89, EXP-93, EXP-94, EXP-96 and EXP-98 missed their gates. On the archival EXP-100 contrast, different-artist recall improved by 3.57 points but neither system recovered any exact top-five bridge in 588 such cases. Preserve the 1,563 unused source playlists in the validation permutation. They share a period and lack independent exposure guarantees.
+- **Hosting.** EXP-90 and EXP-99 verified CPU operation on this Mac. The joint app host, approved private transfer and session route remain unconfirmed. See the [bounded request](deployment_window_runbook.md#joint-profile-approval-boundary). No new capacity, network edits, uploads or spend. Keep the optional challenger on the Mac. The reviewed remote head is d686916. No further push without approval.
+- **Next.** Rehearse the timed demo. Seek approval before collecting any [listener comparisons](listener_study.md). Keep any feedback separate from automated tests. Retain saved service evidence through classroom shutdown. Do not promise listener value, a deployed latency result, a grade or a new release.
+
+## Earlier December 16 checkpoints
 
 **December 16 · Current objective.** Start with the [December 18 defense goal](defense_goal.md). EXP-86 through EXP-88 are complete. Preserve their ledgers. Prioritize retaining both songs through the top-100 cut and rehearsing the evidence. Combined hosting is a separate dependency.
 

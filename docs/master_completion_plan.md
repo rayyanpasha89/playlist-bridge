@@ -2,6 +2,13 @@
 
 **December 16 update.** Use the [December 18 defense goal](defense_goal.md) and [current readiness checklist](sprint_readiness.md) for remaining work. The original charter and historical planning record below remain intact.
 
+### December 16 evening · Decisions through EXP-100
+
+1. **Model selection is closed for this defense.** Preserve warm-v1 and its protected evidence. The eight-channel ranker is an optional development challenger. Neither directional expansion nor full-matrix joint scoring passed the [locked comparisons](../experiments/results/quality_v1/REPORT.md). The archive-only [artist analysis](artist_audit_protocol.md) quantified the remaining discovery gap.
+2. **Demonstrate and rehearse.** Keep the [CPU fallback](sprint_demo.md), [dashboard](../experiments/results/quality_v1/defense.html) and [handout](../output/pdf/Playlist-Bridge-Interim-Review.pdf) available offline. Use the speaking notes and allow time for recovery. Preserve any actual instructor comments separately. Slides remain deferred.
+3. **Obtain real evidence only within permission.** The [study](listener_study.md) is prepared for 10–20 volunteers, pending consent and collection approval. Any [joint profile](deployment_window_runbook.md#joint-profile-approval-boundary) needs the existing covered private host and an approved transfer route. If unavailable, disclose the separate-service measurements.
+4. **Future release gate.** No genuinely independent new period has been established. Before accessing future outcomes, specify eligibility and deduplication, lock training, candidate budgets and models, designate one primary outcome and practical effect threshold, set sample size and stopping rules, and register the paired analysis. The unused same-period sources cannot certify generalization.
+
 Owner: Rayyan Pasha (solo). Planning checkpoint: 2026-12-09. Evidence reviewed at f5ed028e9fb0b74bc0add947fdee77aac4f83af6. This supersedes the scheduling section of execution_plan.md; it does not overwrite the signed Day 5 charter, historical experiments, or original KPI commitments. Dates are target dates, not promises. No new experiment, final test, or AWS write is executed by this planning commit.
 
 ## 1. Mission and definition of done
