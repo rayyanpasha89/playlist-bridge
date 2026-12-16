@@ -296,3 +296,7 @@ Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests
 - Verified GitHub main at d686916 for the earlier scoped publication. The classroom identity could not list instances. Joint private hosting remains blocked on identification of the existing authorized host.
 - eb8fd5d locked EXP-84. The separate prefix-trained scorer in 4c13fcc improved K100 recall by 4.85 points on 1,000 disjoint validation playlists. Nine million candidate observations preceded sampling. No previously measured reference panel was rerun.
 - 9f00e54 locked EXP-85. The next 1,000 sources showed a 3.45-point gain with the same model and a discovery trade-off. The [results and error analysis](../experiments/results/quality_v1/REPORT.md) explain both samples. A second server on loopback verified the optional demo and was stopped. The primary local app remained available.
+
+### December 16 · Interim review rehearsal
+
+The [eight-minute walkthrough](interim_walkthrough.md) and [handout](../output/pdf/Playlist-Bridge-Interim-Review.pdf) join existing results without a new training or scoring run. The live read checked the warm mapping and 85,051 documents and returned both artist/title and vector matches. One example at 12:31 IST took 121.36 ms and 1,237.42 ms client-side respectively. These individual observations are not percentiles. The assigned Workbench was stopped during preparation. The local graph illustration uses a previously verified fixture. The prepared notebook magic was not exercised during this rehearsal.

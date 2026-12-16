@@ -51,3 +51,7 @@ AWS Mumbai ap-south-1: five read-only checks previously passed (STS + four SageM
 
 ## Reporting expectations
 Always distinguish implemented, executed, verified, and pending. Log hypotheses, exact configurations, data lineage, timings, uncertainty, failures, limitations and decisions. Use actual repository evidence and local execution, not guesses. Preserve AI-use disclosure for course. Final defense should narrate why experiments were run and why alternatives failed, not just showcase a UI.
+
+### Interim review · December 16
+
+[Professor walkthrough](interim_walkthrough.md) and [handout](../output/pdf/Playlist-Bridge-Interim-Review.pdf). Keep the review on loopback port 8502 and the recommendation demo on 8501. A one-time 13:35 IST preflight was scheduled for the assigned Workbench. Check actual state before action. Do not duplicate starts or upload anything. After the review, record the professor's actual feedback before revising the final defense.
