@@ -1,0 +1,77 @@
+{
+  "protocol": "9627b59ad38100fd2423631744e5838d3d4693962f0c64db302461af4109018d",
+  "source": "a7b1a18112b99a928dd8ff356315c3db6642e8bea1ea0c7c50398191071775f3",
+  "ledger_hashes": [
+    "4b627c291bb7b14ea88be625d917d175f65189c5d032a17128bb780b14f5e24f",
+    "f396139b766d0a715b5a0008842f58101bbdb44c9921d5b60d5cae183a8c7b6f"
+  ],
+  "catalog": "d462174cd4d6ecffb57b1a092b69a10a2e32975edbfcfdef2bd994db87c9fe80",
+  "draws": 2000,
+  "seed": 42,
+  "groups": {
+    "first": {
+      "reference": {
+        "exact_song": 17,
+        "artist_only": 34,
+        "missing_artist": 1125,
+        "any_artist": 48,
+        "both_columns": 3,
+        "other_lists_expected_positions": 10.678023850085179
+      },
+      "boost": {
+        "exact_song": 33,
+        "artist_only": 52,
+        "missing_artist": 1091,
+        "any_artist": 78,
+        "both_columns": 7,
+        "other_lists_expected_positions": 17.8603066439523
+      },
+      "playlists": 588,
+      "clusters": 447,
+      "any_artist_delta": {
+        "wins": 42,
+        "losses": 12,
+        "ties": 534,
+        "delta": 0.05102040816326531,
+        "ci95": [
+          0.02702588760767513,
+          0.07668159995190739
+        ]
+      }
+    },
+    "second": {
+      "reference": {
+        "exact_song": 6,
+        "artist_only": 17,
+        "missing_artist": 1143,
+        "any_artist": 23,
+        "both_columns": 0,
+        "ordered_artists": 0,
+        "recombination_only": 0,
+        "other_lists_expected_positions": 5.580756013745704
+      },
+      "boost": {
+        "exact_song": 10,
+        "artist_only": 27,
+        "missing_artist": 1129,
+        "any_artist": 35,
+        "both_columns": 2,
+        "ordered_artists": 1,
+        "recombination_only": 1,
+        "other_lists_expected_positions": 6.352233676975945
+      },
+      "playlists": 583,
+      "clusters": 454,
+      "any_artist_delta": {
+        "wins": 24,
+        "losses": 12,
+        "ties": 547,
+        "delta": 0.02058319039451115,
+        "ci95": [
+          0.0016693101925283125,
+          0.04098641365371658
+        ]
+      }
+    }
+  }
+}
