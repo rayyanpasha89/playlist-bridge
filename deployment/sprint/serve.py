@@ -18,6 +18,7 @@ from deployment.day11.search import Search, lexical, vector
 from deployment.day11.tournament import transitions
 from deployment.day11.workbench import benchmark_scope, gremlin, neighbours
 from deployment.sprint.collect import DEPTH, texts
+from deployment.sprint.fusion import compact_fuse
 from deployment.sprint.scorecard import load_cascade
 from mlops.bundle import require
 from retrieval.modalities import fuse, positive_topk
@@ -143,7 +144,20 @@ class Demo:
                     for j, score in enumerate(self.s.snapshot.scores(a, d))
                 ]
                 names = ("Exact MLP", "NEXT_TRACK")
-            pools = [fuse(c, self.s.n, 100, (a, d)) for c in channels]
+            if self.clients:
+                # The remote queries filter both endpoints. Check that contract
+                # before using candidate-only RRF so a bad response fails closed.
+                require(
+                    all(
+                        not {a, d}.intersection(row)
+                        for group in channels
+                        for row in group
+                    ),
+                    "Unexpected endpoint in channel",
+                )
+                pools = [compact_fuse(group) for group in channels]
+            else:
+                pools = [fuse(c, self.s.n, 100, (a, d)) for c in channels]
             require(all(len(p) == 100 for p in pools), "Candidates underfilled")
             retrieval = perf_counter()
             sig, neural, _ = self.cascade.signals(a, d, pools)

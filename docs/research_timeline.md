@@ -300,3 +300,7 @@ Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests
 ### December 16 · Interim review rehearsal
 
 The [eight-minute walkthrough](interim_walkthrough.md) and [handout](../output/pdf/Playlist-Bridge-Interim-Review.pdf) join existing results without a new training or scoring run. The live read checked the warm mapping and 85,051 documents and returned both artist/title and vector matches. One example at 12:31 IST took 121.36 ms and 1,237.42 ms client-side respectively. These individual observations are not percentiles. The assigned Workbench was stopped during preparation. The local graph illustration uses a previously verified fixture. The prepared notebook magic was not exercised during this rehearsal.
+
+### December 16 · Joint recovery and fusion review
+
+The ledger-only [pair audit](../experiments/results/quality_v1/pair_audit.json) accounted for all 998 failures per sample. The classroom [depth audit](../experiments/results/quality_v1/depth_audit.json) preserved the original K100 hash with compact RRF. One new read-only search smoke request returned five alternatives. The [review notebook generator](../deployment/sprint/review_notebook.py) produced a local, private four-query copy with valid notebook schema. No notebook upload or new graph execution.

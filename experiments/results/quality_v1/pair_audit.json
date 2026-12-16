@@ -1,0 +1,58 @@
+{
+  "first": {
+    "counts": {
+      "queries": 1000,
+      "warm_pair": 707,
+      "joint100": 72,
+      "exact5": 2,
+      "exact10": 5,
+      "hits10": 105,
+      "hits100": 317,
+      "seen_middle": 19,
+      "all_links_seen": 0,
+      "no_link_seen": 653,
+      "joint_seen_middle": 7,
+      "exact_seen_middle": 1,
+      "joint_union": 132,
+      "both_top10": 17,
+      "any_top10": 88
+    },
+    "lost_pairs": {
+      "queries_to_warm_pair": 293,
+      "warm_pair_to_joint_union": 575,
+      "joint_union_to_joint100": 60,
+      "joint100_to_exact5": 70
+    },
+    "exact5_binomial95": [
+      0.00024230111687723187,
+      0.00720583891145749
+    ]
+  },
+  "second": {
+    "counts": {
+      "queries": 1000,
+      "warm_pair": 713,
+      "joint100": 69,
+      "exact5": 2,
+      "exact10": 4,
+      "hits10": 110,
+      "hits100": 321,
+      "seen_middle": 13,
+      "all_links_seen": 0,
+      "no_link_seen": 678,
+      "joint_seen_middle": 7,
+      "exact_seen_middle": 0,
+      "display_both_separate": 0,
+      "display_any": 36
+    },
+    "lost_pairs": {
+      "queries_to_warm_pair": 287,
+      "warm_pair_to_joint100": 644,
+      "joint100_to_exact5": 67
+    },
+    "exact5_binomial95": [
+      0.00024230111687723187,
+      0.00720583891145749
+    ]
+  }
+}

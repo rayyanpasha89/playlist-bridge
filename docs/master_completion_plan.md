@@ -131,3 +131,7 @@ P9b classroom warm ingestion, individual service verification, matched-pool rank
 ## December 16 · Current quality decision
 
 [EXP-84 and EXP-85](../experiments/results/quality_v1/REPORT.md) improve development retrieval and demonstrate an optional exposure control. Preserve the release and all scored samples. The new interventions are local research options only. Prioritize cross-artist judgments and private-host identification over further validation search. Do not expand the catalog or repeat shared loads for the defense. See the [current checklist](sprint_readiness.md).
+
+## December 16 · Pair recovery gate
+
+Measure joint candidate recall on any subsequent model. EXP-86 found a fixed-pool exact-recovery ceiling of 72/1,000 on the first additional sample. Require new evaluation data before a release decision. Retain full search depth after EXP-87. [Analysis](../experiments/results/quality_v1/REPORT.md)

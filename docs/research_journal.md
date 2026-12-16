@@ -231,3 +231,11 @@ The Day 13 matched-pool comparison had 107 recoverable positions out of 900 at K
 ## Decision 055 · Change one displayed alternative, December 16
 
 EXP-84 raised within-list variety while reducing exposure to less popular tracks. [EXP-85](exposure_protocol.md) fixed a display intervention in 9f00e54 and used the next 1,000 validation sources. The unchanged booster recovered 321/2,000 positions versus 252 for warm-v1, a gain of 3.45 points [2.15, 4.70]. Promoting a qualifying fifth pair lifted slates with a tail track from 225 to 621. NDCG moved −.000056 [−.000511, +.000541], ILD fell .00533, and 379 slates had no eligible addition. Local p95 13.41 ms with the rule. Optional discovery only. Check cross-artist usefulness in a new listener study before any release. [Display evidence](../experiments/results/quality_v1/exposure.json)
+
+## Decision 056 · Measure joint retrieval before changing the decoder, December 16
+
+EXP-86 checked whether the poor exact bridge result arose only after retrieval. On the first 1,000 validation sources, 707 had both targets in the catalog. Only 132 had both in the appropriate union, 72 in the final pools and two in the displayed five. The second sample had 713 warm pairs, 69 in the final pools and two displayed. None of the warm answers had all three directed links in training. Keep partial graph evidence and report joint retrieval separately from position recall. [Pair losses, uncertainty and limits](../experiments/results/quality_v1/REPORT.md)
+
+## Decision 057 · Preserve the full retrieval depth, December 16
+
+EXP-87 simulated shallower lists on the existing classroom ledger. Keeping 200 search results reproduced the hit count but changed 899/900 ordered pools. The candidate-only RRF implementation at full depth preserved all 900. Local fusion p95 was .175 ms per slot versus .996 ms. A new live smoke request still took 2,274.89 ms. It cannot estimate the deployed p95. Retain full depth and prioritize the remote path for any further latency investigation. [Evidence](../experiments/results/quality_v1/depth_audit.json)

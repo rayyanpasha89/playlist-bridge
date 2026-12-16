@@ -72,3 +72,7 @@ Choose **New experiments**, then **Quality experiment** in the separate recommen
 ## Recovery and evidence
 
 The local review starts with `scripts/interim_review.sh offline`. Live mode requires the existing private scope configuration and confirmed graph prefix in the environment, then `scripts/interim_review.sh live`. Do not start duplicate processes on occupied ports. The live button checks the named warm index, sends two artist/title lookups and one vector lookup, and displays only selected fields. The graph tab never submits a query. No model training, loading into AWS, provisioning or publishing occurs. Use the [research report](../experiments/results/quality_v1/REPORT.md) for full uncertainty and denominators.
+
+## If asked why the scores are low
+
+On the first additional validation sample, both songs were in the catalog for 707 of 1,000 playlists. The wider union contained both in the correct slots for 132. Only 72 kept both at K100. Just two had the exact historical pair in the displayed five. The position hit rate at ten was 105/2,000 or 5.25%. Precision@10 uses 20,000 available places, giving 0.525%. Describe these as weak absolute results despite the comparative gain. [Full audit](../experiments/results/quality_v1/REPORT.md)

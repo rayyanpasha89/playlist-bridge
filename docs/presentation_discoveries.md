@@ -198,3 +198,11 @@ On the first 1,000 new validation playlists, warm-v1 found 220/2,000 positions a
 ## F49 · Less exposure can coexist with better long-tail recovery
 
 First sample tail hits at ten rose from 7 to 28 of 660 while tail share among ranked slots fell from 16.94% to 9.475%. On the second sample a fifth-pair intervention raised slates showing a tail song from 225 to 621 of 1,000, +39.6 points [36.70, 42.50]. Show the unchanged first four bridges. The artist diversity loss was .00533 and NDCG uncertainty includes both signs. Separate display slots from distinct top-ten positions. [Metrics and caveats](../experiments/results/quality_v1/REPORT.md)
+
+## F50 · A song hit is not a complete bridge
+
+Use 1,000 → 707 → 132 → 72 → 2 to explain catalog eligibility, union retrieval, K100 and exact top-five display. Each number counts complete pairs. The second validation sample retained 69/1,000 and displayed two. A hard three-edge test would exclude every correct warm answer on both samples. The exact-five binomial interval per sample is roughly .02% to .72% under independence. Historical sequence recovery and listening quality remain separate questions. [Pair evidence](../experiments/results/quality_v1/pair_audit.json)
+
+## F51 · Equal totals can hide a different recommendation
+
+When truncating saved lexical and ANN inputs from 1,000 to 200, hits at 100 remained 107/900, but 899 ordered lists changed. Recall difference interval −.44 to +.44 points. Show the position hash alongside recall. Offline truncation cannot establish live ANN behavior. [Comparison](../experiments/results/quality_v1/depth_audit.json)

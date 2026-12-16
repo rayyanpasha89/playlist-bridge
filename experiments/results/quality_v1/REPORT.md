@@ -67,3 +67,39 @@ export PB_QUALITY_REPLAY=1
 .venv/bin/python -m deployment.quality.exposure
 .venv/bin/python -m deployment.quality.diagnose
 ```
+
+## EXP-86 · Where did the historical pairs disappear?
+
+The pointwise scorer improved individual songs. Was losing the complete pair primarily a display problem? The [pair audit](../../../deployment/quality/pair_audit.py) used saved validation outputs, matched private ledger digests, query keys and original counts. It read training edges for diagnosis. No model was fit or rescored. Each row below counts **playlists**, so the first row has 1,000 per sample, not 2,000 song positions.
+
+| Necessary condition or observed result | First | Second |
+|---|---:|---:|
+| Queries | 1,000 | 1,000 |
+| Both target songs in the warm catalog | 707 | 713 |
+| Both targets in the appropriate candidate unions | 132 | Not logged |
+| Both targets retained in their respective top 100 | 72 | 69 |
+| Exact ordered pair among the first ten alternatives | 5 | 4 |
+| Exact ordered pair among the first five alternatives | 2 | 2 |
+
+Of 998 failed first-sample queries, 293 lacked at least one warm song. Another 575 lost at least one target before the union was complete, 60 during selection to 100, and 70 between the final pools and the displayed five. Even an oracle choosing from those fixed pools would recover at most 72/1,000. A better pair decoder could still help. Only 17 queries put both correct songs within the first ten distinct songs for their respective slots. Precision@10 of .00525 means 105/20,000 places were hits and 105/2,000 hidden positions were recovered at ten. Neither measure implies that the right two songs appeared together.
+
+Only 19/707 and 13/713 warm pairs had a previously observed directed middle transition. On 653/707 and 678/713, none of the three adjacent links had been seen. **Zero** fully observed paths matched a historical answer on either sample. A strict three-edge requirement would reject all correct answers. Graph edges can still provide partial evidence. The endpoints and hidden positions were selected for previously unseen four-song windows, so these figures describe this reconstruction task.
+
+Exact-five recovery was 0.2% per sample, with an illustrative exact binomial 95% interval of 0.024% to 0.721% under independent queries. Shared curators may violate independence. Historical reconstruction is weak. There is no listener preference measurement. Prioritize the ability to retrieve both targets before increasing decoder complexity. Evaluate any new model on fresh data under a new protocol. [Aggregate losses](pair_audit.json)
+
+## EXP-87 · Can the live retrieval path do less work?
+
+Reused the original 450-query search ledger without submitting another tournament. Kept directed graph lists, the final K100 budget and RRF constant 60 unchanged. Truncated saved BM25 A and ANN results to estimate how much ranking could change. This is a prefix simulation. A new ANN request at lower k may return a different prefix.
+
+| Input depth per search | Hits out of 900 | Raw NDCG@10 | Ordered pools identical to full depth |
+|---|---:|---:|---:|
+| 100 | 105 | .020338 | 0 |
+| 200 | 107 | .020767 | 1 |
+| 500 | 109 | .021236 | 4 |
+| 1,000 | 107 | .020915 | 900 |
+
+At 200 the paired recall change was 0.00 percentage points [−0.44, +0.44] across 2,000 whole-query bootstrap replicates. Matching hit totals masked different item orders. Retain 1,000. [All intervals and counts](depth_audit.json)
+
+The [alternative fusion implementation](../../../deployment/sprint/fusion.py) accumulates ranks only for retrieved IDs. The ordered candidate hash matched all 90,000 recorded positions. Local fusion p95 per slot in the array replay fell from .996 ms to .175 ms. Timings exclude endpoint checks and network traffic. The replay timed arrays before adding the integer conversion for Python lists, including empty graph lists. The serving route checks both endpoints and still uses full depth. A new label-free smoke request with two distinct training endpoints sampled with seed 8616 matched both live slots against the original fusion and returned five bridges. It took 2,274.89 ms with live search and local graph. This single first request is not a percentile and missed the 150 ms objective. No combined host or remote speedup claim.
+
+Reproduce the post hoc checks locally with `.venv/bin/python -m deployment.quality.pair_audit` and `.venv/bin/python -m deployment.sprint.depth_audit <private-search-directory>`. Both print aggregates only. The latter reconstructs the original order for integrity and computes the new depth comparisons without calling either AWS service. Neither operation changes protected results.
