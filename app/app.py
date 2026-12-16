@@ -67,6 +67,7 @@ if st.session_state.get("last_mode") != mode:
         "bridge_result",
         "sprint_result",
         "rescue_result",
+        "cold_bridge_result",
         "quality_result",
     ):
         st.session_state.pop(k, None)

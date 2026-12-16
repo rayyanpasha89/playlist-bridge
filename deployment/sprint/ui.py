@@ -68,6 +68,14 @@ def reaction():
 
 def cold(app):
     st.subheader("No listening history")
+    if st.toggle("Build an ordered bridge", key="cold_bridge"):
+        from deployment.sprint.cold_ui import show
+
+        st.session_state.pop("rescue_result", None)
+        st.session_state.pop("impression", None)
+        show(app)
+        return
+    st.session_state.pop("cold_bridge_result", None)
     st.write(
         "Find related warm tracks from the metadata of a song absent from training, or use an anonymous popularity fallback."
     )
