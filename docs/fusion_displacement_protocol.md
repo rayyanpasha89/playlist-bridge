@@ -1,0 +1,13 @@
+# EXP-112 · Why did fusion displace cross-artist hits?
+
+December 17, 2026. Exploratory diagnostic after [EXP-111](classroom_display_protocol.md). Three-way reciprocal rank fusion displaced 35 of 67 ANN hits and rescued 17 other targets among 654 positions on 327 requests where both historical artists differed from both endpoint artists. We know the original aggregate results. This check asks whether adding artist/title BM25 costs more cross-artist recall than adding direct transitions. The lexical query uses the very artists a cross-artist answer cannot share. Graph links can still cross artists. Neither observation identifies a subgroup that could be routed at request time.
+
+## Fixed calculation
+
+Use the same four recorded Day 12 routes with HNSW always present. Use the archived ranks of artist/title BM25 and the two directions of the verified training graph. Keep the original endpoint exclusions, rank constant 60, channel order, input depths and catalog-ID tie rule. Compute the rank of the historical target by counting competitors ahead. Do not issue requests, run inference, refit, tune weights, change the roster, select a new policy or score other data. Check all available K100 position and joint totals against the original archive. Check every full-fusion target rank inside the cutoff against the sealed serving pools. Unavailable targets are misses.
+
+For each target lost by three-way fusion versus ANN, identify which single addition already causes a loss. Use four exclusive outcomes covering BM25 only, graph only, either alone and requiring both together. Do the same for rescues. Count losses by original rank band and measure how often the other two channels contain the displaced song anywhere in their saved lists.
+
+For hit indicator h, assign BM25 the mean of its contribution when added first and last. That is half of (h(vector + text) − h(vector)) plus half of (h(all) − h(vector + graph)). Apply the symmetric expression to the graph. Check that these shares sum to the total change. Use the same calculation for joint recovery. This is an accounting of a fixed algorithm on a fixed ledger. It cannot isolate the effect of listening to a song or prove a particular field caused a miss.
+
+Report all 450, the 327 strict requests and the remaining 123 separately. The latter mix same-artist and unknown cases. Use paired curator-cluster bootstrap intervals, 2,000 draws and seed 42, retaining both positions. Compare BM25 minus graph shares on the strict group. A 95% interval below zero supports a larger lexical cost here. Otherwise state the uncertainty. This is a post hoc diagnosis. No changes to the application or release, even with a strong result.
