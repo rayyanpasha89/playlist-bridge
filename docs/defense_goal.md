@@ -12,10 +12,16 @@ The [validation audit](../experiments/results/quality_v1/REPORT.md) explains why
 
 ## One bounded research question
 
-1. **Diagnose before fitting.** The saved training results distinguish losing one song from losing both. Check the [earlier pair studies](master_completion_plan.md) for duplicate work. If existing records cannot identify which candidates displaced a target, state that limit. Never reconstruct missing scores from test labels.
+1. **Focus on recoverable losses.** With the EXP-88 contextual scorer restricted to the original candidates, 195 of 1,322 playlists had both answers available. At the cut, 96 kept both, 64 kept one and 35 lost both. These training counts describe the opportunity. The saved ledger cannot identify the exact competitor that displaced each song. Keep all 1,322 in the comparison, including the 1,127 with at least one missing candidate.
 2. **Compare on equal terms.** Only pursue a distinct hypothesis. Before scoring, record the method, split, budget, baselines and stopping rule. Use training-only behavior and chronological supervision. Compare independent scoring with one bounded pair-aware selection rule on identical starting candidates, before cutting to 100. Keep the decoder, artist MMR and exclusions fixed. Count unknowns as misses. No injected answers or required three-edge paths.
 3. **Decide once.** Primary outcome is the fraction of all playlists with both true songs retained in their respective top 100. Use paired whole-playlist bootstrap intervals with 2,000 draws and seed 42. Seek a 95% interval wholly above zero for the gain, with no observed drop in position Recall@100 or NDCG@10. Show wins, losses, ties, Precision@10, exact ordered Hit@5, cross-artist recovery, artist diversity, tail exposure, coverage and p95 cost. Disclose trade-offs and uncertainty even if this criterion is met.
 4. **Stop responsibly.** An inconclusive result closes this comparison. Keep EXP-84 optional. Even a positive training result only warrants a separately registered evaluation. Preserve unused validation sources, the protected panel, warm-v1 and the signed charter. A release change requires independent evidence.
+
+### Why this comparison is different
+
+[Observed graph paths](../experiments/results/joint_bridge_full_q450/REPORT.md) existed for 447 of 450 development queries but contained the recorded answer only once. [Learned pair ranking](../experiments/results/pair_ranker_robustness_v1_mps/REPORT.md) reduced NDCG@10 by .00956 on average across three seeds. Keep those negative results.
+
+The proposed change acts **before** the top-100 cut. Test whether a song near that boundary deserves a place because it shares training playlists with several highly ranked songs for the other gap. Exclude self-matches, normalize for popularity and let unsupported songs keep their independent scores. Freeze the boundary range, number of partners, weighting and deterministic tie rule in a protocol before running it. Hold the final pair decoder fixed. Report how many previously complete pairs were displaced as well as how many were rescued. This is a proposed training-only test, with no new result claimed.
 
 ## What Rayyan should be able to show
 
