@@ -214,3 +214,19 @@ In the [training-only experiment](../experiments/results/quality_v1/REPORT.md), 
 ## F53 · Three recovered pairs cost three previously recovered pairs
 
 [EXP-89](../experiments/results/quality_v1/REPORT.md) changed 8,651 candidate places without increasing complete-pair recovery. Seven individual songs entered and five left. Three playlists gained both-song retention while three lost it. Explain why individual recall and complete bridges answer different questions. Internal training comparison only.
+
+## F54 · A complete pair can still vanish before diversity
+
+[EXP-92](../experiments/results/quality_v1/stage_losses.json) enumerated all 72 eligible K100 answers. Only 13 reached the MMR shortlist. [Every one](../experiments/results/quality_v1/assignment.json) had both artists among those of the endpoints. Of 588 queries with both target artists different from the endpoints, 22 survived K100 and none reached that shortlist.
+
+## F55 · A matched sample changes the interpretation
+
+The [directional intervention](../experiments/results/quality_v1/directional.json) lost .00421 NDCG against the archived control. Holding the candidate set and negative draws fixed across [three pairs of fits](../experiments/results/quality_v1/sampling.json) produced differences in both directions. Avoid attributing the entire drop to a single feature.
+
+## F56 · More songs can mean fewer correct pairs
+
+[Display assignment](../experiments/results/quality_v1/assignment.json) raised visible correct positions from 42 to 59 and distinct tracks from 5.12 to 7.74. The compatibility term lost both exact pairs. Ask listeners which bridge they prefer before treating variety as product value.
+
+## F57 · Fast scoring can change ordering
+
+[CPU shortlist computation](../experiments/results/sprint6_v1/compact_cpu.json) preserved 128 slates and cut local p95 by 16.18 ms. Batching retained all top-1,000 sets and changed 110/256 orders. [Forced cache hits](../experiments/results/sprint6_v1/transport.json) bypass search. Live server medians alone exceeded 150 ms at full depth.

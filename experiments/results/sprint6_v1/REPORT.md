@@ -140,3 +140,42 @@ Could the private reference and sprint application start without a raw archive o
 Startup was 2.02 s plus .92 s for the content index. First caller time was 46.38 ms. The next 200 measured 31.89 / 34.39 / 35.10 / 36.56 ms at p50 / p90 / p95 / p99. P95 by stage was 15.73 ms retrieval, 18.92 ms scoring and 1.23 ms display construction. Percentiles are marginal. Timing excludes rendering, network and startup. One sequential run provides no independent deployment or concurrency estimate. The profile precedes an explicit None check in the metadata rescue path. Both service hashes are retained in the [aggregate](cpu_serving.json).
 
 The local Streamlit agent exercised nine interactions, including the reference, logistic cascade, typed metadata and popularity. A separate real catalog [AppTest](../../../tests/test_sprint_host.py) simulated search and Neptune transports with different service run names, verified four searches and two traversals, then rejected malformed graph data and cleared stale recommendations. A failed existing checksum error assertion prompted restoration of the local diagnostic while the private host keeps redacted errors. No host, receipt transfer or combined AWS latency claim. See [operating boundaries](../../../docs/sprint_demo.md).
+
+## EXP-91 · Which remote costs can we remove?
+
+[Transport distributions](transport.json) · [collector](../../../deployment/sprint/remote_profile.py) · measured at baec714 before the compact CPU change.
+
+Hypothesis: reuse connections, overlap independent slots and avoid a repeat search on a policy-only change. Six distinct label-free endpoint pairs sampled with seed 9016 from the training head. Rotate three blocks per pair. Fresh and reused parallel use one worker per position, BM25 then ANN on each. Fresh closes pooled connections first. Serial uses the existing client objects. Immediate reuse follows parallel. All 24 slates, including explanations, agreed within pair. 72 search requests plus separate startup checks. Live warm OpenSearch, MPS Mac, local graph. No Neptune in this trial.
+
+| Mode | Median caller ms | p95 ms |
+|---|---:|---:|
+| Fresh parallel | 736.90 | 3666.25 |
+| Reused serial | 662.94 | 2253.09 |
+| Reused parallel | 473.37 | 919.72 |
+| Immediate hit, scoring repeated | 22.70 | 27.90 |
+
+Reuse eligibility does not establish a socket hit. Cache tests measured forced immediate repeats. Six observations per mode give unstable tail estimates. Service load, warm-up and order are confounders. The earlier 531.06 ms p95 over 200 warm requests remains the larger remote profile. These are separate runs. No causal decomposition of the older trace or new SLA claim follows.
+
+In reused parallel mode, median search and query encoding took 444.18 ms, setup .44, graph .09, fusion .88, features 22.35, ranking .54 and explanation/display construction 1.33. Browser rendering is excluded. Each channel below has 12 observations. Component medians need not sum to the median total. Channels run concurrently across positions.
+
+| Channel | Encode | HTTP | Server took | HTTP less server | Decode |
+|---|---:|---:|---:|---:|---:|
+| Lexical | .014 | 199.69 | 161 | 40.24 | 1.18 |
+| ANN | .132 | 213.35 | 171 | 37.07 | .45 |
+
+HTTP less server includes network, TLS, buffering, scheduling and service overhead outside reported processing. The instrumentation cannot isolate pure wire time. Even server medians at depth 1,000 exceed the total target. The separate small-hit classroom target is 20 ms. Maintain depth following EXP-87. No multi-search endpoint was requested. A network batching experiment would need explicit scope and an end-to-end comparison.
+
+## EXP-95 · CPU sparse scoring and batch fidelity
+
+[Paired CPU timings](compact_cpu.json) · [profile](../../../deployment/sprint/cpu_profile.py) · efab97e.
+
+One label-free comparison on 128 training-head requests, seed 9017, one warm-up per route and alternating order. Reuse the first full local neural score array, compute tag and curator scores only on the 100 retained IDs for each slot. Compare the default MMR slate and all its explanation fields, including ranks and numerical contributions. All 128 agreed exactly. The six selectable policies were also checked on a local fixture. The earlier EXP-90 run used a different sample.
+
+| Mac CPU backend | Caller p50 ms | Caller p95 ms | Feature p95 ms |
+|---|---:|---:|---:|
+| Original path | 30.59 | 32.99 | 17.34 |
+| Compact path | 16.45 | 16.82 | .79 |
+
+This is a 49% lower measured local p95 under the stated workload. No concurrency, browser, remote cache or network delay. Retain compact execution only for the sprint demo. The frozen reference and existing experiment defaults remain unchanged. Scope the saving to the tested CPU. Remote execution still needs a neural scoring pass.
+
+The same requests formed 16 alternating batches of eight. Full item scoring throughput alone rose from 972 to 6,965 pairs/s, without measuring batch-fill delay. Maximum absolute score error was 3.87e−7. All 256 K1000 sets matched, but only 146 matched in order. A set comparison misses changes to rank-based fusion. Keep unbatched online inference. Timings are descriptive on one machine. No fresh joint hosting claim.

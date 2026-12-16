@@ -178,3 +178,79 @@ The paired difference in joint retention was 0.00 percentage points [−0.30, +0
 All distinct top-ten lists remained identical, consistent with leaving the top 50 intact. Artist ILD .6991, catalog coverage 5.87%, tail share 5.82% and artist Gini .9728 stayed unchanged. Incremental CPU selection p95 was .914 ms for both slots. Local retrieval through decoding p95 was 16.47 ms, excluding the comparison and setup. No cloud latency inference. Preserve the earlier results and prioritise the defense over further searches on this sample.
 
 In a fresh authorized copy with the verified private EXP-88 fit and check ledger, use `umask 077` and `.venv/bin/python -m deployment.quality.retention`. The runner refuses to overwrite completed evidence. No private files are required to exercise the aggregate tests.
+
+## EXP-92 · Where does the correct pair disappear?
+
+[Stage counts](stage_losses.json) · [rank audit](../../../deployment/quality/funnel.py) · [artist slices](assignment.json)
+
+EXP-86 left 70 downstream losses combined. The private ledger lacked full orders. Recover ranks once with the archived EXP-84 weights on exactly its original first validation sample. Check model, panel, query order, channel presence, raw and MMR top-ten identities and every charter metric. All 1,000 matched. Recovery took 17.96 seconds locally. No fitting or new evaluation sample.
+
+| Gate | Eligible pairs | Lost here | Best possible exact rate downstream | Additional pairs over the observed two if perfect downstream |
+|---|---:|---:|---:|---:|
+| All validation queries | 1,000 | — | 100% | 998 |
+| Warm support for both | 707 | 293 | 70.7% | 705 |
+| Both in respective unions | 132 | 575 | 13.2% | 130 |
+| Both retained at K100 | 72 | 60 | 7.2% | 70 |
+| Valid ordered pair enumerated | 72 | 0 | 7.2% | 70 |
+| Rank product shortlist of 100 pairs | 13 | 59 | 1.3% | 11 |
+| Raw five | 3 | 10 | 0.3% | 1 |
+| Five after artist MMR | 2 | 1 | 0.2% | 0 |
+
+These oracle ceilings assume perfect choices given the surviving items. The MMR input is the shortlist of 100. Raw five is a diagnostic branch. MMR could rescue a lower pair but rescued none here. Independently ranking both songs in their top tens happened on 17 queries. Among 132 reachable pairs, the K100 cut removed one song on 36 and both on 24. Of 72 retained pairs, 59 would need intervention before or during shortlisting. Simply replacing the final diversity rule cannot recover them.
+
+Of 2,000 positions, 347 were outside the warm catalog and 1,078 more were absent from the union. The union ceiling is 28.75%. Of 575 present, 317 survived, 81 ranked 101–200 and 177 lower. Relative to RRF on the same union, boosting recovered 101 and displaced 24 positions. Joint gains were 27 wins and seven losses, +2.00 percentage points [0.90, 3.20] across whole queries. This is displacement in target outcomes. It cannot identify which competitor caused each loss.
+
+| Target artist relative to either endpoint | Positions | Union | RRF@100 | Boost@100 | Distinct top ten | Visible among five |
+|---|---:|---:|---:|---:|---:|---:|
+| Different from both | 1,433 | 405 | 117 | 181 | 38 | 14 |
+| Same as either | 141 | 140 | 106 | 117 | 60 | 23 |
+| Missing artist identity | 79 | 30 | 17 | 19 | 7 | 5 |
+| Outside catalog | 347 | 0 | 0 | 0 | 0 | 0 |
+
+The cross-artist bottleneck starts with 1,028/1,433 missing at generation. At pair level 588 queries had both targets outside the endpoint artists. Only 65 reached both unions, 22 survived K100, **zero** reached the shortlist. Among 52 queries with both target artists matching either endpoint, 52 reached both unions, 43 survived K100 and 13 reached the shortlist. All exact hits were in this last group. The two middle artists may match each other in either group. Artist relations are assigned from strict IDs, while display ILD uses normalized artist names. These post hoc slices do not identify causal preference.
+
+## EXP-93 · Direction is a weak substitute for missing observations
+
+[Protocol](../../../docs/directional_protocol.md) at 4bd3df0 · [results](directional.json) · [source](../../../deployment/quality/directional.py)
+
+EXP-89 found no joint gain by adjusting marginal ranks with partner co-membership. Instead pool directed artist-to-recording and artist-to-artist evidence in both endpoint directions. Learn a transition contrast from 3,289 complete training windows without needing an entire positive path in a candidate set. Fit the tree on 1,063,873 sampled rows including 2,678 naturally retrieved positives. Combined fit took 51.65 seconds. Keep EXP-88's 56,752-playlist prefix, 3,963 supervision queries, later 1,322 training queries and fixed budget of 100 per slot. No model from EXP-84 scored these training checks.
+
+| Policy | Cross hits / 1,968 | Hits / 2,644 | Joint / 1,322 | P@10 | NDCG@10 | Exact5 | ILD | Coverage@10 | Local p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| EXP-88 restricted | 294 | 459 | 96 | .00518 | .02518 | 3 | .699 | 5.87% | 14.91 |
+| Directional restricted | 294 | 463 | 98 | .00412 | .02098 | 2 | .706 | 5.86% | 18.12 |
+| Directional expanded | 296 | 465 | 98 | .00412 | .02098 | 2 | .706 | 5.85% | 18.54 |
+| Expanded with local ordering | 296 | 465 | 98 | .00412 | .02116 | 2 | .707 | 5.85% | 18.95 |
+
+Fitting and scoring use CPU sparse operations and MPS prefix representations. Reported time combines component timings excluding evaluation, with the prior control timed in its original run. Expansion added 19 reachable cross positions, two retained hits and four reachable pairs with no increase in retained pairs versus restricted. Against the old control, net cross gain was two positions (+26 and −24 in query-level net changes), +0.102 percentage points with a 97.5% interval [−0.675, +0.930]. Early ranking worsened by .00421 NDCG, descriptive 95% interval [−.00780, −.00070]. Joint wins/losses were 8/6. Learned order added .494 ms p95 and shifted NDCG by +.000182 [−.000272, .000738]. No exact pair changed. The all-zero bootstrap reflects no observed discordance and cannot establish equivalence. Both gates failed.
+
+## EXP-94 · How sensitive was that result to negative draws?
+
+[Protocol](../../../docs/sampling_protocol.md) at 0e36799 · [results](sampling.json) · [source](../../../deployment/quality/sampling.py)
+
+EXP-93 bundled feature, training population and candidate changes. Restrict fitting and scoring to the original union. Match every example across two feature sets within each negative draw. The 80-column context matrix was checked against EXP-88 on a supervision example. Each fit retained 2,592 positives. Three draws produced 921,436, 920,624 and 921,503 rows. All six fits together with preparation took 82.27 seconds. The directional columns include tag evidence. Differences do not isolate direction alone.
+
+| Draw | Context cross | Directional cross | Context joint | Directional joint | Context NDCG | Directional NDCG |
+|---|---:|---:|---:|---:|---:|---:|
+| 43 | 290 | 287 | 91 | 92 | .01769 | .01935 |
+| 44 | 288 | 285 | 94 | 95 | .02192 | .02058 |
+| 45 | 298 | 299 | 98 | 99 | .02174 | .02188 |
+| Average logits | 295 | 292 | 96 | 95 | .02025 | .02116 |
+
+The directional ensemble lost three cross hits per 1,968, −0.152 points [−0.511, +0.153]. Context averaging versus the mean component outcome changed NDCG by −.000201 [−.001548, +.001240]. Both intervals are 97.5% whole-query resamples, 2,000 draws with seed 42. They condition on these fitted models. Draws share positives and evaluation cases. Estimated ensemble p95 was 25.22 and 25.46 ms including common extended features, compared with approximately 18 ms per individual model. Both ensembles found one exact pair. No reliable directional or bagging benefit. Do not select a seed. Close the line and conserve all remaining data.
+
+## EXP-96 · Does the user actually see the recovered songs?
+
+[Protocol](../../../docs/display_protocol.md) at 9aca834 · [results](assignment.json) · [source](../../../deployment/quality/display.py)
+
+Use the archived EXP-84 top tens and EXP-92 target ranks. Lock the first pair and require the first five distinct songs from each slot. Choose among the 24 permutations of the other four tracks, excluding self pairs. Compare minimum displacement alone with added tag cosine and next-transition support. The first five of each slot must contain all earlier visible correct positions, so any gain here comes from visibility, without improving retrieval. Recompute distinct slot order for NDCG. No fresh scoring.
+
+| Five alternatives | Visible targets / 2,000 | Cross / 1,433 | Exact / 1,000 | Distinct tracks | Artist ILD | NDCG@10 |
+|---|---:|---:|---:|---:|---:|---:|
+| Archived artist MMR | 42 | 14 | 2 | 5.124 | .6919 | .025221 |
+| Minimum displacement control | 59 | 21 | 2 | 7.742 | .8033 | .025255 |
+| Music compatibility | 59 | 21 | 0 | 7.742 | .8117 | .025155 |
+
+The compatibility variant added seven visible cross hits with no lost position, +0.488 percentage points [0.142, 0.879]. Overall visible recovery improved by .85 points [.50, 1.30]. Mean unique songs increased by 2.618 [2.548, 2.688]. Both assignments displayed 2,637 unique songs across all queries with 8.55% tail slots. Original display IDs were unavailable for those two aggregate measures. Top-ten membership is unchanged. The local assignment cost was .182 ms p95 including music and .014 ms without. The music term lost both exact pairs and missed the NDCG guard. The control preserved the total exact count. The comparison was designed after inspecting this validation sample. Keep the control as a future listener hypothesis. No retrospective winner selection. The [study](../../../docs/listener_study.md) retains its existing alternatives.
+
+For reproduction use the corresponding deployment.quality module names with Python -m in a clean private workspace under umask 077. Run funnel after EXP-84, directional after EXP-88, sampling after directional and display after funnel. Original files are guarded against replacement. Existing reports support direct verification without fitting. Protocols and report hashes bind the evidence. The [test](../../../tests/test_quality_followup.py) checks ledger reconciliation, direction, budget, invalid inputs and runtime parity.

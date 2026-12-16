@@ -312,3 +312,7 @@ Committed d7c144a before EXP-88. Two separate prefix-based fits and one later tr
 ### December 16 · Pair retention decision
 
 Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.json). The new selection rule retained 96/1,322 complete pairs, matching the archived count with six changed outcomes. Closed the comparison under the stated rule. All 156 tests passed with the real UI enabled.
+
+### December 16 · Evening checkpoint
+
+[CPU bundle](../experiments/results/sprint6_v1/cpu_serving.json) at 11b123b, scoped [live transport](../experiments/results/sprint6_v1/transport.json) at baec714 and compact [CPU comparison](../experiments/results/sprint6_v1/compact_cpu.json) at efab97e. Live search remains above target. Recovered missing stage ranks without refitting EXP-84. Protocols 4bd3df0, 0e36799 and 9aca834 preceded their respective directional, matched sampling and display tests. [Results](../experiments/results/quality_v1/REPORT.md#exp-92--where-does-the-correct-pair-disappear) at 5a7fde8. All experimental promotion gates failed. [Study preparation](listener_study.md) at dd29f5a has zero listener observations. Full suite passed 172 tests with the real app enabled. No change to frozen source or protected evidence.
