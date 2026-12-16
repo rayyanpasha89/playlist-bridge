@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlist Bridge development results</title>
+<style>
+body{font:14px var(--font-sans,system-ui);color:var(--foreground,inherit);margin:0}
+header,footer{font-size:13px;line-height:1.45}header{font-weight:600}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid var(--border,#999);border-radius:6px;padding:6px 9px;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#def);color:var(--secondary-foreground,#173456);font-weight:600}
+.r{display:grid;grid-template-columns:118px minmax(0,1fr) 60px;align-items:center;height:29px;font-size:13px;gap:6px}
+.rail{background:var(--secondary,#eee);height:11px;border-radius:3px}.fill{background:var(--chart-2,#127e79);height:100%;border-radius:3px}strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+footer{border-top:1px solid var(--border,#ccc);margin-top:9px;padding-top:9px;min-height:52px}
+@media(max-width:420px){.r{font-size:12px;grid-template-columns:101px minmax(0,1fr) 55px}}
+</style></head><body>
+<header>450 development queries · 100 candidates per position</header><nav aria-label="Comparison metric"></nav><main aria-live="polite"></main><footer></footer>
+<script>
+const rows=[["Raw retrieval", 31, 0.020914506728118534, null, null], ["Pair decoder", 29, 0.019658341726268555, 0.4054074074074075, 0.04904116353717181], ["Cornac BPR", 13, 0.006680816889947695, 0.6907407407407409, 0.06492575043209368], ["Neural scorer", 27, 0.013528759937975615, 0.5425185185185185, 0.04859437278809185], ["Transferred tree", 20, 0.008979866806522926, 0.6576666666666667, 0.049276316563003374], ["Logistic stack", 40, 0.023670397243294027, 0.36833333333333335, 0.029934980188357573], ["Weighted blend", 41, 0.024645724092592962, 0.4643333333333333, 0.02924127876215447], ["Blend + MMR", 41, 0.02428631762727322, 0.6402222222222221, 0.02924127876215447], ["MMR + caps", 41, 0.023569512253630843, 0.6844444444444445, 0.02925303641344605]];
+const labels=['Hits in top 10','NDCG@10','Artist diversity','Catalog coverage'];
+const notes=['Out of 900 target positions. The blend gained 10 hits over raw retrieval. Precision@10 divides the hit count by 9,000.','The blend gained 0.00373 over raw retrieval. The paired 95% interval runs from −0.00227 to +0.00994.','Mean artist-set distance across the first five pairs. Raw retrieval has no pair display.','Share of 85,051 tracks exposed at ten. The blend raised hits while reaching fewer songs.'];
+const buttons=labels.map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>render(i);document.querySelector('nav').append(b);return b});
+function render(j){const plot=document.querySelector('main');plot.replaceChildren();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
+const max=[45,.03,1,.07][j];
+for(const row of rows){
+const n=row[j+1],el=document.createElement('div');el.className='r';const label=n===null?'—':j===3?(100*n).toFixed(2)+'%':j===0?n:n.toFixed(j===1?5:3);
+el.innerHTML='<span>'+row[0]+'</span><div class="rail"><div class="fill" style="width:'+100*n/max+'%"></div></div><strong>'+label+'</strong>';plot.append(el)}
+document.querySelector('footer').textContent=notes[j]}
+render(0)
+</script></body></html>

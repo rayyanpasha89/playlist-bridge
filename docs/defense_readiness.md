@@ -1,5 +1,9 @@
 # Defense readiness checkpoint — December 9, 2026
 
+> **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
+
+## Historical checkpoint
+
 Reviewed measured commit 03ae99cf323a58ce5118397bf1d1b79fc4a45899. Owner Rayyan Pasha. Planning estimate, not grade, accuracy or percentage of code. Each gate has five equal binary evidence checkpoints; 20 points each. Weights are proposed project priorities, not official instructor rubric. Completed checkpoint means evidence exists, not that model quality is sufficient. No credit for newly written but unexecuted code. Historical pilot evidence is distinguished from current full-catalog results.
 
 | Gate | Weight | Satisfied | Score | Weighted contribution |

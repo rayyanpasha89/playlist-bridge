@@ -1,0 +1,134 @@
+# Sprint 6 · development tournament and service evidence
+
+Rayyan Pasha · December 16, 2026 · exploratory original validation only
+
+[Interactive comparison](comparison.html) · [Scoped aggregate evidence](evidence.json) · [Retrieval CSV](retrieval.csv) · [Reranking CSV](ranking.csv) · [App exercise](live-ui.json) · [Reproduction](../../../docs/sprint_demo.md)
+
+## EXP-77 · Live OpenSearch
+
+Could the classroom engine preserve the frozen 128D inner product and fit the approved catalog? Verified the settings, BM25 profiles and filtered FAISS HNSW on OpenSearch 2.19.0. Primary store is a point-in-time readback, excluding replicas, transient segments and native graph memory. Node statistics were restricted. Prior to warm ingestion the observed classroom free-space minimum was 15.9 GB and the kNN memory reading was 13.9 MB. The completed sample informed the warm gate. No expanded ingestion.
+
+| Catalog | Documents | Vectors | Primary bytes | Build s | Docs/s |
+|---|---:|---:|---:|---:|---:|
+| synthetic | 4 | 3 | 15,409 | 1.45 | 2.75 |
+| sample | 21,409 | 21,409 | 99,179,811 | 102.36 | 209.16 |
+| warm | 85,051 | 85,051 | 576,095,037 | 88.54 | 960.54 |
+
+One first request and ten follow-ups per warm smoke route. Server took excludes transport and much client work. Client minus server is a residual including serialization and scheduling, not pure wire time. Development requested up to 1,000 hits per slot, using two workers. No first request or follow-up cleared 20 ms on the client for the smoke queries. The ten-hit vector fixture gave 10/10 overlap. Timing at this sample size is descriptive.
+
+| Route | Smoke warm p95 client ms | Smoke server p95 ms | Depth 1,000 p95 client ms | Depth 1,000 server p95 ms |
+|---|---:|---:|---:|---:|
+| A | 51.78 | 17.70 | 284.12 | 236.30 |
+| B | 39.79 | 6.10 | 318.95 | 276.10 |
+| C | 61.78 | 26.60 | 355.87 | 307.50 |
+| D | 128.14 | 81.25 | 360.88 | 313.30 |
+| vector | 54.69 | 17.65 | 256.04 | 211.10 |
+
+## EXP-78 · Private graph
+
+Could the original train-only snapshot survive prefix conversion and preserve direction, weights and curator similarity? The first pre-load query rejected typed GraphSON. After adding strict decoding, synthetic verification returned 7 vertices, 8 edges and 3 scoped paths. Only then did the warm transfer proceed. Nine transformed CSVs totaled 400,110,157 bytes. The Workbench transfer archive was 94,637,035 bytes including the private manifest and routing configuration. S3 received nine uncompressed, checksum-verified CSVs at a separate prefix per run. The warm monitor reached its time limit and resumed against the existing receipt. No resubmission.
+
+The final scoped status reported 1,462 seconds elapsed. The resumed verification clock includes polling and readback only. Loader **LOAD_COMPLETED**, zero reported parsing, datatype or insert errors. Loader records (9,041,443) include additional statements. Scoped element totals were **175,722 vertices** and **2,868,316 edges**. Three one-edge paths proved transition, artist and tag reachability. Six fixtures matched direct and two-hop curator top neighbours. The separate 900-request Workbench probe matched each ordered weighted forward or reverse response digest. First traversal 33.82 ms, remaining p95 44.43 ms. The fixture workload and direct-neighbour probe have different costs. No unbounded per-user retrieval or validation edges.
+
+Artist 13,126, Curator 11,916, Tag 65,629, Track 85,051.
+
+HAS_TAG 1,803,185, NEXT_TRACK 290,087, PERFORMED_BY 84,758, SELECTED 541,138, SKIP_TRACK 149,148.
+
+## EXP-79 and EXP-80 · Retrieval and controls
+
+Can lexical and graph evidence improve a fixed neural pool? One 85,051-song catalog, two excluded endpoints, 450 development queries, 900 positions including 64 ineligible targets counted as misses. RRF uses 1/(60 + rank) with up to 1,000 inputs per channel. A searches artist and title, B adds release, C adds tags and D boosts fields. The 4,500 unique successful searches include 1,922 recovered from an interrupted log. No missing keys or duplicate results. This does not establish the number of transport attempts lost at interruption. The first replay used local graph rows. The later Workbench proof binds the same 900 directions, weights and order by digest. Thus the original replay flag remains false. No repeat scoring or summed multi-service latency claim.
+
+| System | Hits @100 | Hits @500 | P@10 | NDCG@10 | Catalog @100 | Tail @100 | p95 ms | Timing scope |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| MostPop | 63 | 175 | 0.00167 | 0.00727 | 0.120% | 0.000% | 0.71 | local per pair |
+| tag_tfidf | 102 | 183 | 0.00311 | 0.01450 | 16.828% | 46.354% | 24.56 | local per pair |
+| offline_bm25 | 65 | 74 | 0.00200 | 0.01001 | 38.228% | 70.238% | 9.88 | local per pair |
+| local_graph | 41 | 44 | 0.00222 | 0.01174 | 16.802% | 15.957% | 0.17 | local per pair |
+| exact | 112 | 233 | 0.00300 | 0.01296 | 22.769% | 31.436% | 14.38 | local per pair |
+| cosine_diagnostic | 112 | 233 | 0.00300 | 0.01296 | 22.769% | 31.436% | 14.41 | local per pair |
+| faiss_hnsw | 112 | 233 | 0.00300 | 0.01296 | 22.772% | 31.436% | 3.46 | local per pair |
+| frozen_diagnostic | 163 | 302 | 0.00533 | 0.02767 | 14.984% | 17.119% | 47.09 | local per pair |
+| frozen_k100 | 158 | — | 0.00500 | 0.02712 | 16.131% | 20.048% | 46.85 | local per pair |
+| offline_bm25+exact | 111 | 190 | 0.00300 | 0.01398 | 30.944% | 46.488% | 25.41 | local per pair |
+| offline_bm25+local_graph | 73 | 99 | 0.00367 | 0.01881 | 32.680% | 43.672% | 11.74 | local per pair |
+| exact+local_graph | 107 | 235 | 0.00333 | 0.02001 | 22.113% | 22.129% | 16.16 | local per pair |
+| offline_bm25+exact+local_graph | 110 | 208 | 0.00333 | 0.01977 | 27.131% | 32.862% | 25.59 | local per pair |
+| cornac_mostpop | 63 | — | 0.00167 | 0.00727 | 0.120% | 0.000% | 0.74 | local per pair |
+| cornac_svd | 10 | — | 0.00067 | 0.00292 | 19.265% | 32.302% | 13.99 | local per pair |
+| metadata_tfidf | 64 | — | 0.00144 | 0.00747 | 33.041% | 68.569% | 12.29 | local per pair |
+| A | 64 | 76 | 0.00156 | 0.00665 | 35.847% | 71.171% | 546.94 | two client times summed |
+| B | 59 | 74 | 0.00122 | 0.00617 | 33.268% | 72.873% | 628.08 | two client times summed |
+| C | 62 | 86 | 0.00178 | 0.00739 | 29.610% | 66.892% | 693.72 | two client times summed |
+| D | 64 | 80 | 0.00156 | 0.00626 | 34.345% | 68.696% | 692.60 | two client times summed |
+| ann | 112 | 234 | 0.00300 | 0.01296 | 22.759% | 31.388% | 503.19 | two client times summed |
+| graph | 41 | 44 | 0.00222 | 0.01174 | 16.802% | 15.957% | 85.54 | two client times summed |
+| A+ann | 110 | 192 | 0.00267 | 0.01141 | 30.536% | 47.328% | 2.02 | fusion only |
+| A+graph | 71 | 101 | 0.00344 | 0.01869 | 32.109% | 44.874% | 1.72 | fusion only |
+| ann+graph | 107 | 237 | 0.00333 | 0.02001 | 22.106% | 22.103% | 1.57 | fusion only |
+| A+ann+graph | 107 | 207 | 0.00344 | 0.02091 | 27.076% | 33.793% | 1.92 | fusion only |
+
+Separate historical [matched neural study](../masked_bridge_full_q450_e10_s86_mps_b512/REPORT.md) on the same original cohort. Times include local decoding. Preserve its original evaluation definitions.
+
+| Historical K100 | Recall | Candidate coverage | Local p95 ms | Parameters if trained |
+|---|---:|---:|---:|---:|
+| Curator AA | .12111 | .02577 | 7.44 | — |
+| Playlist common | .15889 | .08608 | 7.30 | — |
+| Latent cosine | .10222 | .28252 | 15.80 | — |
+| MLP | .12444 | .22769 | 15.14 | 164,352 |
+| Masked Transformer | .12889 | .20606 | 15.58 | 298,752 |
+| MLP + AA + tags | .17556 | .16131 | 46.21 | 164,352 |
+| Transformer + AA + tags | .17222 | .15399 | 46.56 | 298,752 |
+
+ANN overlap with exact was 99.90% at 100 and 99.25% at 500. A, ANN and graph each contributed 17, 163 and 13 exclusive hits at 500. Three-way fusion recovered 107/900 at 100 (95% query bootstrap 9.44–14.33%), including both slots for 24/450, with zero underfill. Direct graph alone underfilled 723 positions. Cornac MostPop exactly matched binary membership counts. Its SVD control modeled curator selection counts, then used endpoint-weighted normalized factors. The weak 10/900 reflects this formulation and is not a universal CF verdict. Both service fusion and ANN trailed the frozen 158/900. Keep the reference.
+
+## EXP-81 and EXP-82 · Ranking and display policy
+
+The same ordered 100-item pools were hashed for all experiments. Single relevant target per position. Raw RRF top ten had 31 hits, P@10 .003444 and NDCG@10 .020915. Independent distinct pair decoding produced 29 hits and is labeled stage1. Delta columns use the raw target. Intervals resample 450 whole queries 2,000 times with seed 42. Precision divides hits by 9,000. MAP@10 equals MRR@10 for one relevant item per slot. ILD is mean pairwise Jaccard distance between artist sets for five displayed bridges. Gini uses top-ten song positions grouped by artist. Tail means training popularity rank beyond 10,000.
+
+| Policy | Hits | P@10 | ΔP 95% CI | NDCG@10 | ΔNDCG 95% CI | MAP@10 | ILD | Gini | Coverage | Tail | p95 ms |
+|---|---:|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
+| stage1 | 29 | 0.00322 | [-0.00056, 0.00000] | 0.01966 | [-0.00278, -0.00016] | 0.01576 | 0.405 | 0.9815 | 4.904% | 14.32% | 0.42 |
+| cornac_bpr | 13 | 0.00144 | [-0.00344, -0.00056] | 0.00668 | [-0.02355, -0.00554] | 0.00444 | 0.691 | 0.9588 | 6.493% | 34.11% | 19.52 |
+| neural | 27 | 0.00300 | [-0.00167, 0.00078] | 0.01353 | [-0.01515, -0.00049] | 0.00865 | 0.543 | 0.9613 | 4.859% | 25.11% | 19.53 |
+| blend | 41 | 0.00456 | [0.00000, 0.00222] | 0.02465 | [-0.00227, 0.00994] | 0.01831 | 0.464 | 0.9872 | 2.924% | 2.82% | 19.51 |
+| switch | 41 | 0.00456 | [0.00000, 0.00222] | 0.02465 | [-0.00227, 0.00994] | 0.01831 | 0.464 | 0.9872 | 2.924% | 2.82% | 19.51 |
+| debias | 41 | 0.00456 | [0.00011, 0.00233] | 0.02394 | [-0.00315, 0.00903] | 0.01739 | 0.447 | 0.9868 | 3.001% | 3.19% | 19.51 |
+| hgb_transfer | 20 | 0.00222 | [-0.00233, 0.00000] | 0.00898 | [-0.01976, -0.00457] | 0.00512 | 0.658 | 0.9784 | 4.928% | 11.46% | 34.16 |
+| mmr | 41 | 0.00456 | [0.00000, 0.00222] | 0.02429 | [-0.00271, 0.00953] | 0.01784 | 0.640 | 0.9872 | 2.924% | 2.82% | 20.22 |
+| debias_mmr | 41 | 0.00456 | [0.00011, 0.00233] | 0.02365 | [-0.00335, 0.00884] | 0.01702 | 0.621 | 0.9868 | 3.001% | 3.19% | 20.19 |
+| capped | 41 | 0.00456 | [0.00000, 0.00222] | 0.02357 | [-0.00326, 0.00880] | 0.01697 | 0.684 | 0.9872 | 2.925% | 2.83% | 20.75 |
+| logistic | 40 | 0.00444 | [0.00011, 0.00200] | 0.02367 | [-0.00292, 0.00892] | 0.01747 | 0.368 | 0.9880 | 2.993% | 1.32% | 5.28 |
+| logistic_mmr | 40 | 0.00444 | [0.00011, 0.00200] | 0.02328 | [-0.00343, 0.00848] | 0.01698 | 0.579 | 0.9880 | 2.993% | 1.32% | 6.04 |
+| logistic_cap | 40 | 0.00444 | [0.00011, 0.00200] | 0.02301 | [-0.00373, 0.00827] | 0.01664 | 0.604 | 0.9879 | 2.995% | 1.32% | 6.50 |
+| logistic_ips_proxy | 41 | 0.00456 | [0.00011, 0.00222] | 0.02399 | [-0.00280, 0.00936] | 0.01758 | 0.353 | 0.9878 | 3.022% | 1.39% | 5.62 |
+
+### What changed and what did not
+
+**Fixed policies.** The candidate pool and endpoint exclusions are constant. Rank-product decoding rejects repeated middle tracks. The 32-dimensional Cornac BPR feature used 25 iterations, seed 42 and binary preference from observed curator selections. Item vectors occupied 10,886,528 bytes. Fit took 1.05 s. The per-slot blend uses 35% learned IP, 30% curator Adamic–Adar, 15% tags, 10% BPR and 10% reciprocal candidate rank after per-pool min–max scaling. Missing channels have their weight redistributed. This calibrates scale only. Switching uses 70% tags and 30% rank when either endpoint has fewer than ten training playlists or CF support fails. No switch triggered on the head-endpoint panel. The natural HGB transfer used the trusted historical 20-feature tree on up to 10,000 ordered pairs. It lost 11 hits relative to raw RRF. The negative result and the prior training pool mismatch both matter.
+
+**Trained stack.** After the first comparison a separate standardized logistic stack was fit once using a checksum-verified prefix snapshot, prefix Cornac factors, training-only tag vocabulary and natural negatives. The prefix ended before 2004-02-05T23:28:00. Supervision used 1,500 later training queries before 2004-12-13T14:34:00. Of 300,000 candidate positions only 400 were observed positives. Fit and construction took 44.69 s. This is a rare-event problem. The 13 features include ranks, modality scores and masks, directed and skip counts, popularity, artist match and endpoint support. Training uses local BM25 and exact IP as proxies for the live lexical and ANN channels. Candidate distribution shift remains. No invented ratings or target injection.
+
+The 90,000 development predictions gave Brier .0011791 against .0011875 for a constant training rate. See the ten equal-sized reliability bins in the JSON. These estimates concern conditional historical recovery. Do not interpret them as CTR. Logistic P@10 gained .001000 [ .000111, .002000 ] and NDCG gained .002756 [−.002918, .008915] over raw Stage 1. The fixed blend gained .001111 [0, .002222] and .003731 [−.002272, .009941]. The precision floor is rounded for floating-point noise. No multiplicity correction. Common queries, repeated development inspection, retrospective tags, popular endpoints and unmodeled curator clustering preclude a confirmatory claim.
+
+**Exposure.** Artist MMR .25 on the first 100 ordered pairs raised ILD with a small NDCG loss. Capping known artists at two occurrences while preferring non-repeated tracks required 900 relaxed positions out of 2,250 displayed alternatives on the blend. The log-frequency penalty subtracts .10 times the normalized log clipped training share. A separate inverse-popularity diagnostic divides the logistic score by the clipped share. With threshold .0005, 85,018 shares were floored. True display propensities are absent. No causal IPS, demographic parity or listener preference conclusion follows. Zero exact top-five bridges for all policies. Keep every challenger separate from warm-v1.
+
+**Timing scope.** The first ranking pass includes common feature lookup (19.19 ms p95) even for its individual channel comparisons. The transferred tree adds pair features and inference. Logistic timing includes its own feature pass and ranking. IPS timing conservatively includes the base decode before a second order. Neither includes service retrieval. The first pass took 39.98 s with a 1,683,800,064-byte process RSS peak on macOS. This is shared process memory. Search client timings sum two per-slot calls in the retrieval table, possibly concurrent. Fusion rows time only fusion. Derived rates in individual replay rows describe computation from those intervals, not observed application throughput. The separate live application profile measures a wall-clock request.
+
+## EXP-83 · Availability, caching and latency
+
+Could the demo serve real requests, even when inputs are missing? The three-stage demo used 201 seed-42 distinct-endpoint requests per route on MPS, one first request and 200 subsequent requests. Two live workers each make a BM25 and a kNN call sequentially. Times include backend feature lookup, ranking, MMR and constructing the explanations. They exclude model startup, rendering, human input and concurrent users.
+
+| Route | First ms | Warm median | p90 | p95 | p99 | Failures |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact neural and local graph | 124.45 | 33.81 | 36.16 | 37.07 | 37.89 | 0/201 |
+| Live search and local graph | 416.29 | 352.03 | 444.95 | 531.06 | 719.95 | 0/201 |
+
+These routes have different channels as well as different transports. Remote retrieval alone was 506.47 ms p95. Both the instructor's architecture target below 50 ms and the application target below 150 ms were missed by the live route. An approved in-VPC integration profile is the next measurement. Preserve the full depth before trading recall for latency. Only measured live readbacks count toward classroom evidence.
+
+The separate content fallback checked the first 200 verified metadata-only rows in deterministic source order, with 1,950 of 2,000 slots supplied by content. All requests returned ten unique finite suggestions. 193 had ten text matches and two had none. Empty, null and unseen tokens used the non-personalized prior. A separate fixed-seed 50-query low-support check triggered the switch on both sides in each case. Metadata-route warm p95 3.66 ms, switching p95 30.30 ms. The first 200 rows are an engineering fixture, not a representative quality sample.
+
+The running UI was exercised via the Streamlit 1.68 loopback agent API. Initial load took 8.918 s. A cached mode change took .049 s, a different operation that cannot establish a cache speedup ratio. Live blend and logistic runs returned explanations. Real cold metadata and anonymous fallback also rendered. [App checks](live-ui.json). Optional local telemetry stores no song or account identifiers. No user preference study occurred.
+
+## Decision
+
+Preserve warm-v1, which has a different candidate policy. Use the sprint challenger to demonstrate integration, trade-offs and failure handling. Prioritize latency measurement near the search service and a truly independent listening study over model selection. Historical protected results remain in the [model card](../../../docs/model_card_warm_v1.md). No new protected scoring.

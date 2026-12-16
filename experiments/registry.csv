@@ -105,3 +105,10 @@ EXP-73,11,Neptune conversion and hybrid search payloads,local verified live bloc
 EXP-74,11,Stage 1 development retrieval tournament,local routes measured,day11_stage1_v1/retrieval.csv. K500 RRF 208 vs frozen diagnostic 302 of 900. Local FAISS recall against exact 99.811%. Live comparisons pending
 EXP-75,11,Frozen projection norm and score audit,locally verified,day11_stage1_v1/norms.json. Epsilon floor explains 260 rows. Inner product matches 76545900 CPU scores. Cosine changes 51 top-500 orders
 EXP-76,11,Instructor service preflight,cloud read only,day11_stage1_v1/classroom_preflight.json. OpenSearch 2.19.0 authenticated. Role definition restricted. Neptune writer available and Workbench stopped. Ingestion pending
+EXP-77,11,Classroom hybrid OpenSearch,cloud verified,sprint6_v1/evidence.json. Three verified indexes and 85051 warm vectors. Client smoke latency target missed
+EXP-78,11,Scoped Neptune bulk load and graph parity,cloud verified,sprint6_v1/evidence.json. 175722 vertices and 2868316 edges with zero loader errors. Three path types and six direct and AA fixtures
+EXP-79,12,Matched OpenSearch and graph tournament,executed development,sprint6_v1/retrieval.csv. Resumed 4500 successful searches and RRF K100 107 of 900
+EXP-80,12,Cornac and metadata controls,locally verified,sprint6_v1/evidence.json. MostPop 63 metadata TF-IDF 64 curator-count SVD 10 at K100
+EXP-81,13,BPR hybrid and policy transfer,locally verified,sprint6_v1/ranking.csv. Blend 41 versus raw 31 hits at ten. Tree 20. Diversity improved but concentration persisted
+EXP-82,13,Training-prefix logistic stack,locally verified,sprint6_v1/ranking.csv. Same pools 40 hits and uncertain NDCG lift. Inverse popularity proxy only
+EXP-83,13,Cold routing and Streamlit profiles,locally and live search tested,sprint6_v1/REPORT.md. 200 metadata requests and two 201-request profiles. Live search plus snapshot p95 531.06 ms

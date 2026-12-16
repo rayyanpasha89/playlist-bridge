@@ -282,3 +282,11 @@ Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests
 ### 15 December 2026 · Authenticated classroom preflight
 
 26b5634 isolates GET / from index operations. The [read-only check](../experiments/results/day11_stage1_v1/classroom_preflight.json) confirmed OpenSearch 2.19.0. The assigned Neptune writer was available and Workbench was stopped. Role metadata was restricted. No ingestion, service start or retrieval timing occurred in this check.
+
+### 15–16 December 2026 · Classroom search and the aligned ranking ladder
+
+- Synthetic and representative OpenSearch ingestion on December 15 preceded the December 16 warm readback. The Workbench needed a covered restart. A typed GraphSON response interrupted the initial pre-load check. Strict decoding and checkpointed collection are recorded in 285cb08.
+- 63415ca adds Cornac controls, a fixed same-pool comparison, a training-prefix logistic model, MMR and popularity diagnostics. 7a70a64 adds Streamlit routes and tests. [Development evidence](../experiments/results/sprint6_v1/REPORT.md) and [talk track](sprint_defense.md). No test-panel rerun or release change.
+- The scoped warm graph loaded once in 1,462 seconds. Verification recovered using its original receipt. Single-scope totals, label counts, three paths and direct and two-hop fixtures passed. Keep loader statements distinct from graph elements.
+- A separate sequential Workbench probe matched 900/900 ordered, weighted direct neighbor sets. Development p95 was 44.43 ms for one scoped traversal. All private target labels remained on the Mac.
+- Final regression suite with MPS and the real UI opt-in passed 133 tests. The loopback agent checked both classroom search rankers, the cold route and the anonymous path. No joint VPC application was deployed.

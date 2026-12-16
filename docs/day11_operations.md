@@ -1,5 +1,9 @@
 # Day 11 · Local verification and gated classroom execution
 
+> **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
+
+## Historical checkpoint
+
 Rayyan Pasha · 15 December 2026 · **Read-only preflight complete. Ingestion blocked.** [Read-only preflight](../experiments/results/day11_stage1_v1/classroom_preflight.json) confirmed OpenSearch 2.19.0, console access and an available Neptune writer. Workbench was stopped at inspection. The instructor reports an existing private Mumbai writer with IAM database authentication disabled, a Workbench and a loader role. Use that lab within the reported weekday 09:00–19:00 IST window through December 18. Workbench may stop after 60 inactive minutes. Preserve evidence before the instructor removes the lab. The historical dedicated-cluster proposal is superseded for this exercise.
 
 ## Reproduction from the repository root

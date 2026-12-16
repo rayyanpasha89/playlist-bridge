@@ -26,3 +26,7 @@ Run scripts/deployment_rehearsal.sh. Verify bundle and frozen code, compare CPU/
 
 ## Stop conditions
 Missing permissions/data terms, credit eligibility uncertain, unexpected spend/resource creation, integrity/parity failure, unsafe network exposure. Keep frozen v1 locally and document incomplete cloud scope. No real cloud writes authorized here.
+
+## December 16 · Active classroom inventory
+
+Three scoped search indexes, two disjoint graph scopes, two sets of nine CSV staging objects, one private project directory and loader receipts exist. The instructor owns the classroom infrastructure. Preserve it through the authorized demonstration. Use [read-only demonstration procedures](sprint_demo.md). No reload or expansion is needed. Capture aggregate proofs before the reported December 18 shutdown and request retention confirmation. Stop the local demo on exit. No deletion, instance provisioning, access changes or public service binding is authorized.

@@ -1,5 +1,9 @@
 # Day 11 · Data synthesis and Stage 1 evidence
 
+> **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
+
+## Historical checkpoint
+
 Rayyan Pasha · 15 December 2026 · solo capstone
 
 **Local decision** — Retain the frozen scorer as the reference. Use one versioned text and inner-product index for the first approved smoke test. Keep the expanded catalog behind capacity and license checks. Live ingestion, service latency and submission remain open.

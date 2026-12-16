@@ -7,3 +7,7 @@
 **Most valuable guardrail.** The initial unit-norm assertion stopped ingestion. Comparing each projection with the original scorer explained the exception and exposed the danger of automatic normalization. The revised contract checks finiteness, nonzero magnitude, projection coverage, the observed norm profile and exact scoring. The raw-gap check independently protects sequence provenance.
 
 **Next retrieval and ranking action.** At the next authorized session, start with synthetic counts, known hits and bounded paths. Advance to the complete-playlist sample after these pass. Compare warm service recall, underfill and latency against local controls before sending candidates to the existing independent decoder. Keep missing cold targets in the denominator. Further ranking experiments require a separate protocol and independent evaluation.
+
+## December 16 follow-up
+
+The owner subsequently confirmed the three independent prefixes and the classroom transfer scope. The Workbench was started under classroom coverage. Typed GraphSON required a strict decoder before submission. Receipt-based recovery let the first warm job finish after the monitoring timeout without a second load. Warm OpenSearch and Neptune scoped counts were verified. Smoke client latency missed 20 ms. The next engineering question is request time on an approved private host, with no change to the frozen reference. [Sprint evidence](../experiments/results/sprint6_v1/REPORT.md)

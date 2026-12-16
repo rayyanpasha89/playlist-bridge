@@ -12,3 +12,7 @@ Current: candidate bundle verified locally (5efa2fd). No UI changes or productio
 Next: full raw-to-derived rebuild with dependency lock and stage DAG, candidate-aware ranking, multi-seed robustness, cold feature transfer, protected evaluation, promotion/rollback and operational monitoring. Existing bundle validates known inputs and warm feature reconstruction only; does not establish bitwise independent training reproducibility. No AWS writes. No external tool claims until implemented.
 
 P3c isolated raw-source rebuild pending. Cloud MLOps deferred to deployment week; local preprocessing and model research remain priority.
+
+## December 16 · Executed deployment boundaries
+
+The read-only sprint path calls the scoped OpenSearch hybrid index for lexical and endpoint-conditioned ANN lists. A bounded NEXT_TRACK list arrives from a train-only snapshot on the Mac or a receipt-bound Neptune connection inside the approved VPC. Candidate IDs are aligned to the verified 85,051-song order. RRF feeds two 100-ID pools to an isolated ranking module, followed by distinct pair decoding, optional artist MMR, caps and attributed display. No live ranking weights changed warm-v1. The Mac used the snapshot. A separate VPC probe validated all 900 directed rankings by digest. No label or model file was transferred to the classroom services. [Implementation](../deployment/sprint/serve.py) · [Evidence](../experiments/results/sprint6_v1/REPORT.md)

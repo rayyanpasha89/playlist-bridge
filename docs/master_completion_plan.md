@@ -123,3 +123,7 @@ P9a is locally verified. P9b has local lineage, conversion, query and ingestion 
 1. Confirm independent service scopes, access rotation, licenses, budget and capacity. Use the existing lab only. Collect version and synthetic readback before any real transfer.
 2. Size the complete-playlist sample, then gate warm search and scoped graph ingestion, parity and service comparisons. Expansion requires its own decision. [Operational plan](day11_operations.md)
 3. Separate service hit timings from the application objective. Resolve instructor submission, live walkthrough, report and defense. Defer further model selection, external modalities, UI and slides. Retain all negative results and the original dashboard for historical comparison.
+
+## December 16 · Superseding execution state
+
+P9b classroom warm ingestion, individual service verification, matched-pool ranking, diversity and private UI checks are complete. Read [the readiness ledger](sprint_readiness.md) and [service evidence](../experiments/results/sprint6_v1/REPORT.md). Preserve all private receipts. Do not resubmit loads, refit or revisit the protected panel. P9c/d combined VPC hosting, live service-level testing and cleanup ownership are separate decisions. P10 has [speaking notes](sprint_defense.md) and a [demo](sprint_demo.md). Final delivery and public submission are pending.

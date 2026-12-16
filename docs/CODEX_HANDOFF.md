@@ -1,5 +1,11 @@
 # Codex continuation handoff — December 12, 2026
 
+> **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
+
+The private Mac contains the verified receipts, candidate ledger and derived reports. See [current evidence](../experiments/results/sprint6_v1/REPORT.md). Directed graph parity is 900/900. Read-only demonstration and approval boundaries are in [the operating guide](sprint_demo.md). The frozen release and protected panel remain untouched. The next decision concerns Git publication and a separate authorization for any joint private hosting. Do not treat provisional earlier instructions as current.
+
+## Historical checkpoint
+
 ## Continuation checkpoint · 15 December 2026
 
 P9a is complete locally. Preserve the [rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md), [Day 11 evidence](day11_data_report.md) and protected evaluation. Skip the historical P9a instructions below. Do not rerun completed experiments or invoke auto-publishing wrappers. The [classroom preflight](../experiments/results/day11_stage1_v1/classroom_preflight.json) confirmed OpenSearch 2.19.0 and an available Neptune writer. Workbench was stopped. Resolve service scopes, capacity and transfer rights before ingestion. Follow the [checklist](day11_readiness.md) and [operations](day11_operations.md). The read-only check made no upload, service start or push.

@@ -173,5 +173,20 @@ Reconciliation of 290,087 exported NEXT_TRACK edges against 289,909 distinct non
 ## F42 — Service availability has separate checks
 The instructor OpenSearch endpoint returned HTTP 200 with version 2.19.0. Reading the authenticated role definition returned 403. The Neptune writer was available while its Workbench was stopped. Show separate indicators for authentication, execution access, scoped ingestion and retrieval proof. This point-in-time observation cannot establish query latency or uptime. [Read-only preflight](../experiments/results/day11_stage1_v1/classroom_preflight.json)
 
+## F43 — Neighbour recall and playlist recovery diverge
+The live warm index reproduced 99.90% of exact K100 membership, but ANN recovered 112/900 historical targets. Three-way RRF recovered 107/900 with a 95% query bootstrap interval of 9.44–14.33%. The frozen hybrid had 158/900. Show separate engineering and utility axes. The cohort is reused. [Retrieval](../experiments/results/sprint6_v1/retrieval.csv)
+
+## F44 — Graph parity needs direction and weights
+All 900 scoped transition lists matched including weights. The direct route had 41 hits and 723 underfilled slots at K100. Show a directed path and its opposite lookup. A matching graph proves a transfer, while the sparse channel still needs support. The single-lookup warm p95 was 44.43 ms. [Graph evidence](../experiments/results/sprint6_v1/evidence.json)
+
+## F45 — Rank gains are sensitive to the denominator
+Raw RRF had 31 top-ten hits, pair decoding 29, the training-prefix stack 40 and the blend 41. The stack gained .001 P@10 [.000111, .002] over raw RRF. Both NDCG lift intervals span zero. Show paired intervals for 450 queries. No configuration produced an exact top-five pair. [Ranking](../experiments/results/sprint6_v1/ranking.csv)
+
+## F46 — Variety can coexist with concentration
+The blend moved from artist-set diversity .464 to .640 under MMR and retained 41/900 top-ten hits. Artist Gini remained .9872. The popularity floor clipped 85,018 shares. Show within-slate and cross-slate measures together. True impression propensities are unknown. [Policy diagnostics](../experiments/results/sprint6_v1/REPORT.md)
+
+## F47 — The deployment boundary changes latency
+Across two 201-request backend profiles, local p95 was 37.07 ms and live search with local directed retrieval was 531.06 ms. Show retrieval separately from feature and display costs. The channels also changed, so this is not a causal network comparison. [App checks](../experiments/results/sprint6_v1/REPORT.md)
+
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.

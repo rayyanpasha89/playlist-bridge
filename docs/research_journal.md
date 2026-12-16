@@ -201,3 +201,25 @@ EXP-75 investigated the failed unit-norm assumption. The 260 exceptions had zero
 ## Decision 048 — Classroom preflight · 15 December 2026
 
 EXP-76 tested whether the shared classroom endpoints could support the planned synthetic check. The local port had refused TCP. A separate authenticated HTTPS request to the instructor endpoint returned OpenSearch 2.19.0, the intended engine version. The authenticated identity matched. The role definition was restricted (403), so its allowed index patterns remain unconfirmed. The Mumbai console showed the supplied Neptune writer available and Workbench stopped. One observation cannot establish uptime, plugin support, permissions or retrieval timing. Record only version and control-plane status. Confirm the three independent prefixes and classroom limits before any writes. [Evidence](../experiments/results/day11_stage1_v1/classroom_preflight.json)
+
+## Decision 049 · Classroom service run, December 15–16
+
+EXP-77 tested whether the synthetic check and representative index could justify a full warm run under the confirmed classroom allowance. The smoke, sample and warm readbacks were 4, 21,409 and 85,051 documents. All warm documents carried the frozen learned vector. The warm index took 88.54 s to build and occupied 576,095,037 primary bytes at readback. No smoke client hit cleared 20 ms. Store statistics vary with segment merges. Service traffic and sample size limit the latency inference. Keep the index scoped, leave expansion unapproved and separate transport from processing. [Service measurements](../experiments/results/sprint6_v1/REPORT.md)
+
+## Decision 050 · Candidate recovery, December 16
+
+EXP-79/80 tested complementary service routes against existing retrieval and Cornac controls. The collector recovered 1,922 completed entries after interruption and validated all 4,500 keys. On 900 positions the ANN was close to exact order by set overlap, yet three-channel K100 produced 107 hits versus ANN 112, Cornac MostPop 63, curator-count SVD 10, metadata TF-IDF 64 and the frozen reference 158. Only 24 queries had both targets in the three-way pools. Low channel overlap does not guarantee fusion gains. Keep that fixed pool for ranking. [Retrieval controls, coverage, underfill and timing](../experiments/results/sprint6_v1/retrieval.csv)
+
+## Decision 051 · Ranking and policy, December 16
+
+EXP-81 tested the normalized score blend, BPR, switching, tree transfer and artist policies on identical candidates. The blend raised top-ten hits from 31 to 41, while the tree achieved 20. After that comparison EXP-82 tested a separate training-prefix logistic stack with all natural candidate negatives. It returned 40 hits. Relative to raw fusion its P@10 gain was .001 [ .000111, .002 ], while its NDCG gain interval crossed zero. The later experiment is exploratory and the prefix retrieval is an approximation. MMR improved local variety, artist Gini stayed high and no policy recovered a complete pair at five. Keep the negative findings and the frozen release. [Paired intervals, ranking latency and exposure](../experiments/results/sprint6_v1/ranking.csv)
+
+## Decision 052 · Application and fallbacks, December 16
+
+EXP-83 tested whether a functional UI and the Mac could sustain remote candidate delivery. The local backend met 150 ms at p95. Live search with a training snapshot took 531.06 ms at p95 across 200 warm requests. No errors in either 201-request profile. These routes differ in both channel set and transport. A separate 200-input cold test had 198 content matches, with full fill after fallback. It tests route availability only. Require an approved private-host measurement before claiming a deployment SLA. [Profile and failure analysis](../experiments/results/sprint6_v1/REPORT.md)
+
+## Decision 053 · Scoped graph ingestion, December 16
+
+EXP-78 tested whether nine prefix-converted files preserved train-only relationships. Typed GraphSON stopped the synthetic preflight before submission. The corrected reader verified the seven-vertex fixture. A 94,637,035-byte private warm archive was checked on Workbench. All nine CSV hashes matched in staging. After a polling timeout the same job completed in 1,462 seconds with 9,041,443 loader records, zero reported errors, 175,722 vertices and 2,868,316 edges. The first complete readback matched every label, three path checks and six direct and curator fixtures. Across the 95 mixed administrative and traversal queries p95 was 292.31 ms and p99 was 28.59 s. Separate that expensive audit from targeted retrieval. The high CPU observed during ingestion and absence of a shared-environment concurrency benchmark rule out expansion by default.
+
+The separate development probe then reproduced all 900 ordered direction-sensitive transition digests including weights. Single-request latency was 33.82 ms first, then 26.71 ms median and 44.43 ms p95. This establishes the directed channel's retrieval parity on the measured cohort, not a live combined application measurement. [Joined evidence](../experiments/results/sprint6_v1/evidence.json)

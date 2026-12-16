@@ -1,5 +1,9 @@
 # Instructor checklist · Day 11
 
+> **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
+
+## Historical checkpoint
+
 Rayyan Pasha · solo · 15 December 2026 · defense December 18
 
 **Day 11 remains open at live ingestion and submission.** The attached Day 11 brief (SHA-256 3d2e5feb990f0367fc7515746ef6e1d5b6f309afcf4b1f7d6905f539298f5d6c, pages 5–9) gives shared-service naming patterns and the solo rubric. The solo brief prioritizes repository documentation, data engineering and Stage 1 search/graph ingestion. Cornac sweeps, new rankers, lyrics, additional sources and UI work are deferred.

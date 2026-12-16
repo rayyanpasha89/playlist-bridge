@@ -1,8 +1,10 @@
 # Playlist Bridge
 
+**December 16 · Sprint 6** [Readiness and rubric](docs/sprint_readiness.md) · [Measured tournament](experiments/results/sprint6_v1/REPORT.md) · [Live demo](docs/sprint_demo.md) · [Defense narrative](docs/sprint_defense.md)
+
 **15 December 2026 · Day 11.** [Instructor checklist](docs/day11_readiness.md) · [Schema](SCHEMA.md) · [Data audit and retrieval results](docs/day11_data_report.md) · [Verification and cloud gates](docs/day11_operations.md) · [Defense notes](docs/day11_defense.md)
 
-The [warm-v1 model card](docs/model_card_warm_v1.md) describes the evaluated release. The original plan below records earlier design goals. Classroom OpenSearch and Neptune ingestion await authorization and live verification.
+The [warm-v1 model card](docs/model_card_warm_v1.md) describes the evaluated release. The original plan below records earlier design goals. Warm OpenSearch and Neptune ingestion passed scoped verification. The classroom search route missed the client latency target. The app uses a local graph on the Mac.
 
 Multi-modal, dual-endpoint music recommendation system — individual capstone by Rayyan Pasha.
 
