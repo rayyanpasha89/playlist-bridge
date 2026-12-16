@@ -16,12 +16,21 @@ from deployment.quality import (
     unresolved_report,
     visibility,
 )
-from deployment.sprint import defense, host, resource_cache, schedule_audit
+from deployment.sprint import (
+    defense,
+    evidence,
+    host,
+    install_check,
+    resource_cache,
+    schedule_audit,
+)
+from deployment.sprint.install_probe import capacity
 from deployment.study import design
 from mlops.bundle import require
 
 BRIEF = Path("output/pdf/Playlist-Bridge-Defense-Brief.pdf")
 BRIEF_SHA256 = "96c655c157fe7e10e82b2887daac7d98d860df144babcac8147c03d063c88449"
+INSTALL_SHA256 = "1e12542c27b744543e18c19929bae82f071466818a54ed87f7e3515ef66629ef"
 
 
 def check_receipt(path, reducer):
@@ -48,6 +57,11 @@ def check_public():
 def check_assets():
     app = host.application()
     require(app.service.snapshot is not None and app.service.n == 85051, "CPU release")
+    require(
+        capacity(app.service.c.edges)
+        == defense.read(install_check.REPORT)["directions"],
+        "Directional graph capacity changed",
+    )
     membership = storage.load()
     require(membership.shape == (68312, 85051), "Challenger shape")
     run = defense.read(defense.QUALITY / "evidence.json")["run"]
@@ -71,6 +85,11 @@ def healthy(port):
 def checks(servers):
     yield "Dashboard, tournament, visible counts and handouts", check_public
     yield "CPU release, source guard and private challenger assets", check_assets
+    yield (
+        "Archived classroom receipts and Day 12/13 tables",
+        lambda: evidence.check_archive(host.EVIDENCE.parent),
+    )
+    yield "EXP-108 isolated CPU installation receipt", check_install
     yield "EXP-100 artist estimates", artist_audit.verify
     yield (
         "EXP-101 conditional",
@@ -104,6 +123,14 @@ def checks(servers):
     if servers:
         yield "Recommendation server 8501", lambda: healthy(8501)
         yield "Walkthrough server 8502", lambda: healthy(8502)
+
+
+def check_install():
+    require(
+        file_hash(install_check.REPORT) == INSTALL_SHA256,
+        "Installation receipt changed",
+    )
+    install_check.verify(defense.read(install_check.REPORT))
 
 
 def main():

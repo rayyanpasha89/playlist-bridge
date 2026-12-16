@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-16T18:34:43.545818+00:00",
+  "finished": "2026-12-16T18:35:49.141204+00:00",
+  "commit": "470aacf54a86cc64156f189b7aae0d8bfd8ae622",
+  "sha256": {
+    "requirements-cpu-macos-arm64.lock": "6880e469cc0c51a96a74f63b86b30b25b6d415c3b16975e714c1e7255c713b57",
+    "deployment/sprint/install_probe.py": "ab608e21a033d85c17a8041dd62a122ab6b8e9154b94191c6dff050bf1edb41f",
+    "app/app.py": "27f264a04cdce4698fb16870ad74e774fa9b85a3850d5d7a390df3e4a4138747",
+    "deployment/sprint/install_check.py": "a6a1c5bae5abbf76db86b936b443c399e38ffb5414c51885d93e7b091cb5afe7",
+    "deployment/sprint/host.py": "5be61644826acbe0e63bc4002e64d9622c8560c61977d807f02203bda2916546",
+    "deployment/sprint/serve.py": "207bf7cbde3cf44d2941a926d0d83bcf8ea4c62839d7aaa15777a6260b3e8b39",
+    "deployment/sprint/ui.py": "c3a534b4fd444be1902e5b4369fbdda8597597e5eb973ee859e12ef2499cc6e1",
+    "deployment/sprint/cold_ui.py": "8b6b42ffa7b8b69c5522f1935c6b3997f20f526f77ec3634f0426afbf5e7a41a",
+    "deployment/sprint/cold_bridge.py": "f45ea27f9ab7ed77bf79a0c26abef3717d0bb5b216fde4cf0213e4c169e8c788",
+    "reranking/sprint.py": "a1b1694d5621c4e4a24bcd35fc6476e94ce753da2f6a1b3dec5c5484bb9c5223",
+    "experiments/results/sprint6_v1/evidence.json": "372c272776ccde00835ba51383141a424434d43eb474530bbefb5907b33d272e",
+    "experiments/results/release_freeze_v1/run_metadata.json": "0f4d2b3427007569244fa332eca2307af35eb451f23040784cdc0a95cbdce2b4"
+  },
+  "python": "3.12.16",
+  "platform": "Darwin-arm64",
+  "packages": 55,
+  "venv_bytes": 1409743801,
+  "install_s": 20.675071957986802,
+  "private_files": 14,
+  "private_bytes": 183705971,
+  "matched_cases": 17,
+  "impressions_per_run": 16,
+  "directions": {
+    "outgoing": {
+      "catalog_max": 275,
+      "planned_max": 194,
+      "planned_rows": 8853,
+      "over_320": 0
+    },
+    "incoming": {
+      "catalog_max": 308,
+      "planned_max": 176,
+      "planned_rows": 8447,
+      "over_320": 0
+    }
+  },
+  "cloud": false
+}

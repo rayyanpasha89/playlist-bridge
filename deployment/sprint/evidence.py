@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import io
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -99,14 +100,16 @@ def validate_graph(root, cascade):
     return result
 
 
-def write_table(out, name, rows):
-    with (out / (name + ".csv")).open("x", newline="") as stream:
-        w = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+def table(rows):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue()
 
 
-def report(out):
+def assemble():
+    """Reduce the original classroom receipts without writing any files."""
     first = read(only(BASE, "cascade-*.json"))
     second = read(BASE / "calibrated.json")
     prior = read(LOCAL)
@@ -134,7 +137,6 @@ def report(out):
         profiles[key] = row
     require(len(profiles) == 2, "Missing profile")
     summary = {
-        "assembled": datetime.now(UTC).isoformat(),
         "search": search,
         "neptune": graph,
         "replay": first,
@@ -216,12 +218,32 @@ def report(out):
                 "rank_p95_ms": row["warm_ms"]["p95"],
             }
         )
+    return summary, {"retrieval.csv": table(rows), "ranking.csv": table(ranks)}
+
+
+def check_archive(root):
+    """Compare every archived field except the time the report was first assembled."""
+    saved = read(root / "evidence.json")
+    require(
+        datetime.fromisoformat(saved.pop("assembled")).tzinfo is not None,
+        "Missing time zone",
+    )
+    summary, tables = assemble()
+    require(summary == saved, "Classroom evidence drift")
+    for name, content in tables.items():
+        require((root / name).read_text() == content, "Classroom table drift")
+
+
+def report(out):
+    summary, tables = assemble()
+    summary = {"assembled": datetime.now(UTC).isoformat(), **summary}
     out.mkdir(parents=True, exist_ok=False)
     (out / "evidence.json").write_text(
         json.dumps(summary, indent=2, allow_nan=False) + "\n"
     )
-    write_table(out, "retrieval", rows)
-    write_table(out, "ranking", ranks)
+    for name, content in tables.items():
+        with (out / name).open("x", newline="") as stream:
+            stream.write(content)
 
 
 if __name__ == "__main__":

@@ -68,3 +68,46 @@ def test_rehearsal_redacts_errors_and_runs_independent_checks(monkeypatch, capsy
     assert check.main() == 1
     out = capsys.readouterr().out
     assert "FileNotFoundError" in out and "sensitive" not in out and "OK    Next" in out
+
+
+def test_classroom_reduction_rejects_drift_and_never_regenerates(tmp_path, monkeypatch):
+    from deployment.sprint import evidence
+
+    counts = {"warm": {"count": 85051}, "graph": {"matched": 900}}
+    tables = {
+        "retrieval.csv": "route,hits\nann,112\n",
+        "ranking.csv": "policy,hits\nblend,41\n",
+    }
+    monkeypatch.setattr(evidence, "assemble", lambda: (counts, tables))
+    folder = tmp_path / "proof"
+    evidence.report(folder)
+    receipt = folder / "evidence.json"
+    saved = receipt.read_text()
+    evidence.check_archive(folder)
+    assert receipt.read_text() == saved
+    with pytest.raises(FileExistsError):
+        evidence.report(folder)
+    receipt.write_text(saved.replace("85051", "85050"))
+    with pytest.raises(ValueError, match="evidence drift"):
+        evidence.check_archive(folder)
+    receipt.write_text(saved)
+    (folder / "ranking.csv").write_text("policy,hits\nblend,42\n")
+    with pytest.raises(ValueError, match="table drift"):
+        evidence.check_archive(folder)
+    (folder / "ranking.csv").unlink()
+    with pytest.raises(FileNotFoundError):
+        evidence.check_archive(folder)
+    assert not (folder / "ranking.csv").exists()
+
+
+def test_cpu_install_uses_pinned_receipt_and_never_installs(monkeypatch, tmp_path):
+    def unexpected(*args):
+        pytest.fail("Should not install packages during preflight")
+
+    monkeypatch.setattr(check.install_check, "measure", unexpected)
+    check.check_install()
+    altered = tmp_path / "receipt.json"
+    altered.write_text(check.install_check.REPORT.read_text() + "\n")
+    monkeypatch.setattr(check.install_check, "REPORT", altered)
+    with pytest.raises(ValueError, match="receipt changed"):
+        check.check_install()
