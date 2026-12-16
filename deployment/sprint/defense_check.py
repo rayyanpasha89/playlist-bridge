@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sqlite3
 import subprocess
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
@@ -9,9 +10,12 @@ from pathlib import Path
 from data_pipeline.aotm import file_hash
 from deployment.quality import (
     artist_audit,
+    artist_ceiling,
     cold_endpoint,
     conditional_report,
     curator_audit,
+    discovery_check,
+    discovery_report,
     storage,
     unresolved_report,
     visibility,
@@ -119,6 +123,14 @@ def checks(servers):
         "EXP-107 CPU rerun timings",
         lambda: resource_cache.verify(defense.read(resource_cache.REPORT)),
     )
+    yield (
+        "EXP-109 artist and song ceilings",
+        lambda: check_receipt(artist_ceiling.REPORT, artist_ceiling.audit),
+    )
+    yield (
+        "EXP-110 cold discovery and acoustic comparison",
+        lambda: check_receipt(discovery_check.OUT, discovery_report.reduce),
+    )
     yield "Study assignments only", lambda: check_receipt(design.DESIGN, design.audit)
     if servers:
         yield "Recommendation server 8501", lambda: healthy(8501)
@@ -152,6 +164,7 @@ def main():
             RuntimeError,
             EOFError,
             HTTPException,
+            sqlite3.Error,
             subprocess.CalledProcessError,
         ) as exc:
             # Keep private paths, assertion data and response text off the projector.
