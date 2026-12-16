@@ -2,6 +2,8 @@
 
 Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
+[Two-page defense brief](output/pdf/Playlist-Bridge-Defense-Brief.pdf) · [Technical report](docs/technical_report.md) · [What reaches the screen?](experiments/results/quality_v1/visible.html)
+
 **Start with the [offline defense dashboard](experiments/results/quality_v1/defense.html)** or its [67-row CSV](experiments/results/quality_v1/tournament.csv). Download the HTML and open it locally. It needs no credentials, dataset, network or Python. The first chart follows 1,000 playlists from catalog eligibility to five displayed bridges.
 
 The experimental ranker raised position Recall@100 from 11.00% to 15.85% and from 12.60% to 16.05% on disjoint samples from the same validation period. Each sample had **two exact pairs in 1,000 queries**. On 588 first-sample playlists where both hidden artists differed from both endpoints, recall rose from 9.01% to 12.59%. Neither approach recovered an exact pair at five in that subgroup. The [analysis](experiments/results/quality_v1/REPORT.md) explains why. Listener preference remains unmeasured. The protected release remains warm-v1.
@@ -62,7 +64,9 @@ The local pilot uses a catalog of 2,500 frequent training songs and tests known 
 
 ## Status
 
-The offline pilot is complete. AWS ingestion, the deployed ranking service, new-endpoint tests and live listener feedback are upcoming milestones.
+The classroom warm index and private graph passed separate live checks. The combined private application host remains unverified. New endpoints can use a local metadata fallback. No listening study has started.
+
+Across 2,000 development playlists, Recall@100 increased from 11.80% to 15.95%, with a curator-clustered gain of 4.15 percentage points [3.17, 5.24]. The display gain is less certain. On the second 1,000 playlists the challenger showed a correct song in its assigned position on 36 displays versus 26 for the reference. The [paired interval](experiments/results/quality_v1/visibility.json) includes zero. The five alternatives reproduced the exact historical pair just four times across all 2,000 cases.
 
 ### Research history
 
@@ -70,11 +74,12 @@ See the [chronological research timeline](docs/research_timeline.md) and [decisi
 
 ### Defense completion
 
-[Master completion plan](docs/master_completion_plan.md) · [Readiness tracker](docs/defense_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). Latest verified MLP snapshot and ranking run is T17b; local UI startup observed, full browser generation and cloud deployment pending. Historical pilot figures above are not current full-catalog results.
+[Master completion plan](docs/master_completion_plan.md) · [Current readiness tracker](docs/sprint_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). The 2,500-song pilot above is historical. See the [full release card](docs/model_card_warm_v1.md) for the later 85,051-song evaluation. Keep the private demonstration on loopback.
 
-### P2 local research application
-With the existing verified local datasets and T17b private seed86 snapshot, run `.venv/bin/python -m streamlit run app/app.py`. Use the model selector, candidate budget and artist MMR controls. Missing/invalid snapshot explicitly limits the app to classical models. Run `.venv/bin/python -m experiments.app_integration --device mps` for local backend parity and 200 warm requests. No browser or AWS benchmark is implied. The initial Python 3.11 setup above is historical; current runs use Python 3.12 and requirements-experiments.txt plus requirements-neural.txt and Streamlit.
+### Local verification
 
-### Automated UI regression
+Use Python 3.12 and the existing verified environment. The [demo guide](docs/sprint_demo.md#read-only-rehearsal) lists offline checks and startup modes. The real UI tests use label-free catalog endpoints. The resource-cache comparison, retrieval studies and protected evaluation already have saved results. Preserve them. Do not rerun training or live collection during a walkthrough.
 
-Install `.venv/bin/python -m pip install -r requirements-ui.txt` if needed. Run `.venv/bin/python -m experiments.app_ui_regression` for fixture-only UI tests, or `.venv/bin/python -m experiments.app_ui_regression --real --device mps` for the fixture suite plus actual local dataset/model test. The real case exercises seven configurations and shared ranking parity without a browser or live server. Successful aggregate reports go to `experiments/results/app_ui_regression_*`; failing runs exit nonzero and keep failure details local. This complements (not replaces) `experiments.app_integration` latency benchmarking and a final visual browser check.
+On the prepared Mac, `.venv/bin/python -m deployment.sprint.defense_check --servers` verifies the saved results, private assets and two running local demos. A public checkout can verify the aggregate tournament and dashboard with `python3.12 -S -m deployment.sprint.defense`.
+
+The [handout generator](scripts/defense_brief.py) uses optional ReportLab 5.1.3 in a separate tools environment. It reads public aggregate files and verifies an existing PDF byte for byte. The serving environment does not need a PDF library.

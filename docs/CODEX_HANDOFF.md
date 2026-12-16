@@ -1,6 +1,15 @@
 # Codex continuation handoff · December 16, 2026
 
-## Current checkpoint after EXP-100
+## Current checkpoint after EXP-107
+
+Start with the [technical report](technical_report.md), [two-page handout](../output/pdf/Playlist-Bridge-Defense-Brief.pdf), [visible outcomes](../experiments/results/quality_v1/visible.html), [checklist](sprint_readiness.md), [15+8 speaking notes](sprint_defense.md) and [operating guide](sprint_demo.md). Check running loopback instances before launching. The public baseline last reviewed was d686916. Later work remains local pending specific publication approval.
+
+- **Research decision.** Keep the challenger optional for this defense. EXP-101 and EXP-105 missed their criteria. EXP-102 is a working cold-input fallback. EXP-103 clustered the two samples by author. Recall improved 4.15 points [3.17, 5.24] but EXP-106 found only 36 versus 26 playlists per thousand with a visible match [−0.19, +2.24 points]. Preserve the protected panel and 1,563 unused sources. A new release would need independent confirmation.
+- **Operations.** Classroom ingestion is complete. No resubmission, transfers, provisioning or publication. EXP-104 is a fixed-duration calculation. EXP-107 measured a 7.81× median resource-cache speedup. The 531.06 ms remote result remains the live-search profile with a local graph. The [bounded host request](deployment_window_runbook.md#joint-profile-approval-boundary) stays separate. The CPU demo needs no raw archives.
+- **Verification.** At 69d2981, 233 tests passed in 42.41 seconds with real UI enabled. All 13 [read-only checks](sprint_demo.md#read-only-rehearsal) passed. See [the checklist](sprint_readiness.md#current-local-verification) for the remaining static diagnostics. Some research modules create new evidence if files are missing. Never invoke them as a substitute for checking state. Preserve evidence-bound source hashes. The study assignment file is present. No response database, approved clips or participants.
+- **Next.** Rehearse with the presenter, obtain actual review feedback and confirm whether an in-VPC host is required. Defer slides. No independent data or listener results can be assumed.
+
+## Earlier checkpoint through EXP-100
 
 Begin with the [defense dashboard](../experiments/results/quality_v1/defense.html), [current checklist](sprint_readiness.md), [speaker guide](sprint_defense.md) and [operating guide](sprint_demo.md). The default demonstration is local. Check loopback health before launching anything on 8501 or 8502. Use the completed [classroom evidence](../experiments/results/sprint6_v1/REPORT.md). No fresh AWS state follows from saved results.
 

@@ -250,3 +250,31 @@ Of 65 reachable different-artist pairs, 24 needed different channels for the two
 ## F62 · Balance depends on which comparison you inspect
 
 The [blinded design](listener_study.md) has 100 challenger placements per side. Against warm-v1 alone the split is 46/34. A first-side preference could bias a small sample. Keep the planned comparisons, show counts by side and disclose zero listener observations until actual responses exist.
+
+## F63 · Conditional artist relationships did not improve retrieval
+
+[EXP-101](../experiments/results/quality_v1/conditional.json) reduced different-artist hits from 294 to 288 of 1,968 at fixed admission. The expanded route added 72 reachable positions but retained only four. Multiple sources remained associated with higher target rates after matching. This cannot identify the benefit of promoting an individual candidate.
+
+## F64 · A cold endpoint and a cold recommendation are different
+
+[EXP-102](../experiments/results/quality_v1/cold_endpoint.json) returned five valid bridges on all 252 cases with one or two new endpoints. Metadata improved top-ten hits from three to eleven, yet the only joint hit was lost. The intermediate songs come from the training catalog.
+
+## F65 · A different playlist can have the same author
+
+The two samples shared 239 curator names. [EXP-103](../experiments/results/quality_v1/curator_sensitivity.json) found a +4.15 point pooled recall gain [3.17, 5.24] after grouping by name. On 1,171 playlists with different target artists the gain was +3.84 points [2.78, 4.90]. Exact answers stayed at zero in that group.
+
+## F66 · Zero network cost would still leave slow queries
+
+[EXP-104](../experiments/results/sprint6_v1/scheduling.json) took the slowest of four server times per query. Even with hypothetical perfect overlap, 164/450 queries reached 150 ms and p95 was 264.65 ms. No change to real service latency was measured.
+
+## F67 · Missing identities still carried text
+
+[EXP-105](../experiments/results/quality_v1/unresolved.json) used 605,728 artist descriptions on unresolved prefix positions without bridging gaps. Sixty-nine new target positions entered the union. Eight survived and none of 13 newly reachable pairs survived together. NDCG fell .00355. The ten context features helped versus a matched ablation but failed the primary comparison.
+
+## F68 · The top ten and the five visible bridges tell different stories
+
+Show the [interactive figures](../experiments/results/quality_v1/visible.html). Of 110 correct top-ten positions, only 38 appeared in the five alternatives, across 36 of 1,000 second-sample playlists. The reference reached 26. The interval for the ten extra playlists includes zero. Only three displays contained both answers anywhere. Reordering could fix just one.
+
+## F69 · Caching the model saved time but left costly reruns
+
+[EXP-107](../experiments/results/sprint6_v1/resource_cache.json) held the same 20 requests and outputs fixed. Median paired speedup was 7.81×, cached AppTest p95 132.15 ms and backend p95 47.91 ms. Report the missed 20× and 25 ms goals. The 16.82 ms compact CPU Sprint result used a different policy and measurement boundary.

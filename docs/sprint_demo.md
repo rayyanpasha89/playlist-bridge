@@ -2,6 +2,8 @@
 
 Use the existing Python 3.12 environment from the checkout root. The tested Streamlit version is in [requirements-sprint.txt](../requirements-sprint.txt). Full local mode reads the private training archive. The CPU modes below work without it. A public clone contains aggregate evidence only. Keep both the demo and reference HTTP service on loopback.
 
+**Shortest reliable walkthrough.** Stay local. Open the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) first and keep the [technical report](technical_report.md) for questions. The [interactive display comparison](../experiments/results/quality_v1/visible.html) has separate tabs for song positions, playlists and cross-artist playlists. It uses the second validation sample. The first sample supplies the dashboard loss diagram. Name the sample before switching.
+
 ## Tabs for the defense
 
 1. **Recommendations** at [8501](http://127.0.0.1:8501). Preload a reference request. Keep the same endpoints for the challenger. Local modes make no AWS calls.
@@ -14,13 +16,20 @@ Check the two health URLs ending in `/_stcore/health` before launching. A respon
 
 ## Live walkthrough
 
-1. Run `scripts/sprint_demo.sh local` and open `http://127.0.0.1:8501`. The default reference follows the measured seed-86 implementation. Pick two distinct catalog tracks by artist or song. Use 100 candidates and 0.25 diversity. Check **Compare with opening-track baseline** and generate. Expand the evidence under a bridge. Point out the difference between a retrieved song, a candidate rank and a valid two-song bridge. A zero in a transition count is an unobserved link.
+1. Open the running recommendation tab at [8501](http://127.0.0.1:8501). The default reference follows the measured seed-86 implementation. Pick two distinct catalog tracks by artist or song. Use 100 candidates and 0.25 diversity. Check **Compare with opening-track baseline** and generate. Expand the evidence under a bridge. Point out the difference between a retrieved song, a candidate rank and a valid two-song bridge. A zero in a transition count is an unobserved link.
 2. In **Sprint cascade**, select the endpoints again if the controls reset. Choose **mmr**, click **Rank bridges** and open **Ranking evidence**. Show the pre-diversity score and the numerical MLP, curator, tag, Cornac and RRF contributions. **logistic_mmr** uses the fitted 13-feature model. **capped** attempts unique middle tracks and a two-appearance artist cap on the shortlist, disclosing relaxed slots. **switch** routes low-support endpoints. **debias_mmr** applies the popularity penalty. These are exploratory policies. Local mode combines exact neural and directed training retrieval. It omits lexical retrieval and differs from the classroom benchmark.
 3. **Cold start** in full local mode begins with metadata for a catalog song excluded from training. CPU modes accept typed metadata. Click **Find tracks**, then choose **Use popularity only** and click again. The result is a warm recommendation list for a cold input. No cold embedding is invented. Thumbs are optional. Do not solicit feedback without consent.
 4. For the measured live search variant, use the private classroom environment file and the existing verified run. This checkout has both PB_SEARCH_PREFIX and PB_RUN in an ignored, owner-only scope file. On a fresh machine export the approved values. Run `scripts/sprint_demo.sh search`. This enables read-only OpenSearch BM25 and ANN on button clicks with local directed edges. No index creation, service start or S3 action occurs. Show the search and graph source labels. If an adapter fails the demo flags a popularity fallback. Stop with Control-C. Restart local mode when access expires.
 5. For live Neptune proof, open only the assigned Workbench project folder. Show the two scoped verification summaries and the warm probe summary, keeping infrastructure details and individual records private. Use the read-only verification cell of [the notebook](../notebooks/Day11_Neptune_Workbench.ipynb) with the original manifest, load receipt, approved scope and VPC environment if a fresh count is explicitly needed. **Never rerun staging or submission to demonstrate counts.** A mounted matching receipt and explicit graph benchmark scope are required by the optional in-VPC adapter. No model bundle was uploaded to Workbench.
 
 The application loads models once per process, caches the content index and the example, and retains only the current result in session state. Private JSONL under the ignored artifacts directory contains timing, slate size, policy, warmth and an opaque impression ID. A reaction links only to that ID. No profile, search input, catalog identity or target enters the log. The single hybrid weight field is null for multi-channel policies. The device log is for diagnosis only. It lacks item-level impressions, serving propensities and attribution, so it cannot support a CTR or causal fairness claim. Records from automated exercises must never count as listener research. The app does no training.
+
+### Cold endpoints and recovery
+
+- In **Cold start**, turn on **Build an ordered bridge**. Select **Both**. In full local mode choose the metadata-only examples. In CPU mode type two distinct descriptions and optional descriptive tags. Run the bridge action. Read the source evidence for one suggestion. A dash is unavailable history and a zero is an observed count of zero. The results are warm songs. Allow a few seconds for initial index construction.
+- Turn on **Non-personalized · popularity only**. Select two known endpoints and generate. Evidence now contains only training popularity. No neural scoring or live search is needed for that request. **Clear my session history** clears this tab's inputs, suggestions, mode and feedback selection. It leaves verified models and saved timing or feedback records intact. Keep the listener study separate.
+- Missing neural resources in full local mode disable the Sprint cascade before any client creation. Select **Reference** for the collaborative and tag fallback. A failed remote request instead shows the popularity warning. A missing CPU bundle must fail verification. Use the PDF if local recovery is unavailable.
+- A supervised CPU rehearsal exercised 20 interactions on an isolated loopback instance, including two resets, the reference, popularity, Sprint MMR, the challenger with and without discovery, and a two-new-endpoint request. No rating, remote call, response database or public link was involved. AppTest and the agent API verify generated elements. They do not measure browser paint time.
 
 ## Quality experiment · optional local comparison
 
@@ -32,15 +41,15 @@ Enable **Use the fifth bridge for discovery when possible** and select **Find br
 
 ### Read-only rehearsal
 
-From the root of the complete private checkout, these commands check the saved evidence and the two running services. They never fit or score a model. The dashboard command recreates missing derived views from public evidence and verifies existing files. The study command reads assignments only. Each health request should return `ok`.
+Run this once from the complete private checkout. Both local servers must already be running for the two health checks. Omit `--servers` to verify evidence only.
 
 ```bash
-.venv/bin/python -S -m deployment.sprint.defense
-.venv/bin/python -m deployment.quality.artist_audit
-.venv/bin/python -m deployment.study.design
-curl --fail --silent --show-error --max-time 3 http://127.0.0.1:8501/_stcore/health
-curl --fail --silent --show-error --max-time 3 http://127.0.0.1:8502/_stcore/health
+.venv/bin/python -m deployment.sprint.defense_check --servers
 ```
+
+The [read-only verifier](../deployment/sprint/defense_check.py) checks the public tournament and display figures, the PDF digest, the presence of the technical report, the CPU assets and transitive guard, saved EXP-100 through EXP-107 reductions and the study assignment digest. It does not fit or score models. No cloud client or listener database is used. Failures omit private paths, continue independent checks and return nonzero. A missing receipt stays missing. Do not replace this with an experiment entry point that may create a new run. Health responses establish process availability only. Complete one request before the audience arrives.
+
+For the public aggregate check, `python3.12 -S -m deployment.sprint.defense` verifies the original dashboard and CSV. The [PDF generator](../scripts/defense_brief.py) uses an isolated ReportLab 5.1.3 installation. On the prepared Mac, `PYTHONPATH=artifacts/interim-review/tools .venv/bin/python -m scripts.defense_brief` checks the existing brief byte for byte. It never replaces a changed file.
 
 Run `PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q` for a regression rehearsal on the Mac. The UI tests use label-free endpoints and private assets. Tests exercise database writes only against temporary study fixtures. The real study requires its own approval and session.
 

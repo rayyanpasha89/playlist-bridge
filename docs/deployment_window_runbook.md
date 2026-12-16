@@ -17,6 +17,14 @@ If a joint profile is required, use the following single bounded scope with the 
 
 If any prerequisite is missing, leave joint latency unmeasured. The [profile implementation](../deployment/sprint/latency.py) uses the default sprint MMR policy. The experimental boost model is outside this profile. Classroom Workbench inactivity timeout is reported as 60 minutes. Reconnect only within the approved window and confirm state before any action.
 
+## Defense day safeguards
+
+The [private rehearsal check](sprint_demo.md#read-only-rehearsal) reads existing evidence and can check the two loopback health pages. It performs no fresh classroom operations. Prefer this route when the instructor window is closed, access has expired or the Workbench is inactive. Use the [print brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) if model verification fails. Preserve original artifacts and investigate rather than rebuilding the release during a talk.
+
+Keep the listener mode unset for the demo. Use the popularity-only control to avoid experimental search. Reset the session between presenters. Timing records remain private after reset. An integrity error invalidates the benchmark, even if the demonstration shows a fallback.
+
+EXP-104 found 264.65 ms p95 even for ideal overlap of fixed server durations. EXP-107 measured cached CPU AppTest reruns, without network. Neither replaces a deployed timing result. Keep the scoped workload above unchanged, do not authorize a second run automatically, and retain the classroom receipts before instructor shutdown. No expanded data or storage changes are needed.
+
 ## Classroom route · 15 December 2026
 
 Use [Day 11 operations](day11_operations.md) for the existing shared lab. This supersedes dedicated infrastructure assumptions and the historical workflow below for the ingestion exercise. No service starts, IAM or network edits, provisioning, independent hosting, private bundle transfers or shared deletion. The [P9a rehearsal](../experiments/results/deployment_rehearsal_v1/REPORT.md) has completed. Skip the auto-publishing shell wrapper. Retain the observed four-client latency miss. [Readiness matrix](day11_readiness.md)

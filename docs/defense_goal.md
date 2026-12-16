@@ -10,6 +10,10 @@ Show the frozen reference, demonstrate the experimental bridge ranker and reques
 
 Use the [dashboard](../experiments/results/quality_v1/defense.html) to explain why stronger song retrieval still rarely reconstructs an ordered pair. In the [artist audit](../experiments/results/quality_v1/artist_audit.json), the challenger improved retrieval even when neither target artist appeared at the endpoints. All 22 correct pairs that survived K100 in that subgroup fell out before MMR. The [blinded pilot](listener_study.md) is ready for supervised rehearsal. It contains no ratings. The [deployment gate](deployment_window_runbook.md#joint-profile-approval-boundary) remains open.
 
+### Final rehearsal evidence
+
+Use the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [complete technical report](technical_report.md). The pooled challenger gained 166 position hits on 4,000 development targets. Both policies still missed every exact pair on the 1,171 different-artist queries. The [second-sample screen check](../experiments/results/quality_v1/visible.html) found an uncertain gain of ten playlists per thousand in at least one visible correctly placed song. This distinction is the reason to request a blinded pilot. The prospective sections below preserve the original decision rules. They are closed.
+
 ## Original decision question
 
 Can a scorer that considers the two middle songs together retain more complete bridges than scoring each position separately? Keep 100 candidates per position and five displayed alternatives. A song in the wrong position is a miss. A bridge must contain four distinct songs. Report how often the recorded pair appears together in the right order. Only a separate consented listener comparison could establish which alternatives people prefer.

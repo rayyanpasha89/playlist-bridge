@@ -8,6 +8,8 @@ Rayyan Pasha · solo · December 16, 2026 · defense December 18
 
 [Complete scorecard](../experiments/results/sprint6_v1/REPORT.md) · [Machine-readable evidence](../experiments/results/sprint6_v1/evidence.json) · [Walkthrough](sprint_demo.md) · [Speaking notes](sprint_defense.md) · [Retrospective](sprint_retro.md)
 
+[Technical report](technical_report.md) · [Printable defense brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) · [Display-level findings](../experiments/results/quality_v1/visible.html) · [Read-only preflight](../deployment/sprint/defense_check.py)
+
 ## Rubric interpretation
 
 The [instructor folder](https://drive.google.com/drive/folders/1gNmIgIcrsVARfreaZYsEH0LeKAGLW5o2) contains a 40-mark **sample AEC exam**, a separate 15+8 presentation template and day-specific requirements. Day 10 page 2 identifies four 8% defense dimensions. Day 9 separately mentions an 8% evaluation and trade-off assignment. These materials do not establish a separate definitive 40-point capstone scoring key. No points have been assigned here. The following traces evidence against the available criteria.
@@ -55,7 +57,32 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Evidence portability | Implemented and locally verified | [Generator](../deployment/sprint/defense.py) and [tests](../tests/test_defense_evidence.py) reproduced HTML and CSV byte for byte. Only the frozen row is shown for the protected period | Public checkout supports aggregate verification. Private model assets needed to serve |
 | Git and oral deliverables | Earlier publication verified, later work and oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Confirm scope before publishing further commits. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
+### Additional acceptance checks through EXP-107
+
+| Requirement | State | Evidence | Remaining limitation |
+|---|---|---|---|
+| New opening or destination | Implemented, locally executed and verified | [EXP-102](../experiments/results/quality_v1/cold_endpoint.json) and [tests](../tests/test_cold_bridge.py). Five alternatives on 252/252 internal cases. Three to eleven top-ten hits | Lost the only joint hit. No assertion of benefit for typed input |
+| Repeated authors and different artists | Locally verified | [Curator check](../experiments/results/quality_v1/curator_sensitivity.json) reconciled 2,000 queries. Recall +4.15 points [3.17, 5.24]. Zero exact of 1,171 different-artist cases | Name aliases and same-period exposure. Independent data pending |
+| Candidate expansion ablations | Locally executed, locally verified, rejected | [Conditional](../experiments/results/quality_v1/conditional.json) lost six different-artist hits. [Text context](../experiments/results/quality_v1/unresolved.json) gained nine with uncertainty including zero and lower NDCG | Failed selection criteria. No promotion |
+| Actual displayed alternatives | Locally verified | [EXP-106](../experiments/results/quality_v1/visibility.json), [tests](../tests/test_visibility.py). Visible success 26 to 36 per 1,000. The 95% interval includes zero | No actual viewing behavior. Three boosted displays contained both songs in either order |
+| Cache, disclosure and reset | Implemented, locally verified, speed targets missed | [App](../app/app.py), [tests](../tests/test_streamlit_app.py), [CPU timing](../experiments/results/sprint6_v1/resource_cache.json). One-click popularity, tab reset, 20/20 exact outputs and 7.81× median speedup | 132.15 ms cached rerun p95 missed 25 ms. No claim of regulatory compliance, six-month retention, experiment propensities or public deployment |
+| Parallel retrieval | Cloud measured, local analysis verified | [EXP-91](../experiments/results/sprint6_v1/transport.json) reused serial vs parallel medians 662.94 vs 473.37 ms. [EXP-104](../experiments/results/sprint6_v1/scheduling.json) ideal server overlap p95 264.65 ms | Six paired requests in measured comparison. Ideal overlap is arithmetic only |
+| Report and walkthrough | Implemented and locally rehearsed | [Technical report](technical_report.md), [15+8 notes](sprint_defense.md), [brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [rehearsal verifier](../deployment/sprint/defense_check.py) | Presenter delivery, feedback and acceptance pending. Slides deferred. No new publication authorized |
+
 ## Current local verification
+
+December 16, 23:54 IST, commit 69d2981. The full suite with real UI enabled passed **233 tests in 42.41 seconds**, with no skips. All **13 read-only rehearsal checks** passed, including the responses from ports 8501 and 8502. The last test deliberately truncated a temporary copy of the brief and verified that the [checker](../deployment/sprint/defense_check.py) rejected it without replacing it. The preceding run before this additional guard passed 232 tests in 40.96 seconds.
+
+| Check | Result and boundary |
+|---|---|
+| [Demo rehearsal](sprint_demo.md#read-only-rehearsal) | 20 interactions with a temporary loopback CPU instance. Five warm generations, one ordered cold generation and two resets. Each generation showed five valid alternatives. The regular servers responded to health checks. This does not time browser rendering |
+| Freeze and dependencies | No package conflicts. Transitive sources matched 43d3206, with no untracked additions. Protected and freeze evidence matched d686916. Verification used the saved results |
+| Evidence and print | Reproduced the public tournament and dashboard with Python 3.12 and site packages disabled. Both PDF pages were rendered and reviewed. The generator reproduced all 7,061 bytes. SHA-256 `96c655c157fe7e10e82b2887daac7d98d860df144babcac8147c03d063c88449` |
+| Scope | Study assignments verified. Only the private study deck was present. No response database, participants, cloud activity or joint deployment measurement in this rehearsal |
+
+Ruff and ty passed on the rehearsal verifier, its tests and the handout generator. Across **82 Python files** changed since d686916, ty reported 29 diagnostics in eight modules. These cover mixed dictionary values, NumPy shapes and narrowing after guards in the search adapter and optional ranker. Ruff reported three style findings in two modules. Keep the sources tied to saved experiments intact. Record these as open maintenance issues even with all runtime tests passing.
+
+### Earlier verification through EXP-100
 
 December 16 evening. `PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q` passed **187 tests in 31.34 s** with no skips. Package compatibility, type checks on the application, study and new reporting code, the transitive Git comparison against 43d3206, and the check for new untracked frozen files passed. Protected and freeze evidence matched d686916. The [study preflight](../deployment/study/design.py) matched every allocation. The real Streamlit preview exercised consent, skip and exit on a temporary loopback process. Only isolated fixtures exercised submission and export. No new model scoring or AWS run contributed to the archive audit.
 

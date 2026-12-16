@@ -2,6 +2,13 @@
 
 **December 16 update.** Use the [December 18 defense goal](defense_goal.md) and [current readiness checklist](sprint_readiness.md) for remaining work. The original charter and historical planning record below remain intact.
 
+### December 16 · Defense package through EXP-107
+
+- **P9b** has separate classroom evidence. The combined private host and cleanup confirmation remain open. Keep the source freeze, private ledgers, assigned scopes and data unchanged.
+- **P10** has a [technical report](technical_report.md), [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf), [display analysis](../experiments/results/quality_v1/visible.html), 15+8 speaker guide and reproducible local rehearsal. Slides remain deferred. The presenter still owns the timed oral run, disclosure and faculty discussion.
+- EXP-101 and EXP-105 did not justify expanding the challenger. EXP-102 supports a new endpoint as a fallback. EXP-103 supports a pooled retrieval gain. EXP-106 shows why its practical effect on the five displayed alternatives remains uncertain. Prioritize consented evidence over additional optimization on the same period.
+- EXP-104 and EXP-107 document the limits of parallel scheduling and caching. Use the approved host gate for any future service measurement. No wider training, expanded load or retuning is scheduled.
+
 ### December 16 evening · Decisions through EXP-100
 
 1. **Model selection is closed for this defense.** Preserve warm-v1 and its protected evidence. The eight-channel ranker is an optional development challenger. Neither directional expansion nor full-matrix joint scoring passed the [locked comparisons](../experiments/results/quality_v1/REPORT.md). The archive-only [artist analysis](artist_audit_protocol.md) quantified the remaining discovery gap.

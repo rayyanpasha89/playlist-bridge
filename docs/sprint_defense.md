@@ -4,7 +4,7 @@ Rayyan Pasha · solo capstone · December 18, 2026
 
 Follow the [instructor folder](https://drive.google.com/drive/folders/1gNmIgIcrsVARfreaZYsEH0LeKAGLW5o2) and its 15-minute presentation and eight-minute Q&A template. The clock includes showing evidence. Finish the recommendation at 14:30. No slides have been generated.
 
-**Before projecting** open the [demo](http://127.0.0.1:8501), [course walkthrough](http://127.0.0.1:8502), [offline results](../experiments/results/quality_v1/defense.html), [local source guide](../README.md) and the [service report](../experiments/results/sprint6_v1/REPORT.md). Keep the [PDF](../output/pdf/Playlist-Bridge-Interim-Review.pdf) as backup. In the browser share only the chosen tab. Do not project infrastructure identifiers, authentication screens, private links or evaluation labels.
+**Before projecting** open the [demo](http://127.0.0.1:8501), [course walkthrough](http://127.0.0.1:8502), [offline results](../experiments/results/quality_v1/defense.html), [local source guide](../README.md) and the [service report](../experiments/results/sprint6_v1/REPORT.md). Keep the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) as backup. Use page one for the failure analysis, page two for classroom ranking and the [technical report](technical_report.md) for follow-up questions. In the browser share only the chosen tab. Do not project infrastructure identifiers, authentication screens, private links or evaluation labels.
 
 ## Fifteen-minute narrative
 
@@ -24,7 +24,7 @@ Separate 85,051 behavior-supported songs from 913,402 metadata-only identities. 
 
 Only 42,901 warm songs appeared in valid training windows. Context learned directly from windows has a support problem. Explain the complementary curator overlap, tags and playlist-membership factors. Tag data is retrospective and cannot establish what a particular curator knew years ago. Acoustic fields were available for exploration. They do not enter the frozen model.
 
-Show the cold example. Remove its description and use the popularity switch. Explain the 200-input routing exercise, including the two entirely popularity-backed cases. Filling a slate measures availability. It does not measure preference for a new song.
+Show a preloaded **Cold start → Build an ordered bridge** example with both endpoints new. Explain the dash for unavailable history. On 252 internal cases all five alternatives filled. Metadata increased top-ten hits from three to eleven but lost the only joint hit. Use the popularity override if needed. Filling a slate measures availability.
 
 ### 05:00–06:30 · Evaluation protocol
 
@@ -38,7 +38,7 @@ Show the [scorecard](../experiments/results/sprint6_v1/REPORT.md). Cornac MostPo
 
 On the identical 90,000 candidate entries, raw fusion gave 31 top-ten hits, the blend 41, the stack 40 and the transferred tree 20. Logistic Precision@10 improved .00100 [.00011, .00200]. Its NDCG gain interval crossed zero.
 
-Select **Recall** in the [dashboard](../experiments/results/quality_v1/defense.html). “I moved upstream. A wider union found 575 of 2,000 positions. Equal fusion kept 240. Learning from earlier playlists kept 317, versus the frozen model's 220. Recall improved by 4.85 points, with a paired interval from 3.40 to 6.20. The same model gained 3.45 points on the next 1,000 playlists.” Both samples come from the same validation period.
+Select **Recall** in the [dashboard](../experiments/results/quality_v1/defense.html). “I moved upstream. A wider union found 575 of 2,000 positions. Equal fusion kept 240. Learning from earlier playlists kept 317, versus the frozen model's 220. Recall improved by 4.85 points, with a paired interval from 3.40 to 6.20. The same model gained 3.45 points on the next 1,000 playlists.” Both samples come from the same validation period. The samples overlap on 239 curator names. Resampling whole names gives a pooled gain of 4.15 points [3.17, 5.24].
 
 Select **Pair losses**. “For 1,000 playlists I could look up both hidden songs in 707 cases. Retrieval supplied both in 132. Ranking kept both in 72. I constructed every one of those pairs. Only 13 made the shortlist and two made the final five. A perfect last step could recover at most 13.” Keep the [protected warm-v1 result](model_card_warm_v1.md) separate, with 9.95% recall and zero exact top-five pairs in 1,000 later queries.
 
@@ -50,7 +50,7 @@ In **Sprint cascade**, expand a blend explanation and read an actual channel ran
 
 ### 10:00–11:30 · Value and cost
 
-Select **Artist gap**. “When both hidden artists differed from the endpoints, recall improved from 9.01% to 12.59%. None of the 22 surviving pairs made the shortlist. All 14 correct individual cross-artist songs visible across the broader sample were relatively popular.” Of the 569 less popular cross-artist targets, 18 reached 100 and zero were displayed.
+Open **Playlists** in the [display comparison](../experiments/results/quality_v1/visible.html). “On the second thousand playlists the challenger displayed a correct song in the right position 36 times, compared with 26 for the reference. The interval includes zero. Only three displays contained both songs anywhere. Two already had the order right.” Switch to **Cross-artist playlists**. “When both hidden artists differed from the endpoints, even free rearrangement of those five alternatives could not recover a single pair on this sample.”
 
 The [blinded pilot](listener_study.md) compares the challenger with warm-v1, the opening-only baseline and historical bridges. Volunteers may skip or stop. Record preference, coherence, smoothness, novelty, discovery and willingness to save. Analyze participants as the independent units, separating full listening from metadata judgments. There are no responses or licensed clips yet. Time saved, actual saves and retention would require future instrumentation. If 1,000 sessions each saved 30 seconds, the total would be 8.3 hours. This is a business illustration with hypothetical inputs.
 
@@ -85,6 +85,13 @@ Allow one minute per topic. Give the short answer first, then offer one concrete
 6. **How do you defend the metrics?** State the 900 denominator and the difference between 31 raw hits and 29 after independent pair decoding. Use the direct raw comparison when claiming Day 13 improvement. The bootstrap preserves the two-slot correlation. Repeated exploration and curator dependencies limit inference.
 7. **Is debiasing effective?** MMR improves artist variety within a slate. Gini measures concentration across slates. The .0005 floor clipped 85,018 of 85,051 training-frequency proxies. Without logged assignment probabilities, inverse popularity cannot identify an unbiased counterfactual effect.
 8. **Why no production launch?** Full-depth server medians alone were 161 and 171 ms on the small pooled probe. HTTP residuals include scheduling and buffers. Joint latency and listener value remain unknown. A CPU machine is sufficient for the next rehearsal. The remaining dependencies are an approved route to the existing private host and consented use of the study.
+
+### Reserve answers if challenged
+
+- **Can you prove this helps users?** Historical recovery is one proxy. Even the visible change of +1.00 point has an interval of −0.19 to +2.24. No human responses exist. The next product test should count actual saves per eligible session under consent.
+- **Why avoid another semantic integration?** Unresolved artist text already gave 69 new targets in the union. Eight survived, none of 13 extra pairs stayed together and NDCG fell .00355. Rights-cleared lyrics would need reliable identity joins and an independent test.
+- **Could caching or more workers solve this?** Caching the CPU app sped up a matched rerun 7.81×. Its p95 stayed at 132.15 ms. Those are local UI timings. At full search depth, the slowest of four server calls alone exceeded or reached 150 ms in 164 of 450 historical requests even under ideal overlap.
+- **What exactly is verified on AWS?** Show the saved scoped counts, version, direction-sensitive graph parity and missed warm-search time. The app profile combined live search and a local graph. Joint deployment, an invoice and the lecturer's acceptance remain unverified.
 
 ## Authorship and limitations
 
