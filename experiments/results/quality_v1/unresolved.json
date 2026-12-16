@@ -1,0 +1,578 @@
+{
+  "fit": {
+    "started_utc": "2026-12-16T15:01:16.498101+00:00",
+    "inputs": {
+      "unresolved_context_protocol.md": "ec8d02292b5cd4ace93eb7419f5a37d491a83b8e998ca76eac40f138af6bb0ca",
+      "unresolved_fit.py": "d1154e0e74ed9561413263e0abafa884ea53252d9023f123975c5a57839e3340",
+      "unresolved.py": "777df48e8c239fef976b7f105ff10b240f7cda5091adcd1e38e043436a3b85a1",
+      "conditional_fit.py": "9904194c97e4f67239aa4c0c6b7e528914c051d5a402a8cdc8c283179da0bbb4",
+      "context.json": "a14db7c5f22d20050ffb486ad64539804b169ba4d67c4e26d5ac8252e83ccded"
+    },
+    "prefix_context": {
+      "unresolved": 624721,
+      "usable": 605728,
+      "playlist_tiny": 40,
+      "playlist_tiny_range": [
+        6.500046098004489e-08,
+        5.345365122542585e-07
+      ],
+      "song_tiny": 0,
+      "artist_tiny": 0,
+      "playlists": 56752,
+      "terms": 20625,
+      "term_memberships": 445084,
+      "explained_variance": 0.1581611931324005,
+      "supported_playlists": 55461,
+      "supported_songs": 73990,
+      "supported_artists": 11891,
+      "bytes": 44288000
+    },
+    "setup_s": 2.453101749997586,
+    "fit_s": {
+      "ablation": 7.120434499986004,
+      "full": 7.324104959028773
+    },
+    "elapsed_after_inputs_s": 65.83853099995758,
+    "training": 3963,
+    "original": 7347312,
+    "candidates": 8572952,
+    "sampled": 1073295,
+    "positive": 2777,
+    "features": [
+      "near_track",
+      "far_track",
+      "near_artist",
+      "far_artist",
+      "near_track_valid",
+      "far_track_valid",
+      "near_artist_valid",
+      "far_artist_valid",
+      "other_artist_activity",
+      "other_artist_rr"
+    ],
+    "artifact": "1fca712dcf11d7379cefba506c7e13ea452412bedfc9d1c6e292ec39bc319bb7",
+    "bytes": 44752482,
+    "rss_bytes": 3804413952
+  },
+  "binding": {
+    "fit.json": "7171ae4d55336b9141db386d2d03c0762d3766e4229f1134d54fd252c1a884f4",
+    "unresolved_check.py": "16f050c34e73f516ddc4fc477fd90892c1231277da85760beadca7debcba3e48",
+    "artists.private": "2f77e32684317d9a539f7ff4edf70deb26413dbe3c0c8d885654bde3e412eec8",
+    "conditional_check.py": "952e53f6dfd3461a5e0fdfd59470583f1cff1f174d4a5c005170e3131536ad9d",
+    "retention.py": "f22b7f51ee29066c62fe3d5f2dc3da8352eea339fd43267bdc30f5db47e3eafc",
+    "evaluate.py": "c4beba399645293490097e33e776ba267d0019b9dfe28bdde31b442ad5b3eae4"
+  },
+  "reducer": "f286cec79f17aa2bb44df0a0a3fbb2518ca5996cf73d076150f8918034ec881e",
+  "contrast": "764136e527d3adb2e07b17803be1005eb1abbafeb03b6c2f4a584241548bbe95",
+  "ledger": "dacf884bee3ee4380ebccf62d6a2de321e1704201d69faa1acf4729f28380a99",
+  "queries": 1322,
+  "cross_positions": 1968,
+  "bootstrap": {
+    "unit": "playlist",
+    "draws": 2000,
+    "seed": 42
+  },
+  "channel": {
+    "candidates": 504800,
+    "hits": 153,
+    "incremental": 69,
+    "additional_reachable_pairs": 13
+  },
+  "policies": {
+    "archive": {
+      "recall": 0.17360060514372164,
+      "joint": 0.07261724659606657,
+      "precision10": 0.005181543116490167,
+      "ndcg10": 0.025183731785969915,
+      "mrr10": 0.017224233364551065,
+      "exact5": 0.0022692889561270802,
+      "exact10": 0.0030257186081694403,
+      "artist_ild5": 0.6991301059001512,
+      "tail10": 0.058245083207261725,
+      "candidates": 2446043,
+      "union_hits": 806,
+      "union_joint": 195,
+      "known_hits": 459,
+      "cross_hits": 294,
+      "cross_top10": 66,
+      "known_positions": 2262,
+      "joint_count": 96,
+      "exact5_count": 3,
+      "hits10": 137,
+      "new_targets_kept": 0,
+      "new_pairs_kept": 0,
+      "coverage10": 0.05865539452495974,
+      "artist_gini10": 0.97281591838454,
+      "exposed_artists": 1691,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 13.73608349240385,
+        "p90": 14.613008871674538,
+        "p95": 14.913221314782277,
+        "p99": 15.51425109617412
+      }
+    },
+    "ablation": {
+      "recall": 0.17095310136157338,
+      "joint": 0.07413010590015129,
+      "precision10": 0.004236006051437216,
+      "ndcg10": 0.02174445381353827,
+      "mrr10": 0.015572094949931562,
+      "exact5": 0.0015128593040847202,
+      "exact10": 0.0030257186081694403,
+      "artist_ild5": 0.700441250630358,
+      "tail10": 0.05990922844175492,
+      "candidates": 2852382,
+      "union_hits": 875,
+      "union_joint": 208,
+      "known_hits": 452,
+      "cross_hits": 287,
+      "cross_top10": 51,
+      "known_positions": 2262,
+      "joint_count": 98,
+      "exact5_count": 2,
+      "hits10": 112,
+      "new_targets_kept": 1,
+      "new_pairs_kept": 0,
+      "coverage10": 0.06057434245840043,
+      "artist_gini10": 0.9731583439346356,
+      "exposed_artists": 1630,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 17.648499546339735,
+        "p90": 18.59945262549445,
+        "p95": 18.904143694089726,
+        "p99": 19.525294463383034
+      }
+    },
+    "restricted": {
+      "recall": 0.17549167927382753,
+      "joint": 0.07413010590015129,
+      "precision10": 0.0045385779122541605,
+      "ndcg10": 0.021866795844522124,
+      "mrr10": 0.014832174675215522,
+      "exact5": 0.0015128593040847202,
+      "exact10": 0.0037821482602118004,
+      "artist_ild5": 0.7001134644478063,
+      "tail10": 0.06301059001512858,
+      "candidates": 2446043,
+      "union_hits": 806,
+      "union_joint": 195,
+      "known_hits": 464,
+      "cross_hits": 298,
+      "cross_top10": 55,
+      "known_positions": 2262,
+      "joint_count": 98,
+      "exact5_count": 2,
+      "hits10": 120,
+      "new_targets_kept": 0,
+      "new_pairs_kept": 0,
+      "coverage10": 0.06101717659688674,
+      "artist_gini10": 0.9728926169752952,
+      "exposed_artists": 1650,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 16.97341600083746,
+        "p90": 17.922921001445502,
+        "p95": 18.23655975749716,
+        "p99": 18.765949677326716
+      }
+    },
+    "full": {
+      "recall": 0.17738275340393345,
+      "joint": 0.07413010590015129,
+      "precision10": 0.004462934947049925,
+      "ndcg10": 0.02163685511890583,
+      "mrr10": 0.014745575486876546,
+      "exact5": 0.0015128593040847202,
+      "exact10": 0.0037821482602118004,
+      "artist_ild5": 0.7012228946041351,
+      "tail10": 0.06267019667170953,
+      "candidates": 2852382,
+      "union_hits": 875,
+      "union_joint": 208,
+      "known_hits": 469,
+      "cross_hits": 303,
+      "cross_top10": 53,
+      "known_positions": 2262,
+      "joint_count": 98,
+      "exact5_count": 2,
+      "hits10": 118,
+      "new_targets_kept": 8,
+      "new_pairs_kept": 0,
+      "coverage10": 0.060721953837895866,
+      "artist_gini10": 0.9729785816125532,
+      "exposed_artists": 1645,
+      "artist_universe": 14833,
+      "local_ms": {
+        "p50": 17.520438006613404,
+        "p90": 18.4684292122256,
+        "p95": 18.781982982181944,
+        "p99": 19.331697685993277
+      }
+    }
+  },
+  "contrasts": {
+    "full_minus_archive": {
+      "cross_hits": {
+        "mean": 0.004573170731707317,
+        "ci95": [
+          -0.0036115074036775943,
+          0.013319842808647939
+        ],
+        "wins": 43,
+        "losses": 34,
+        "ties": 1245
+      },
+      "recall": {
+        "mean": 0.0037821482602118004,
+        "ci95": [
+          -0.0030257186081694403,
+          0.01096822995461422
+        ],
+        "wins": 50,
+        "losses": 40,
+        "ties": 1232
+      },
+      "joint": {
+        "mean": 0.0015128593040847202,
+        "ci95": [
+          -0.0045385779122541605,
+          0.007564296520423601
+        ],
+        "wins": 9,
+        "losses": 7,
+        "ties": 1306
+      },
+      "precision10": {
+        "mean": -0.0007186081694402421,
+        "ci95": [
+          -0.0013625189107413012,
+          -3.7821482602118034e-05
+        ],
+        "wins": 29,
+        "losses": 50,
+        "ties": 1243
+      },
+      "ndcg10": {
+        "mean": -0.003546876667064081,
+        "ci95": [
+          -0.006921122918615974,
+          -0.00021688262529214047
+        ],
+        "wins": 56,
+        "losses": 78,
+        "ties": 1188
+      },
+      "exact5": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.0037821482602118004,
+          0.0015128593040847202
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 1319
+      },
+      "artist_ild5": {
+        "mean": 0.0020927887039838607,
+        "ci95": [
+          -0.0025724911749873936,
+          0.007148890569843668
+        ],
+        "wins": 498,
+        "losses": 440,
+        "ties": 384
+      },
+      "tail10": {
+        "mean": 0.004425113464447806,
+        "ci95": [
+          0.001248108925869894,
+          0.007639939485627837
+        ],
+        "wins": 226,
+        "losses": 178,
+        "ties": 918
+      },
+      "all_positions": {
+        "rescued": 51,
+        "displaced": 41
+      },
+      "cross_positions": {
+        "rescued": 44,
+        "displaced": 35
+      }
+    },
+    "full_minus_ablation": {
+      "cross_hits": {
+        "mean": 0.008130081300813009,
+        "ci95": [
+          0.0005101651545664044,
+          0.01604023646071701
+        ],
+        "wins": 38,
+        "losses": 23,
+        "ties": 1261
+      },
+      "recall": {
+        "mean": 0.006429652042360061,
+        "ci95": [
+          0.00037821482602118004,
+          0.012859304084720122
+        ],
+        "wins": 44,
+        "losses": 28,
+        "ties": 1250
+      },
+      "joint": {
+        "mean": 0.0,
+        "ci95": [
+          -0.00529500756429652,
+          0.00529500756429652
+        ],
+        "wins": 7,
+        "losses": 7,
+        "ties": 1308
+      },
+      "precision10": {
+        "mean": 0.00022692889561270804,
+        "ci95": [
+          -0.00034039334341906205,
+          0.0007564296520423601
+        ],
+        "wins": 31,
+        "losses": 25,
+        "ties": 1266
+      },
+      "ndcg10": {
+        "mean": -0.00010759869463243719,
+        "ci95": [
+          -0.0026257141063668814,
+          0.0023933230535174983
+        ],
+        "wins": 51,
+        "losses": 59,
+        "ties": 1212
+      },
+      "exact5": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "artist_ild5": {
+        "mean": 0.0007816439737771053,
+        "ci95": [
+          -0.0029377836611195166,
+          0.004526601109430152
+        ],
+        "wins": 436,
+        "losses": 423,
+        "ties": 463
+      },
+      "tail10": {
+        "mean": 0.0027609682299546143,
+        "ci95": [
+          -0.0002656959152798788,
+          0.005824508320726172
+        ],
+        "wins": 198,
+        "losses": 196,
+        "ties": 928
+      },
+      "all_positions": {
+        "rescued": 46,
+        "displaced": 29
+      },
+      "cross_positions": {
+        "rescued": 40,
+        "displaced": 24
+      }
+    },
+    "full_minus_restricted": {
+      "cross_hits": {
+        "mean": 0.002540650406504065,
+        "ci95": [
+          -0.0005168159275843805,
+          0.006063975540645127
+        ],
+        "wins": 8,
+        "losses": 3,
+        "ties": 1311
+      },
+      "recall": {
+        "mean": 0.0018910741301059002,
+        "ci95": [
+          -0.00037821482602118004,
+          0.0045385779122541605
+        ],
+        "wins": 8,
+        "losses": 3,
+        "ties": 1311
+      },
+      "joint": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "precision10": {
+        "mean": -7.564296520423601e-05,
+        "ci95": [
+          -0.00018910741301059002,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 1320
+      },
+      "ndcg10": {
+        "mean": -0.00022994072561629108,
+        "ci95": [
+          -0.0005692100542272448,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 3,
+        "ties": 1319
+      },
+      "exact5": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 1322
+      },
+      "artist_ild5": {
+        "mean": 0.0011094301563287945,
+        "ci95": [
+          0.0004286434694906705,
+          0.0018532526475037816
+        ],
+        "wins": 30,
+        "losses": 12,
+        "ties": 1280
+      },
+      "tail10": {
+        "mean": -0.00034039334341906205,
+        "ci95": [
+          -0.0007186081694402421,
+          3.149271060774839e-20
+        ],
+        "wins": 6,
+        "losses": 14,
+        "ties": 1302
+      },
+      "all_positions": {
+        "rescued": 8,
+        "displaced": 3
+      },
+      "cross_positions": {
+        "rescued": 8,
+        "displaced": 3
+      }
+    },
+    "restricted_minus_archive": {
+      "cross_hits": {
+        "mean": 0.0020325203252032522,
+        "ci95": [
+          -0.006076257634433462,
+          0.010265819053218895
+        ],
+        "wins": 37,
+        "losses": 33,
+        "ties": 1252
+      },
+      "recall": {
+        "mean": 0.0018910741301059002,
+        "ci95": [
+          -0.0045385779122541605,
+          0.00869894099848714
+        ],
+        "wins": 44,
+        "losses": 39,
+        "ties": 1239
+      },
+      "joint": {
+        "mean": 0.0015128593040847202,
+        "ci95": [
+          -0.0045385779122541605,
+          0.007564296520423601
+        ],
+        "wins": 9,
+        "losses": 7,
+        "ties": 1306
+      },
+      "precision10": {
+        "mean": -0.0006429652042360062,
+        "ci95": [
+          -0.00132375189107413,
+          3.782148260211799e-05
+        ],
+        "wins": 29,
+        "losses": 48,
+        "ties": 1245
+      },
+      "ndcg10": {
+        "mean": -0.00331693594144779,
+        "ci95": [
+          -0.006661653165050085,
+          2.260056335054094e-05
+        ],
+        "wins": 57,
+        "losses": 77,
+        "ties": 1188
+      },
+      "exact5": {
+        "mean": -0.0007564296520423601,
+        "ci95": [
+          -0.0037821482602118004,
+          0.0015128593040847202
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 1319
+      },
+      "artist_ild5": {
+        "mean": 0.0009833585476550668,
+        "ci95": [
+          -0.0037194276348966235,
+          0.005963502269288951
+        ],
+        "wins": 492,
+        "losses": 447,
+        "ties": 383
+      },
+      "tail10": {
+        "mean": 0.004765506807866868,
+        "ci95": [
+          0.0016253782148260216,
+          0.00794251134644478
+        ],
+        "wins": 228,
+        "losses": 177,
+        "ties": 917
+      },
+      "all_positions": {
+        "rescued": 45,
+        "displaced": 40
+      },
+      "cross_positions": {
+        "rescued": 38,
+        "displaced": 34
+      }
+    }
+  },
+  "passed": false
+}
