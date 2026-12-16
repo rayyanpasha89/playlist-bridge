@@ -401,3 +401,25 @@ There were 212 winning, 68 losing and 1,720 tied playlists for recall. The gain 
 **Limits and cost.** Two thousand paired playlist resamples, seed 42. These training screens have been examined repeatedly. Intervals omit curator dependence, representation variance, refits and multiplicity. Names can collide, contain noise or reflect playlist themes. Aggregate explanations cannot establish musical compatibility. Setup took 2.45 s, projections occupied 44,288,000 bytes, preparation and both fits took 65.84 s after common input loading and peak process RSS was 3,804,413,952 bytes. Local p95 includes shared generation plus each scorer and decoder. The archive timing came from its own run. No cloud timing.
 
 On this machine `.venv/bin/python -m deployment.quality.unresolved_report` verifies the saved paired aggregate without model execution. In a fresh authorized workspace only, use unresolved_fit, unresolved_check and unresolved_report in that order under umask 077. Retain private models, row-level outputs and raw descriptions outside Git.
+
+## EXP-106 · Does the retrieval gain reach the screen?
+
+[Analysis plan](../../../docs/visible_recovery_protocol.md) at c3f84a1 · [reducer](../../../deployment/quality/visibility.py) · [aggregate](visibility.json) · [tests](../../../tests/test_visibility.py)
+
+**Why measure it?** The app shows five pairs. The charter top ten counts distinct items per position drawn from a longer list of pairs. On the second development sample there were 110 correct positions at ten for the challenger. Only 38 appeared in the right column of an actual displayed alternative. Repeated appearances count once. The 335 unavailable positions stay in the denominator. The archive contains generated alternatives, without impression or listening data.
+
+| Correct historical song in its own position | By first alternative | By two | By three | By four | By five | Correct positions / 2,000 | Of which tail | Wrong position only |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Frozen MMR | 10 | 16 | 18 | 24 | 26 | 26 | 2 | 11 |
+| Boosted MMR | 16 | 25 | 26 | 32 | 36 | 38 | 9 | 15 |
+| Boosted with fifth-pair discovery | 16 | 25 | 26 | 32 | 38 | 40 | 12 | 18 |
+
+Columns through five count playlists out of 1,000 with at least one match so far. Two correct positions can belong to one playlist. The tail starts after the first 10,000 training songs in popularity order. The reducer checks the original model and sample bindings, per-query ordering, eligibility, aggregate top-ten and K100 totals, exact pair counts and the 396 fifth-pair changes.
+
+**Primary result remains unresolved.** The challenger gained 24 playlists and lost 14, with 962 ties. At least one correctly positioned song appeared on 3.60% versus 2.60% of playlists, a difference of +1.00 percentage point [−0.19, +2.24]. Resample 691 curator-name clusters in pairs for 2,000 draws with seed 42. A positive retrieval interval from EXP-103 does not carry through to this display outcome. Replacing bridge five gave three gains and one loss versus boosted, +0.20 points [−0.20, +0.60]. Higher tail exposure and recovery of a historical song answer different questions.
+
+**Could simply rearranging the five fix exact matches?** Among boosted slates, both target songs appeared anywhere on just three. Two already contained the exact ordered pair. The third contained it in reverse. Recombining within columns could add zero exact hits. Even with free reordering and oracle knowledge, the maximum is three. The frozen route had just one reverse match and zero exact. These bounds apply after songs have been selected for display. The much higher candidate-pool ceiling in EXP-92 concerns a different stage and sample.
+
+**Cross-artist check.** On 583 playlists by 454 curator names where neither target artist matched either endpoint, six frozen and ten boosted slates contained at least one correctly placed answer. Nine gains and five losses give +0.69 points [−0.52, +2.04]. Discovery changed one each way. Across all three policies zero of those 583 slates contained both target songs anywhere. The primary decision stays unchanged. Preserve the reference and evaluate alternatives with listeners before making a claim about usefulness. No new model or timing run. Prior measures were known, names can alias, and this exploratory interval omits search over earlier research ideas.
+
+Verify with `.venv/bin/python -m deployment.quality.visibility` in the existing private checkout. The reducer uses no scorer, service or response database.
