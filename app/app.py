@@ -1,5 +1,8 @@
 """Playlist Bridge: local research application, using the measured P1 policy."""
 
+import os
+import subprocess
+
 import pandas as pd
 import streamlit as st
 
@@ -12,15 +15,25 @@ st.caption("Two endpoints. Two missing tracks. Multiple possible musical journey
 
 
 @st.cache_resource
-def load():
+def load(bundle_only):
+    if bundle_only:
+        from deployment.sprint.host import application
+
+        return application()
     return load_application()
 
 
+bundle_only = os.getenv("PB_BUNDLE_ONLY") == "yes"
 try:
     with st.spinner("Verifying catalog and loading local models"):
-        app = load()
-except (FileNotFoundError, ValueError, RuntimeError) as exc:
-    st.error(f"Local application could not load: {exc}")
+        app = load(bundle_only)
+except (OSError, ValueError, RuntimeError, KeyError, subprocess.CalledProcessError) as exc:
+    if not bundle_only and isinstance(exc, ValueError):
+        st.error(f"Local application could not load: {exc}")
+    else:
+        st.error(
+            "Could not verify the local model and catalog. Check the release files and environment."
+        )
     st.stop()
 
 st.caption(
@@ -28,7 +41,8 @@ st.caption(
 )
 mode = st.sidebar.selectbox(
     "Demo mode",
-    ["Reference", "Sprint cascade", "Cold start", "Quality experiment"],
+    ["Reference", "Sprint cascade", "Cold start"]
+    + ([] if bundle_only else ["Quality experiment"]),
     key="demo_mode",
 )
 if st.session_state.get("last_mode") != mode:

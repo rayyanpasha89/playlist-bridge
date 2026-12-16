@@ -337,9 +337,16 @@ def send_batch(call, batch, attempts=4):
 
 
 class Search:
-    def __init__(self, mode, cloud=False, write=False, *, version_only=False):
+    def __init__(
+        self, mode, cloud=False, write=False, *, version_only=False, search_run=None
+    ):
         require(mode in MODES, "Mode")
         require(not (version_only and write), "Version probe is read-only")
+        require(
+            search_run is None
+            or (cloud and mode == "warm" and not write and not version_only),
+            "Separate run requires read-only warm search",
+        )
         self.version_only = version_only
         self.session = requests.Session()
         self.session.trust_env = False
@@ -355,13 +362,18 @@ class Search:
                 self.index = ""
             else:
                 prefix = os.environ["PB_SEARCH_PREFIX"]
-                run = os.environ["PB_RUN"]
+                run = os.environ["PB_RUN"] if search_run is None else search_run
                 require(
                     re.fullmatch("[a-z][a-z0-9]{0,31}", prefix)
                     and re.fullmatch("[a-z][a-z0-9]{0,19}", run),
                     "Assigned index scope",
                 )
                 self.index = f"{prefix}_playlist_bridge_v1_{mode}_{run}"
+                if search_run is not None:
+                    require(
+                        self.index == os.getenv("PB_SEARCH_BENCHMARK"),
+                        "Unapproved search run",
+                    )
                 action = "index" if write else "search"
                 require(
                     os.getenv("PB_APPROVE") == action + "/" + self.index,

@@ -19,6 +19,7 @@ from deployment.day11.tournament import transitions
 from deployment.day11.workbench import benchmark_scope, gremlin, neighbours
 from deployment.sprint.collect import DEPTH, texts
 from deployment.sprint.fusion import compact_fuse
+from deployment.sprint.host import EVIDENCE
 from deployment.sprint.scorecard import load_cascade
 from mlops.bundle import require
 from retrieval.modalities import fuse, positive_topk
@@ -42,7 +43,9 @@ def rescue(pop, text_scores=None, exclude=(), k=10):
         (
             int(i),
             "metadata" if i in content else "popularity",
-            float(text_scores[i] if i in content else pop[i]),
+            float(
+                text_scores[i] if text_scores is not None and i in content else pop[i]
+            ),
         )
         for i in hits
     ]
@@ -75,7 +78,10 @@ class Demo:
             self.scope = benchmark_scope(Path(graph_root))
         self.clients = []
         if live:
-            self.clients = [Search("warm", cloud=True) for _ in range(2)]
+            kwargs = {}
+            if graph_root and "PB_SEARCH_RUN" in os.environ:
+                kwargs["search_run"] = os.environ["PB_SEARCH_RUN"]
+            self.clients = [Search("warm", cloud=True, **kwargs) for _ in range(2)]
             for client in self.clients:
                 require(
                     client.index == os.getenv("PB_SEARCH_BENCHMARK"),
@@ -86,16 +92,24 @@ class Demo:
 
     def graph(self, a, d):
         if self.scope:
-            return [
-                [
-                    x
-                    for x, _ in neighbours(
-                        gremlin, self.scope, f"pb1:t:{i:06d}", reverse
-                    )
-                    if x not in (a, d)
-                ]
-                for i, reverse in ((a, False), (d, True))
-            ]
+            channels = []
+            for i, reverse, matrix in (
+                (a, False, self.s.c.edges),
+                (d, True, self.backward),
+            ):
+                remote = neighbours(gremlin, self.scope, f"pb1:t:{i:06d}", reverse)
+                row = matrix.getrow(i)
+                expected = sorted(
+                    zip(row.indices, row.data, strict=True),
+                    key=lambda x: (-x[1], x[0]),
+                )
+                require(
+                    remote == expected
+                    and all(type(w) in (int, float) for _, w in remote),
+                    "Neptune snapshot mismatch",
+                )
+                channels.append([x for x, _ in remote if x not in (a, d)])
+            return channels
         return [
             transitions(m, x, (a, d))
             for m, x in ((self.s.c.edges, a), (self.backward, d))
@@ -111,7 +125,9 @@ class Demo:
             "Invalid request",
         )
         with self.lock, threadpool_limits(limits=1):
+            graph_start = perf_counter()
             graph = self.graph(a, d)
+            graph_end = perf_counter()
             if self.clients:
                 excluded = [self.s.c.songs[i] for i in (a, d)]
                 q = queries(self.s, a, d)
@@ -144,6 +160,7 @@ class Demo:
                     for j, score in enumerate(self.s.snapshot.scores(a, d))
                 ]
                 names = ("Exact MLP", "NEXT_TRACK")
+            fusion_start = perf_counter()
             if self.clients:
                 # The remote queries filter both endpoints. Check that contract
                 # before using candidate-only RRF so a bad response fails closed.
@@ -166,7 +183,7 @@ class Demo:
                 from models.sprint_calibration import TARGET, features, predict
 
                 if self.logistic is None:
-                    proof = json.loads((TARGET.parent / "calibrated.json").read_text())
+                    proof = json.loads(EVIDENCE.read_text())["calibrated"]
                     require(
                         file_hash(TARGET / "model.json") == proof["model_hash"],
                         "Ranker digest",
@@ -228,6 +245,10 @@ class Demo:
                 else 0,
                 "search": "OpenSearch" if self.clients else "local exact",
                 "graph": "Neptune" if self.scope else "training snapshot",
+                "queue_and_setup_ms": (graph_start - start) * 1000,
+                "graph_ms": (graph_end - graph_start) * 1000,
+                "search_and_encoding_ms": (fusion_start - graph_end) * 1000,
+                "fusion_ms": (retrieval - fusion_start) * 1000,
                 "retrieval_ms": (retrieval - start) * 1000,
                 "scoring_ms": (scored - retrieval) * 1000,
                 "display_ms": (end - scored) * 1000,

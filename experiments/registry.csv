@@ -118,3 +118,4 @@ EXP-86,13,Joint recovery loss audit,locally verified,quality_v1/pair_audit.json.
 EXP-87,12,Full-depth fusion parity and depth sensitivity,locally verified and live smoke,quality_v1/depth_audit.json. Ordered parity 900/900 at full depth. Two live slots matched. One request 2274.89 ms. Shallower replay changes lists
 EXP-88,13,Training-only artist and title expansion,locally verified,quality_v1/context.json. Joint K100 94 versus control 88 of 1322 with interval spanning zero. Same scorer restricted to original candidates kept 96. No promotion
 EXP-89,13,Partner support before K100,locally verified,quality_v1/retention.json. Three joint wins and three losses over 1322 internal queries. Primary criterion failed. Retain independent selection
+EXP-90,10,Private CPU serving rehearsal,locally verified,sprint6_v1/cpu_serving.json. 201 successful label-free requests. Warm caller p95 35.10 ms. Joint cloud transport simulated only

@@ -71,15 +71,21 @@ def cold(app):
     st.write(
         "Find related warm tracks from the metadata of a song absent from training, or use an anonymous popularity fallback."
     )
-    try:
-        description = example()
-    except (OSError, RuntimeError, ValueError, sqlite3.Error):
+    if os.getenv("PB_BUNDLE_ONLY") == "yes":
         description = ""
-        st.warning(
-            "Metadata example unavailable. The popularity fallback is available."
+        st.caption(
+            "Enter an artist and title. This CPU demo only stores the warm catalog."
         )
+    else:
+        try:
+            description = example()
+        except (OSError, RuntimeError, ValueError, sqlite3.Error):
+            description = ""
+            st.warning(
+                "Metadata example unavailable. The popularity fallback is available."
+            )
     text = st.text_input(
-        "Artist and title from the cold catalog", value=description, key="cold_text"
+        "Artist and title for a new track", value=description, key="cold_text"
     )
     empty = st.toggle("Use popularity only", key="no_history")
     if st.button("Find tracks", key="rescue"):
@@ -132,7 +138,15 @@ def sprint(app, a, d):
             result = demo_resource(app, app.catalog_sha256, live, root).request(
                 a, d, policy
             )
-        except (OSError, ValueError, KeyError, RuntimeError, requests.RequestException):
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            RuntimeError,
+            requests.RequestException,
+            TypeError,
+            IndexError,
+        ):
             st.warning(
                 "Experimental route unavailable. Showing the local popularity baseline."
             )
@@ -170,7 +184,7 @@ def sprint(app, a, d):
         with st.container(border=True):
             st.write(f"**{j}**", " → ".join(app.labels[i] for i in row["path"]))
             st.caption(
-                "NEXT_TRACK counts in training · "
+                "NEXT_TRACK counts from the local training snapshot · "
                 + " / ".join(map(str, row["counts"]))
                 + ". A zero means no observed transition."
             )
