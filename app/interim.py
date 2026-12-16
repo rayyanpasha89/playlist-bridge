@@ -12,10 +12,13 @@ import streamlit as st
 from deployment.day11.audit import frozen_service
 from deployment.day11.search import Search
 from deployment.sprint.interim import RESULTS, graph_demo, probe
+from deployment.sprint.review_proof import classroom_open, graph_schema, search_proof
 
-st.set_page_config(page_title="Playlist Bridge | Interim review", layout="centered")
+st.set_page_config(
+    page_title="Playlist Bridge | Professor walkthrough", layout="centered"
+)
 st.title("Playlist Bridge")
-st.caption("Rayyan Pasha  /  Sprint 6  /  16 December 2026  /  Interim review")
+st.caption("Rayyan Pasha  /  Sprint 6  /  Professor walkthrough")
 repo = "https://github.com/rayyanpasha89/playlist-bridge"
 st.sidebar.header("Walkthrough")
 view = st.sidebar.radio(
@@ -29,6 +32,7 @@ view = st.sidebar.radio(
         "New experiments",
     ],
     key="section",
+    bind="query-params",
 )
 st.sidebar.link_button("GitHub repository", repo)
 st.sidebar.link_button(
@@ -38,7 +42,12 @@ st.sidebar.link_button("Recommendation demo", "http://127.0.0.1:8501")
 st.sidebar.caption(
     "Only the OpenSearch button sends requests to AWS. Graph queries run separately in the private Workbench."
 )
-live = os.getenv("PB_REVIEW_LIVE") == "yes"
+live = os.getenv("PB_REVIEW_LIVE") == "yes" and classroom_open()
+st.sidebar.caption(
+    "Classroom reads available on request"
+    if live
+    else "Saved classroom results · no AWS requests"
+)
 
 
 @st.cache_resource(max_entries=1, show_spinner="Verifying the frozen encoder…")
@@ -57,7 +66,30 @@ def search_view():
     )
     st.caption("Saved ingestion check · 85,051 documents · 85,051 vectors · 2.19.0")
     if not live:
-        st.info("Offline review. Only the saved evidence is available.")
+        st.info("Saved classroom run. No live query was sent.")
+        try:
+            fields, timing = search_proof()
+        except (OSError, KeyError, TypeError, ValueError):
+            st.warning(
+                "Mapping could not be verified. Use the published service report."
+            )
+            return
+        st.write(
+            "Artist and title use **BM25** with k1 = 1.2 and b = 0.75. "
+            "The vector field uses **FAISS HNSW** with inner product. "
+            "Both fields belong to the same song document."
+        )
+        st.caption(
+            f"Saved warm client p95 · BM25 {timing['A']:.2f} ms · "
+            f"vector {timing['vector']:.2f} ms · ten follow-ups each. "
+            "Both missed the 20 ms target."
+        )
+        st.markdown("**Index mapping verified against the saved ingestion digest**")
+        st.json(fields, expanded=True)
+        st.link_button(
+            "Show the mapping code",
+            repo + "/blob/main/deployment/day11/search.py#L44-L75",
+        )
         return
     with st.form("probe"):
         left = st.text_input(
@@ -165,6 +197,15 @@ elif view == "Neptune":
     st.write(
         "Three paths verified · 900/900 ordered, weighted neighbour lists matched the local snapshot. A transition describes playlist order, not a listening event."
     )
+    if not live:
+        st.graphviz_chart(
+            graph_schema(v["edges"]),
+            width="stretch",
+            alt="A curator selects a track. Tracks link to artists, tags and later tracks. Edge labels give counts across the saved training graph.",
+        )
+        st.caption(
+            "Schema with saved edge totals. The loops link two tracks of the same type. A live path requires the classroom Workbench."
+        )
     st.link_button(
         "Open Neptune notebooks in Mumbai",
         "https://ap-south-1.console.aws.amazon.com/neptune/home?region=ap-south-1#notebooks:",
@@ -267,6 +308,26 @@ elif view == "Stage 2":
     st.caption(
         "Stage 3 · MMR raised artist diversity from .464 to .640 while Gini stayed .9872. No exact historical pair appeared among the first five on this panel."
     )
+    audit = json.loads((RESULTS / "classroom_display.json").read_text())["all"]
+    base, final = audit["stage1"], audit["mmr"]
+    st.markdown("**How much reached the five displayed alternatives?**")
+    st.write(
+        f"The pair decoder showed at least one correct song in {base['by_5']} of 450 playlists. "
+        f"After the blend and MMR it was {final['by_5']} of 450. "
+        "Ten playlists gained a match and nine lost one. The interval includes zero."
+    )
+    st.caption(
+        "Offline replay of the archived classroom inputs. The top ten count distinct songs per column from a longer ordering."
+    )
+    with st.expander("Trace one example from retrieval to display"):
+        from deployment.sprint.show_trace import example
+
+        try:
+            st.code(example(1, "mmr"), language=None, wrap_lines=True)
+        except (OSError, ValueError, TypeError, LookupError, RuntimeError):
+            st.info(
+                "The anonymized replay requires the private Mac. The table above uses saved aggregate results."
+            )
 else:
     st.subheader("A separate retrieval experiment")
     st.write(
