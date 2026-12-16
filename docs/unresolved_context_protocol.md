@@ -15,3 +15,7 @@ Fit two new histogram boosters with unchanged EXP-88 settings on the same candid
 ## Decision
 
 Primary comparison is position Recall@100 for 1,968 known target artists differing from both known endpoint artists, full route minus EXP-88 restricted. Use 2,000 paired whole-query bootstrap draws with seed 42, recomputing denominators. A follow-up requires at least +0.5 percentage point estimated gain, a positive lower 95% endpoint, and no observed losses in overall recall, joint retrieval, NDCG@10 or exact five. Otherwise close the variant. No post hoc selection or change to the demo, listener packs or warm-v1. Report all routes, rescued and displaced positions, reach, top-ten and joint effects, diversity, exposure, setup, memory and local latency. Describe sampling and metadata limitations. Stop after the locked comparison.
+
+### Numerical clarification before supervision
+
+The first prefix projection stopped on the explicit unit-or-zero invariant before any booster fit, case scoring or artifact write. Scikit-learn protects scales below ten float32 epsilons during normalization. For this new representation, count and mask those numerical residuals as unsupported at each normalization step. Keep the unit-or-zero check unchanged. Record their observed range when present. The verified warm-v1 items retain their exact original magnitudes and inner product.
