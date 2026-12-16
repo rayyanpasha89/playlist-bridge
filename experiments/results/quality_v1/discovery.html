@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlist Bridge · Artist recovery and discovery</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#192433,#f0f4fb));--sub:var(--muted-foreground,light-dark(#48596b,#b2bed0));--line:var(--border,light-dark(#dbe2eb,#334155));--sea:var(--chart-2,light-dark(#087d76,#40c9b5));--blue:var(--chart-1,light-dark(#5464c9,#9ea6fa))}
+body{margin:0;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}main{max-width:740px;margin:auto}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:5px 0 13px}
+button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);font:inherit;font-weight:550;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--sea) 13%,transparent);border-color:var(--sea)}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.45px;margin:8px 0}
+p{margin:6px 0 12px}small,footer,.sub{font-size:12.5px;color:var(--sub)}
+.graph{padding:12px 0;margin-bottom:10px;border-block:1px solid var(--line)}
+.row{display:grid;grid-template-columns:140px minmax(30px,1fr) 51px;gap:10px;align-items:center;margin:9px 0}
+.row strong{text-align:right}.bar{height:12px;overflow:hidden;border-radius:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.row:last-child i{background:var(--sea)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.results b{display:block;font-size:21px;line-height:1.35}.results span{font-size:13px}
+footer{border-top:1px solid var(--line);padding:8px 0 4px}
+@media(max-width:440px){body{font-size:13px}.row{grid-template-columns:106px minmax(30px,1fr) 43px;gap:6px}.results b{font-size:18px}h2{font-size:18px}.results span{font-size:12px}button{padding:6px 9px}}
+</style></head>
+<body><main>
+<header aria-label="Analysis"><button aria-pressed="true" id="fresh">Cold-song discovery</button><button aria-pressed="false" id="artists">Cross-artist recovery</button></header>
+<section aria-live="polite" id="view"></section>
+<footer>Playlist Bridge · Rayyan Pasha · Second development sample · No listener ratings</footer>
+</main><script>
+const data={"artist_ceiling":{"reference":{"exact_song":6,"artist_only":17,"missing_artist":1143,"any_artist":23,"both_columns":0,"ordered_artists":0,"recombination_only":0,"other_lists_expected_positions":5.580756013745704},"boost":{"exact_song":10,"artist_only":27,"missing_artist":1129,"any_artist":35,"both_columns":2,"ordered_artists":1,"recombination_only":1,"other_lists_expected_positions":6.352233676975945},"playlists":583,"clusters":454,"any_artist_delta":{"wins":24,"losses":12,"ties":547,"delta":0.02058319039451115,"ci95":[0.0016693101925283125,0.04098641365371658]}},"cold_discovery":{"reasons":{"selected":832,"unknown_artist":45,"missing_tags":118,"no_repeat":5},"routes":{"original":{"visible":38,"warm_hits":38,"cold_hits":0,"exact":2,"artist_ild":0.7053666666666655,"distinct":5.142,"exact_gain":0,"exact_loss":0,"unique_cold":0},"endpoint":{"visible":38,"warm_hits":38,"cold_hits":0,"exact":2,"artist_ild":0.7716166666666656,"distinct":5.974,"exact_gain":0,"exact_loss":0,"unique_cold":692},"balanced":{"visible":38,"warm_hits":38,"cold_hits":0,"exact":2,"artist_ild":0.7717833333333325,"distinct":5.974,"exact_gain":0,"exact_loss":0,"unique_cold":614}},"acoustics":{"tempo":{"complete":817,"missing":15,"clusters":592,"means":{"original":0.31746603300784,"endpoint":0.32139942949120165,"balanced":0.32470499356661253},"balanced_minus_endpoint":0.00330556407541087,"ci95":[-0.006895330438091038,0.013174432835468056],"lower":348,"higher":354,"same":115},"loudness":{"complete":817,"missing":15,"clusters":592,"means":{"original":4.7992729498164035,"endpoint":5.375642594859244,"balanced":5.483402692778462},"balanced_minus_endpoint":0.10776009791921662,"ci95":[-0.1667503580678581,0.3698010237640881],"lower":335,"higher":367,"same":115},"meets_threshold":false},"cold_available":329,"unavailable":6,"playlists":1000}};
+const report=data.cold_discovery, artist=data.artist_ceiling, el=id=>document.getElementById(id);
+function graph(title,rows,max,digits){
+ const bars=rows.map(([label,n])=>'<div class="row"><span>'+label+'</span><div class="bar" aria-hidden="true"><i style="width:'+100*n/max+'%"></i></div><strong>'+n.toFixed(digits)+'</strong></div>').join('');
+ return '<div class="graph"><b>'+title+'</b>'+bars+'</div>'
+}
+function counts(rows){return '<div class="results">'+rows.map(([n,text])=>'<span><b>'+n+'</b>'+text+'</span>').join('')+'</div>'}
+function show(fresh){
+ el("fresh").setAttribute("aria-pressed",String(fresh));el("artists").setAttribute("aria-pressed",String(!fresh));
+ const r=report.routes, m=report.acoustics.loudness;
+ el('view').innerHTML=fresh?
+ "<h2>More variety, no additional historical matches</h2><p>In "+report.reasons.selected+" of "+report.playlists.toLocaleString('en-US')+" playlists, a song with no training history replaced a repeat in bridge five. The first four bridges stayed unchanged.</p>"+
+ graph("Artist diversity by tag ranking rule · 0 to 1",[["Original",r.original.artist_ild],["One neighbor",r.endpoint.artist_ild],["Both neighbors",r.balanced.artist_ild]],1,4)+
+ counts([[r.balanced.unique_cold,"distinct cold songs under balanced ranking"],[r.balanced.warm_hits+" / "+r.original.warm_hits,"visible warm matches retained"],[r.balanced.cold_hits+" / "+(report.cold_available+report.unavailable),"hidden cold songs recovered"]])+
+ "<p><b>The acoustic test missed its target.</b> Using both neighbors changed the mean larger loudness jump by +"+m.balanced_minus_endpoint.toFixed(2)+" dB versus using one. The 95% interval runs from −"+Math.abs(m.ci95[0]).toFixed(2)+" to +"+m.ci95[1].toFixed(2)+" dB over "+m.complete+" complete cases. The goal was a reduction of at least 1 dB.</p>":
+ "<h2>The missing artists limit exact recovery</h2><p>On "+artist.playlists+" playlists, neither hidden artist appeared at either endpoint. Five alternatives were available for each playlist.</p>"+
+ graph("Playlists showing a target artist in the correct position · scale 0–40",[["Frozen",artist.reference.any_artist],["Challenger",artist.boost.any_artist]],40,0)+
+ counts([[artist.boost.both_columns,"with both artists in the correct columns"],[artist.boost.ordered_artists,"with both artists in one ordered pair"],[0,"with both historical songs in order"]])+
+ "<p><b>Only one pair could be fixed</b> by changing recordings within the displayed artists. Across 1,166 positions the challenger showed the right song 10 times and another song by the right artist 27 times. It missed the artist in the other 1,129.</p>";
+}
+el('fresh').onclick=()=>show(true);el('artists').onclick=()=>show(false);show(true)
+</script></body></html>

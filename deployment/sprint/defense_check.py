@@ -54,8 +54,30 @@ def check_public():
         == {m: [source[m]["hits"], source[m]["hits10"]] for m in visibility.ROUTES},
         "Chart changed",
     )
+    check_discovery_view(defense.QUALITY / "discovery.html")
     require(Path("docs/technical_report.md").stat().st_size > 0, "Missing report")
     require(file_hash(BRIEF) == BRIEF_SHA256, "Defense brief changed")
+
+
+def check_discovery_view(path):
+    payload = json.loads(path.read_text().split("const data=", 1)[1].split(";\n", 1)[0])
+    trial = defense.read(discovery_check.OUT)
+    fields = (
+        "reasons",
+        "routes",
+        "acoustics",
+        "cold_available",
+        "unavailable",
+        "playlists",
+    )
+    require(
+        payload
+        == {
+            "artist_ceiling": defense.read(artist_ceiling.REPORT)["groups"]["second"],
+            "cold_discovery": {k: trial[k] for k in fields},
+        },
+        "Discovery figures changed",
+    )
 
 
 def check_assets():

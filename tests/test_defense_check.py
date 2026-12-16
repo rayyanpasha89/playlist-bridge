@@ -111,3 +111,13 @@ def test_cpu_install_uses_pinned_receipt_and_never_installs(monkeypatch, tmp_pat
     monkeypatch.setattr(check.install_check, "REPORT", altered)
     with pytest.raises(ValueError, match="receipt changed"):
         check.check_install()
+
+
+def test_discovery_figure_drift_is_rejected(tmp_path):
+    chart = check.defense.QUALITY / "discovery.html"
+    copy = tmp_path / "discovery.html"
+    copy.write_text(
+        chart.read_text().replace('"ordered_artists":1', '"ordered_artists":2')
+    )
+    with pytest.raises(ValueError, match="Discovery figures changed"):
+        check.check_discovery_view(copy)
