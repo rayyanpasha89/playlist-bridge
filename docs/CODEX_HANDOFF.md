@@ -1,5 +1,7 @@
 # Codex continuation handoff — December 12, 2026
 
+**Latest checkpoint · December 16.** Read the [quality report](../experiments/results/quality_v1/REPORT.md) and [demo](sprint_demo.md) first. EXP-84 and EXP-85 are complete. Do not rerun the scored samples or retrain. Use the ledger audit for diagnostics. Keep the challenger optional. Protected warm-v1 is unchanged. The earlier reviewed commits reached GitHub through d686916. Further work stays local. The owner authorized a covered existing app host, but discovery was denied. Obtain its exact identity and connection route before any transfer.
+
 > **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.
 
 The private Mac contains the verified receipts, candidate ledger and derived reports. See [current evidence](../experiments/results/sprint6_v1/REPORT.md). Directed graph parity is 900/900. Read-only demonstration and approval boundaries are in [the operating guide](sprint_demo.md). The frozen release and protected panel remain untouched. The next decision concerns Git publication and a separate authorization for any joint private hosting. Do not treat provisional earlier instructions as current.

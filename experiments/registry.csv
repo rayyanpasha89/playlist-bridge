@@ -112,3 +112,5 @@ EXP-80,12,Cornac and metadata controls,locally verified,sprint6_v1/evidence.json
 EXP-81,13,BPR hybrid and policy transfer,locally verified,sprint6_v1/ranking.csv. Blend 41 versus raw 31 hits at ten. Tree 20. Diversity improved but concentration persisted
 EXP-82,13,Training-prefix logistic stack,locally verified,sprint6_v1/ranking.csv. Same pools 40 hits and uncertain NDCG lift. Inverse popularity proxy only
 EXP-83,13,Cold routing and Streamlit profiles,locally and live search tested,sprint6_v1/REPORT.md. 200 metadata requests and two 201-request profiles. Live search plus snapshot p95 531.06 ms
+EXP-84,13,Prefix-trained eight-channel retrieval,locally verified,quality_v1/REPORT.md. Additional validation 317 versus frozen 220 of 2000 at K100. Paired gain 4.85 points [3.40 to 6.20]. Less tail exposure
+EXP-85,13,Fixed fifth-pair discovery and replication,locally verified,quality_v1/exposure.json. Next 1000 playlists 321 versus 252 of 2000. Slates with tail 225 to 621. Artist ILD decreased. No promotion

@@ -127,3 +127,7 @@ P9a is locally verified. P9b has local lineage, conversion, query and ingestion 
 ## December 16 · Superseding execution state
 
 P9b classroom warm ingestion, individual service verification, matched-pool ranking, diversity and private UI checks are complete. Read [the readiness ledger](sprint_readiness.md) and [service evidence](../experiments/results/sprint6_v1/REPORT.md). Preserve all private receipts. Do not resubmit loads, refit or revisit the protected panel. P9c/d combined VPC hosting, live service-level testing and cleanup ownership are separate decisions. P10 has [speaking notes](sprint_defense.md) and a [demo](sprint_demo.md). Final delivery and public submission are pending.
+
+## December 16 · Current quality decision
+
+[EXP-84 and EXP-85](../experiments/results/quality_v1/REPORT.md) improve development retrieval and demonstrate an optional exposure control. Preserve the release and all scored samples. The new interventions are local research options only. Prioritize cross-artist judgments and private-host identification over further validation search. Do not expand the catalog or repeat shared loads for the defense. See the [current checklist](sprint_readiness.md).

@@ -2,7 +2,7 @@
 
 Rayyan Pasha · solo · December 16, 2026 · defense December 18
 
-**Decision.** Demonstrate the frozen reference and the three-stage research prototype. Both classroom data stores passed scoped verification. The measured search route misses the latency objectives. The Mac demonstration calls live OpenSearch and uses a local graph snapshot. Neptune ran separately in the authorized Workbench. A jointly hosted service, presentation delivery, instructor acceptance and GitHub publication remain open.
+**Decision.** Demonstrate the frozen reference and the three-stage research prototype. Both classroom data stores passed scoped verification. The measured search route misses the latency objectives. The Mac demonstration calls live OpenSearch and uses a local graph snapshot. Neptune ran separately in the authorized Workbench. A jointly hosted service, presentation delivery and instructor acceptance remain open. The reviewed baseline reached GitHub at d686916. The [optional challenger](../experiments/results/quality_v1/REPORT.md) and its documentation remain local.
 
 [Complete scorecard](../experiments/results/sprint6_v1/REPORT.md) · [Machine-readable evidence](../experiments/results/sprint6_v1/evidence.json) · [Walkthrough](sprint_demo.md) · [Speaking notes](sprint_defense.md) · [Retrospective](sprint_retro.md)
 
@@ -43,9 +43,15 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | 13 · cold switching and availability | Locally verified | [Router](../deployment/sprint/serve.py). 200/200 complete metadata-input slates. 50 low-support endpoint requests switched, three unknown inputs fell back | Tests routing only. Cold recommendations are warm neighbors |
 | Stage 3 · diversity, exposure, caps | Locally verified | Full ranking CSV includes coverage, Gini, tail share, ILD and time. Cap used 900 backfills out of 2,250 display positions | Relaxation disclosed. Exposure concentration unresolved |
 | SLA and deployment | Locally executed, blocked for joint deployment | [Profiles](../deployment/sprint/latency.py). Two 201-request profiles, zero errors. Local p95 37.07 ms, live search with local graph 531.06 ms | Neither a deployed p95 nor an availability guarantee. Private host, licenses, access controls and cost coverage required |
-| Git and oral deliverables | Pending | Scoped local commits, [15+8 narrative](sprint_defense.md). No generated slides | Owner approval before public push. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
+| New retrieval quality | Implemented, locally executed and verified | [EXP-84](../experiments/results/quality_v1/evidence.json) found 317 vs 220 of 2,000 at K100. [EXP-85](../experiments/results/quality_v1/exposure.json) found 321 vs 252 on the next 2,000. Both NDCG gain intervals above zero | Same validation period. No independent confirmation or cloud timing for this option |
+| Optional discovery | Locally verified | Fifth-pair rule lifted slates showing a tail track from 225 to 621 of 1,000. First four preserved. Loopback agent and real app test passed | Small ILD drop, 379 unavailable, no listener judgments |
+| Git and oral deliverables | Earlier publication verified, later work and oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Confirm scope before publishing further commits. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
-## Final local verification
+## Current local verification
+
+The additional [quality tests](../tests/test_quality.py) brought the full suite to **141 passed in 25.41 s** with the real UI enabled. The ledger reduction reproduced the numeric CSV and JSON byte for byte. Type checks passed on the changed UI and demo. Two Ruff style suggestions (C401 and C408) remain in the exact hash-bound cohort source from 4c13fcc. The transitive freeze guard and package compatibility check passed. The private host remains unidentified after the restricted student role denied instance discovery. No model was transferred.
+
+## Earlier local verification
 
 `PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q` passed **133 tests** in 23.33 seconds with no skips, including [the sprint regressions](../tests/test_sprint.py) and [the public proof reconciliation](../tests/test_sprint_evidence.py). Ruff, Streamlit type checks, pip check, notebook schema validation and the transitive freeze guard passed. The temporary loopback agent driver initially interfered with test collection and was renamed outside pytest discovery. No project test was excluded. The UI passed ten runtime checks on a loopback server with live read-only search. The [public comparison](../experiments/results/sprint6_v1/comparison.html) shows only development aggregates.
 
@@ -56,7 +62,7 @@ The release guard compares the complete protected source set to the original bas
 1. **Day 11** has live ingestion evidence and a missed latency target. Submission and oral validation remain external.
 2. **OpenSearch** is verified on the warm index. The active capacity decision excludes expansion.
 3. **Neptune** is verified through the private Workbench. Do not reload it.
-4. **Retrieval** has aligned candidates, separate service timings and poor direct-edge fill. Prefer the frozen reference for offline recovery.
+4. **Retrieval** has aligned candidates, separate service timings and poor direct-edge fill. Keep warm-v1 as the reference. Use the optional challenger to demonstrate the development gains.
 5. **Scientific rigor** includes documented failure modes and uncertainty. New evaluation data is needed for confirmatory claims.
 6. **Deployment** has a working private demonstration. A jointly hosted release is blocked.
 7. **Technical defense** has a timed narrative and evidence. Live delivery and instructor acceptance are pending.

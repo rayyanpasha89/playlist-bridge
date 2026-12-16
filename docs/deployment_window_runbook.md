@@ -30,3 +30,7 @@ Missing permissions/data terms, credit eligibility uncertain, unexpected spend/r
 ## December 16 · Active classroom inventory
 
 Three scoped search indexes, two disjoint graph scopes, two sets of nine CSV staging objects, one private project directory and loader receipts exist. The instructor owns the classroom infrastructure. Preserve it through the authorized demonstration. Use [read-only demonstration procedures](sprint_demo.md). No reload or expansion is needed. Capture aggregate proofs before the reported December 18 shutdown and request retention confirmation. Stop the local demo on exit. No deletion, instance provisioning, access changes or public service binding is authorized.
+
+## December 16 · Joint host dependency
+
+The owner authorized the covered existing application host. The classroom role denied instance discovery. Obtain the instructor-designated host and authorized connection route before any transfer. A security group, notebook or folder is insufficient. No host deployment, new capacity or private transfer follows from local scoring. Keep the new quality demo on loopback. The earlier reviewed publication reached d686916. Later commits stay local pending separate publication scope.

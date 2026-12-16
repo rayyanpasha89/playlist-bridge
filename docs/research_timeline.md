@@ -290,3 +290,9 @@ Code ready, not executed. Frozen bundle API and CPU/MPS parity, bounded requests
 - The scoped warm graph loaded once in 1,462 seconds. Verification recovered using its original receipt. Single-scope totals, label counts, three paths and direct and two-hop fixtures passed. Keep loader statements distinct from graph elements.
 - A separate sequential Workbench probe matched 900/900 ordered, weighted direct neighbor sets. Development p95 was 44.43 ms for one scoped traversal. All private target labels remained on the Mac.
 - Final regression suite with MPS and the real UI opt-in passed 133 tests. The loopback agent checked both classroom search rankers, the cold route and the anonymous path. No joint VPC application was deployed.
+
+### December 16 · Two additional validation samples
+
+- Verified GitHub main at d686916 for the earlier scoped publication. The classroom identity could not list instances. Joint private hosting remains blocked on identification of the existing authorized host.
+- eb8fd5d locked EXP-84. The separate prefix-trained scorer in 4c13fcc improved K100 recall by 4.85 points on 1,000 disjoint validation playlists. Nine million candidate observations preceded sampling. No previously measured reference panel was rerun.
+- 9f00e54 locked EXP-85. The next 1,000 sources showed a 3.45-point gain with the same model and a discovery trade-off. The [results and error analysis](../experiments/results/quality_v1/REPORT.md) explain both samples. A second server on loopback verified the optional demo and was stopped. The primary local app remained available.

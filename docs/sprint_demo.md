@@ -12,6 +12,12 @@ Use the existing Python 3.12 environment from the checkout root. The tested Stre
 
 The application loads models once per process, caches the content index and the example, and retains only the current result in session state. Private JSONL under the ignored artifacts directory contains timing, slate size, policy, warmth and an opaque impression ID. A reaction links only to that ID. No profile, search input, catalog identity or target enters the log. The single hybrid weight field is null for multi-channel policies. The device log is for diagnosis only. It lacks item-level impressions, serving propensities and attribution, so it cannot support a CTR or causal fairness claim. Records from automated exercises must never count as listener research. The app does no training.
 
+## Quality experiment · optional local comparison
+
+Choose **Quality experiment** in the sidebar. Search two distinct known songs. Select **Find bridges** before the talk so the private model and training membership are cached. The first request checks the pinned bytes and catalog order. Expand **Evidence for bridge 1** to show slot rank, retrieval sources, co-membership with the nearer endpoint and three directed counts. Sources identify how each candidate entered the union. They do not explain the magnitude of a tree prediction.
+
+Enable **Use the fifth bridge for discovery when possible** and select **Find bridges** again. Compare the first four orders. The fifth can change if none of the original five includes a song beyond training rank 10,000. Read the status even when the rule cannot make a change. Return to **Reference** to leave the experiment. No cloud request is made in this mode. The result depends on the existing local EXP-84 fit and verified warm bundle. If either is unavailable, use Reference and show the [aggregate comparison](../experiments/results/quality_v1/comparison.html).
+
 ## Reproduction contract
 
 These are independent recipes for a fresh authorized workspace. Completed runs are immutable. First inspect [the release evidence](../experiments/results/release_freeze_v1/run_metadata.json) and [the Day 11 controls](day11_operations.md). Preserve the current results. The CLI commands below use `.venv/bin/python -m` before each module.

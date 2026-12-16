@@ -190,3 +190,11 @@ Across two 201-request backend profiles, local p95 was 37.07 ms and live search 
 
 ## Maintenance rule
 After every reviewed run append a finding only if it changes a hypothesis, exposes a limitation, demonstrates a trade-off, or supports an engineering decision. Record absolute numbers, denominators, budget, cohort, measured uncertainty, source artifact/commit, visual idea, and caveat. Retain negative results. Do not upgrade exploratory results to confirmation. Use a compact selection of findings in the main defense and move full tables to appendix. No final slides created here.
+
+## F48 · Recovering one song is easier than reconstructing a bridge
+
+On the first 1,000 new validation playlists, warm-v1 found 220/2,000 positions at K100 and the prefix-trained challenger found 317. The paired gain was 4.85 points [3.40, 6.20]. On the next 1,000 it was 3.45 [2.15, 4.70]. Each produced two exact top-five pairs for the challenger. Show [the paired bars](../experiments/results/quality_v1/comparison.html) and a funnel of 575 union hits, 317 retained and 105 top-ten hits. The two samples share a validation period. The original protected score remains unchanged.
+
+## F49 · Less exposure can coexist with better long-tail recovery
+
+First sample tail hits at ten rose from 7 to 28 of 660 while tail share among ranked slots fell from 16.94% to 9.475%. On the second sample a fifth-pair intervention raised slates showing a tail song from 225 to 621 of 1,000, +39.6 points [36.70, 42.50]. Show the unchanged first four bridges. The artist diversity loss was .00533 and NDCG uncertainty includes both signs. Separate display slots from distinct top-ten positions. [Metrics and caveats](../experiments/results/quality_v1/REPORT.md)
