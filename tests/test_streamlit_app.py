@@ -3,16 +3,18 @@ Only the application loader is replaced. No private data or network is needed.
 """
 from pathlib import Path
 from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
 st=pytest.importorskip("streamlit")
-from streamlit.testing.v1 import AppTest
 from scipy.sparse import csr_matrix
+from streamlit.testing.v1 import AppTest
+
 from retrieval import application
 from retrieval.application import Application
+from retrieval.release_policy import artist_mmr, order_pairs, pools_for
 from retrieval.serving import ServingRetrieval
-from retrieval.release_policy import pools_for,order_pairs,artist_mmr
 
 APP=Path(__file__).resolve().parents[1]/"app"/"app.py"
 

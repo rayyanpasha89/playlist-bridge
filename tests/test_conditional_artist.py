@@ -85,7 +85,9 @@ def test_ratio_resamples_denominators_and_stopping_rule():
     assert r["ci95"] == pytest.approx(np.percentile([0.5, 1 / 3, 0], [2.5, 97.5]))
     with pytest.raises(ValueError):
         ratio([0, 1], [0, 1], draws)
-    effects = {k: {"mean": 0.0} for k in ("recall", "joint", "exact5", "ndcg10")}
+    effects: dict[str, dict[str, float | list[float]]] = {
+        k: {"mean": 0.0} for k in ("recall", "joint", "exact5", "ndcg10")
+    }
     effects["cross_hits"] = {"mean": 0.005, "ci95": [0.001, 0.01]}
     assert passed(effects)
     for fail in (

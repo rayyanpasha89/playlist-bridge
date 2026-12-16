@@ -151,6 +151,7 @@ def test_cpu_application_and_joint_fallback(tmp_path, monkeypatch):
         if (method, path) == ("GET", "/_count"):
             return 200, {"count": app.service.n}
         assert (method, path) == ("POST", "/_search")
+        assert isinstance(body, (str, bytes, bytearray))
         query = json.loads(body)["query"]
         calls.append("ann" if "knn" in query else "bm25")
         excluded = (query["knn"]["embedding"]["filter"] if "knn" in query else query)[

@@ -26,6 +26,7 @@ class Client:
         if path == "/_count":
             return {"count": 85051}
         assert (method, path) == ("POST", "/_search")
+        assert isinstance(body, dict)
         assert body["_source"] == ["artist_name", "title"]
         if "knn" in body["query"]:
             assert body["query"]["knn"]["embedding"]["filter"]["bool"]["must_not"][0][

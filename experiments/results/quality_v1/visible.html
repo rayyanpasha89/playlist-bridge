@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlist Bridge · From retrieval to the five suggestions</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#162437,#eef2ff));--quiet:var(--muted-foreground,light-dark(#44536a,#bcc8dc));--rule:var(--border,light-dark(#d3dce7,#4d5c71));--a:var(--chart-1,light-dark(#3b61b4,#9dbaff));--b:var(--chart-2,light-dark(#06785e,#52d7b2))}
+body{margin:0 auto;max-width:800px;color:var(--ink);font:15px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+h1{font-size:clamp(19px,3.5vw,26px);line-height:1.2;margin:6px 0}
+p{margin:6px 0 10px}header,small,footer{font-size:13px;color:var(--quiet)}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:13px 0 10px}
+button{background:transparent;color:inherit;border:1px solid var(--rule);border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+button[aria-pressed=true]{font-weight:650;border-color:currentColor;background:var(--secondary,light-dark(#ebf0f9,#283345))}
+.line{display:grid;grid-template-columns:87px 1fr 38px;align-items:center;gap:10px;font-size:13px}
+.bar{border-radius:2px;height:12px;background:var(--a);width:var(--width)}
+.line:last-child .bar{background:var(--b)}
+b{text-align:right}
+.group{margin:12px 0}
+h2{font-size:14px;font-weight:600;margin:0 0 2px}
+aside{border-top:1px solid var(--rule);padding-top:10px;margin-top:15px}
+footer{margin:12px 0}
+@media(max-width:430px){body{font-size:14px}.line{gap:6px;grid-template-columns:80px 1fr 30px}button{padding:6px 9px}}
+</style>
+<header>Playlist Bridge · Validation sample 2 · EXP-85 and EXP-106</header>
+<h1>How many correct songs reach the screen?</h1>
+<nav aria-label="Measurement">
+<button aria-pressed="true" data-mode="positions">Song positions</button>
+<button aria-pressed="false" data-mode="all">Playlists</button>
+<button aria-pressed="false" data-mode="both_different">Cross-artist playlists</button>
+</nav>
+<section aria-live="polite" aria-atomic="true">
+<p id="measure"></p><div id="bars"></div>
+<aside id="takeaway"></aside>
+</section>
+<footer>Historical reconstruction only. Intervals use 2,000 paired curator resamples. The challenger uses its original fifth alternative. No listener responses.</footer>
+<script>
+const data={"groups":{"all":{"playlists":1000,"clusters":691,"reference":{"by_1":10,"by_2":16,"by_3":18,"by_4":24,"by_5":26,"positions":26,"tail_positions":2,"wrong_side_only":11,"both_anywhere":1,"both_columns":0,"reversed_only":1,"exact":0,"tail_slates":363},"boost":{"by_1":16,"by_2":25,"by_3":26,"by_4":32,"by_5":36,"positions":38,"tail_positions":9,"wrong_side_only":15,"both_anywhere":3,"both_columns":2,"reversed_only":1,"exact":2,"tail_slates":225},"reserve":{"by_1":16,"by_2":25,"by_3":26,"by_4":32,"by_5":38,"positions":40,"tail_positions":12,"wrong_side_only":18,"both_anywhere":3,"both_columns":2,"reversed_only":1,"exact":2,"tail_slates":621},"boost_minus_reference":{"wins":24,"losses":14,"ties":962,"delta":0.01,"ci95":[-0.0019158468316274138,0.022353084381847]},"reserve_minus_boost":{"wins":3,"losses":1,"ties":996,"delta":0.002,"ci95":[-0.001982258974099047,0.006000150150150149]}},"both_different":{"playlists":583,"clusters":454,"reference":{"by_1":3,"by_2":4,"by_3":4,"by_4":6,"by_5":6,"positions":6,"tail_positions":0,"wrong_side_only":6,"both_anywhere":0,"both_columns":0,"reversed_only":0,"exact":0,"tail_slates":200},"boost":{"by_1":5,"by_2":8,"by_3":8,"by_4":9,"by_5":10,"positions":10,"tail_positions":0,"wrong_side_only":6,"both_anywhere":0,"both_columns":0,"reversed_only":0,"exact":0,"tail_slates":114},"reserve":{"by_1":5,"by_2":8,"by_3":8,"by_4":9,"by_5":10,"positions":10,"tail_positions":1,"wrong_side_only":8,"both_anywhere":0,"both_columns":0,"reversed_only":0,"exact":0,"tail_slates":340},"boost_minus_reference":{"wins":9,"losses":5,"ties":569,"delta":0.00686106346483705,"ci95":[-0.005190761966551326,0.02040903243750651]},"reserve_minus_boost":{"wins":1,"losses":1,"ties":581,"delta":0.0,"ci95":[-0.005181571256969719,0.005016722408026756]}}},"retrieval":{"reference":[252,64],"boost":[321,110],"reserve":[321,110]}};
+const byId=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(2);
+function draw(mode){
+  const positions=mode==='positions';
+  const g=data.groups[positions?'all':mode];
+  const r=g.reference, b=g.boost, e=g.boost_minus_reference;
+  const cuts=positions?[
+    ['Candidates at 100',data.retrieval.reference[0],data.retrieval.boost[0]],
+    ['Ten distinct songs per position',data.retrieval.reference[1],data.retrieval.boost[1]],
+    ['Five displayed bridges',r.positions,b.positions]
+  ]:[1,2,3,4,5].map(i=>[i===1?'First bridge':'First '+i+' bridges',r['by_'+i],b['by_'+i]]);
+  const scale=positions?350:mode==='all'?40:10;
+  byId('measure').textContent=positions?
+    'Correct positions out of 2,000. Each song counts once in its recorded position.':
+    'Playlists with at least one correct position out of '+fmt(g.playlists)+
+      (mode==='all'?'.':' where both hidden artists differ from the endpoints.');
+  byId('bars').innerHTML=cuts.map(([label,a,b])=>'<div class="group"><h2>'+label+'</h2>'+
+    [a,b].map((x,i)=>'<div class="line"><span>'+(i?'Challenger':'Warm-v1')+
+    '</span><div aria-hidden="true" class="bar" style="--width:'+100*x/scale+'%"></div><b>'+x+'</b></div>').join('')+'</div>').join('');
+  const note=positions?
+    'Of '+data.retrieval.boost[1]+' top-ten hits, '+b.positions+' appeared in the five challenger bridges. Only '+b.both_anywhere+' of 1,000 displays contained both songs in any order, including '+b.exact+' exact pairs.':
+    'Five-bridge difference +'+pct(e.delta)+' percentage points. The 95% interval spans '+pct(e.ci95[0])+' to +'+pct(e.ci95[1])+'. There were '+e.wins+' gains, '+e.losses+' losses and '+e.ties+' ties. Both songs appeared anywhere in '+b.both_anywhere+' challenger displays.';
+  byId('takeaway').textContent=note;
+  document.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+}
+document.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>draw(btn.dataset.mode)));
+draw('positions');
+</script>
+</html>

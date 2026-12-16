@@ -85,3 +85,17 @@ def test_losses_reconcile_across_independent_reports():
         ("exact5", p["mmr5"], p["n"]),
     ]:
         assert float(row[metric]) == pytest.approx(numerator / denominator)
+
+
+def test_display_chart_uses_only_reconciled_aggregates():
+    html = (defense.QUALITY / "visible.html").read_text()
+    assert "http://" not in html and "https://" not in html
+    data = json.loads(html.split("const data=", 1)[1].split(";\n", 1)[0])
+    exposure = defense.read(defense.QUALITY / "exposure.json")
+    assert data == {
+        "groups": defense.read(defense.QUALITY / "visibility.json")["groups"],
+        "retrieval": {
+            name: [exposure[name]["hits"], exposure[name]["hits10"]]
+            for name in ("reference", "boost", "reserve")
+        },
+    }
