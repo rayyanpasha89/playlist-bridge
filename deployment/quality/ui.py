@@ -1,5 +1,6 @@
 """Optional validation challenger in the local demonstration."""
 
+import os
 import pickle
 import subprocess
 
@@ -12,10 +13,10 @@ from deployment.sprint.ui import reaction, record
     max_entries=1,
     show_spinner="Checking model and building the training playlist index…",
 )
-def challenger(_app, catalog, device):
+def challenger(_app, catalog, device, bundled):
     from deployment.quality.demo import Challenger
 
-    return Challenger(_app)
+    return Challenger(_app, bundled=bundled)
 
 
 def quality(app, a, d):
@@ -36,9 +37,12 @@ def quality(app, a, d):
         disabled=a is None or d is None or a == d,
     ):
         try:
-            result = challenger(app, app.catalog_sha256, app.device).recommend(
-                a, d, reserve
-            )
+            result = challenger(
+                app,
+                app.catalog_sha256,
+                app.device,
+                os.getenv("PB_BUNDLE_ONLY") == "yes",
+            ).recommend(a, d, reserve)
         except (
             OSError,
             ValueError,

@@ -3,9 +3,14 @@
 set -eu
 umask 077
 cd "$(dirname "$0")/.."
+unset PB_STUDY PB_STUDY_APPROVED PB_QUALITY_BUNDLE
 case "${1:-local}" in
   local)
     unset PB_DEMO_LIVE PB_DEMO_GRAPH_ROOT PB_BUNDLE_ONLY
+    ;;
+  quality)
+    unset PB_DEMO_LIVE PB_DEMO_GRAPH_ROOT
+    export PB_BUNDLE_ONLY=yes PB_QUALITY_BUNDLE=yes
     ;;
   bundle)
     unset PB_DEMO_LIVE PB_DEMO_GRAPH_ROOT
@@ -33,6 +38,6 @@ case "${1:-local}" in
     export PB_APPROVE="search/$PB_SEARCH_BENCHMARK" PB_DEMO_LIVE=yes
     unset PB_DEMO_GRAPH_ROOT PB_BUNDLE_ONLY
     ;;
-  *) echo 'Expected local, bundle, search or joint' >&2; exit 2;;
+  *) echo 'Expected local, bundle, quality, search or joint' >&2; exit 2;;
 esac
 exec .venv/bin/python -m streamlit run app/app.py --server.headless=true --server.address=127.0.0.1 --server.port="${PB_DEMO_PORT:-8501}" --browser.gatherUsageStats=false

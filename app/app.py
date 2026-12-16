@@ -33,7 +33,13 @@ bundle_only = os.getenv("PB_BUNDLE_ONLY") == "yes"
 try:
     with st.spinner("Verifying catalog and loading local models"):
         app = load(bundle_only)
-except (OSError, ValueError, RuntimeError, KeyError, subprocess.CalledProcessError) as exc:
+except (
+    OSError,
+    ValueError,
+    RuntimeError,
+    KeyError,
+    subprocess.CalledProcessError,
+) as exc:
     if not bundle_only and isinstance(exc, ValueError):
         st.error(f"Local application could not load: {exc}")
     else:
@@ -48,7 +54,11 @@ st.caption(
 mode = st.sidebar.selectbox(
     "Demo mode",
     ["Reference", "Sprint cascade", "Cold start"]
-    + ([] if bundle_only else ["Quality experiment"]),
+    + (
+        []
+        if bundle_only and os.getenv("PB_QUALITY_BUNDLE") != "yes"
+        else ["Quality experiment"]
+    ),
     key="demo_mode",
 )
 if st.session_state.get("last_mode") != mode:

@@ -21,13 +21,13 @@ from retrieval.release_policy import artist_mmr, order_pairs
 
 
 class Challenger:
-    def __init__(self, app):
+    def __init__(self, app, *, bundled=False):
         run = json.loads(
             Path("experiments/results/quality_v1/evidence.json").read_text()
         )["run"]
         require(
             file_hash(ROOT / "model.private") == run["model"]
-            and file_hash(ARCHIVE) == EXPECTED_SHA,
+            and (bundled or file_hash(ARCHIVE) == EXPECTED_SHA),
             "Unverified local assets",
         )
         self.model, _ = model_and_info()
@@ -35,6 +35,17 @@ class Challenger:
         s = frozen_service(app.device)
         require(app.service.c.songs == s.c.songs, "Catalog mismatch")
         self.artists = [str(a).strip().casefold() or "unknown" for a in s.c.artists]
+        if bundled:
+            from deployment.quality.storage import load
+
+            require(app.device == "cpu", "Challenger bundle requires CPU mode")
+            matrix = load()
+        else:
+            matrix = self._membership(s)
+        self.union = Union(s, matrix, metadata(s.c.songs))
+
+    @staticmethod
+    def _membership(s):
         index = {key: i for i, key in enumerate(s.c.songs)}
         cols, offsets = [], [0]
         for p in playlists(ARCHIVE):
@@ -50,11 +61,10 @@ class Challenger:
                     )
                 )
                 offsets.append(len(cols))
-        matrix = csr_matrix(
+        return csr_matrix(
             (np.ones(len(cols), np.float32), cols, offsets),
             shape=(len(offsets) - 1, s.n),
         )
-        self.union = Union(s, matrix, metadata(s.c.songs))
 
     def recommend(self, a, d, reserve):
         start = perf_counter()

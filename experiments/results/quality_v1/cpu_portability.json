@@ -1,0 +1,36 @@
+{
+  "source": "4c7f7ae4555325d82610a0c88811c10c2ed140ee6636759c8c4151e366859375",
+  "storage": "143d21a70e970f6e3c2264f97ba41ef751aadebb067e3ba12b45a9b0469751fe",
+  "service": "021923bad5359d5023be6d7141a86958596a6e39fc0025c5ca3b36b277bb485b",
+  "assets": {
+    "membership.private": "64d8a2551e63fe2a1c2403feb97dfc294696a957a814a77ecd2e893d687595ac",
+    "model.private": "b23e6a2178a047d3614a7e27c209b38d1852f3539a66a145ba5ff606a9b92273",
+    "fit.json": "56c9d315b077fe02703ef0430a3aa3f492a4ffb47af625f8d3931a258a30d64b"
+  },
+  "additional_bytes": 5710381,
+  "private_bytes": 189416352,
+  "seed": 9018,
+  "device": "cpu",
+  "matches": 129,
+  "reserve_queries": 64,
+  "archive_init_s": 2.1481127080041915,
+  "bundle_init_s": 0.762157833960373,
+  "first_ms": {
+    "archive": 10.769582993816584,
+    "bundle": 39.689208031632006
+  },
+  "warm_ms": {
+    "archive": {
+      "p50": 9.940666961483657,
+      "p90": 10.990474815480411,
+      "p95": 11.288745608180761,
+      "p99": 11.570863788365386
+    },
+    "bundle": {
+      "p50": 9.973812499083579,
+      "p90": 10.971787688322365,
+      "p95": 11.282568838214502,
+      "p99": 11.439226905931719
+    }
+  }
+}
