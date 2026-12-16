@@ -1,0 +1,221 @@
+# Playlist Bridge · Can two songs meet in the middle?
+
+**Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
+
+Evidence through EXP-107, December 16. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+
+## Abstract
+
+A playlist creator chooses a start and a destination. The system offers five ways to fill two ordered positions. This project asks whether combining playlist behavior, directed transitions and descriptive metadata recovers more historical choices, and how much of that gain survives the five-alternative display.
+
+On 2,000 development playlists, an eight-channel boosted challenger recovered 638 of 4,000 positions at rank 100. The frozen reference recovered 472. The difference was **+4.15 percentage points** with a curator-clustered 95% interval of **+3.17 to +5.24**. Only four challenger displays reproduced the historical pair. On the second 1,000 playlists, 36 challenger displays contained even one correctly positioned song, versus 26 for the reference. The paired interval for that difference includes zero. A historical recording captures one possible answer. Whether another sequence sounds good remains an empirical question.
+
+**Recommendation.** Demonstrate the reference and optional challenger. Seek approval for a small blinded listening pilot. Keep release selection closed. The strongest current claim concerns candidate recovery. Preference, cross-artist bridge quality and deployed latency remain open.
+
+## 1. Task, evidence and boundaries
+
+For a four-track window A → B → C → D, reveal A and D only. Retrieve separately for B and C, discard endpoints, exclude self-pairs, then display up to five alternatives with four distinct songs each. Repetition across alternatives is possible. No account profile, explicit dislikes, ratings, audio stream or listening events enter the model. The historical middle songs provide one relevant label per position. Other suggestions have unknown relevance.
+
+This is a two-sided reconstruction problem. Forward prediction from A misses what usually precedes D. Pure co-occurrence loses direction. A compulsory observed path is too restrictive. On the first additional validation sample none of the 707 fully warm answers had all three links in the training graph. The architecture therefore uses direction as evidence and permits unobserved transitions.
+
+| Evidence set | Question and denominator | Limits |
+|---|---|---|
+| Internal chronological prefix | Train features on 56,752 earlier playlists. In the later training period use 3,963 sources for supervision and 1,322 for paired screens in EXP-88 and its follow-ups | Repeated exploration. EXP-84 instead used all 5,285 for supervision |
+| Original development | 450 popular-endpoint windows, 900 targets including 64 unavailable | Matched classroom retrieval and reranking. Optimistic endpoint support |
+| Additional development | Two groups of 1,000 different source playlists sampled from one validation period | 239 curator names overlap, neither is independent confirmation |
+| Protected later panel | 1,000 previously evaluated queries, only 17 with both head endpoints | Frozen warm-v1 evidence only. No challenger scoring or selection |
+| Timing fixtures | Unlabeled requests with explicit scopes | No accuracy labels or listener observations |
+
+The [sampling protocol](quality_protocol.md) excludes 1,650 prior development sources after checking three recovered cohort digests. One eligible contiguous window per source and a seed-42 permutation gave 3,563 sources. The first two blocks supply the additional samples. Leave the other 1,563 unused. The [freeze audit](../experiments/results/release_freeze_v1/REPORT.md) reconstructed and excluded 1,000 earlier pilot sources before the later evaluation. The original per-query exposure digest was unavailable. Historical exposure cannot be completely ruled out.
+
+## 2. Data and leakage controls
+
+Art of the Mix provides order and curator selections. Million Song Dataset joins provide canonical track and artist information, release metadata and acoustic descriptors. Last.fm tags supply retrospective descriptive context. These sources describe the same recordings in part. Static metadata availability at playlist creation is unknown. Behavioral separation is strict, while historical point-in-time availability of all content is unproven.
+
+| Partition | Playlists | First timestamp | Last timestamp |
+|---|---:|---|---|
+| Training | 70,940 | 1998-01-20 00:00 | 2004-12-13 13:51 |
+| Validation | 15,201 | 2004-12-13 14:34 | 2006-08-09 00:25 |
+| Test | 15,202 | 2006-08-09 01:30 | 2011-06-17 14:38 |
+
+All 101,343 timestamped playlists have distinct non-null IDs. Both adjacent boundaries are strictly increasing. Source timestamps have no timezone. Of 1,393,651 training positions, 622,152 carry song identities and 613,454 pass the strict metadata join. The 771,499 missing identities break adjacency. Playlist membership may span gaps. Edges and windows cannot. Removing 1,169 repeated windows from 81,330 occurrences leaves 80,161 distinct four-song examples covering 42,901 warm songs.
+
+- **Catalog.** 85,051 songs have training behavior, 84,758 have strict metadata, 84,643 have core acoustic coverage and 67,606 have positive tags. Uncertain joins keep their behavioral identity with explicit masks. The independent strict metadata table has 998,160 identities. Subtract 84,758 matches and add all 85,051 warm identities to obtain 998,453 combined. The 913,402 additional identities have no invented collaborative representation.
+- **Training statistics.** Binary membership has 68,312 nonempty playlist rows and 621,027 memberships. Column sums equal popularity. Curator activity is a separate signal. Fit tag vocabulary and IDF on training songs, keeping 65,629 terms with document frequency at least three. Retrospective content is available beyond the training catalog for separate experiments. No future interaction supplies SVD, popularity or graph behavior.
+- **Integrity.** Raw replay checked five source hashes, three catalog hashes and four sparse fingerprints. Day 11 reconstructed memberships and checked the nine graph exports against training matrices and static metadata. All retained primary IDs passed. Original exports, model and protected results stay private or sealed as appropriate.
+
+See the [schema](../SCHEMA.md), [data audit](day11_data_report.md), [raw reconstruction evidence](../experiments/results/raw_rebuild_v1_d43f516a/run_metadata.json) and [multimodal contract](multimodal_data_contract.md).
+
+## 3. Design and competing approaches
+
+**Warm-v1.** Concatenate 64-dimensional playlist and tag SVD views. A seed-86 MLP trained for ten epochs with sampled cross-entropy produces two endpoint-conditioned queries and a learned 128-dimensional item projection. Serve unscaled inner products. Curator Adamic–Adar discounts prolific shared curators, while TF-IDF rewards specific tags. Each channel supplies up to 200 results per position. Sum reciprocal ranks with constant 60, retain 100 per slot, order distinct pairs by rank product, and diversify five from the first 100 using an artist-set Jaccard penalty of 0.25. The decoder uses ordinal positions. It makes no claim that the two songs are probabilistically independent.
+
+**Classroom retrieval.** A single versioned document joins song identifiers, text, availability, popularity and projection. This avoids reconciling two song orders. The warm vector payload alone is 85,051 × 128 × 4 = 43,546,112 bytes. The observed primary store was 576,095,037 bytes, excluding replicas and native graph memory. An expanded stream would send about 737 MB of NDJSON and still have only 85,051 learned vectors. Serialized input size cannot establish index capacity. Expansion remains outside the approved scope.
+
+[OpenSearch](../deployment/day11/search.py) 2.19.0 used BM25 with k1 1.2 and b 0.75. Standard tokenization, case and accent folding, independent fields and exact keyword clauses differ from the local sparse BM25 control. A searches artist and title, B adds release, C adds tags and D uses weights 3, 4, 1 and 1.5 plus exact matches. The near and far endpoints contribute in a 2 to 1 ratio. FAISS HNSW uses inner product, M 16, construction breadth 128 and search breadth 1,024. HNSW trades memory and exactness for a bounded candidate search.
+
+All 76,545,900 audited CPU dot products matched frozen scores. For 260 songs, tiny collaborative inputs and zero DF3 tag support left pre-normalization norms below the model's 1e−12 floor. Their median final norm was .053561. Cosine changes the magnitudes, producing 51 changed top-500 orders across 900 slots. No such song was a hidden target. The equality of aggregate hits does not justify changing the scoring rule. [Numerical audit](../experiments/results/day11_stage1_v1/norms.json)
+
+[Neptune](neptune_snapshot.md) exposes ordered transitions, skips, performers, tags and curator selections. Scoped conversion rewrites vertices, edges and both endpoints without altering the original snapshot. Retrieve successors of A and predecessors of D. The authorized private Workbench verified 175,722 vertices, 2,868,316 edges, zero reported loader errors, three bounded path types and six fixtures. All 900 directed weighted lists matched locally. The tournament joined by parity because the graph ran separately. Synthetic, representative and warm search loads reached 4, 21,409 and 85,051 documents. These are saved service measurements.
+
+**Quality challenger.** Add playlist and artist affinity, direct and skip transitions and popularity to neural, curator and tag retrieval. Score the union using 46 features and a histogram gradient booster with 80 iterations, learning rate .08 and at most 15 leaves. A prefix encoder and prefix statistics produce the inputs for supervision on later training windows. Retain naturally retrieved positives and sample an eighth of negatives, yielding 1,227,164 candidates including 3,398 positives. No target insertion. Scores are uncalibrated. This challenger changes retrieval and stays separate from the fixed Day 13 pools.
+
+## 4. What each stage contributed
+
+### Metric definitions
+
+Position Recall@K counts the correct song in its assigned slot among K guesses. Joint retrieval requires both labels in their respective pools for one query. P@10 divides hits by ten times the number of positions, so its maximum is .10 here. NDCG@10 contributes 1/log₂(1 + rank) for a hit and zero otherwise. Raw retrieval uses each slot list. After pair decoding, the first ten distinct songs in each column define the charter ranking. Exact@5 requires both songs in order in a single displayed alternative. The [visibility audit](../experiments/results/quality_v1/visible.html) separately counts a query with at least one correct position anywhere in those five.
+
+### Stage 1 · candidate generation
+
+Original 450 development queries. The [service report](../experiments/results/sprint6_v1/REPORT.md) gives candidate coverage, tail share and timing scopes. The [67-row table](../experiments/results/quality_v1/tournament.csv) separates retrieval, historical neural comparisons, matched reranking, the wider union and the frozen later result.
+
+| Route | Correct positions at 100 / 900 | Recall | What it established |
+|---|---:|---:|---|
+| Curator-count Cornac SVD | 10 | 1.11% | Endpoint-weighted factors transferred poorly in this formulation |
+| MostPop, including Cornac verification | 63 | 7.00% | Binary training playlist counts provide a strong fallback |
+| Offline metadata BM25 | 65 | 7.22% | Lexical matching alone has limited signal |
+| OpenSearch BM25 A / B / C / D | 64 / 59 / 62 / 64 | 7.11% / 6.56% / 6.89% / 7.11% | Adding album and tags did not guarantee more hits |
+| Tag TF-IDF | 102 | 11.33% | Descriptive similarity complements exact names |
+| Directed neighbors | 41 | 4.56% | Underfilled 723 positions. Useful for explanations |
+| Exact MLP / service HNSW | 112 / 112 | 12.44% | 99.90% neighbor overlap at 100, a separate metric |
+| BM25 A + HNSW / BM25 A + graph / HNSW + graph | 110 / 71 / 107 | 12.22% / 7.89% / 11.89% | Rank fusion changes who gets displaced |
+| Three-channel service fusion | 107 | 11.89% | 24 complete candidate pairs among 450 queries |
+| Fused masked Transformer / fused MLP | 155 / 158 | 17.22% / 17.56% | The larger encoder lost its standalone advantage in fusion |
+| Wider union plus boosting | 190 | 21.11% | Descriptive comparison on a reused sample, with a different candidate process |
+
+Both the MLP and Transformer used endpoints. The [masked comparison](../experiments/results/masked_bridge_full_q450_e10_s86_mps_b512/REPORT.md) reports 164,352 versus 298,752 parameters. The MLP hybrid offered the better measured trade-off. Graph expansion also had a cost. PPR plus tags found 56 complete pairs versus 51 for direct neighbors plus tags in an earlier graph comparison, with a gain interval crossing zero and local p95 of 106.74 versus 28.08 ms. See [the research record](presentation_discoveries.md) for the distinct budgets.
+
+### Stage 2 · changing only the ranker
+
+The Day 13 comparison shares a digest of **90,000 ordered candidates** from Day 12. Only 107 positions could possibly be recovered, so even perfect top-ten selection could reach at most 107/9,000 = .01189 precision. The raw three-way baseline found 31. Pair decoding alone produced 29 distinct-position hits. Use the 31-hit raw baseline for the reported contrasts.
+
+| Ranker | Hits at ten | P@10 | NDCG@10 | Interpretation |
+|---|---:|---:|---:|---|
+| Raw RRF | 31 | .00344 | .02091 | Scale-free baseline |
+| Cornac BPR | 13 | .00144 | .00668 | Implicit curator selections provide weak standalone ranking |
+| Neural score | 27 | .00300 | .01353 | Within-pool performance differs from retrieval |
+| Transferred pair tree | 20 | .00222 | .00898 | Training and serving candidate distributions differ |
+| Fixed blend / switching | 41 | .00456 | .02465 | None of the popular-endpoint queries triggered the switch |
+| Fitted logistic stack | 40 | .00444 | .02367 | Precision rose by .00100 [.00011, .00200] |
+| Blend with artist MMR | 41 | .00456 | .02429 | More variety, small loss of discounted gain |
+
+After per-pool min–max scaling the blend weights are 35% neural, 30% curator, 15% tag, 10% BPR and 10% reciprocal rank. Redistribute missing weights. Low endpoint support or missing CF triggers 70% tags and 30% rank. The independently fitted logistic model uses 13 features and just 400 positives among 300,000 prefix-generated entries. Brier score .0011791 versus .0011875 for a constant prediction shows limited improvement. The label is conditional historical recovery. Rescaling does not calibrate listener preference.
+
+The blend gained .00111 [0, .00222] in precision. The NDCG changes were +.00373 [−.00227, +.00994] for the blend and +.00276 [−.00292, +.00892] for logistic. These exploratory intervals use 2,000 paired whole-query resamples with seed 42. No policy recovered an exact pair in five. See [all variants including frequency penalties](../experiments/results/sprint6_v1/ranking.csv).
+
+### Stage 3 · diversity, discovery and exposure
+
+Artist intra-list diversity is mean pairwise Jaccard distance over artist sets in the five middle pairs. The blend improved from .464 to .640 with MMR while top-ten artist exposure Gini stayed .9872. Capping repetition improved diversity to .684 but needed 900 relaxed positions among 2,250 alternatives. A log-popularity penalty moved Gini to .9868 and tail share from 2.82% to 3.19%, with NDCG .02394. No exposure randomization exists. The inverse-frequency diagnostic floored 85,018 of 85,051 shares. It cannot estimate causal inverse-propensity effects.
+
+In the second additional sample the challenger optionally reserves only the fifth bridge for a song outside the 10,000 most frequent training songs. Tail-bearing slates increased from 225 to 621 of 1,000. Another 379 had no eligible alternative in the first 100 pairs. Display coverage rose from 2.27% to 2.57% but remained below the frozen 3.07%. Diversity fell .00533 and NDCG changed −.000056 [−.000511, +.000541]. The first four alternatives stayed fixed. This is a discovery control. The data support neither a demographic fairness assessment nor a preference claim.
+
+## 5. Where the answers disappeared
+
+[EXP-84 and EXP-85](../experiments/results/quality_v1/REPORT.md) used a fixed model across the two extra validation samples. Same-period results are grouped here. The reference and challenger retain the same 100 slots per position.
+
+| Sample | Position Recall@100 | Both retained / 1,000 | P@10 | NDCG@10 | Exact five / 1,000 |
+|---|---:|---:|---:|---:|---:|
+| First, reference → challenger | 11.00% → 15.85% | 41 → 72 | .00295 → .00525 | .01507 → .02522 | 0 → 2 |
+| Second, reference → challenger | 12.60% → 16.05% | 47 → 69 | .00320 → .00550 | .01608 → .02657 | 0 → 2 |
+
+**First sample.** In 2,000 hidden positions, 347 were outside the catalog and 1,078 more never entered the union. Of 575 reachable positions, 81 ranked 101–200 and 177 ranked lower. Compared with equal RRF on the same union, boosting rescued 101 positions and displaced 24, raising hits from 240 to 317. Training membership and artist evidence broaden recall, yet generation alone loses more known targets than ranking.
+
+| Pair gate on 1,000 playlists | Remaining | Loss at gate | Maximum exact recovery using survivors |
+|---|---:|---:|---:|
+| Warm catalog | 707 | 293 | 70.70% |
+| Correct per-slot union | 132 | 575 | 13.20% |
+| Both positions at 100 | 72 | 60 | 7.20% |
+| Valid ordered pair constructed | 72 | 0 | 7.20% |
+| Rank-product shortlist of 100 | 13 | 59 | 1.30% |
+| MMR display | 2 | 11 | 0.20% |
+
+Raw top five before MMR contained three answers. MMR selects from 100, so raw five is a comparison branch. It lost one and rescued none. Even a perfect final diversity rule could add only eleven queries from that shortlist. A better pair scorer operating on the full pools could add at most 70. Both are oracle bounds. The [stage ledger](../experiments/results/quality_v1/stage_losses.json) shows zero construction loss. Independent ranking remains a limitation at shortlisting.
+
+**Repeated curators.** Across both samples, cluster resampling by 1,131 names gave +4.15 points in Recall@100 [3.17, 5.24], +2.65 in joint retrieval [1.68, 3.70], +.00230 in P@10 [.00152, .00314] and +.01032 in NDCG [.00643, .01433]. Equal weighting by name reduced the recall gain to 3.54 points. No single name explains it. Aliases, shared names, drift, refitting and multiple exploration remain limitations. [EXP-103](../experiments/results/quality_v1/curator_sensitivity.json)
+
+**Cross-artist gap.** On the 1,171 playlists where neither hidden artist appeared at either endpoint, recall improved from 9.78% to 13.62%. Joint recovery went from 31 to 43, exact recovery stayed at zero. On the first sample, 1,028 of 1,433 individual cross-artist targets missed generation. None of 202 retrieved by only one channel reached ten. Artist identity for this analysis uses strict IDs. Within-list diversity instead uses normalized names.
+
+**What a user could see.** On the second sample the challenger had 321 positions at 100, 110 in the distinct top tens, 38 on screen and two exact pairs. The primary visible-query difference was +1.00 point [−0.19, +2.24], with 24 wins, 14 losses and 962 ties. Only three displays contained both songs anywhere. Two were exact and one reversed. Changing the order of just these ten displayed entries could add at most one exact pair. None of the 583 cross-artist displays contained both songs anywhere. The [interactive audit](../experiments/results/quality_v1/visible.html) separates positions from playlists.
+
+## 6. What was rejected and why
+
+These comparisons answer different questions. The [experiment registry](../experiments/registry.csv), [chronology](research_timeline.md) and [research results](../experiments/results/quality_v1/REPORT.md) retain configurations and negative results.
+
+| Hypothesis | Measured outcome | Decision |
+|---|---|---|
+| The destination adds information | Matched decoy destinations reduced neural hybrid Recall@100 from 17.56% to 10.56% on 450 queries | Keep both endpoints. This checks dependence on D |
+| Complete acoustic fields solve sparsity | Acoustic-only retrieval found 14/900 at 500 | Preserve coverage masks, exclude from the release |
+| Recency weighting tracks drift | On 1,000 internal queries, graph decay gave 6.75% versus 7.05% static | Retain static training statistics |
+| A larger catalog solves cold targets | At 500, expanded AA plus tags recovered four unseen targets but lost 34 warm ones. A 5% cold quota recovered one unseen with 274 total hits versus 276 warm-only | Retain the warm catalog and evaluate cold inputs separately |
+| More complex pair scoring improves order | Across seeds 86–88, the natural pair tree lost .00956 mean NDCG relative to independent order | Keep rank product. Seeds shared the same development queries |
+| EXP-88, 89 · Add artist search and partner support | Extra retrieval made 14 more pairs reachable. None survived together. The partner bonus gained three complete pairs and displaced three | No net joint improvement |
+| EXP-93, 94 · Learn directional compatibility | Directional ensemble lost three cross-artist hits over 1,968 after varying negative samples | No seed selection or deployment |
+| EXP-96 · Assign distinct tracks to maximize visible variety | Minimum displacement raised visible positions from 42 to 59. Adding music compatibility lost both exact pairs | Treat the control as a future listener hypothesis |
+| EXP-98 · Score all 100 × 100 combinations, mask self-pairs and constrain the marginal scores | One shortlist gain and two losses. Three exact displays in both routes | Improved ILD failed to establish accuracy benefit |
+| EXP-101 · Predict artists conditionally with EASE | Same-union cross-artist hits fell from 294 to 288 of 1,968. Only four of 72 extra targets survived expansion | Candidate agreement is informative but correlated with support |
+| EXP-105 · Use unresolved artist text without identity imputation | 605,728 usable descriptions. The same-candidate ablation gained 16 cross-artist positions with text. Against the archived control the gain was nine positions, +0.46 points [−0.36, +1.33], NDCG fell .00355 and none of 13 newly reachable pairs survived | Reject under the primary comparison. Avoid lyric ingestion without rights, alignment and a better hypothesis |
+
+**Cold inputs differ from cold targets.** The app can take a new opening song, destination or both. It combines artist and title TF-IDF, supported training-vocabulary tags and any known endpoint context, with popularity for missing support. Recommendations still come from the warm catalog. In [EXP-102](../experiments/results/quality_v1/cold_endpoint.json), 252 chronological training cases produced five valid alternatives each. Metadata raised top-ten hits from three to eleven. At K100, 23 → 27 of 504 is +0.79 points [−0.79, +2.38]. Joint recovery fell from one to zero. Retain the function as a clearly labeled fallback. Its test used prefix-defined unseen identities. Typed names can be ambiguous.
+
+## 7. Runtime, operations and robustness
+
+[Service evidence](../experiments/results/sprint6_v1/REPORT.md) separates measured requests, component timings and arithmetic on historical traces. No component percentiles were summed to claim an end-to-end result.
+
+| Scope | Measured result | Interpretation |
+|---|---|---|
+| OpenSearch smoke | Zero of 55 warm-index client requests under 20 ms | Classroom target missed. Service availability can change |
+| Private graph | 900 verified comparisons, first traversal 33.82 ms and remaining p95 44.43 ms | Directed readback, separate from app |
+| Mac Sprint backend, 200 warm per route | 37.07 ms p95 local versus 531.06 ms live search with local graph. Live retrieval 506.47 ms p95 | Different channels. Live path missed 150 ms. No joint deployment measurement |
+| Six endpoint pairs, live search | Reused serial median 662.94 ms versus parallel 473.37. Six forced immediate cache hits p95 27.90 ms | Short diagnostic. Unknown natural hit rate |
+| Compact CPU Sprint scorer | 32.99 → 16.82 ms p95. All 128 slates and explanations equal | Keep candidate-only sparse computation. Batch scoring changed 110/256 orders |
+| Streamlit reference, 20 matched CPU pairs | AppTest p95 963.19 → 132.15 ms with cached resource. Median ratio 7.81× [7.62, 7.94]. Warm backend p95 47.91 ms | Both 20× and 25 ms lab targets missed. Browser and remote calls excluded |
+
+The small [transport profile](../experiments/results/sprint6_v1/transport.json) reports reused parallel medians of 444.18 ms search and encoding, 22.35 ms features, .54 ms ranking and 1.33 ms policy and explanations. Median lexical and ANN HTTP times were 199.69 and 213.35 ms. Service processing was 161 and 171 ms, while request encoding and response decoding were much smaller. Client residuals include TLS, buffers, scheduling and transport. Pure wire time is unidentified.
+
+At full depth, taking the maximum of four recorded server durations per query gives 264.65 ms p95 [247.20, 292.39] under hypothetical perfect overlap. Even that optimistic arithmetic breaches 150 ms on 164/450 queries. The [simulation](../experiments/results/sprint6_v1/scheduling.json) uses a different workload from the application profile. Cutting saved prefixes to 200 preserved the hit count but only one of 900 ordered pools. Keep the current two-client limit and depth until an approved paired host study can evaluate cost, quality and latency together.
+
+**Failure handling.** Verify digests and catalog order before inference. Missing neural weights disable the Sprint route and allow the classical reference in full local mode. A failed service request clears the previous result and labels the popularity fallback. The optional CPU package matched all 129 challenger requests without raw archives or MPS. The 14 baseline assets occupy 183,705,971 bytes, or 189,416,352 with the private challenger extension. This establishes local portability on this Mac. A separate Linux host, simultaneous users, service monitoring and real rollback remain unverified. [Operations and shutdown responsibilities](deployment_window_runbook.md)
+
+## 8. Frozen acceptance ledger
+
+Read only the [published warm-v1 evidence](model_card_warm_v1.md) for later-period claims. K100 recovered 199/2,000 positions (9.95%), both targets on 33/1,000 playlists, NDCG@10 .013184 and exact five 0/1,000. Warm eligibility was 1,487/2,000. The diagnostic K500 achieved 20.45% recall and still zero exact five. These are different candidate budgets. The earlier absolute aspirations remain unmet.
+
+| Signed criterion | Later result | Status |
+|---|---:|---|
+| Recall gain vs opener at least .05 | +.069 | Met |
+| Top-ten coverage at least .05 | .07218 | Met |
+| ILD gain at least .05 | +.17138 | Met |
+| NDCG loss from MMR at most .01 | .000174 | Met |
+| NDCG gain vs opener at least .01 | +.007875 | Missed |
+| Gini reduction at least .02 | 0 | Missed |
+| Deployed p95 below 150 ms | No approved joint-host run | Unmeasured |
+
+Four of six measured relative criteria were met. Relative to the stronger curator-plus-tag baseline, the neural K100 recall gain was .85 points [.15, 1.60]. Neither the development challenger nor a different budget can replace this record.
+
+## 9. Listener evidence, privacy and next decision
+
+The [blinded protocol](listener_study.md) is ready for supervised rehearsal with **zero participant responses**. Twenty anonymous packs contain ten randomized comparisons each, comparing the challenger against frozen, opener or historical bridges. The design conditions on disagreement and warm support. The challenger appears on side A in 46 of 80 frozen comparisons. Report sides separately. The primary descriptive outcome is participant-weighted net preference among those hearing both alternatives. Score coherence, smoothness, novelty, discovery and willingness to save separately. Permit skipping, distinguish ties from abstention, separate metadata judgments, and use only authorized previews. With fewer than ten contributing people the planned analysis stays descriptive.
+
+No recruitment or collection without consent, retention and institutional clearance where applicable. The private response store stays separate from operational events. The app stores an opaque impression ID, policy, timing, warmth, size and optional reaction. Session reset clears this tab's inputs and outputs. It leaves saved events intact. No CTR, demographic fairness, real-world savings or engagement claims follow.
+
+For a product pilot, define the primary business outcome as the proportion of eligible sessions in which the creator actually saves a bridge. Specify consent, event definitions, denominator, exposure guardrails and stop rules before collection. Time saved and repeat usage are secondary. Neither a stated willingness to save nor historical reconstruction measures actual saving. A future release requires a new independent period, preregistered inclusion and deduplication rules, one primary metric and a minimum useful effect, sample size and stopping plan, frozen models and an uncertainty analysis that respects curator dependence. No independent new period has been established.
+
+## 10. Reproduction, authorship and references
+
+The [dashboard](../experiments/results/quality_v1/defense.html) and [display check](../experiments/results/quality_v1/visible.html) open offline. From a complete checkout, Python 3.12 with `-S -m deployment.sprint.defense` verifies the aggregate tournament without third-party packages. Use the [rehearsal commands](sprint_demo.md#read-only-rehearsal) for the original private environment. Full model and data reproduction requires authorized assets. Use the [current validation record](sprint_readiness.md#current-local-verification) for the actual suite and known diagnostics. Preserve existing receipts. Do not repeat ingestion, training or protected evaluation for a demonstration.
+
+Rayyan Pasha is the solo capstone author. AI assistance included code development, automated test execution, exploratory analysis, evidence reconciliation and drafting these notes. The author is responsible for explaining the assumptions, checking methodology and results, and making release decisions. No peer review, grading result or faculty approval of these conclusions is implied.
+
+### Selected research foundations
+
+- Bertin-Mahieux et al. (2011), [The Million Song Dataset](http://millionsongdataset.com/), and the associated [Art of the Mix](https://brianmcfee.net/data/aotm2011.html) and [Last.fm](http://millionsongdataset.com/lastfm/) data descriptions.
+- Adamic and Adar (2003), [Friends and neighbors on the Web](https://doi.org/10.1016/S0378-8733(03)00009-1), for weighted common neighbors.
+- Robertson and Zaragoza (2009), [The Probabilistic Relevance Framework](https://doi.org/10.1561/1500000019), for BM25.
+- Cormack, Clarke and Buettcher (2009), [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114), for combining ranked results.
+- Rendle et al. (2009), [BPR](https://arxiv.org/abs/1205.2618), for implicit-feedback pairwise ranking.
+- Malkov and Yashunin, [Hierarchical Navigable Small World Graphs](https://arxiv.org/abs/1603.09320), for approximate nearest-neighbor search.
+- Carbonell and Goldstein (1998), [MMR](https://doi.org/10.1145/290941.291025), for relevance and redundancy trade-offs.
+- Steck (2019), [Embarrassingly Shallow Autoencoders for Sparse Data](https://arxiv.org/abs/1905.03375), for the conditional association experiment.
+
+These papers motivate components. All numerical performance claims above refer to this project's own [recorded experiments](../experiments/registry.csv).
