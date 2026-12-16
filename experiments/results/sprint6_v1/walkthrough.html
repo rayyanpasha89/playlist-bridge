@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist Bridge | What made it to the screen?</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:var(--font-sans,system-ui);color:var(--foreground,#132f40);max-width:780px;margin:0 auto;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+h2{font-size:17px;line-height:1.3;margin:14px 0 6px}
+p{margin:6px 0 11px}
+small,.muted{color:var(--muted-foreground,#506575);font-size:13px}
+.box{padding:16px;background:var(--secondary,#f2f6f6);border-radius:var(--radius,12px)}
+.row{display:grid;grid-template-columns:149px auto 38px;gap:10px;align-items:center;min-height:30px}
+.row strong{text-align:right}
+.rail{height:12px;background:var(--border,#e0e7e9);border-radius:4px}
+.bar{display:block;height:12px;border-radius:4px;background:var(--chart-2,#008771)}
+.row:first-child .bar{background:var(--chart-1,#426694)}
+button{font:inherit;cursor:pointer;padding:7px 12px;background:transparent;color:inherit;border:1px solid var(--border,#c8d7d9);border-radius:var(--radius,10px)}
+button[aria-pressed=true]{background:var(--foreground,#123648);color:var(--background,white);border-color:transparent}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+strong{font-weight:650}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{font-size:26px;letter-spacing:-.5px;display:block}
+.caption{font-size:12px;font-weight:650;letter-spacing:1.2px;text-transform:uppercase;margin:2px 0 6px;color:var(--muted-foreground,#516575)}
+@media(max-width:490px){.row{grid-template-columns:124px auto 28px;font-size:13px;gap:6px}button{font-size:12px;padding:7px 9px}.cols{gap:6px}.box{padding:13px}.big{font-size:21px}}
+</style></head>
+<body>
+<div class="caption">Playlist Bridge · saved classroom inputs · validation</div>
+<nav aria-label="Select development group"><button aria-pressed="true" data-key="all">All 450</button><button aria-pressed="false" data-key="both_different">Cross-artist 327</button><button aria-pressed="false" data-key="remainder">Remaining 123</button></nav>
+<section aria-live="polite">
+<h2>Stage 1 · Which lists kept the correct song?</h2>
+<div class="muted" id="basis"></div>
+<div id="bars" style="height:120px"></div>
+<p id="change"></p>
+<h2>Stage 2 · How much reached the screen?</h2>
+<div class="cols">
+<div class="box">Top-ten song hits<strong class="big" id="hits"></strong><small>Raw fusion → pair decoder → blend + MMR</small></div>
+<div class="box">Playlists with a match<strong class="big" id="visible"></strong><small>Pair decoder → blend + MMR, five displayed pairs</small></div>
+</div>
+<p id="takeaway"></p>
+<h2>Where the historical pairs disappeared</h2>
+<div class="muted" id="ceiling"></div>
+</section>
+<p class="muted">The cross-artist group requires both hidden artists to differ from both endpoint artists. The remaining group includes unavailable identities. This grouping requires the answers and is used only for analysis.</p>
+<small>EXP-111 and EXP-112 · Original 450 requests · No new AWS calls or listener feedback</small>
+<script>
+const data={"all":{"n":450,"counts":[112,110,107,107],"gain":33,"loss":38,"hits":[31,29,41],"visible":[17,18],"pair":[390,83,24,5,0],"win":10,"lose":9},"both_different":{"n":327,"counts":[67,45,64,49],"gain":17,"loss":35,"hits":[5,5,16],"visible":[2,7],"pair":[327,50,3,0,0],"win":5,"lose":0},"remainder":{"n":123,"counts":[45,65,43,58],"gain":16,"loss":3,"hits":[26,24,25],"visible":[15,11],"pair":[63,33,21,5,0],"win":5,"lose":9}};
+const byId=id=>document.getElementById(id);
+function draw(key){
+ const r=data[key], n=r.n;
+ document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.key===key?"true":"false"));
+ byId("basis").textContent="Hits among "+(2*n)+" hidden positions at rank 100 or better. Bars use a common scale of 120 hits.";
+ byId("bars").innerHTML=r.counts.map((v,i)=>'<div class="row"><span>'+["Vector","Vector + BM25","Vector + graph","All three"][i]+'</span><div class="rail"><span class="bar" style="width:'+v/120*100+'%"></span></div><strong>'+v+'</strong></div>').join("");
+ byId("change").textContent="Compared with vector search, three-way fusion added "+r.gain+" hits and displaced "+r.loss+". Every displaced answer appeared only in the vector list.";
+ byId("hits").textContent=r.hits.join(" → ");
+ byId("visible").textContent=r.visible.join(" → ");
+ byId("takeaway").textContent="Across "+n+" playlists, "+r.win+" gained a visible match and "+r.lose+" lost one. "+(key==="all"?"The paired 95% interval spans −1.60 to +2.00 percentage points.":"Treat this subgroup as exploratory.");
+ byId("ceiling").textContent=r.pair[0]+" warm → "+r.pair[1]+" in the channel union → "+r.pair[2]+" in the two top-100 lists → "+r.pair[3]+" shortlisted → "+r.pair[4]+" displayed in order.";
+}
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>draw(b.dataset.key));draw("all");
+</script></body></html>

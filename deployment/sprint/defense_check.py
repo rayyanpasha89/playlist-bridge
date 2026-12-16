@@ -24,6 +24,7 @@ from deployment.sprint import (
     archive_trace,
     classroom_display,
     defense,
+    displacement,
     evidence,
     host,
     install_check,
@@ -59,6 +60,11 @@ def check_public():
     check_discovery_view(defense.QUALITY / "discovery.html")
     require(Path("docs/technical_report.md").stat().st_size > 0, "Missing report")
     require(file_hash(BRIEF) == BRIEF_SHA256, "Defense brief changed")
+    require(
+        file_hash(BRIEF.with_name("Playlist-Bridge-Walkthrough.pdf"))
+        == "902e087e5df44ae92d0f380859faabdb98f0a060b49558c0d9d3b8ae8d748a00",
+        "Walkthrough changed",
+    )
 
 
 def check_discovery_view(path):
@@ -158,6 +164,10 @@ def checks(servers):
     yield (
         "EXP-111 classroom ranks, explanations and visible results",
         lambda: check_receipt(archive_trace.REPORT, classroom_display.reduce),
+    )
+    yield (
+        "EXP-112 classroom fusion displacement",
+        lambda: check_receipt(displacement.REPORT, displacement.audit),
     )
     yield "Study assignments only", lambda: check_receipt(design.DESIGN, design.audit)
     if servers:
