@@ -1,5 +1,7 @@
 # Codex continuation handoff — December 12, 2026
 
+**December 16 · Current objective.** Start with the [December 18 defense goal](defense_goal.md). EXP-86 through EXP-88 are complete. Preserve their ledgers. Prioritize retaining both songs through the top-100 cut and rehearsing the evidence. Combined hosting is a separate dependency.
+
 **Latest checkpoint · December 16.** Read the [quality report](../experiments/results/quality_v1/REPORT.md) and [demo](sprint_demo.md) first. EXP-84 and EXP-85 are complete. Do not rerun the scored samples or retrain. Use the ledger audit for diagnostics. Keep the challenger optional. Protected warm-v1 is unchanged. The earlier reviewed commits reached GitHub through d686916. Further work stays local. The owner authorized a covered existing app host, but discovery was denied. Obtain its exact identity and connection route before any transfer.
 
 > **December 16 update.** The [current checklist](sprint_readiness.md), [measured results](../experiments/results/sprint6_v1/REPORT.md) and [demo guide](sprint_demo.md) supersede earlier status and next steps below. Warm search and scoped Neptune ingestion have passed. Do not repeat uploads, load submission, model fitting or protected scoring. GitHub publication and deployment remain separate gates.

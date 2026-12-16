@@ -1,4 +1,7 @@
 # Playlist Bridge — master completion plan v1
+
+**December 16 update.** Use the [December 18 defense goal](defense_goal.md) and [current readiness checklist](sprint_readiness.md) for remaining work. The original charter and historical planning record below remain intact.
+
 Owner: Rayyan Pasha (solo). Planning checkpoint: 2026-12-09. Evidence reviewed at f5ed028e9fb0b74bc0add947fdee77aac4f83af6. This supersedes the scheduling section of execution_plan.md; it does not overwrite the signed Day 5 charter, historical experiments, or original KPI commitments. Dates are target dates, not promises. No new experiment, final test, or AWS write is executed by this planning commit.
 
 ## 1. Mission and definition of done
