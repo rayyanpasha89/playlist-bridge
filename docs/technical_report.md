@@ -2,7 +2,7 @@
 
 **Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
 
-Evidence through EXP-110, December 17. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+Evidence through EXP-112, December 17. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
 
 ## Abstract
 
@@ -225,3 +225,9 @@ Rayyan Pasha is the solo capstone author. AI assistance included code developmen
 - Steck (2019), [Embarrassingly Shallow Autoencoders for Sparse Data](https://arxiv.org/abs/1905.03375), for the conditional association experiment.
 
 These papers motivate components. All numerical performance claims above refer to this project's own [recorded experiments](../experiments/registry.csv).
+
+## Addendum · What the classroom ranker put on screen
+
+[EXP-111 and EXP-112](../experiments/results/sprint6_v1/REPORT.md) isolate two differences. First, the first ten distinct songs per position can span more than five pairs. The compact CPU route received the identical 90,000 classroom entries and reproduced the recorded aggregate metrics. Its blend plus artist MMR found 41 positions at ten, versus 29 after Day 12 pair decoding. Across the five actual alternatives, success moved from 17 to 18 of 450 playlists, a gain of 0.22 percentage points [−1.60, +2.00]. A playlist counts once if either target is correctly placed.
+
+Second, all 38 displaced HNSW hits were unsupported by the other two lists. On 654 positions with two hidden artists outside the endpoint artists, adding text to HNSW retained 45 hits versus 64 with the graph. The difference of −2.91 points [−4.43, −1.50] is conditional on this reused panel. Neither adding text nor adding the graph alone improved joint recovery here. These data motivate studying preservation of vector-only discoveries on training data. The answer-defined subgroup cannot direct live requests. Keep the existing policy. [Classroom outcomes](../experiments/results/sprint6_v1/walkthrough.html)

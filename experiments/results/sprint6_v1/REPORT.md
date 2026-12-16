@@ -224,3 +224,40 @@ All **17 cases matched**. Two label-free endpoint pairs exercised the reference 
 **Graph capacity.** Before endpoint filtering, the seed-42 plan for 201 requests would read 8,853 outgoing and 8,447 incoming rows from the training snapshot. Maxima were 194 and 176 for planned endpoints, 275 and 308 across the whole catalog. Both fit the existing 320-row directional cap. Preserve the overflow guard. Only a separately approved profile can establish service latency.
 
 **Reconciliation.** The [read-only check](../../../deployment/sprint/evidence.py) verifies the original 4,500-request ledger digest, matched pool identity, service counts, loader receipts, 900 graph readbacks and recorded timing profiles. Reassembling the saved measurements reproduced every summary field apart from the original assembly time, whose timezone is checked separately. All 26 retrieval and 14 ranking rows matched after newline normalization. The [rehearsal](../../../deployment/sprint/defense_check.py) also pins the installation receipt and checks graph capacity again. A missing or corrupted file causes a failure without replacement. No live request or new model run enters this reconciliation.
+
+## EXP-111 · What reached the five displayed bridges?
+
+December 17. [Prespecified audit](../../../docs/classroom_display_protocol.md) · [Read-only verification](../../../deployment/sprint/classroom_display.py) · [Aggregate](classroom_display.json) · [Interactive comparison](walkthrough.html)
+
+We already knew the top-ten totals. Do those gains translate into seeing at least one historical song in its intended column? EXP-95 checked optimization against local exact retrieval. For a new serving check, we supplied the original measured BM25 A and HNSW lists to the compact CPU handler. The local training graph matched the Workbench plan for all 900 endpoint directions. The capture process blocked network requests and access to the raw playlist archive. It saved 450 endpoint pairs under four policies before the outcome join. The ordered 90,000 entries matched both Day 13 digests. All 18,000 displayed song explanations passed checks for channel and fused ranks, directed counts, and the blend sum where supplied. A deterministic decoder reconstructed the five alternatives. Top-ten hits, NDCG, ILD, distinct display counts and exact hits reconciled with prior aggregates. Per-query historical display equality cannot be established without the original slates.
+
+| Policy on identical input | Hits out of 900 at ten | Playlists with a visible match / 450 | Slates with a tail song | Rows with an observed middle edge / 2,250 | Rows with all three links observed |
+|---|---:|---:|---:|---:|---:|
+| Day 12 pair decoder | 29 | 17 | 182 | 116 | 87 |
+| Blend | 41 | 19 | 14 | 404 | 135 |
+| Blend + MMR | 41 | 18 | 12 | 408 | 149 |
+| Blend + MMR + cap | 41 | 19 | 24 | 359 | 129 |
+| Logistic + MMR | 40 | 19 | 10 | 345 | 83 |
+
+Raw RRF had 31 top-ten hits before pairing. Each column's first ten distinct recordings can extend beyond five rows. **Visible gain unresolved.** Blend + MMR versus the decoder gained ten playlists and lost nine. Difference +0.22 percentage points [−1.60, +2.00], 2,000 paired resamples of 354 curator groups with seed 42. A tail song falls beyond the 10,000 most popular training tracks. The apparent improvement in middle-edge support coincided with much less tail exposure. An observed transition cannot establish that people enjoy it.
+
+Of 450 requests, 390 had both targets in the warm catalog, 83 had both in the channel union, 24 kept both at 100, five survived the blend shortlist and zero displayed the exact answer. Among the 327 strict cross-artist cases, those counts were 327, 50, three, zero and zero. Visible success rose from two to seven in that subgroup, five gains and zero losses. In the mixed remainder it fell from 15 to 11. Treat these secondary counts as exploratory. No policy change. CPU capture through the observation checks took 10.81 s and used 861,601,792 bytes peak RSS at that point. Archived inputs bypass networking. No new service time follows. Use the [anonymized example](../../../docs/professor_walkthrough.md) on the Mac and seek listener evidence before implying benefit.
+
+## EXP-112 · Which extra list displaced cross-artist hits?
+
+[Protocol](../../../docs/fusion_displacement_protocol.md) · [Rank arithmetic](../../../deployment/sprint/displacement.py) · [Results](displacement.json)
+
+The observed displacement prompted a narrower question. Does adding text matching on the two endpoint artists cost more cross-artist candidate recall than adding graph neighbours? We counted competitors outranking the recorded target for four existing routes using the archived ranks, reciprocal rank constant 60 and ascending catalog ordinal for ties. Full fusion matched every saved target rank through 100. Position and joint totals matched the original tables for all four routes.
+
+| Route | All position hits / 900 | Cross-artist / 654 | Remaining / 246 | All joint / 450 | Cross-artist joint / 327 |
+|---|---:|---:|---:|---:|---:|
+| HNSW | 112 | 67 | 45 | 22 | 8 |
+| HNSW + BM25 | 110 | 45 | 65 | 30 | 5 |
+| HNSW + graph | 107 | 64 | 43 | 18 | 5 |
+| All three | 107 | 49 | 58 | 24 | 3 |
+
+All 38 displaced answers appeared only in HNSW, at ranks 26–100. The three-way method rescued 33 other positions. On the strict subgroup, four of 35 losses occurred with text alone but survived graph alone. One had the reverse pattern. Either addition displaced 18. Twelve required both. Of 17 rescues, 16 occurred with graph alone and one with text alone. An online request lacks the two hidden answers needed to define this subgroup.
+
+Average each added channel's change over the two possible addition orders. In the strict subgroup the resulting position shares are −2.83 points for BM25 and +0.08 for graph. The contrast is −2.91 [−4.43, −1.50], percentile interval across 2,000 paired resamples of 269 curator groups, seed 42. The combined change is −2.75 [−4.90, −0.60]. For joint recovery the two shares were equal. The remaining 123 playlists include unknowns and artist matches. Their position change ran the other way, +5.28 points. The full-panel position change was −0.56 [−2.43, +1.43].
+
+**Decision.** The observed lexical cost on these positions supports the exploratory hypothesis. The joint results, reused data and answer-defined groups preclude a routing rule. Keep the current demo. A future training-only experiment could test how much evidence to require before displacing a vector-only candidate. No new fit, cloud query, service latency or protected comparison.

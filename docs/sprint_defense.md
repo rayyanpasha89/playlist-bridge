@@ -6,6 +6,8 @@ Follow the [instructor folder](https://drive.google.com/drive/folders/1gNmIgIcrs
 
 **Before projecting** open the [demo](http://127.0.0.1:8501), [course walkthrough](http://127.0.0.1:8502), [offline results](../experiments/results/quality_v1/defense.html), [local source guide](../README.md) and the [service report](../experiments/results/sprint6_v1/REPORT.md). Keep the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) as backup. Use page one for the failure analysis, page two for classroom ranking and the [technical report](technical_report.md) for follow-up questions. In the browser share only the chosen tab. Do not project infrastructure identifiers, authentication screens, private links or evaluation labels.
 
+For a shorter professor review, use the [five-minute script](professor_walkthrough.md). For the question about which ranking gains were visible use [the archived classroom comparison](../experiments/results/sprint6_v1/walkthrough.html). The original 450 and the later validation samples have different endpoint distributions.
+
 ## Fifteen-minute narrative
 
 ### 00:00–02:00 · Problem and decision

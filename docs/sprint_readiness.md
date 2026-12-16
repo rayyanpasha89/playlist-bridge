@@ -57,7 +57,7 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Evidence portability | Implemented and locally verified | [Generator](../deployment/sprint/defense.py) and [tests](../tests/test_defense_evidence.py) reproduced HTML and CSV byte for byte. Only the frozen row is shown for the protected period | Public checkout supports aggregate verification. Private model assets needed to serve |
 | Git and oral deliverables | Earlier publication verified, later work and oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Confirm scope before publishing further commits. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
-### Additional acceptance checks through EXP-110
+### Additional acceptance checks through EXP-112
 
 | Requirement | State | Evidence | Remaining limitation |
 |---|---|---|---|
@@ -70,9 +70,16 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Clean CPU installation and evidence | Locally executed and verified | [EXP-108](../experiments/results/sprint6_v1/clean_host.json), [install tests](../tests/test_install_check.py) and [archive tests](../tests/test_defense_check.py). 17 identical cases, 55 wheels, 14 private files. Reconciled 26 retrieval and 14 ranking rows | Same Apple Silicon Mac. Matching outputs establish reproducibility for these cases. Linux, concurrent load and joint service timing unverified |
 | Cross-artist recording selection | Locally executed and verified | [EXP-109](../experiments/results/quality_v1/artist_ceiling.json) and [tests](../tests/test_artist_ceiling.py). One of 583 challenger displays kept the two correct artists together in order | Oracle ceiling conditional on preserving artist rows. No new accuracy credit |
 | Day 12 new items and Day 13 discovery slot | Implemented, locally executed and verified | [EXP-110](../experiments/results/quality_v1/cold_discovery.json) and [UI checks](../tests/test_discovery_ui.py). 832/1,000 received a metadata-only song. Preserved the first four rows and both exact pairs. Diversity .7054 to .7718 | Zero cold hits. Acoustic criterion missed. Missing support or no repeat on 168 slates. Separate local CPU example, no expanded cloud load or listening evidence |
+| Classroom display and provenance | Locally executed and verified | [EXP-111](../experiments/results/sprint6_v1/classroom_display.json) matched 90,000 candidate entries and checked 18,000 displayed explanations. Visible success 17 to 18 of 450, 95% interval −1.60 to +2.00 points | Saved classroom lists and scoped snapshot. No fresh joint request or listener opinion |
+| Cross-artist fusion losses | Locally verified | [EXP-112](../experiments/results/sprint6_v1/displacement.json) attributed 38 displaced ANN hits. Text versus graph addition changed strict subgroup recall by −2.91 points | Exploratory diagnosis requiring labels. Keep selection closed |
+| Professor walkthrough | Implemented, locally rehearsed | [Five-minute script](professor_walkthrough.md), [clickable presenter notes](../output/pdf/Playlist-Bridge-Walkthrough.pdf), [comparison](../experiments/results/sprint6_v1/walkthrough.html). Tested the local example and saved screens | Current AWS availability, personal delivery and professor feedback pending |
 | Report and walkthrough | Implemented and locally rehearsed | [Technical report](technical_report.md), [15+8 notes](sprint_defense.md), [brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [rehearsal verifier](../deployment/sprint/defense_check.py) | Presenter delivery, feedback and acceptance pending. Slides deferred. No new publication authorized |
 
 ## Current local verification
+
+December 17 at 6418a80. The complete suite with real UI enabled passed **282 tests in 76.98 seconds**. All **19 read-only checks** passed including ports 8501 and 8502. The optional 8503 process passed separately. A temporary Streamlit test instance exercised all six walkthrough sections and three direct section links. The private helper refused to start outside classroom hours. GitHub links target files present at d686916. No service starts or requests in AWS, uploads, new credentials, listener collection or publication. The course review remains distinct from the timed defense.
+
+### Previous rehearsal
 
 December 17, code at 3a56a96. `PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q` passed **258 tests in 80.97 seconds** with no skips. The **17 read-only rehearsal checks** passed, including archived classroom tables, the installation receipt, both new development analyses, the figures and health on ports 8501 and 8502. The optional 8503 endpoint passed a separate health check. The temporary local Streamlit runtime completed seven interactions across original, discovery, missing artist, unmatched search, duplicate and custom endpoints. AppTest also rejected a corrupt identity lookup without exposing its private error or replacing the original.
 

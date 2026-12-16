@@ -2,6 +2,8 @@
 
 Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
+[Professor walkthrough](docs/professor_walkthrough.md) · [Clickable presenter notes](output/pdf/Playlist-Bridge-Walkthrough.pdf) · [Classroom outcomes](experiments/results/sprint6_v1/walkthrough.html)
+
 [Two-page defense brief](output/pdf/Playlist-Bridge-Defense-Brief.pdf) · [Technical report](docs/technical_report.md) · [What reaches the screen?](experiments/results/quality_v1/visible.html)
 
 **Start with the [offline defense dashboard](experiments/results/quality_v1/defense.html)** or its [67-row CSV](experiments/results/quality_v1/tournament.csv). Download the HTML and open it locally. It needs no credentials, dataset, network or Python. The first chart follows 1,000 playlists from catalog eligibility to five displayed bridges.

@@ -346,3 +346,9 @@ Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.j
 - c552aaf added a separate [local example](../app/discovery.py) and both read-only archive checks. The final temporary runtime exercise passed seven interactions including a missing strict artist and manual song selection. The real-UI suite passed 257 tests in 86.77 seconds before the figure guard.
 
 - 3a56a96 added the [interactive comparison](../experiments/results/quality_v1/discovery.html) and altered-figure check. The full suite passed 258 tests in 80.97 seconds with all 17 read-only rehearsal checks passing. Both service loads remain the previously recorded classroom runs.
+
+### December 17 · Classroom walkthrough
+
+- EXP-111 reconciled the current compact CPU route with the two classroom candidate digests, measured visible outcomes and added an anonymous five-row trace. One extra successful playlist out of 450 with uncertainty spanning zero.
+- EXP-112 accounted for all 38 lost and 33 gained targets at the fusion cut. The [interactive view](../experiments/results/sprint6_v1/walkthrough.html) separates the 327 cross-artist requests from the other 123.
+- Prepared the [five-minute speaking script](professor_walkthrough.md), clickable presenter notes and the saved mapping and graph view. The Radiohead and Coldplay rehearsal produced five results for each control. No faculty or participant response, new service run or publication implied.

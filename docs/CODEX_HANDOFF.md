@@ -1,6 +1,14 @@
 # Codex continuation handoff · December 17, 2026
 
-## Current checkpoint through EXP-110
+## Current checkpoint through EXP-112
+
+Start with the [short professor script](professor_walkthrough.md), [two-page presenter copy](../output/pdf/Playlist-Bridge-Walkthrough.pdf) and [classroom chart](../experiments/results/sprint6_v1/walkthrough.html). Check the current 8501, 8502 and optional 8503 loopback processes before any launch. Port 8502 is saved evidence. The Mac-only helper in the short script starts a separate 8504 read-only interface during classroom hours. No classroom request is necessary for rehearsal.
+
+EXP-111 sealed the classroom replay at 450 endpoint pairs and four policies. **Do not repeat capture or use record flags.** The new aggregate checks run under `.venv/bin/python -m deployment.sprint.defense_check --servers`. All 19 checks passed. The real-UI suite passed 282 tests at 6418a80. The public remote remained d686916. Keep subsequent work local.
+
+The [original classroom comparison](../experiments/results/sprint6_v1/REPORT.md) found 17 to 18 of 450 playlists with any correct position on screen. EXP-112 found all 38 lost ANN hits had no text or graph support. No change to the model, remaining validation reserve, listener protocol or cloud approvals. Preserve the [earlier goals and instructor checklist](sprint_readiness.md).
+
+## Earlier checkpoint through EXP-110
 
 Begin with the [readiness checklist](sprint_readiness.md), [demo guide](sprint_demo.md), [technical report](technical_report.md), [discovery comparison](../experiments/results/quality_v1/discovery.html) and [15+8 speaker guide](sprint_defense.md). Check loopback health before launching anything. The primary app and walkthrough use 8501 and 8502. A separate optional process serves the [cold demonstration](sprint_demo.md#optional-cold-song-demonstration) on 8503. Start with example 3, then show the fallback on example 1. Rehearse before presenting.
 

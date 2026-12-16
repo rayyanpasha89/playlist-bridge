@@ -168,3 +168,7 @@ Measure joint candidate recall on any subsequent model. EXP-86 found a fixed-poo
 ### December 16 · Close the preselection test
 
 [EXP-89](../experiments/results/quality_v1/retention.json) did not improve joint K100. Preserve independent selection and remaining validation sources. Use the [host access checklist](deployment_window_runbook.md#december-16--minimum-classroom-access) before joint hosting.
+
+### December 17 · Short walkthrough and serving evidence
+
+Use the [presenter copy](../output/pdf/Playlist-Bridge-Walkthrough.pdf), [five-minute script](professor_walkthrough.md) and [classroom breakdown](../experiments/results/sprint6_v1/walkthrough.html). EXP-111 and EXP-112 closed the classroom display and channel attribution questions. Leave serving policy fixed. The next independent decisions concern presenter feedback, listener consent and an approved in-VPC host. No fresh cloud checks or data transfers are necessary for the saved walkthrough.

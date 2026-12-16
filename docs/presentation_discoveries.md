@@ -290,3 +290,11 @@ Use [Cross-artist recovery](../experiments/results/quality_v1/discovery.html). F
 ## F72 · A discovery slot changes what people can see
 
 [Cold discovery](../experiments/results/quality_v1/cold_discovery.json) changed the fifth bridge on 832 of 1,000 playlists. Show example 3 and example 1 in the [demo guide](sprint_demo.md#optional-cold-song-demonstration). We kept 38 visible warm hits and two exact pairs. Artist diversity increased but cold recovery was zero. Loudness continuity did not improve in the comparison with a one-sided score. This is a feature for exploring the catalog. Preference still requires listener data.
+
+## F73 · Ten extra top-ten hits translated into one extra successful display
+
+In the [original classroom audit](../experiments/results/sprint6_v1/walkthrough.html), raw fusion had 31 top-ten hits, pair decoding 29 and the diversified blend 41. Visible success must compare two five-row policies. The decoder had 17 playlists with a correct position and the diversified blend had 18. Ten gained, nine lost. The confidence interval includes zero. Among 450 requests, only five complete answers reached the final shortlist.
+
+## F74 · Adding lexical matches can displace cross-artist discoveries
+
+All 38 historical songs lost from HNSW at the three-way cutoff appeared in the vector list alone. Among 654 strict cross-artist positions, HNSW kept 67, adding BM25 kept 45 and adding graph instead kept 64. The remaining 246 positions showed a different trade-off. This answer-defined distinction is for diagnosis only. Use the [short presentation](professor_walkthrough.md) and keep the subgroup details for questions.
