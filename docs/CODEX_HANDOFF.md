@@ -57,3 +57,7 @@ Always distinguish implemented, executed, verified, and pending. Log hypotheses,
 ### Interim review · December 16
 
 [Professor walkthrough](interim_walkthrough.md) and [handout](../output/pdf/Playlist-Bridge-Interim-Review.pdf). Keep the review on loopback port 8502 and the recommendation demo on 8501. A one-time 13:35 IST preflight was scheduled for the assigned Workbench. Check actual state before action. Do not duplicate starts or upload anything. After the review, record the professor's actual feedback before revising the final defense.
+
+### December 16 evening
+
+EXP-89 is complete. See [the decision](defense_goal.md#decision-recorded-december-16). Do not refit, repeat or tune it. Read the [minimum classroom access note](deployment_window_runbook.md#december-16--minimum-classroom-access) before considering a joint host. No additional infrastructure or transfers were authorized.

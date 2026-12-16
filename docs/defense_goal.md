@@ -34,3 +34,7 @@ The proposed change acts **before** the top-100 cut. Test whether a song near th
 | Can someone reproduce it? | Run the suite and freeze checks after changes. Link protocols, aggregate results, failure analysis and the [Days 1–13 checklist](sprint_readiness.md). Rehearse the [15-minute narrative and eight-minute Q&A](sprint_defense.md). Keep slides deferred. |
 
 The defense can present a well-supported negative result. Record unresolved deployment and listener evidence explicitly. Existing classroom ingestion and parity checks stand. Use scoped read-only demonstrations and an offline fallback. No additional infrastructure, spending, transfers, deletion or publication without explicit approval.
+
+## Decision recorded December 16
+
+The [locked comparison](pair_retention_protocol.md) finished. The [result](../experiments/results/quality_v1/retention.json) was 96 complete pairs out of 1,322 for both methods, three wins and three losses. Retain independent selection. This closes the training question. The defense still needs to distinguish separate service evidence from a joint deployment and historical recovery from perceived quality.

@@ -210,3 +210,7 @@ When truncating saved lexical and ANN inputs from 1,000 to 200, hits at 100 rema
 ## F52 · More retrievable pairs can still leave fewer pairs at rank 100
 
 In the [training-only experiment](../experiments/results/quality_v1/REPORT.md), letting the same trained scorer choose from 1,086 instead of 925 candidates per slot raised the number of reachable pairs from 195 to 209. After ranking it retained 94 instead of 96. Zero joint wins and two losses. Separate the top-ten ranking improvement over the simpler control from the effect of admitting more candidates. Exact recovery remained rare. No independent validation claim.
+
+## F53 · Three recovered pairs cost three previously recovered pairs
+
+[EXP-89](../experiments/results/quality_v1/REPORT.md) changed 8,651 candidate places without increasing complete-pair recovery. Seven individual songs entered and five left. Three playlists gained both-song retention while three lost it. Explain why individual recall and complete bridges answer different questions. Internal training comparison only.

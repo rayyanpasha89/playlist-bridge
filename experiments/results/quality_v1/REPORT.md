@@ -151,3 +151,30 @@ umask 077
 .venv/bin/python -m deployment.quality.context_fit
 .venv/bin/python -m deployment.quality.context_check
 ```
+
+## EXP-89 · Can the other gap rescue a song near rank 100?
+
+**Decision.** Keep independent selection. Three recovered pairs were offset by three displaced pairs. The primary criterion failed. Close this variant without tuning, scoring unused validation sources or changing the demo.
+
+[Protocol](../../../docs/pair_retention_protocol.md) committed at 1108384 before execution · [Source](../../../deployment/quality/retention.py) · [Aggregate](retention.json) · [Tests](../../../tests/test_retention.py)
+
+The [EXP-88 restricted control](context.json) left 64 of 195 reachable pairs with one surviving song. For ranks 51–200, the new rule rewards candidates sharing prefix playlists with at least two of the opposite slot's first 20 songs. It discounts popular songs and lower-ranked partners. It ignores self-matches. Hold the first 50 ranks, 100-item budget, rank product and .25 artist MMR fixed.
+
+Use the same 1,322 internal training queries, including 382 unknown positions. The old ledger lacked full orders. Restored them once with the saved model and matching prefix. All prior per-query control fields except timing matched, including top-ten IDs. Full order identity outside the recorded fields cannot be verified retrospectively. No fit, target insertion, validation or protected scoring.
+
+| Measure | Archived control | Partner support |
+|---|---:|---:|
+| Both available before selection | 195 | 195 |
+| Both at 100 | 96 | 96 |
+| Individual hits at 100 / 2,644 | 459 | 461 |
+| Cross-artist hits at 100 / 1,968 | 294 | 296 |
+| Individual hits at ten | 137 | 137 |
+| Precision@10 | .005182 | .005182 |
+| NDCG@10 | .025184 | .025184 |
+| Exact five | 3 | 3 |
+
+The paired difference in joint retention was 0.00 percentage points [−0.30, +0.38], with 1,316 ties. Of 8,651 replacements, seven target songs entered and five left. Position recall changed +0.076 points [−0.189, +0.340]. Intervals use 2,000 whole-playlist bootstrap draws, seed 42, conditional on the saved model. These are previously studied training examples. Neither a null result nor a narrow interval proves equivalence.
+
+All distinct top-ten lists remained identical, consistent with leaving the top 50 intact. Artist ILD .6991, catalog coverage 5.87%, tail share 5.82% and artist Gini .9728 stayed unchanged. Incremental CPU selection p95 was .914 ms for both slots. Local retrieval through decoding p95 was 16.47 ms, excluding the comparison and setup. No cloud latency inference. Preserve the earlier results and prioritise the defense over further searches on this sample.
+
+In a fresh authorized copy with the verified private EXP-88 fit and check ledger, use `umask 077` and `.venv/bin/python -m deployment.quality.retention`. The runner refuses to overwrite completed evidence. No private files are required to exercise the aggregate tests.

@@ -243,3 +243,7 @@ EXP-87 simulated shallower lists on the existing classroom ledger. Keeping 200 s
 ### December 16 · EXP-88 · Does admitting more songs solve pair recovery?
 
 The [training protocol](context_protocol.md) separated supervision (3,963 sources) from a later check (1,322). Broader artist and title search admitted 14 new complete pairs but none stayed together at K100. Expanded versus control improved NDCG@10 from .019405 to .024985, while the joint K100 gain of 6/1,322 had a 95% interval spanning zero. The identical scorer limited to the original union kept 96 pairs versus 94 with expansion. The new features and fit changed together. No single-feature attribution. Coverage, diversity and tail exposure fell. [Detailed results](../experiments/results/quality_v1/REPORT.md) include timings, paired uncertainty and the negative deployment decision. Preserve the unused validation sources and test pair retention before buying more retrieval capacity.
+
+## Decision 059 · December 16 · Stop the boundary experiment
+
+[EXP-89](../experiments/results/quality_v1/REPORT.md) tested whether playlist co-membership with likely partners could preserve both answers at K100. Verified all 1,322 archived control outcomes except timing. Seven position gains and five losses yielded zero net joint gain, with three wins and three losses. The 95% interval spans zero. The rule left all top-ten lists unchanged and added .914 ms at p95. Keep independent selection. No fresh validation, model fitting or promotion.

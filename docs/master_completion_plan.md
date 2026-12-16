@@ -142,3 +142,7 @@ Measure joint candidate recall on any subsequent model. EXP-86 found a fixed-poo
 ### December 16 · Hold further candidate expansion
 
 [EXP-88](../experiments/results/quality_v1/context.json) did not clear its joint-recovery criterion. Keep EXP-84 as the optional demo, conserve unused validation sources and preserve warm-v1. Before increasing the search budget, investigate displacement at K100 and measure perceived quality separately with consent.
+
+### December 16 · Close the preselection test
+
+[EXP-89](../experiments/results/quality_v1/retention.json) did not improve joint K100. Preserve independent selection and remaining validation sources. Use the [host access checklist](deployment_window_runbook.md#december-16--minimum-classroom-access) before joint hosting.

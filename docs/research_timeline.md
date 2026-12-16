@@ -308,3 +308,7 @@ The ledger-only [pair audit](../experiments/results/quality_v1/pair_audit.json) 
 ### December 16 · Training-only follow-up
 
 Committed d7c144a before EXP-88. Two separate prefix-based fits and one later training check completed locally. [Paired results](../experiments/results/quality_v1/context.json) improved early song ranking but failed the prespecified joint-recovery criterion. No evaluation panel or serving policy changed.
+
+### December 16 · Pair retention decision
+
+Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.json). The new selection rule retained 96/1,322 complete pairs, matching the archived count with six changed outcomes. Closed the comparison under the stated rule. All 156 tests passed with the real UI enabled.
