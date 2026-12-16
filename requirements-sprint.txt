@@ -1,0 +1,3 @@
+# Defense UI and its local agent test API. Frozen experiment inputs stay unchanged.
+-r requirements.txt
+streamlit==1.68.0

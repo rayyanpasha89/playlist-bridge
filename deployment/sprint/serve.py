@@ -1,0 +1,221 @@
+"""Read-only experimental retrieval, scoring, and explanation service for the demo."""
+
+import itertools
+import json
+import os
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from threadpoolctl import threadpool_limits
+
+from data_pipeline.aotm import file_hash
+from deployment.day11.catalog import queries
+from deployment.day11.search import Search, lexical, vector
+from deployment.day11.tournament import transitions
+from deployment.day11.workbench import benchmark_scope, gremlin, neighbours
+from deployment.sprint.collect import DEPTH, texts
+from deployment.sprint.scorecard import load_cascade
+from mlops.bundle import require
+from retrieval.modalities import fuse, positive_topk
+from retrieval.offline import topk
+from retrieval.release_policy import artist_mmr, order_pairs
+
+
+def rescue(pop, text_scores=None, exclude=(), k=10):
+    """Missing content and missing IDs use the explicit non-personalized prior."""
+    popular = topk(np.asarray(pop, float), k, exclude)
+    content = (
+        []
+        if text_scores is None
+        else positive_topk(
+            np.where(np.isfinite(text_scores), text_scores, 0.0), k, exclude
+        )
+    )
+    hits = list(dict.fromkeys([*content, *popular]))[:k]
+    require(len(hits) > 0, "No eligible catalog")
+    return [
+        (
+            int(i),
+            "metadata" if i in content else "popularity",
+            float(text_scores[i] if i in content else pop[i]),
+        )
+        for i in hits
+    ]
+
+
+class ColdRouter:
+    def __init__(self, service):
+        self.pop = service.c.popularity
+        self.vectorizer = TfidfVectorizer(dtype=np.float32, ngram_range=(1, 2))
+        self.index = self.vectorizer.fit_transform(texts()).tocsc()
+
+    def route(self, description="", exclude=()):
+        q = self.vectorizer.transform([description or ""])
+        scores = (q @ self.index.T).toarray().ravel() if q.nnz else None
+        return rescue(self.pop, scores, exclude)
+
+
+class Demo:
+    def __init__(self, service, live=False, graph_root=None):
+        self.s = service
+        self.cascade = load_cascade(service, include_tree=False)
+        self.logistic = None
+        self.documents = texts()
+        require(len(self.documents) == service.n, "Catalog size")
+        self.index = {song: i for i, song in enumerate(service.c.songs)}
+        self.backward = service.c.edges.T.tocsr()
+        self.lock = threading.Lock()
+        self.scope = None
+        if graph_root:
+            self.scope = benchmark_scope(Path(graph_root))
+        self.clients = []
+        if live:
+            self.clients = [Search("warm", cloud=True) for _ in range(2)]
+            for client in self.clients:
+                require(
+                    client.index == os.getenv("PB_SEARCH_BENCHMARK"),
+                    "Expected warm read scope",
+                )
+                client.version()
+                client.inspect(service.n)
+
+    def graph(self, a, d):
+        if self.scope:
+            return [
+                [
+                    x
+                    for x, _ in neighbours(
+                        gremlin, self.scope, f"pb1:t:{i:06d}", reverse
+                    )
+                    if x not in (a, d)
+                ]
+                for i, reverse in ((a, False), (d, True))
+            ]
+        return [
+            transitions(m, x, (a, d))
+            for m, x in ((self.s.c.edges, a), (self.backward, d))
+        ]
+
+    def request(self, a, d, policy="mmr"):
+        start = perf_counter()
+        require(
+            policy in ("mmr", "capped", "debias_mmr", "blend", "switch", "logistic_mmr")
+            and 0 <= a < self.s.n
+            and 0 <= d < self.s.n
+            and a != d,
+            "Invalid request",
+        )
+        with self.lock, threadpool_limits(limits=1):
+            graph = self.graph(a, d)
+            if self.clients:
+                excluded = [self.s.c.songs[i] for i in (a, d)]
+                q = queries(self.s, a, d)
+
+                def fetch(j):
+                    x, y = ((a, d), (d, a))[j]
+                    bodies = [
+                        lexical(
+                            [(self.documents[x], 2), (self.documents[y], 1)],
+                            "A",
+                            DEPTH,
+                            excluded,
+                        ),
+                        vector(q[j], DEPTH, excluded),
+                    ]
+                    return [
+                        [self.index[key] for key in self.clients[j].search(body)[0]]
+                        for body in bodies
+                    ]
+
+                with ThreadPoolExecutor(2) as workers:
+                    channels = [
+                        [*rows, graph[j]]
+                        for j, rows in enumerate(workers.map(fetch, (0, 1)))
+                    ]
+                names = ("BM25", "HNSW", "NEXT_TRACK")
+            else:
+                channels = [
+                    [topk(score, DEPTH, (a, d)), graph[j]]
+                    for j, score in enumerate(self.s.snapshot.scores(a, d))
+                ]
+                names = ("Exact MLP", "NEXT_TRACK")
+            pools = [fuse(c, self.s.n, 100, (a, d)) for c in channels]
+            require(all(len(p) == 100 for p in pools), "Candidates underfilled")
+            retrieval = perf_counter()
+            sig, neural, _ = self.cascade.signals(a, d, pools)
+            choice = {"debias_mmr": "debias", "switch": "switch"}.get(policy, "blend")
+            if policy == "logistic_mmr":
+                from models.sprint_calibration import TARGET, features, predict
+
+                if self.logistic is None:
+                    proof = json.loads((TARGET.parent / "calibrated.json").read_text())
+                    require(
+                        file_hash(TARGET / "model.json") == proof["model_hash"],
+                        "Ranker digest",
+                    )
+                    self.logistic = json.loads((TARGET / "model.json").read_text())
+                x = features(self.s, self.cascade.factors, a, d, pools, neural)
+                logits = predict(self.logistic, x)
+                require(np.isfinite(logits).all(), "Logistic scores")
+                choice = "logistic"
+                for slot in (0, 1):
+                    sig[slot][0][choice] = logits[slot]
+            ordered = [
+                p[np.argsort(-row[0][choice], kind="stable")]
+                for row, p in zip(sig, pools)
+            ]
+            pairs = order_pairs(ordered)
+            scored = perf_counter()
+            if policy in ("mmr", "capped", "debias_mmr", "logistic_mmr"):
+                pairs = artist_mmr(pairs, self.cascade.artists, 0.25)
+            relaxed = 0
+            if policy == "capped":
+                from reranking.sprint import cap
+
+                pairs, relaxed = cap(pairs, self.cascade.artists)
+            require(len(pairs) >= 5, "No full slate")
+            slate = []
+            for b, c in pairs[:5]:
+                path = [a, int(b), int(c), d]
+                require(len(set(path)) == 4, "Repeated song")
+                details = []
+                for j, i in enumerate(path[1:3]):
+                    idx = list(pools[j]).index(i)
+                    evidence = {
+                        name: list(row).index(i) + 1
+                        for name, row in zip(names, channels[j])
+                        if i in row
+                    }
+                    details.append(
+                        {
+                            "rank": idx + 1,
+                            "routes": evidence,
+                            "score": float(sig[j][0][choice][idx]),
+                            "parts": sig[j][1][:, idx].tolist()
+                            if choice == "blend"
+                            else None,
+                        }
+                    )
+                counts = [
+                    int(self.s.c.edges[x, y]) for x, y in itertools.pairwise(path)
+                ]
+                slate.append({"path": path, "counts": counts, "evidence": details})
+            end = perf_counter()
+            return {
+                "slate": slate,
+                "policy": policy,
+                "backfills": relaxed,
+                "switch_fallbacks": sum(not row[2] for row in sig)
+                if choice == "switch"
+                else 0,
+                "search": "OpenSearch" if self.clients else "local exact",
+                "graph": "Neptune" if self.scope else "training snapshot",
+                "retrieval_ms": (retrieval - start) * 1000,
+                "scoring_ms": (scored - retrieval) * 1000,
+                "display_ms": (end - scored) * 1000,
+                "total_ms": (end - start) * 1000,
+            }
