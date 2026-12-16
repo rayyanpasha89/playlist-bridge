@@ -126,3 +126,4 @@ EXP-94,13,Matched sampling and ensemble stability,negative training screen,quali
 EXP-95,10,Compact CPU and batch order check,locally verified,sprint6_v1/compact_cpu.json. 128 exact slates. Caller p95 32.99 to 16.82 ms. Batched ranking order differed in 110 of 256 slots
 EXP-96,13,Blinded-to-target display assignment,failed guardrails,quality_v1/assignment.json. Cross hits visible 14 to 21 of 1433. Distinct tracks 5.124 to 7.742. Compatibility lost both exact pairs
 EXP-97,10,Blinded preference pilot,prepared only,docs/listener_study.md. 20 private packs with ten tasks each. Preview and temporary storage tests only. No enrollment or human findings
+EXP-98,13,Full-pool joint compatibility with fixed marginals,negative training screen,quality_v1/coupling.json. 1322 paired controls matched. One shortlist gain and two losses. Exact five unchanged at three. ILD improved
