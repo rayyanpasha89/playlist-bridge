@@ -195,3 +195,20 @@ Checked all 4,500 successful records and their original digest. Used 1,800 durat
 For each query take the sum, the maximum of two within-slot sums or the maximum of all four timings, then summarize across queries. The server-only view uses reported processing time. Even with perfect overlap and no other cost, 164/450 reached or exceeded 150 ms. Lexical alone breached on 38, ANN alone on 41, and both on 85. Thus neither removing the network residual nor adding workers alone establishes a path to the target at this depth. Preserve the two-client limit. Test inside the approved network before changing the workload. Shallow prefixes already changed order in [EXP-87](../quality_v1/depth_audit.json).
 
 Resampling queries 2,000 times with seed 42 ignores load correlation, routing order and the collection interruption. Full overlap may change contention and server times. These are arithmetic scenarios on fixed measurements, excluding graph, ranking and UI. Keep the measured EXP-83 and EXP-91 profiles separate. Reproduce locally with `.venv/bin/python -m deployment.sprint.schedule_audit`.
+
+## EXP-107 · What does caching the model save?
+
+[Protocol](../../../docs/cache_protocol.md) at a81caec · [benchmark](../../../deployment/sprint/resource_cache.py) · [paired measurements](resource_cache.json) · [reconciliation](../../../tests/test_resource_cache.py)
+
+EXP-83 timed different actions. This comparison changes only whether a verified CPU application is already present in Streamlit's process-local resource cache when the same two-endpoint request is submitted. Twenty pairs came from 40 distinct searchable songs drawn from the training head, seed 42. No target labels. Alternate arm order, exclude one warm-up, verify one reload on every miss and none on every hit. The process performed 41 request impressions into a temporary log with no feedback. All 20 comparisons matched on candidate IDs in order and every displayed path and explanation.
+
+| Mac CPU · milliseconds | Median | p90 | p95 | p99 |
+|---|---:|---:|---:|---:|
+| AppTest rerun after invalidation | 916.54 | 959.14 | 963.19 | 968.76 |
+| AppTest rerun using the verified resource | 118.22 | 130.08 | 132.15 | 135.70 |
+| Reference backend alone on miss | 43.22 | 48.80 | 49.34 | 49.44 |
+| Reference backend alone on hit | 41.75 | 46.12 | 47.91 | 49.10 |
+
+The median paired speed ratio was **7.81×** [7.62, 7.94] over 2,000 paired bootstrap draws. Retain resource caching. Both lab objectives, above 20× and below 25 ms cached rerun p95, were missed. Caching avoids repeated loading. Even the warm reference backend alone exceeded 25 ms at p95. The EXP-95 compact Sprint route is a different policy and timing boundary.
+
+This single-process AppTest exercise includes both search inputs, scoring, explanations, telemetry and element generation. Excludes invalidation itself, process startup, browser, network and competing users. The short serial trace has shared machine state, likely OS file-cache reuse and unstable tail estimates. The interval describes these request pairs only. Deployment latency remains unresolved. Next measure the approved host separately. Running the module with the existing receipt verifies the numbers in memory. A missing receipt permits a new timing run in a private checkout.
