@@ -1,6 +1,12 @@
-# Codex continuation handoff · December 16, 2026
+# Codex continuation handoff · December 17, 2026
 
-## Current checkpoint after EXP-107
+## Current checkpoint after EXP-108
+
+Start with the [current checklist](sprint_readiness.md), [operating guide](sprint_demo.md) and [technical report](technical_report.md). Check loopback health before launching anything. All 240 tests passed with the real UI enabled. The 15 read-only checks include the [clean CPU installation receipt](../experiments/results/sprint6_v1/clean_host.json) and both classroom tables. Never reinstall to check the receipt. The [trial](cpu_rehearsal.md) used CPython 3.12 on the same Apple Silicon Mac. A Linux host remains unverified.
+
+Preserve the 1,563 unused validation sources and the protected panel. No model changes, repeat loads, study collection or further publication. The private host and course permissions remain external dependencies. The previous research decision stands.
+
+## Earlier checkpoint after EXP-107
 
 Start with the [technical report](technical_report.md), [two-page handout](../output/pdf/Playlist-Bridge-Defense-Brief.pdf), [visible outcomes](../experiments/results/quality_v1/visible.html), [checklist](sprint_readiness.md), [15+8 speaking notes](sprint_defense.md) and [operating guide](sprint_demo.md). Check running loopback instances before launching. The public baseline last reviewed was d686916. Later work remains local pending specific publication approval.
 

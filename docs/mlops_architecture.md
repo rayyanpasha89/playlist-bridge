@@ -11,7 +11,7 @@
 
 [Compact scoring](../deployment/sprint/serve.py) reuses the local neural scores and computes sparse candidate features on the retained IDs. Unbatched ordering is deliberate. An optional short cache stores only validated search IDs. It is disabled by default. Explanations report actual retrieval ranks, displayed path counts and blend contributions where available. The experimental tree reports evidence sources without causal attribution. A graph mismatch or service error discards the stale slate and exposes fallback. Deployment still depends on the [private host](deployment_window_runbook.md#joint-profile-approval-boundary).
 
-The [CPU runtime](../deployment/sprint/host.py) verifies the release bundle and Cornac and logistic artifacts. The [optional membership reader](../deployment/quality/storage.py) additionally checks the training membership digest, shape and canonical sparse structure. Empty histories carry no membership mass. The private artifacts and software environment are separately versioned. The Mac test leaves clean Linux installation and concurrent behavior open.
+The [CPU runtime](../deployment/sprint/host.py) verifies the release bundle and Cornac and logistic artifacts. The [optional membership reader](../deployment/quality/storage.py) additionally checks the training membership digest, shape and canonical sparse structure. Empty histories carry no membership mass. The private artifacts and software environment are separately versioned. The [clean installation](cpu_rehearsal.md) matched 17 CPU cases on the same Mac with 55 pinned packages. A separate Linux installation and concurrent behavior remain open.
 
 ## Historical design at 5efa2fd
 

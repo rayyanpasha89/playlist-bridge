@@ -1,6 +1,6 @@
 # Sprint 6 · current instructor checklist
 
-Rayyan Pasha · solo · December 16, 2026 · defense December 18
+Rayyan Pasha · solo · December 17, 2026 · defense December 18
 
 **Decision.** Demonstrate the frozen reference and three-stage prototype on loopback. Both classroom data stores passed scoped verification. The measured remote route used live OpenSearch and a local graph snapshot. It missed the latency objectives. Neptune ran separately in the authorized Workbench. A jointly hosted service, presentation delivery and instructor acceptance remain open. The reviewed baseline reached GitHub at d686916. The [optional challenger](../experiments/results/quality_v1/REPORT.md) and its documentation remain local.
 
@@ -57,7 +57,7 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Evidence portability | Implemented and locally verified | [Generator](../deployment/sprint/defense.py) and [tests](../tests/test_defense_evidence.py) reproduced HTML and CSV byte for byte. Only the frozen row is shown for the protected period | Public checkout supports aggregate verification. Private model assets needed to serve |
 | Git and oral deliverables | Earlier publication verified, later work and oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Confirm scope before publishing further commits. Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
-### Additional acceptance checks through EXP-107
+### Additional acceptance checks through EXP-108
 
 | Requirement | State | Evidence | Remaining limitation |
 |---|---|---|---|
@@ -67,9 +67,14 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Actual displayed alternatives | Locally verified | [EXP-106](../experiments/results/quality_v1/visibility.json), [tests](../tests/test_visibility.py). Visible success 26 to 36 per 1,000. The 95% interval includes zero | No actual viewing behavior. Three boosted displays contained both songs in either order |
 | Cache, disclosure and reset | Implemented, locally verified, speed targets missed | [App](../app/app.py), [tests](../tests/test_streamlit_app.py), [CPU timing](../experiments/results/sprint6_v1/resource_cache.json). One-click popularity, tab reset, 20/20 exact outputs and 7.81× median speedup | 132.15 ms cached rerun p95 missed 25 ms. No claim of regulatory compliance, six-month retention, experiment propensities or public deployment |
 | Parallel retrieval | Cloud measured, local analysis verified | [EXP-91](../experiments/results/sprint6_v1/transport.json) reused serial vs parallel medians 662.94 vs 473.37 ms. [EXP-104](../experiments/results/sprint6_v1/scheduling.json) ideal server overlap p95 264.65 ms | Six paired requests in measured comparison. Ideal overlap is arithmetic only |
+| Clean CPU installation and evidence | Locally executed and verified | [EXP-108](../experiments/results/sprint6_v1/clean_host.json), [install tests](../tests/test_install_check.py) and [archive tests](../tests/test_defense_check.py). 17 identical cases, 55 wheels, 14 private files. Reconciled 26 retrieval and 14 ranking rows | Same Apple Silicon Mac. Matching outputs establish reproducibility for these cases. Linux, concurrent load and joint service timing unverified |
 | Report and walkthrough | Implemented and locally rehearsed | [Technical report](technical_report.md), [15+8 notes](sprint_defense.md), [brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [rehearsal verifier](../deployment/sprint/defense_check.py) | Presenter delivery, feedback and acceptance pending. Slides deferred. No new publication authorized |
 
 ## Current local verification
+
+December 17, ac003d5. The full suite with real UI enabled passed **240 tests in 41.22 seconds**. All **15 read-only checks** passed including each loopback health endpoint, the installation receipt and the classroom archive. The public dashboard check, dependency check, transitive freeze comparison and protected-result comparison passed. No new cloud call or protected inference. Across 86 changed Python paths since d686916 the broader review still reports the same 29 type diagnostics and three Ruff findings detailed below. The new installer, probe, reducer, rehearsal and tests passed targeted checks.
+
+### Earlier verification through EXP-107
 
 December 16, 23:54 IST, commit 69d2981. The full suite with real UI enabled passed **233 tests in 42.41 seconds**, with no skips. All **13 read-only rehearsal checks** passed, including the responses from ports 8501 and 8502. The last test deliberately truncated a temporary copy of the brief and verified that the [checker](../deployment/sprint/defense_check.py) rejected it without replacing it. The preceding run before this additional guard passed 232 tests in 40.96 seconds.
 

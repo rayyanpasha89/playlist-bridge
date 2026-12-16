@@ -2,7 +2,7 @@
 
 **Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
 
-Evidence through EXP-107, December 16. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+Evidence through EXP-108, December 17. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
 
 ## Abstract
 
@@ -175,7 +175,7 @@ The small [transport profile](../experiments/results/sprint6_v1/transport.json) 
 
 At full depth, taking the maximum of four recorded server durations per query gives 264.65 ms p95 [247.20, 292.39] under hypothetical perfect overlap. Even that optimistic arithmetic breaches 150 ms on 164/450 queries. The [simulation](../experiments/results/sprint6_v1/scheduling.json) uses a different workload from the application profile. Cutting saved prefixes to 200 preserved the hit count but only one of 900 ordered pools. Keep the current two-client limit and depth until an approved paired host study can evaluate cost, quality and latency together.
 
-**Failure handling.** Verify digests and catalog order before inference. Missing neural weights disable the Sprint route and allow the classical reference in full local mode. A failed service request clears the previous result and labels the popularity fallback. The optional CPU package matched all 129 challenger requests without raw archives or MPS. The 14 baseline assets occupy 183,705,971 bytes, or 189,416,352 with the private challenger extension. This establishes local portability on this Mac. A separate Linux host, simultaneous users, service monitoring and real rollback remain unverified. [Operations and shutdown responsibilities](deployment_window_runbook.md)
+**Failure handling.** Verify digests and catalog order before inference. Missing neural weights disable the Sprint route and allow the classical reference in full local mode. A failed service request clears the previous result and labels the popularity fallback. The optional CPU package matched all 129 challenger requests without raw archives or MPS. The 14 baseline assets occupy 183,705,971 bytes, or 189,416,352 with the private challenger extension. A [clean installation](../experiments/results/sprint6_v1/clean_host.json) with 55 pinned packages matched the original interpreter on 17 baseline cases using only the 14 private files. The new environment occupied 1.41 GB on this Mac. The optional challenger was excluded from this installation. A separate Linux host, simultaneous users, service monitoring and real rollback remain unverified. [Operations and shutdown responsibilities](deployment_window_runbook.md)
 
 ## 8. Frozen acceptance ledger
 

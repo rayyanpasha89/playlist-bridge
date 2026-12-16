@@ -91,6 +91,7 @@ Allow one minute per topic. Give the short answer first, then offer one concrete
 - **Can you prove this helps users?** Historical recovery is one proxy. Even the visible change of +1.00 point has an interval of −0.19 to +2.24. No human responses exist. The next product test should count actual saves per eligible session under consent.
 - **Why avoid another semantic integration?** Unresolved artist text already gave 69 new targets in the union. Eight survived, none of 13 extra pairs stayed together and NDCG fell .00355. Rights-cleared lyrics would need reliable identity joins and an independent test.
 - **Could caching or more workers solve this?** Caching the CPU app sped up a matched rerun 7.81×. Its p95 stayed at 132.15 ms. Those are local UI timings. At full search depth, the slowest of four server calls alone exceeded or reached 150 ms in 164 of 450 historical requests even under ideal overlap.
+- **Can another installation run this?** A clean Python 3.12 environment on this Mac reproduced 17 baseline cases using 14 private runtime files. Keep the source history for the freeze check. Linux compatibility remains open.
 - **What exactly is verified on AWS?** Show the saved scoped counts, version, direction-sensitive graph parity and missed warm-search time. The app profile combined live search and a local graph. Joint deployment, an invoice and the lecturer's acceptance remain unverified.
 
 ## Authorship and limitations

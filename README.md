@@ -8,7 +8,7 @@ Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
 The experimental ranker raised position Recall@100 from 11.00% to 15.85% and from 12.60% to 16.05% on disjoint samples from the same validation period. Each sample had **two exact pairs in 1,000 queries**. On 588 first-sample playlists where both hidden artists differed from both endpoints, recall rose from 9.01% to 12.59%. Neither approach recovered an exact pair at five in that subgroup. The [analysis](experiments/results/quality_v1/REPORT.md) explains why. Listener preference remains unmeasured. The protected release remains warm-v1.
 
-**December 16 · Sprint 6** [Readiness and rubric](docs/sprint_readiness.md) · [New quality results](experiments/results/quality_v1/REPORT.md) · [Measured tournament](experiments/results/sprint6_v1/REPORT.md) · [Live demo](docs/sprint_demo.md) · [Defense narrative](docs/sprint_defense.md)
+**December 17 · Sprint 6** [Readiness and rubric](docs/sprint_readiness.md) · [New quality results](experiments/results/quality_v1/REPORT.md) · [Measured tournament](experiments/results/sprint6_v1/REPORT.md) · [Live demo](docs/sprint_demo.md) · [Defense narrative](docs/sprint_defense.md)
 
 **15 December 2026 · Day 11.** [Instructor checklist](docs/day11_readiness.md) · [Schema](SCHEMA.md) · [Data audit and retrieval results](docs/day11_data_report.md) · [Verification and cloud gates](docs/day11_operations.md) · [Defense notes](docs/day11_defense.md)
 
@@ -80,6 +80,6 @@ See the [chronological research timeline](docs/research_timeline.md) and [decisi
 
 Use Python 3.12 and the existing verified environment. The [demo guide](docs/sprint_demo.md#read-only-rehearsal) lists offline checks and startup modes. The real UI tests use label-free catalog endpoints. The resource-cache comparison, retrieval studies and protected evaluation already have saved results. Preserve them. Do not rerun training or live collection during a walkthrough.
 
-On the prepared Mac, `.venv/bin/python -m deployment.sprint.defense_check --servers` verifies the saved results, private assets and two running local demos. A public checkout can verify the aggregate tournament and dashboard with `python3.12 -S -m deployment.sprint.defense`.
+On the prepared Mac, `.venv/bin/python -m deployment.sprint.defense_check --servers` verifies the saved results, private assets and two running local demos. The [offline CPU installation](docs/cpu_rehearsal.md) matched all 17 baseline cases on Apple Silicon with [55 pinned packages](requirements-cpu-macos-arm64.lock). A public checkout can verify the aggregate tournament and dashboard with `python3.12 -S -m deployment.sprint.defense`.
 
 The [handout generator](scripts/defense_brief.py) uses optional ReportLab 5.1.3 in a separate tools environment. It reads public aggregate files and verifies an existing PDF byte for byte. The serving environment does not need a PDF library.

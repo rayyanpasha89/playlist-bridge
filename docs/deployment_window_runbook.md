@@ -19,6 +19,8 @@ If any prerequisite is missing, leave joint latency unmeasured. The [profile imp
 
 ## Defense day safeguards
 
+**December 17.** [EXP-108](cpu_rehearsal.md) matched all 17 baseline outputs in a fresh CPython 3.12 environment on the same Mac. The [wheel lock](../requirements-cpu-macos-arm64.lock) targets Apple Silicon. Prepare and check a separate wheel set for any approved Linux target. The local environment occupied 1,409,743,801 bytes plus runtime assets. All planned outgoing and incoming degrees fit the 320 limit on the verified snapshot. Keep the runtime guard and check the live host independently if authorized.
+
 The [private rehearsal check](sprint_demo.md#read-only-rehearsal) reads existing evidence and can check the two loopback health pages. It performs no fresh classroom operations. Prefer this route when the instructor window is closed, access has expired or the Workbench is inactive. Use the [print brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) if model verification fails. Preserve original artifacts and investigate rather than rebuilding the release during a talk.
 
 Keep the listener mode unset for the demo. Use the popularity-only control to avoid experimental search. Reset the session between presenters. Timing records remain private after reset. An integrity error invalidates the benchmark, even if the demonstration shows a fallback.

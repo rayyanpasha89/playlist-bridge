@@ -278,3 +278,7 @@ Show the [interactive figures](../experiments/results/quality_v1/visible.html). 
 ## F69 · Caching the model saved time but left costly reruns
 
 [EXP-107](../experiments/results/sprint6_v1/resource_cache.json) held the same 20 requests and outputs fixed. Median paired speedup was 7.81×, cached AppTest p95 132.15 ms and backend p95 47.91 ms. Report the missed 20× and 25 ms goals. The 16.82 ms compact CPU Sprint result used a different policy and measurement boundary.
+
+## F70 · The fallback can run from a fresh Python environment
+
+[EXP-108](../experiments/results/sprint6_v1/clean_host.json) used a second Python installation on the same Mac. All 17 cases matched with 14 private runtime files and no raw playlists. The environment alone used 1.41 GB. Budget for dependencies as well as the 184 MB of private data. A Linux host still needs its own check.

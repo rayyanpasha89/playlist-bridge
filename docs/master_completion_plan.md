@@ -1,5 +1,9 @@
 # Playlist Bridge — master completion plan v1
 
+### December 17 · Rehearsal evidence
+
+[EXP-108](cpu_rehearsal.md) verified a fresh CPU installation on the same Mac. The [preflight](sprint_demo.md#read-only-rehearsal) checks the saved installation and reconciles both classroom tables. Keep a Linux host check behind the existing access and coverage gate. Preserve all earlier results.
+
 **December 16 update.** Use the [December 18 defense goal](defense_goal.md) and [current readiness checklist](sprint_readiness.md) for remaining work. The original charter and historical planning record below remain intact.
 
 ### December 16 · Defense package through EXP-107

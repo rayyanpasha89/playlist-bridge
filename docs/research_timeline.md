@@ -333,3 +333,8 @@ Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.j
 - c5c5a5f guarded the cascade when the neural resource is absent. c3f84a1 then a8dc217, EXP-106. The recorded improvement in at least one visible correct match was ten playlists per thousand with uncertainty spanning zero. 0caf713 added the [display analysis](../experiments/results/quality_v1/visible.html).
 - a81caec exposed the popularity override and session reset and fixed the [cache protocol](cache_protocol.md). 8237afa, EXP-107, matched all 20 CPU request pairs and measured 7.81× median acceleration. Both lab goals missed. A separate real CPU exercise covered all four app modes. The full suite passed 229 tests in 39.30 s.
 - At 69d2981 the [technical report](technical_report.md), [printable brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [rehearsal verifier](../deployment/sprint/defense_check.py) joined the [speaker guide](sprint_defense.md). The suite passed 232 tests in 40.96 seconds, then 233 in 42.41 seconds after adding rejection of an altered PDF. All 13 read-only checks passed. The [static review](sprint_readiness.md#current-local-verification) records remaining findings. No new public release, listener enrollment or jointly hosted result.
+
+### December 17 · CPU portability
+
+- a4571d6 fixed the [installation protocol](cpu_rehearsal.md) and local dependency hashes. 470aacf ran EXP-108 with an isolated Python environment. All 17 outputs matched without raw playlists.
+- ac003d5 bound the receipt to the rehearsal and checked archived Day 12 and 13 figures against the original inputs. All 15 checks passed with local servers running. The real-UI suite passed 240 tests in 41.22 seconds.
