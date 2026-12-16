@@ -435,6 +435,7 @@ class Search:
             or (method == "POST" and path in {"/_search", "/_count"}),
             "Read-only search",
         )
+        start = perf_counter()
         response = self.session.request(
             method,
             self.url + path,
@@ -447,7 +448,11 @@ class Search:
             allow_redirects=False,
             timeout=(4, 30),
         )
+        received = perf_counter()
         data = response.json() if response.status_code == 200 else {}
+        if path == "/_search":
+            self.http_ms = (received - start) * 1000
+            self.decode_ms = (perf_counter() - received) * 1000
         if path == "/_bulk":
             require(
                 all(
@@ -459,9 +464,11 @@ class Search:
         return response.status_code, data
 
     def checked(self, method, path="", body=None):
-        status, data = self.call(
-            method, path, encode(body) if body is not None else None
-        )
+        start = perf_counter()
+        encoded = encode(body) if body is not None else None
+        if path == "/_search":
+            self.encode_ms = (perf_counter() - start) * 1000
+        status, data = self.call(method, path, encoded)
         require(
             status == 200
             and not data.get("timed_out")
@@ -509,4 +516,7 @@ class Search:
             "client_ms": elapsed,
             "server_ms": data["took"],
             "client_minus_server_ms": elapsed - data["took"],
+            "encode_ms": self.encode_ms,
+            "decode_ms": getattr(self, "decode_ms", 0.0),
+            "http_ms": getattr(self, "http_ms", 0.0),
         }

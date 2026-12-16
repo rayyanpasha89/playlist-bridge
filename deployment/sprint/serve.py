@@ -77,6 +77,7 @@ class Demo:
         if graph_root:
             self.scope = benchmark_scope(Path(graph_root))
         self.clients = []
+        self.last_search = None
         if live:
             kwargs = {}
             if graph_root and "PB_SEARCH_RUN" in os.environ:
@@ -115,7 +116,49 @@ class Demo:
             for m, x in ((self.s.c.edges, a), (self.backward, d))
         ]
 
-    def request(self, a, d, policy="mmr"):
+    def remote(self, a, d, *, reuse, parallel):
+        """Called under the demo lock. Cache only validated search IDs, never slates."""
+        key = (self.clients[0].index, a, d)
+        if reuse and self.last_search:
+            previous, expires, rows = self.last_search
+            if previous == key and perf_counter() < expires:
+                return rows, []
+        self.last_search = None
+        excluded = [self.s.c.songs[i] for i in (a, d)]
+        q = queries(self.s, a, d)
+
+        def fetch(j):
+            x, y = ((a, d), (d, a))[j]
+            results = []
+            for body in (
+                lexical(
+                    [(self.documents[x], 2), (self.documents[y], 1)],
+                    "A",
+                    DEPTH,
+                    excluded,
+                ),
+                vector(q[j], DEPTH, excluded),
+            ):
+                keys, timing = self.clients[j].search(body)
+                results.append(([self.index[k] for k in keys], timing))
+            return results
+
+        if parallel:
+            with ThreadPoolExecutor(2) as workers:
+                responses = list(workers.map(fetch, (0, 1)))
+        else:
+            responses = [fetch(0), fetch(1)]
+        rows = [[ids for ids, _ in group] for group in responses]
+        timings = [[t for _, t in group] for group in responses]
+        require(
+            all(not {a, d}.intersection(ids) for pair in rows for ids in pair),
+            "Unexpected endpoint in search",
+        )
+        if reuse and all(len(pair[1]) == DEPTH for pair in rows):
+            self.last_search = (key, perf_counter() + 30, rows)
+        return rows, timings
+
+    def request(self, a, d, policy="mmr", *, reuse=False, parallel=True):
         start = perf_counter()
         require(
             policy in ("mmr", "capped", "debias_mmr", "blend", "switch", "logistic_mmr")
@@ -128,31 +171,10 @@ class Demo:
             graph_start = perf_counter()
             graph = self.graph(a, d)
             graph_end = perf_counter()
+            traces = []
             if self.clients:
-                excluded = [self.s.c.songs[i] for i in (a, d)]
-                q = queries(self.s, a, d)
-
-                def fetch(j):
-                    x, y = ((a, d), (d, a))[j]
-                    bodies = [
-                        lexical(
-                            [(self.documents[x], 2), (self.documents[y], 1)],
-                            "A",
-                            DEPTH,
-                            excluded,
-                        ),
-                        vector(q[j], DEPTH, excluded),
-                    ]
-                    return [
-                        [self.index[key] for key in self.clients[j].search(body)[0]]
-                        for body in bodies
-                    ]
-
-                with ThreadPoolExecutor(2) as workers:
-                    channels = [
-                        [*rows, graph[j]]
-                        for j, rows in enumerate(workers.map(fetch, (0, 1)))
-                    ]
+                rows, traces = self.remote(a, d, reuse=reuse, parallel=parallel)
+                channels = [[*pair, graph[j]] for j, pair in enumerate(rows)]
                 names = ("BM25", "HNSW", "NEXT_TRACK")
             else:
                 channels = [
@@ -178,6 +200,7 @@ class Demo:
             require(all(len(p) == 100 for p in pools), "Candidates underfilled")
             retrieval = perf_counter()
             sig, neural, _ = self.cascade.signals(a, d, pools)
+            features_done = perf_counter()
             choice = {"debias_mmr": "debias", "switch": "switch"}.get(policy, "blend")
             if policy == "logistic_mmr":
                 from models.sprint_calibration import TARGET, features, predict
@@ -250,6 +273,10 @@ class Demo:
                 "search_and_encoding_ms": (fusion_start - graph_end) * 1000,
                 "fusion_ms": (retrieval - fusion_start) * 1000,
                 "retrieval_ms": (retrieval - start) * 1000,
+                "cache_hit": bool(self.clients and not traces),
+                "search_trace": traces,
+                "feature_ms": (features_done - retrieval) * 1000,
+                "ranking_ms": (scored - features_done) * 1000,
                 "scoring_ms": (scored - retrieval) * 1000,
                 "display_ms": (end - scored) * 1000,
                 "total_ms": (end - start) * 1000,

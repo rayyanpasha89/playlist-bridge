@@ -136,7 +136,7 @@ def sprint(app, a, d):
         start = perf_counter()
         try:
             result = demo_resource(app, app.catalog_sha256, live, root).request(
-                a, d, policy
+                a, d, policy, reuse=os.getenv("PB_DEMO_CACHE") == "yes"
             )
         except (
             OSError,
@@ -169,6 +169,10 @@ def sprint(app, a, d):
     if not saved or saved[0] != signature:
         return
     result = saved[1]
+    if result.get("cache_hit"):
+        st.caption(
+            "Reused the same endpoint search for up to 30 seconds. Graph and ranking ran again."
+        )
     st.write(
         f"Retrieval {result['retrieval_ms']:.1f} ms · Scoring {result['scoring_ms']:.1f} ms · Policy and explanations {result['display_ms']:.1f} ms"
     )
