@@ -9,6 +9,7 @@ import numpy as np
 
 OUT = Path("experiments/results/quality_v1")
 REPORT = OUT / "artist_audit.json"
+REPLAY = OUT / "artist_audit_verification.json"
 PROTOCOL = Path("docs/artist_audit_protocol.md")
 SCORES = Path("artifacts/quality/exp84/residual.private")
 RANKS = Path("artifacts/quality/funnel/ranks.private")
@@ -35,7 +36,7 @@ def paired(rows):
     )
     if not n or not np.isfinite(x).all() or np.any((x < 0) | (x > 1)):
         raise ValueError("Invalid subgroup")
-    output = {"queries": n}
+    output: dict[str, object] = {"queries": n}
     for name, values in zip(("reference", "boost"), x.transpose(1, 0, 2), strict=True):
         output[name] = {
             "positions": round(values[:, 0].sum() * 2),
@@ -195,12 +196,23 @@ def audit():
     }
 
 
+def verify_sources():
+    """Bind the immutable result and the typed replay separately."""
+    receipt = json.loads(REPLAY.read_text())
+    if receipt["report"] != sha(REPORT) or receipt["verifier"] != sha(__file__):
+        raise ValueError("Unrecognized report or verifier")
+    saved = json.loads(REPORT.read_text())
+    if saved["source"] != receipt["as_run"] or saved["protocol"] != sha(PROTOCOL):
+        raise ValueError("Analysis provenance mismatch")
+    return saved
+
+
+def verify():
+    saved = verify_sources()
+    if audit() != {**saved, "source": sha(__file__)}:
+        raise ValueError("Archived analysis did not reproduce")
+
+
 if __name__ == "__main__":
-    payload = json.dumps(audit(), indent=2, sort_keys=True, allow_nan=False) + "\n"
-    if REPORT.exists():
-        if REPORT.read_text() != payload:
-            raise ValueError("Preserve earlier analysis")
-    else:
-        with REPORT.open("x") as f:
-            f.write(payload)
+    verify()
     print(REPORT)

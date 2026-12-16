@@ -17,9 +17,8 @@ def test_pair_loss_counts_once_and_excludes_unreachable():
 
 
 def test_public_artist_audit():
-    report = json.loads(audit.REPORT.read_text())
+    report = audit.verify_sources()
     stages = json.loads((audit.OUT / "stage_losses.json").read_text())
-    assert report["source"] == audit.sha(audit.__file__)
     assert report["protocol"] == audit.sha(audit.PROTOCOL)
     assert (
         report["scores"] == stages["reference"] and report["ranks"] == stages["derived"]
@@ -62,8 +61,20 @@ def test_public_artist_audit():
     assert both["reference"]["exact5"] == both["boost"]["exact5"] == 0
 
 
+def test_reject_changed_aggregate_and_wrong_replay(tmp_path, monkeypatch):
+    other = tmp_path / "changed.json"
+    other.write_text(audit.REPORT.read_text() + " ")
+    with monkeypatch.context() as patch:
+        patch.setattr(audit, "REPORT", other)
+        with pytest.raises(ValueError, match="Unrecognized"):
+            audit.verify_sources()
+    monkeypatch.setattr(audit, "audit", lambda: {"queries": 999})
+    with pytest.raises(ValueError, match="did not reproduce"):
+        audit.verify()
+
+
 @pytest.mark.skipif(
     not audit.SCORES.exists(), reason="Optional private validation ledgers"
 )
 def test_reconcile_private_ledgers():
-    assert audit.audit() == json.loads(audit.REPORT.read_text())
+    audit.verify()
