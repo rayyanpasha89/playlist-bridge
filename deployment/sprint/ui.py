@@ -123,6 +123,15 @@ def cold(app):
 
 def sprint(app, a, d):
     st.subheader("Experimental three-stage cascade")
+    if app.service.snapshot is None:
+        # Both the exact scorer and the remote vector query need verified weights.
+        st.session_state.pop("sprint_result", None)
+        st.session_state.pop("impression", None)
+        st.warning(
+            "The neural model is unavailable. Select Reference to generate bridges "
+            "with collaborative and tag retrieval."
+        )
+        return
     live = os.getenv("PB_DEMO_LIVE") == "yes"
     root = os.getenv("PB_DEMO_GRAPH_ROOT") if live else None
     st.caption(

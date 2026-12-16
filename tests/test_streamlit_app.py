@@ -145,6 +145,29 @@ def test_classical_fallback_controls(monkeypatch):
     result=generate(at);assert_rendered(at,result)
     assert result["policy"]=="aa_tags"
 
+@pytest.mark.parametrize("live", ["no", "yes"])
+def test_cascade_without_snapshot_returns_to_classical(monkeypatch, live):
+    from deployment.sprint import ui
+
+    def unexpected_client(*args, **kwargs):
+        pytest.fail("No cascade client should start without a neural snapshot")
+
+    monkeypatch.setenv("PB_DEMO_LIVE", live)
+    monkeypatch.setattr(ui, "demo_resource", unexpected_client)
+    at = start(monkeypatch, fixture_application(neural=False))
+    at.selectbox(key="demo_mode").set_value("Sprint cascade").run()
+    at.session_state["sprint_result"] = ("stale", {})
+    at.session_state["impression"] = ("stale", "mmr", True)
+    choose(at)
+    assert any("Select Reference" in w.value for w in at.warning)
+    assert "sprint_result" not in at.session_state
+    assert "impression" not in at.session_state
+    assert not any(b.key == "sprint_generate" for b in at.button)
+    at.selectbox(key="demo_mode").set_value("Reference").run()
+    result = generate(choose(at))
+    assert result["policy"] == "aa_tags"
+    assert_rendered(at, result)
+
 def test_no_positive_evidence(monkeypatch):
     at=choose(start(monkeypatch,fixture_application(neural=False,empty_tags=True)))
     at.selectbox(key="recommendation_policy").set_value("tags").run()
