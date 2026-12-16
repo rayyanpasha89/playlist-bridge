@@ -11,6 +11,12 @@ from retrieval.application import POLICIES, load_application
 
 st.set_page_config(page_title="Playlist Bridge", page_icon="🎵", layout="wide")
 st.title("Playlist Bridge")
+if os.getenv("PB_STUDY"):
+    from deployment.study.ui import show
+
+    show(os.environ["PB_STUDY"])
+    st.stop()
+
 st.caption("Two endpoints. Two missing tracks. Multiple possible musical journeys.")
 
 
