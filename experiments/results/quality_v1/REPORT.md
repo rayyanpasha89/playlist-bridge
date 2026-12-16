@@ -103,3 +103,51 @@ At 200 the paired recall change was 0.00 percentage points [−0.44, +0.44] acro
 The [alternative fusion implementation](../../../deployment/sprint/fusion.py) accumulates ranks only for retrieved IDs. The ordered candidate hash matched all 90,000 recorded positions. Local fusion p95 per slot in the array replay fell from .996 ms to .175 ms. Timings exclude endpoint checks and network traffic. The replay timed arrays before adding the integer conversion for Python lists, including empty graph lists. The serving route checks both endpoints and still uses full depth. A new label-free smoke request with two distinct training endpoints sampled with seed 8616 matched both live slots against the original fusion and returned five bridges. It took 2,274.89 ms with live search and local graph. This single first request is not a percentile and missed the 150 ms objective. No combined host or remote speedup claim.
 
 Reproduce the post hoc checks locally with `.venv/bin/python -m deployment.quality.pair_audit` and `.venv/bin/python -m deployment.sprint.depth_audit <private-search-directory>`. Both print aggregates only. The latter reconstructs the original order for integrity and computes the new depth comparisons without calling either AWS service. Neither operation changes protected results.
+
+## EXP-88 · Do broader artist and title searches help both songs survive?
+
+**Decision.** Keep EXP-84 optional and warm-v1 frozen. Adding more candidates made 14 additional pairs available before ranking. **None of those 14 survived the top-100 cut together.** The same new scorer restricted to the original candidates recovered 96 pairs, versus 94 with expansion. The primary paired interval for expansion versus the training control crossed zero. The [protocol](../../../docs/context_protocol.md) therefore gives no reason to spend the remaining validation sample on this variant.
+
+### What changed
+
+[Protocol commit d7c144a](../../../docs/context_protocol.md) preceded fitting. This is an internal training comparison. Both models used the same verified prefix86 encoder, 56,752 earlier playlists and 74,520 songs through just before February 5, 2004 at 23:28. Replayed the 5,285 seed-42 training windows against the original digest. Of these, 3,963 provided supervision. The other 1,322 started August 28, 2004 at 00:48 and ended before December 13, 2004 at 14:34. Their 2,644 hidden positions include 382 outside the prefix catalog, all counted as misses. All 5,285 belonged to the earlier EXP-84 fit. This experiment used two separate models, neither fit on the 1,322 checks. No fresh validation or protected examples were scored.
+
+- **Control** used the original 46 features and eight lists. **Expanded** added 34 inputs and up to 300 candidates per slot. For each endpoint, sum the smoothed cosine similarities of its track and artist to each candidate artist using binary playlist membership. Weight near twice as much as far. Multiply by the square root of (playlist count + 2 × last-year count + 5 × last-90-day count) divided by (artist playlist count + 3), with the division inside the square root. Take the best 200 positive scores. Combine with up to 100 positive title TF-IDF matches using the same near/far weights. Both recent counts end at the prefix cutoff. Missing original features have a separate indicator. Restrict album matches to the same known artist and nonempty releases. Static metadata is retrospective.
+- **Restricted** used the expanded model and all contextual features, allowing only the control IDs at inference. It still computes the extra channels. This comparison isolates the effect of admitting extra IDs at inference. The two training sets have different negative and positive examples, so the other comparisons cannot identify the effect of any individual feature.
+- Shared seed-42 Bernoulli draws retained 1/8 of negatives on average, plus all available positives. No target injection. Control retained 919,524 rows including 2,592 positives. Expanded retained 1,079,119 including 2,770 positives. The same fixed 80-iteration histogram booster settings applied. Preparation plus both fits took 57.04 s. All three use K100, rank product and .25 artist MMR.
+
+### Results on 1,322 later training playlists
+
+| Measure | Control | Restricted | Expanded |
+|---|---:|---:|---:|
+| Mean candidates per slot | 925.1 | 925.1 | 1,086.3 |
+| Both in union | 195 | 195 | 209 |
+| Both retained at 100 | 88 | 96 | 94 |
+| Individual hits at 100 | 437 | 459 | 453 |
+| Position recall at 100 | 16.53% | 17.36% | 17.13% |
+| Individual hits at ten | 111 | 137 | 136 |
+| Precision@10 | .004198 | .005182 | .005144 |
+| NDCG@10 | .019405 | .025184 | .024985 |
+| Different-artist hits at ten / 1,968 eligible | 46 | 66 | 65 |
+| Exact pair among five | 1 | 3 | 3 |
+| Artist diversity at five | .7058 | .6991 | .6996 |
+| Distinct-slot catalog coverage at ten | 6.46% | 5.87% | 6.00% |
+| Tail share at ten | 6.80% | 5.82% | 5.90% |
+| Artist exposure Gini | .9714 | .9728 | .9725 |
+| Local p95 ms | 12.45 | 14.91 | 15.31 |
+
+**Primary result.** Expanded gained 16 complete K100 recoveries and lost 10 versus control. The difference was +0.45 percentage points with paired 95% interval [−0.30, +1.21]. Its position recall gain was +0.61 points [−0.08, +1.32]. The same model with expansion versus restricted gained zero joint recoveries and lost two. The 14 newly available pairs therefore contributed zero new joint hits.
+
+**Secondary results.** Expanded improved P@10 by .000946 [.000189, .001740] and NDCG@10 by .005580 [.001595, .009880]. Artist diversity decreased .00620 [−.01035, −.00198]. The strongest top-ten point estimates came from the restricted diagnostic. Three exact recoveries are too few to establish progress on the complete task. The cross-artist denominator requires known strict artists for both endpoints and a known target artist different from both.
+
+Intervals use 2,000 whole-query bootstrap draws, seed 42. They omit refit uncertainty, shared curators and multiplicity. Local timings combine shared measured candidate generation with each ranker and decoder. They exclude startup, evaluation metrics and remote services. The next experiment should examine why one of two newly available songs gets displaced before considering a broader index. A blinded listening study would answer the separate preference question.
+
+[Aggregate evidence and intervals](context.json) · [Features](../../../deployment/quality/context.py) · [Fit](../../../deployment/quality/context_fit.py) · [Evaluation](../../../deployment/quality/context_check.py) · [Regression checks](../../../tests/test_quality_context.py)
+
+For reproduction in a fresh private copy with the same verified assets, run these in order. The first command creates a private experiment directory and refuses to reuse it. The second resumes only a matching ledger and refuses to replace the completed aggregate. Preserve this checkout's evidence.
+
+```bash
+umask 077
+.venv/bin/python -m deployment.quality.context_fit
+.venv/bin/python -m deployment.quality.context_check
+```

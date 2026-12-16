@@ -1,0 +1,501 @@
+{
+  "fit": {
+    "config": {
+      "prefix_end": "2004-02-05T23:28:00",
+      "holdout_start": "2004-08-28T00:48:00",
+      "stop": "2004-12-13T14:34:00",
+      "rows": 56752,
+      "train": 3963,
+      "check": 1322,
+      "catalog": 74520,
+      "train_digest": "e1ab3e9e95778541d178dd944cdb5eaa0f699eae4323cc8ba22ce9da6326684b",
+      "check_digest": "9a12f5edb335372bc126123d6a6466c12207f7b168bf9791fabd920d4c214167",
+      "protocol": "f25e50024e3b547c9fb7612873dbc395e0975a22cdba5ffc74731d00d9d28a03",
+      "features": [
+        "ip",
+        "other_ip",
+        "near_aa",
+        "far_aa",
+        "near_tag",
+        "far_tag",
+        "near_common",
+        "far_common",
+        "near_artist",
+        "far_artist",
+        "same_near",
+        "same_far",
+        "direct",
+        "skip",
+        "reverse_direct",
+        "reverse_skip",
+        "pop",
+        "near_pop",
+        "far_pop",
+        "artist_pop",
+        "artist_share",
+        "near_lift",
+        "far_lift",
+        "near_artist_lift",
+        "far_artist_lift",
+        "has_artist",
+        "has_tags",
+        "has_neural",
+        "rrf",
+        "votes",
+        "near_year_gap",
+        "far_year_gap",
+        "year",
+        "curators",
+        "near_artist_tracks",
+        "far_artist_tracks",
+        "directional_sum",
+        "neural_gap",
+        "rr_neural",
+        "rr_curator",
+        "rr_tags",
+        "rr_playlist",
+        "rr_artist",
+        "rr_direct",
+        "rr_skip",
+        "rr_pop",
+        "original",
+        "playlist_count",
+        "artist_count",
+        "recording_share",
+        "track90",
+        "track365",
+        "artist90",
+        "artist365",
+        "fraction90",
+        "fraction365",
+        "artist_fraction90",
+        "artist_fraction365",
+        "age_days",
+        "affinity",
+        "near_artist_pair",
+        "far_artist_pair",
+        "near_track_artist",
+        "far_track_artist",
+        "near_artist_cos",
+        "far_artist_cos",
+        "near_track_cos",
+        "far_track_cos",
+        "near_title",
+        "far_title",
+        "near_album",
+        "far_album",
+        "near_recent",
+        "far_recent",
+        "near_age_gap",
+        "far_age_gap",
+        "same_artist_near",
+        "same_artist_far",
+        "artist_rank",
+        "title_rank"
+      ],
+      "params": {
+        "max_iter": 80,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 2,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "sources": {
+        "fit.py": "e7dd8b6dcfc657fd031770901b0162bd97836b4adeac16703d89d88656929cf6",
+        "cohorts.py": "551a3df609541d5f39a49baf03dc1910b0efe8b32f9a20025553ee51458457ed",
+        "candidates.py": "4699571f125368ed7828ab5fd9dcb5ed8c78b480f5055c50673b02d7c374945f",
+        "context.py": "ab762a13a3d7ef3012bf5c449ee19207d119c23b38c20985b789f7150e9a747e",
+        "context_fit.py": "71ca3c459fd2b9749ca9da0a91517fcd753c57eb6aab255b56f34f01ca3c5453"
+      }
+    },
+    "prepare_s": 45.57299541699467,
+    "control": {
+      "candidates": 7347312,
+      "sampled": 919524,
+      "hits": 2592,
+      "seconds": 4.19659058394609,
+      "sha256": "b97d6f9d7ca019158667bc33bf05b69985aa1e5b3085da2b66d34aa222b08858"
+    },
+    "expanded": {
+      "candidates": 8619223,
+      "sampled": 1079119,
+      "hits": 2770,
+      "seconds": 7.2341250000172295,
+      "sha256": "d0baaaddb674c1ecdfe67c2dd5aa3d4cfdb5b8cf982247cded9def5fbaa33014"
+    },
+    "total_s": 57.039791292045265
+  },
+  "ledger": "b16532fe1495e7a2463a5d06902d40678e6263ddf926b1f1a233e8cdccec9fe7",
+  "source": "74d10d0b99b1aa76d5e487c05517e1867dcb9dd74c1fc54de5e35b3e22693e0a",
+  "queries": 1322,
+  "cross": 1968,
+  "known": 2262,
+  "control": {
+    "recall": 0.16527987897125568,
+    "joint": 0.06656580937972768,
+    "precision10": 0.004198184568835099,
+    "ndcg10": 0.019405494438991134,
+    "mrr10": 0.012676650337391637,
+    "exact5": 0.0007564296520423601,
+    "exact10": 0.0022692889561270802,
+    "artist_ild5": 0.7058371154815936,
+    "tail10": 0.06800302571860817,
+    "union_hits": 806,
+    "union_joint": 195,
+    "cross_hits": 270,
+    "cross_top10": 46,
+    "known_hits": 437,
+    "joint_count": 88,
+    "hits10": 111,
+    "exact5_count": 1,
+    "mean_candidates": 925.1297276853253,
+    "coverage10": 0.06464036500268384,
+    "artist_gini10": 0.9714282042544667,
+    "exposed_artists": 1753,
+    "artist_universe": 14833,
+    "local_ms": {
+      "p50": 11.424707481637597,
+      "p90": 12.22432506037876,
+      "p95": 12.448222920647822,
+      "p99": 12.916079268907197
+    }
+  },
+  "restricted": {
+    "recall": 0.17360060514372164,
+    "joint": 0.07261724659606657,
+    "precision10": 0.005181543116490167,
+    "ndcg10": 0.025183731785969915,
+    "mrr10": 0.017224233364551065,
+    "exact5": 0.0022692889561270802,
+    "exact10": 0.0030257186081694403,
+    "artist_ild5": 0.6991301059001512,
+    "tail10": 0.058245083207261725,
+    "union_hits": 806,
+    "union_joint": 195,
+    "cross_hits": 294,
+    "cross_top10": 66,
+    "known_hits": 459,
+    "joint_count": 96,
+    "hits10": 137,
+    "exact5_count": 3,
+    "mean_candidates": 925.1297276853253,
+    "coverage10": 0.05865539452495974,
+    "artist_gini10": 0.97281591838454,
+    "exposed_artists": 1691,
+    "artist_universe": 14833,
+    "local_ms": {
+      "p50": 13.73608349240385,
+      "p90": 14.613008871674538,
+      "p95": 14.913221314782277,
+      "p99": 15.51425109617412
+    }
+  },
+  "expanded": {
+    "recall": 0.17133131618759456,
+    "joint": 0.07110438729198185,
+    "precision10": 0.005143721633888049,
+    "ndcg10": 0.024985378656024407,
+    "mrr10": 0.017083903657277334,
+    "exact5": 0.0022692889561270802,
+    "exact10": 0.0030257186081694403,
+    "artist_ild5": 0.6996343923348463,
+    "tail10": 0.059039334341906204,
+    "union_hits": 854,
+    "union_joint": 209,
+    "cross_hits": 290,
+    "cross_top10": 65,
+    "known_hits": 453,
+    "joint_count": 94,
+    "hits10": 136,
+    "exact5_count": 3,
+    "mean_candidates": 1086.3082450832073,
+    "coverage10": 0.05997047772410091,
+    "artist_gini10": 0.9724516459752159,
+    "exposed_artists": 1711,
+    "artist_universe": 14833,
+    "local_ms": {
+      "p50": 14.224188023945317,
+      "p90": 15.080965857487172,
+      "p95": 15.308297527371906,
+      "p99": 15.90984566602856
+    }
+  },
+  "expanded_minus_control": {
+    "recall": {
+      "mean": 0.006051437216338881,
+      "ci95": [
+        -0.0007564296520423601,
+        0.0132375189107413
+      ],
+      "wins": 53,
+      "losses": 38
+    },
+    "joint": {
+      "mean": 0.0045385779122541605,
+      "ci95": [
+        -0.0030257186081694403,
+        0.012102874432677761
+      ],
+      "wins": 16,
+      "losses": 10
+    },
+    "precision10": {
+      "mean": 0.0009455370650529502,
+      "ci95": [
+        0.0001891074130105901,
+        0.001739788199697428
+      ],
+      "wins": 59,
+      "losses": 36
+    },
+    "ndcg10": {
+      "mean": 0.005579884217033276,
+      "ci95": [
+        0.0015951498456405256,
+        0.009879857049675912
+      ],
+      "wins": 91,
+      "losses": 56
+    },
+    "mrr10": {
+      "mean": 0.004407253319885695,
+      "ci95": [
+        0.0005887544125063037,
+        0.008396087727829404
+      ],
+      "wins": 90,
+      "losses": 57
+    },
+    "exact5": {
+      "mean": 0.0015128593040847202,
+      "ci95": [
+        -0.0015128593040847202,
+        0.0045385779122541605
+      ],
+      "wins": 3,
+      "losses": 1
+    },
+    "exact10": {
+      "mean": 0.0007564296520423601,
+      "ci95": [
+        -0.0022692889561270802,
+        0.0037821482602118004
+      ],
+      "wins": 3,
+      "losses": 2
+    },
+    "artist_ild5": {
+      "mean": -0.006202723146747351,
+      "ci95": [
+        -0.010350794251134643,
+        -0.0019786938981341423
+      ],
+      "wins": 418,
+      "losses": 499
+    },
+    "tail10": {
+      "mean": -0.008963691376701966,
+      "ci95": [
+        -0.012330748865355522,
+        -0.005597579425113464
+      ],
+      "wins": 183,
+      "losses": 274
+    },
+    "union_joint": {
+      "mean": 0.01059001512859304,
+      "ci95": [
+        0.00529500756429652,
+        0.01664145234493192
+      ],
+      "wins": 14,
+      "losses": 0
+    }
+  },
+  "restricted_minus_control": {
+    "recall": {
+      "mean": 0.00832072617246596,
+      "ci95": [
+        0.0015128593040847202,
+        0.015506807866868382
+      ],
+      "wins": 55,
+      "losses": 34
+    },
+    "joint": {
+      "mean": 0.006051437216338881,
+      "ci95": [
+        -0.0007564296520423601,
+        0.01361573373676248
+      ],
+      "wins": 16,
+      "losses": 8
+    },
+    "precision10": {
+      "mean": 0.0009833585476550684,
+      "ci95": [
+        0.00022692889561270804,
+        0.001777609682299546
+      ],
+      "wins": 60,
+      "losses": 36
+    },
+    "ndcg10": {
+      "mean": 0.005778237346978781,
+      "ci95": [
+        0.0017520336789513774,
+        0.01008574658214948
+      ],
+      "wins": 92,
+      "losses": 56
+    },
+    "mrr10": {
+      "mean": 0.0045475830271594275,
+      "ci95": [
+        0.0006771583759575441,
+        0.008498337055447495
+      ],
+      "wins": 91,
+      "losses": 57
+    },
+    "exact5": {
+      "mean": 0.0015128593040847202,
+      "ci95": [
+        -0.0015128593040847202,
+        0.0045385779122541605
+      ],
+      "wins": 3,
+      "losses": 1
+    },
+    "exact10": {
+      "mean": 0.0007564296520423601,
+      "ci95": [
+        -0.0022692889561270802,
+        0.0037821482602118004
+      ],
+      "wins": 3,
+      "losses": 2
+    },
+    "artist_ild5": {
+      "mean": -0.006707009581442257,
+      "ci95": [
+        -0.010893217347453353,
+        -0.002545385779122546
+      ],
+      "wins": 414,
+      "losses": 502
+    },
+    "tail10": {
+      "mean": -0.009757942511346445,
+      "ci95": [
+        -0.013011535552193648,
+        -0.006467473524962179
+      ],
+      "wins": 165,
+      "losses": 279
+    },
+    "union_joint": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "expanded_minus_restricted": {
+    "recall": {
+      "mean": -0.0022692889561270802,
+      "ci95": [
+        -0.0045385779122541605,
+        0.0
+      ],
+      "wins": 2,
+      "losses": 8
+    },
+    "joint": {
+      "mean": -0.0015128593040847202,
+      "ci95": [
+        -0.0037821482602118004,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 2
+    },
+    "precision10": {
+      "mean": -3.782148260211801e-05,
+      "ci95": [
+        -0.00011346444780635402,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 1
+    },
+    "ndcg10": {
+      "mean": -0.00019835312994550535,
+      "ci95": [
+        -0.00047744719276727625,
+        -1.8636121120472676e-05
+      ],
+      "wins": 0,
+      "losses": 6
+    },
+    "mrr10": {
+      "mean": -0.00014032970727373152,
+      "ci95": [
+        -0.000322904659846793,
+        -1.846048555579569e-05
+      ],
+      "wins": 0,
+      "losses": 6
+    },
+    "exact5": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "exact10": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "artist_ild5": {
+      "mean": 0.0005042864346949066,
+      "ci95": [
+        -0.00013867876954109934,
+        0.0011472516389309127
+      ],
+      "wins": 17,
+      "losses": 13
+    },
+    "tail10": {
+      "mean": 0.0007942511346444781,
+      "ci95": [
+        0.00022598335854765507,
+        0.001400340393343414
+      ],
+      "wins": 28,
+      "losses": 13
+    },
+    "union_joint": {
+      "mean": 0.01059001512859304,
+      "ci95": [
+        0.00529500756429652,
+        0.01664145234493192
+      ],
+      "wins": 14,
+      "losses": 0
+    }
+  }
+}

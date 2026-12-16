@@ -68,3 +68,7 @@ The release guard compares the complete protected source set to the original bas
 7. **Technical defense** has a timed narrative and evidence. Live delivery and instructor acceptance are pending.
 
 No new spending or infrastructure is recommended for this defense. Keep the instructor-owned lab within its approved schedule. The owner confirmed classroom coverage. No billing inspection establishes a zero-cost invoice. Do not transfer private models, publish records, alter access, start other services or delete classroom resources.
+
+### December 16 · Additional quality checks
+
+[EXP-86 through EXP-88](../experiments/results/quality_v1/REPORT.md) are locally verified. The internal artist and title experiment failed its primary criterion. No new validation or protected evaluation was used. Full suite with the real app enabled passed 152 tests in 25.44 s. Independent ledger checks reconciled 1,322 queries across three routes. Both loopback health checks responded. These checks give no new evidence of AWS availability or joint hosting.

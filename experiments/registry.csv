@@ -116,3 +116,4 @@ EXP-84,13,Prefix-trained eight-channel retrieval,locally verified,quality_v1/REP
 EXP-85,13,Fixed fifth-pair discovery and replication,locally verified,quality_v1/exposure.json. Next 1000 playlists 321 versus 252 of 2000. Slates with tail 225 to 621. Artist ILD decreased. No promotion
 EXP-86,13,Joint recovery loss audit,locally verified,quality_v1/pair_audit.json. First sample had 707 warm pairs then 132 in union then 72 at K100 and two at five. No fully observed correct path on either sample
 EXP-87,12,Full-depth fusion parity and depth sensitivity,locally verified and live smoke,quality_v1/depth_audit.json. Ordered parity 900/900 at full depth. Two live slots matched. One request 2274.89 ms. Shallower replay changes lists
+EXP-88,13,Training-only artist and title expansion,locally verified,quality_v1/context.json. Joint K100 94 versus control 88 of 1322 with interval spanning zero. Same scorer restricted to original candidates kept 96. No promotion

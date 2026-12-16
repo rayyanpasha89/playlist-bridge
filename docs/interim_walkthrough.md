@@ -76,3 +76,5 @@ The local review starts with `scripts/interim_review.sh offline`. Live mode requ
 ## If asked why the scores are low
 
 On the first additional validation sample, both songs were in the catalog for 707 of 1,000 playlists. The wider union contained both in the correct slots for 132. Only 72 kept both at K100. Just two had the exact historical pair in the displayed five. The position hit rate at ten was 105/2,000 or 5.25%. Precision@10 uses 20,000 available places, giving 0.525%. Describe these as weak absolute results despite the comparative gain. [Full audit](../experiments/results/quality_v1/REPORT.md)
+
+If the professor asks whether searching more songs would fix it, use the [internal training check](../experiments/results/quality_v1/REPORT.md). “With the same scorer, expanding the search made 14 extra pairs possible. None of those pairs survived the cut to 100. We need to keep the right songs through ranking. I would separately test whether listeners like the alternatives.” Keep this result separate from the validation and protected scores.

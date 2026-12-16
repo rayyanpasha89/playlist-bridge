@@ -206,3 +206,7 @@ Use 1,000 → 707 → 132 → 72 → 2 to explain catalog eligibility, union ret
 ## F51 · Equal totals can hide a different recommendation
 
 When truncating saved lexical and ANN inputs from 1,000 to 200, hits at 100 remained 107/900, but 899 ordered lists changed. Recall difference interval −.44 to +.44 points. Show the position hash alongside recall. Offline truncation cannot establish live ANN behavior. [Comparison](../experiments/results/quality_v1/depth_audit.json)
+
+## F52 · More retrievable pairs can still leave fewer pairs at rank 100
+
+In the [training-only experiment](../experiments/results/quality_v1/REPORT.md), letting the same trained scorer choose from 1,086 instead of 925 candidates per slot raised the number of reachable pairs from 195 to 209. After ranking it retained 94 instead of 96. Zero joint wins and two losses. Separate the top-ten ranking improvement over the simpler control from the effect of admitting more candidates. Exact recovery remained rare. No independent validation claim.

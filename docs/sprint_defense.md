@@ -79,3 +79,7 @@ Allow one minute per topic. Give the short answer first, then offer one concrete
 ## Authorship and limitations
 
 Rayyan Pasha owns the solo capstone. Disclose AI-assisted implementation, test execution, analysis and preparation of these notes. Verify the evidence and be prepared to explain the code personally. No peer review, oral grade, instructor sign-off or production acceptance is implied.
+
+### Backup question · Would a larger search budget fix the low scores?
+
+On the first additional validation sample, 60 of 141 targets sharing an endpoint artist appeared in the top ten. Only 38 of 1,433 targets by different known artists did. These are descriptive slices. In a separate [training-only comparison](../experiments/results/quality_v1/context.json), extra search raised the count of available pairs from 195 to 209. With the same scorer, both-song retention at 100 fell from 96 to 94. The broader model improved NDCG against a simpler control, but its primary pair comparison was uncertain. I kept the frozen release. A listener could prefer a different bridge, and we have no preference data to establish that.

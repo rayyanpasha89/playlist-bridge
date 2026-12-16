@@ -304,3 +304,7 @@ The [eight-minute walkthrough](interim_walkthrough.md) and [handout](../output/p
 ### December 16 · Joint recovery and fusion review
 
 The ledger-only [pair audit](../experiments/results/quality_v1/pair_audit.json) accounted for all 998 failures per sample. The classroom [depth audit](../experiments/results/quality_v1/depth_audit.json) preserved the original K100 hash with compact RRF. One new read-only search smoke request returned five alternatives. The [review notebook generator](../deployment/sprint/review_notebook.py) produced a local, private four-query copy with valid notebook schema. No notebook upload or new graph execution.
+
+### December 16 · Training-only follow-up
+
+Committed d7c144a before EXP-88. Two separate prefix-based fits and one later training check completed locally. [Paired results](../experiments/results/quality_v1/context.json) improved early song ranking but failed the prespecified joint-recovery criterion. No evaluation panel or serving policy changed.

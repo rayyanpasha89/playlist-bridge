@@ -135,3 +135,7 @@ P9b classroom warm ingestion, individual service verification, matched-pool rank
 ## December 16 · Pair recovery gate
 
 Measure joint candidate recall on any subsequent model. EXP-86 found a fixed-pool exact-recovery ceiling of 72/1,000 on the first additional sample. Require new evaluation data before a release decision. Retain full search depth after EXP-87. [Analysis](../experiments/results/quality_v1/REPORT.md)
+
+### December 16 · Hold further candidate expansion
+
+[EXP-88](../experiments/results/quality_v1/context.json) did not clear its joint-recovery criterion. Keep EXP-84 as the optional demo, conserve unused validation sources and preserve warm-v1. Before increasing the search budget, investigate displacement at K100 and measure perceived quality separately with consent.
