@@ -1,6 +1,14 @@
 # Codex continuation handoff · December 17, 2026
 
-## Current checkpoint after EXP-108
+## Current checkpoint through EXP-110
+
+Begin with the [readiness checklist](sprint_readiness.md), [demo guide](sprint_demo.md), [technical report](technical_report.md), [discovery comparison](../experiments/results/quality_v1/discovery.html) and [15+8 speaker guide](sprint_defense.md). Check loopback health before launching anything. The primary app and walkthrough use 8501 and 8502. A separate optional process serves the [cold demonstration](sprint_demo.md#optional-cold-song-demonstration) on 8503. Start with example 3, then show the fallback on example 1. Rehearse before presenting.
+
+- **Results.** EXP-109 bounded the benefit of substituting recordings within displayed artist rows at one of 583 cross-artist cases. EXP-110 introduced metadata-only songs on 832 of the existing 1,000 second-sample slates. Both exact answers remained. No cold hits. The loudness criterion failed. Keep this optional and separate from the production candidate, the original study and the core demo.
+- **Verification.** At 3a56a96 all 258 tests and 17 checks passed. Use `.venv/bin/python -m deployment.sprint.defense_check --servers` on the private Mac. It checks saved selections and audio joins. Do not repeat the selector, CPU installation, previous research, cloud ingestion or protected evaluation. The 1,563 unused validation sources remain reserved.
+- **Next decisions.** Actual presenter rehearsal and feedback, consent and rights before listener collection, and the existing [private-host gate](deployment_window_runbook.md#joint-profile-approval-boundary) remain external. Keep the local package unpublished pending explicit approval. No slides yet.
+
+## Earlier checkpoint after EXP-108
 
 Start with the [current checklist](sprint_readiness.md), [operating guide](sprint_demo.md) and [technical report](technical_report.md). Check loopback health before launching anything. All 240 tests passed with the real UI enabled. The 15 read-only checks include the [clean CPU installation receipt](../experiments/results/sprint6_v1/clean_host.json) and both classroom tables. Never reinstall to check the receipt. The [trial](cpu_rehearsal.md) used CPython 3.12 on the same Apple Silicon Mac. A Linux host remains unverified.
 

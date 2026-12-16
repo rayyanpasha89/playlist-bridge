@@ -338,3 +338,11 @@ Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.j
 
 - a4571d6 fixed the [installation protocol](cpu_rehearsal.md) and local dependency hashes. 470aacf ran EXP-108 with an isolated Python environment. All 17 outputs matched without raw playlists.
 - ac003d5 bound the receipt to the rehearsal and checked archived Day 12 and 13 figures against the original inputs. All 15 checks passed with local servers running. The real-UI suite passed 240 tests in 41.22 seconds.
+
+### December 17 · Artist support and a new recording in bridge five
+
+- bba7727 fixed the [artist ceiling diagnostic](artist_ceiling_protocol.md). ff27af4 verified the two earlier ledgers. One of 583 cross-artist five-row displays contained both historical artists in order. Fixing only the recording choice has little scope.
+- ff8b40c fixed the [cold discovery protocol](cold_discovery_protocol.md). cfccf8a recorded both choices before checking the audio summary and resolving the existing sample's unavailable positions. 7e27d1d documented 832 changes, 38 preserved warm matches, zero cold matches and a missed loudness criterion. No independent confirmation.
+- c552aaf added a separate [local example](../app/discovery.py) and both read-only archive checks. The final temporary runtime exercise passed seven interactions including a missing strict artist and manual song selection. The real-UI suite passed 257 tests in 86.77 seconds before the figure guard.
+
+- 3a56a96 added the [interactive comparison](../experiments/results/quality_v1/discovery.html) and altered-figure check. The full suite passed 258 tests in 80.97 seconds with all 17 read-only rehearsal checks passing. Both service loads remain the previously recorded classroom runs.

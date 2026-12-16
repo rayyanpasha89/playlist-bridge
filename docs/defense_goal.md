@@ -14,6 +14,10 @@ Use the [dashboard](../experiments/results/quality_v1/defense.html) to explain w
 
 Use the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) and [complete technical report](technical_report.md). The pooled challenger gained 166 position hits on 4,000 development targets. Both policies still missed every exact pair on the 1,171 different-artist queries. The [second-sample screen check](../experiments/results/quality_v1/visible.html) found an uncertain gain of ten playlists per thousand in at least one visible correctly placed song. This distinction is the reason to request a blinded pilot. The prospective sections below preserve the original decision rules. They are closed.
 
+### December 17 · Added evidence for questions
+
+The [artist and discovery analysis](../experiments/results/quality_v1/discovery.html) puts a limit on a common proposal. Even knowing which recording to pick for the artists already shown would fix at most one of 583 different-artist displays. A separate [cold-track demo](sprint_demo.md#optional-cold-song-demonstration) introduced an artist beyond the three retained songs in 832 of 1,000 cases. This increased variety without recovering a cold target or passing the acoustic check. Keep the core defense and listener study unchanged.
+
 ## Original decision question
 
 Can a scorer that considers the two middle songs together retain more complete bridges than scoring each position separately? Keep 100 candidates per position and five displayed alternatives. A song in the wrong position is a miss. A bridge must contain four distinct songs. Report how often the recorded pair appears together in the right order. Only a separate consented listener comparison could establish which alternatives people prefer.

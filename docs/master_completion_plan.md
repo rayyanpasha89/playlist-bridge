@@ -1,5 +1,9 @@
 # Playlist Bridge — master completion plan v1
 
+### December 17 · Decision after EXP-110
+
+Keep the release decision closed. [EXP-109](../experiments/results/quality_v1/artist_ceiling.json) bounds what recording changes alone can fix. [EXP-110](../experiments/results/quality_v1/cold_discovery.json) verifies metadata-only display and rejects the proposed acoustic improvement. Use the [optional demo](sprint_demo.md#optional-cold-song-demonstration) only if the instructor asks about new items. The 15-minute core remains unchanged. Actual preference, external hosting and delivery are separate decisions. Preserve the listener deck and all unused sources.
+
 ### December 17 · Rehearsal evidence
 
 [EXP-108](cpu_rehearsal.md) verified a fresh CPU installation on the same Mac. The [preflight](sprint_demo.md#read-only-rehearsal) checks the saved installation and reconciles both classroom tables. Keep a Linux host check behind the existing access and coverage gate. Preserve all earlier results.

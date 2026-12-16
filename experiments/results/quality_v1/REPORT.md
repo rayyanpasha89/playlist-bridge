@@ -423,3 +423,56 @@ Columns through five count playlists out of 1,000 with at least one match so far
 **Cross-artist check.** On 583 playlists by 454 curator names where neither target artist matched either endpoint, six frozen and ten boosted slates contained at least one correctly placed answer. Nine gains and five losses give +0.69 points [−0.52, +2.04]. Discovery changed one each way. Across all three policies zero of those 583 slates contained both target songs anywhere. The primary decision stays unchanged. Preserve the reference and evaluate alternatives with listeners before making a claim about usefulness. No new model or timing run. Prior measures were known, names can alias, and this exploratory interval omits search over earlier research ideas.
 
 Verify with `.venv/bin/python -m deployment.quality.visibility` in the existing private checkout. The reducer uses no scorer, service or response database.
+
+[Interactive artist and cold-catalog results](discovery.html) · [Optional demonstration](../../../docs/sprint_demo.md#optional-cold-song-demonstration)
+
+## EXP-109 · Did we find the right artists but pick the wrong recordings?
+
+[Protocol](../../../docs/artist_ceiling_protocol.md) at bba7727 · [reducer](../../../deployment/quality/artist_ceiling.py) · [results](artist_ceiling.json) · [checks](../../../tests/test_artist_ceiling.py)
+
+The previous analysis found no exact answer in 1,171 cases where both hidden artist IDs differed from both endpoint artists. If the correct artists already appear together, changing the recordings within those artists could help. Recovered the original two development samples, verifying source and catalog hashes, order, artist eligibility and prior song counts. Compare the two archived MMR policies before any discovery rule. Count a position once even when the song appears repeatedly.
+
+| Sample and list | Playlists | Correct recordings | Artist only | Artist absent from column | At least one artist | Both artists in their columns | Both in one ordered pair |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First · two distinct top tens · frozen | 588 | 17 | 34 | 1,125 | 48 | 3 | Unobserved |
+| First · two distinct top tens · boosted | 588 | 33 | 52 | 1,091 | 78 | 7 | Unobserved |
+| Second · five bridges · frozen | 583 | 6 | 17 | 1,143 | 23 | 0 | 0 |
+| Second · five bridges · boosted | 583 | 10 | 27 | 1,129 | 35 | 2 | 1 |
+
+The three recording and artist columns partition twice the playlist count. The last three columns count playlists. The first sample records ordered lists of distinct songs, so aligning list rows would invent pairs. The second sample records actual alternatives. Neither group represents an independent test. Do not compare the groups as successive cuts of one ranking.
+
+**Upper bound.** On the 583 second-sample playlists, even perfect recording selection within the displayed artist rows could recover at most **one** exact pair, or 0.17%. Recombining artists between rows but keeping their assigned columns permits one more. We recovered zero. A system that never changes these artists has little room to improve exact reconstruction. Future research should measure whether a route proposes plausible new artist combinations before investing in recording selection.
+
+**Artist detection.** Correct artist in either position improved on 24 playlists and worsened on 12, a net +2.06 points [0.17, 4.10]. The first sample had 42 gains and 12 losses, +5.10 points [2.70, 7.67]. Intervals use 2,000 paired bootstrap draws over 454 and 447 curator names respectively, seed 42. The diagnostic was motivated by earlier findings. Aliases, repeated inspection and several outcomes limit interpretation. No artist credit enters recommendation accuracy.
+
+Across all off-diagonal assignments of second-sample lists, a uniform other playlist would yield 6.35 correct artist positions for boosted and 5.58 for frozen in expectation. Observed totals were 37 and 23. First-sample expectations were 17.86 and 10.68 versus 85 and 51 observed. These controls break endpoint context and preserve the marginal artist mix. They do not adjust for genre or identify causal preference. A separate all-pairs matrix calculation confirmed the second-sample counts. The original timings still apply. No model calls. Verify with `.venv/bin/python -m deployment.quality.artist_ceiling`.
+
+## EXP-110 · A cold recording without dropping a visible warm song
+
+[Protocol](../../../docs/cold_discovery_protocol.md) at ff8b40c · [retrieval](../../../deployment/quality/cold_discovery.py) and [selection](../../../deployment/quality/discovery_check.py) at cfccf8a · [analysis](../../../deployment/quality/discovery_report.py) · [results](cold_discovery.json) · [optional local app](../../../app/discovery.py)
+
+The [quota comparison](../cold_quota_v1/REPORT.md) lost warm hits when previously unseen songs competed for candidate slots. Here we keep the upstream pools and first four alternatives. In bridge five we can replace a song only if an earlier row shows it in the same column. Try the left first, then the right if the left is unique. This preserves every distinct warm position. A pair can still disappear, so we count exact wins and losses separately. This targets Day 13 discovery without changing the default ranker.
+
+**Candidates.** Use the 913,402 strictly mapped metadata-only songs outside the 85,051 warm identities. The 65,629-dimensional training vocabulary and IDF give 416,252 searchable cold vectors with 4,673,940 nonzeros. Require positive cosine on both neighboring links. The cold artist must differ from both endpoint artists and the retained middle artist. We require strict artist IDs on all three, a verified song-to-track lookup and a named artist and title. Compare ranking by endpoint cosine alone with the harmonic mean of both adjacent cosines over this same eligible set. Ties keep catalog order. No invented collaboration, exposure, neural item vector or behavioral edge.
+
+**Evaluation.** Start with the saved boosted outputs on the second 1,000 development playlists. Seal both choices before the audio and identity comparisons. Recover the same sources with seed 42 and the original exclusions. Match every re-encoded warm query. Of the 335 previously unavailable positions, 329 had strict cold identities and six remained outside both catalogs. Keep all 2,000 positions. This display intervention leaves the saved candidate lists untouched. It does not measure a new Recall@100 or NDCG@10.
+
+| Outcome | Original | Adjacent endpoint | Balanced tags |
+|---|---:|---:|---:|
+| Slates showing one cold recording / 1,000 | 0 | 832 | 832 |
+| Distinct cold recordings | 0 | 692 | 614 |
+| Distinct middle songs per slate | 5.142 | 5.974 | 5.974 |
+| Within-slate artist diversity | .7054 | .7716 | .7718 |
+| Correct visible warm positions / 1,665 | 38 | 38 | 38 |
+| Correct visible cold positions / 335 | 0 | 0 | 0 |
+| Exact alternatives / 1,000 | 2 | 2 | 2 |
+| Mean larger loudness jump, dB | 4.799 | 5.376 | 5.483 |
+| Mean larger tempo jump, folded octaves | .3175 | .3214 | .3247 |
+
+We retained all four leading alternatives in all 1,000 cases. Five rows had no eligible repeat. Missing artist IDs blocked 45 and missing neighbor tag support blocked 118. The two selectors picked different songs on 715 of 832 changes. Neither gained or lost an exact answer. The balanced choice increased within-list diversity but exposed 78 fewer distinct cold songs than the single-sided score. The demonstration checks support and variety. It cannot show that a listener would prefer the result.
+
+**Acoustic check failed.** After selection, join the verified MSD audio summary on song and track. For the replaced position compare the larger absolute dB difference to its two neighbors. Tempo uses the larger absolute log2 ratio after rounding to the nearest octave. Complete-case comparisons retained 817 of 832 changes across 592 curator names. Fifteen cases lacked a complete comparison for each measure. Relative to the one-sided score the balanced method reduced the loudness jump 335 times, increased it 367 times and tied 115 times. The mean change was **+0.108 dB** [−0.167, +0.370]. It missed the prespecified reduction of at least 1 dB with upper bound below zero. The tempo change was +.0033 [−.0069, +.0132] octaves. Both cold arms had numerically larger jumps than the original warm bridges. Use 2,000 paired whole-name draws, seed 42. Audio was withheld from the selectors. This remains a retrospective, selected subset of a previously examined sample. Neither track-average loudness nor tempo measures actual transitions, playback normalization or subjective coherence.
+
+**Cost and decision.** Mac CPU preparation took 13.10 seconds once. Sparse buffers used 52,419,728 bytes. Peak selection-process RSS including index construction and archive recovery was 1,506,000,896 bytes. Shared retrieval and both selectors together took 8.48 ms median and 13.17 ms p95 across all requests, 13.86 ms p95 on changes. This excludes original recommendations, evaluation and UI. Use the isolated example to show a real metadata-only intermediary and an explicit fallback. Keep the primary app unchanged. No accuracy or smoothness claim, model promotion, expanded cloud index or participant collection.
+
+In this private checkout, `.venv/bin/python -m deployment.quality.discovery_report` checks the saved choices and aggregates without rerunning retrieval. Only in a fresh authorized workspace with the earlier ledgers, use `umask 077`, then the modules `deployment.quality.discovery_check --select` and `deployment.quality.discovery_report --record` in that order. Each refuses to replace its output. [Selector](../../../tests/test_cold_discovery.py) and [reconciliation](../../../tests/test_discovery_report.py) tests cover missing metadata, column repeats, identity drift, the difference between position and exact loss, audio comparisons and the recorded result.

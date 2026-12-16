@@ -8,6 +8,8 @@ Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
 The experimental ranker raised position Recall@100 from 11.00% to 15.85% and from 12.60% to 16.05% on disjoint samples from the same validation period. Each sample had **two exact pairs in 1,000 queries**. On 588 first-sample playlists where both hidden artists differed from both endpoints, recall rose from 9.01% to 12.59%. Neither approach recovered an exact pair at five in that subgroup. The [analysis](experiments/results/quality_v1/REPORT.md) explains why. Listener preference remains unmeasured. The protected release remains warm-v1.
 
+[Artist recovery and cold discovery](experiments/results/quality_v1/discovery.html) examines the gap between exposure and recovery. The [optional local example](docs/sprint_demo.md#optional-cold-song-demonstration) could replace a repeated fifth-row song with an unseen recording on 832 of 1,000 playlists. It recovered zero cold targets and missed the acoustic improvement criterion. The primary demo and warm-v1 remain unchanged.
+
 **December 17 · Sprint 6** [Readiness and rubric](docs/sprint_readiness.md) · [New quality results](experiments/results/quality_v1/REPORT.md) · [Measured tournament](experiments/results/sprint6_v1/REPORT.md) · [Live demo](docs/sprint_demo.md) · [Defense narrative](docs/sprint_defense.md)
 
 **15 December 2026 · Day 11.** [Instructor checklist](docs/day11_readiness.md) · [Schema](SCHEMA.md) · [Data audit and retrieval results](docs/day11_data_report.md) · [Verification and cloud gates](docs/day11_operations.md) · [Defense notes](docs/day11_defense.md)

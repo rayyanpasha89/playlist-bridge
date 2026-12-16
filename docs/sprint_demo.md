@@ -37,6 +37,21 @@ Choose **Quality experiment** in the sidebar. Search two distinct known songs. S
 
 Enable **Use the fifth bridge for discovery when possible** and select **Find bridges** again. Compare the first four orders. The fifth can change if none of the original five includes a song beyond training rank 10,000. Read the status even when the rule cannot make a change. Return to **Reference** to leave the experiment. No cloud request is made in this mode. The result depends on the existing local EXP-84 fit and verified warm bundle. If either is unavailable, use Reference and show the [aggregate comparison](../experiments/results/quality_v1/comparison.html).
 
+## Optional cold-song demonstration
+
+Use the [separate loopback example](http://127.0.0.1:8503) for a question about recommending a recording that has no training history. It does not change ports 8501 or 8502. Unlike the lightweight CPU fallback, it needs the private challenger package, strict cold ID table, MSD metadata and Last.fm database. It does not read raw AOTM playlists or evaluation targets. No study or feedback logger runs here.
+
+1. Start on **example 3** with both search boxes empty. It was selected from twelve seed-42 training examples to show a supported case. Expand the first four rows. Identify the song repeated in row five.
+2. Enable **Try a new artist in bridge five**. Allow about 15 seconds to load the index on the first request. Compare the two versions of row five. Read the tag similarities to both neighbors. One warm transition remains measurable. Both links involving the new song say unavailable.
+3. With the switch on, choose **example 1**. A missing strict artist ID preserves the original five. Return to example 3 or enter your own two different songs. These examples illustrate behavior. Use the [aggregate comparison](../experiments/results/quality_v1/discovery.html) to report outcomes.
+4. Say that 832 of 1,000 slates offered a new song. Both historical exact matches remained. No cold answer was recovered and the acoustic criterion failed. No listener response has been collected.
+
+Only when the optional instance is absent and port 8503 is free, launch it locally from the private project root.
+
+```bash
+.venv/bin/python -m streamlit run app/discovery.py --server.address=127.0.0.1 --server.port=8503 --server.headless=true --server.enableAgentApi=false --browser.gatherUsageStats=false
+```
+
 ## Reproduction contract
 
 ### Read-only rehearsal
@@ -47,7 +62,7 @@ Run this once from the complete private checkout. Both local servers must alread
 .venv/bin/python -m deployment.sprint.defense_check --servers
 ```
 
-The [read-only verifier](../deployment/sprint/defense_check.py) checks the public tournament and display figures, the PDF digest, the presence of the technical report, the CPU assets and transitive guard, saved EXP-100 through EXP-107 reductions and the study assignment digest. With both servers, 15 checks also cover the [EXP-108 receipt](../experiments/results/sprint6_v1/clean_host.json) and reconciliation of both Day 12 and 13 tables from archived service logs. The [installation check](cpu_rehearsal.md) ran once on this Mac. Use `.venv/bin/python -m deployment.sprint.install_check` with no flags for receipt verification alone. It does not fit or score models. No cloud client or listener database is used. Failures omit private paths, continue independent checks and return nonzero. A missing receipt stays missing. Do not replace this with an experiment entry point that may create a new run. Health responses establish process availability only. Complete one request before the audience arrives.
+The [read-only verifier](../deployment/sprint/defense_check.py) checks the public tournament and display figures, the PDF digest, the presence of the technical report, the CPU assets and transitive guard, saved EXP-100 through EXP-107 reductions and the study assignment digest. With the two core servers, 17 checks also cover the [artist bounds and cold discovery results](../experiments/results/quality_v1/discovery.html), the [EXP-108 receipt](../experiments/results/sprint6_v1/clean_host.json) and reconciliation of both Day 12 and 13 tables from archived service logs. Port 8503 is optional and excluded from these checks. The [installation check](cpu_rehearsal.md) ran once on this Mac. Use `.venv/bin/python -m deployment.sprint.install_check` with no flags for receipt verification alone. It does not fit or score models. No cloud client or listener database is used. Failures omit private paths, continue independent checks and return nonzero. A missing receipt stays missing. Do not replace this with an experiment entry point that may create a new run. Health responses establish process availability only. Complete one request before the audience arrives.
 
 For the public aggregate check, `python3.12 -S -m deployment.sprint.defense` verifies the original dashboard and CSV. The [PDF generator](../scripts/defense_brief.py) uses an isolated ReportLab 5.1.3 installation. On the prepared Mac, `PYTHONPATH=artifacts/interim-review/tools .venv/bin/python -m scripts.defense_brief` checks the existing brief byte for byte. It never replaces a changed file.
 

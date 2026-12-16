@@ -282,3 +282,11 @@ Show the [interactive figures](../experiments/results/quality_v1/visible.html). 
 ## F70 · The fallback can run from a fresh Python environment
 
 [EXP-108](../experiments/results/sprint6_v1/clean_host.json) used a second Python installation on the same Mac. All 17 cases matched with 14 private runtime files and no raw playlists. The environment alone used 1.41 GB. Budget for dependencies as well as the 184 MB of private data. A Linux host still needs its own check.
+
+## F71 · A better recording by the same artist would rarely fix a pair
+
+Use [Cross-artist recovery](../experiments/results/quality_v1/discovery.html). For 583 playlists where neither target artist matched either endpoint, the challenger displayed ten exact historical positions and 27 more by the right artist. It missed the artist entirely in 1,129 positions. Only one row contained the right two artists in order. An oracle choosing songs within those rows could add at most one exact answer.
+
+## F72 · A discovery slot changes what people can see
+
+[Cold discovery](../experiments/results/quality_v1/cold_discovery.json) changed the fifth bridge on 832 of 1,000 playlists. Show example 3 and example 1 in the [demo guide](sprint_demo.md#optional-cold-song-demonstration). We kept 38 visible warm hits and two exact pairs. Artist diversity increased but cold recovery was zero. Loudness continuity did not improve in the comparison with a one-sided score. This is a feature for exploring the catalog. Preference still requires listener data.

@@ -2,7 +2,7 @@
 
 **Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
 
-Evidence through EXP-108, December 17. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+Evidence through EXP-110, December 17. [Operating guide](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
 
 ## Abstract
 
@@ -138,6 +138,8 @@ Raw top five before MMR contained three answers. MMR selects from 100, so raw fi
 
 **What a user could see.** On the second sample the challenger had 321 positions at 100, 110 in the distinct top tens, 38 on screen and two exact pairs. The primary visible-query difference was +1.00 point [−0.19, +2.24], with 24 wins, 14 losses and 962 ties. Only three displays contained both songs anywhere. Two were exact and one reversed. Changing the order of just these ten displayed entries could add at most one exact pair. None of the 583 cross-artist displays contained both songs anywhere. The [interactive audit](../experiments/results/quality_v1/visible.html) separates positions from playlists.
 
+**Can a different song by the same artist fix the pair?** [EXP-109](../experiments/results/quality_v1/artist_ceiling.json) examined these 583 displays. Across 1,166 positions the challenger showed ten right recordings and another 27 songs by the right artist in the right column. The remaining 1,129 lacked the target artist. At least one correct artist appeared on 35 versus 23 playlists, a change of +2.06 points [0.17, 4.10] with paired curator resampling. Both artists appeared in their assigned columns on just two playlists and in the same ordered pair on one. Perfect recording selection within the existing artist rows could recover at most that one answer. Artist matches earn no credit in historical song accuracy.
+
 ## 6. What was rejected and why
 
 These comparisons answer different questions. The [experiment registry](../experiments/registry.csv), [chronology](research_timeline.md) and [research results](../experiments/results/quality_v1/REPORT.md) retain configurations and negative results.
@@ -157,6 +159,10 @@ These comparisons answer different questions. The [experiment registry](../exper
 | EXP-105 · Use unresolved artist text without identity imputation | 605,728 usable descriptions. The same-candidate ablation gained 16 cross-artist positions with text. Against the archived control the gain was nine positions, +0.46 points [−0.36, +1.33], NDCG fell .00355 and none of 13 newly reachable pairs survived | Reject under the primary comparison. Avoid lyric ingestion without rights, alignment and a better hypothesis |
 
 **Cold inputs differ from cold targets.** The app can take a new opening song, destination or both. It combines artist and title TF-IDF, supported training-vocabulary tags and any known endpoint context, with popularity for missing support. Recommendations still come from the warm catalog. In [EXP-102](../experiments/results/quality_v1/cold_endpoint.json), 252 chronological training cases produced five valid alternatives each. Metadata raised top-ten hits from three to eleven. At K100, 23 → 27 of 504 is +0.79 points [−0.79, +2.38]. Joint recovery fell from one to zero. Retain the function as a clearly labeled fallback. Its test used prefix-defined unseen identities. Typed names can be ambiguous.
+
+**A genuine cold output.** [EXP-110](../experiments/results/quality_v1/REPORT.md) tested a separate way to expose an artist outside the three retained songs. On the 1,000 existing second-sample outputs, replace only a repeated song in its original column of bridge five. Keep rows one through four. Score metadata-only recordings with positive tag support to both adjacent songs. Use the training vocabulary and IDF, strict IDs and no invented interactions. The balanced choice introduced a cold song on 832 slates. It kept 38 visible warm matches and two exact answers, increased artist ILD from .7054 to .7718 and found **zero of 335** cold targets. Six lacked any strict identity in the expanded catalog.
+
+The two-sided harmonic mean and one-sided tag selection used the same eligible set. They exposed 614 and 692 distinct cold songs respectively. On 817 complete triplets, the larger of the two adjacent loudness jumps averaged 4.80 dB for the warm original, 5.38 for one-sided and 5.48 for two-sided retrieval. The paired difference between the new methods was +0.108 dB [−0.167, +0.370] with 592 curator clusters. The target was at least a 1 dB reduction with upper bound below zero. Reject the acoustic hypothesis. Offline tags and track-average descriptors cannot establish perceived smoothness. The [local example](sprint_demo.md#optional-cold-song-demonstration) shows discovery and abstention. Both selectors together added 13.17 ms p95 in the local selection trial after 13.10 s setup. These are separate measurements from the primary app.
 
 ## 7. Runtime, operations and robustness
 
