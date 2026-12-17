@@ -2,9 +2,17 @@
 
 Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
-**[Open Studio on the prepared Mac](http://127.0.0.1:8506/) · [Start and recover](docs/studio.md) · [Stages 1–3 and instructor requirements](docs/final_stage_audit.md) · [Business case](docs/studio_value.md)**
+**[Try the live web app](https://rayyanpasha89.github.io/playlist-bridge/) · [Research and scores](https://rayyanpasha89.github.io/playlist-bridge/#research) · [Stages 1–3 and instructor requirements](docs/final_stage_audit.md) · [Technical report](docs/technical_report.md)**
 
-Choose an opening and closing song, compare five pairs, see why they were suggested and change either song. Save the mix in this browser or export a text track list. Studio searches 85,051 historical songs. It runs on loopback with private assets and provides no music playback or account sync.
+Choose the first and last songs. Playlist Bridge offers five pairs for the middle. Compare the choices, inspect the reasons and save or export a four-song mix.
+
+| Where to start | What it runs |
+|---|---|
+| [Public web edition](docs/web_edition.md) | 72 independently selected songs, your own entries and browser-side style and energy matching. Works offline by opening the [web folder](web/) entry point in an extracted copy. |
+| [Studio on the prepared Mac](http://127.0.0.1:8506/) | The full 85,051-song editor, trained models, six routes, edits and explanations. [Start and recover](docs/studio.md). Private assets stay off GitHub. |
+| [Evidence and business case](docs/studio_value.md) | The research results use the historical playlists. The web edition has its own scoring rule. The editable calculator illustrates assumptions about additional saves and cost. |
+
+**Latest local result.** [EXP-122](experiments/results/studio_v1/selection.md) reduced Balanced retrieval p95 from 17.47 to 3.58 ms on 200 paired requests. Every candidate list, displayed pair and contribution matched. Another 20 uncached builds took 49.3 ms p95 in the browser. [Classroom AWS](docs/deployment_window_runbook.md) remains separate. Joint private hosting is unverified.
 
 **What changed in EXP-114–121.** [Lyrics, playlist walks and two new ranking trials](experiments/results/quality_v1/final_checks.md) failed to improve early results reliably. Keep the frozen release separate. Studio offers **Balanced** for transparent scoring, **Deep search** for the wider candidate pool and **No repeats** for ten distinct middle songs. No repeats improved visible success on 15 more playlists per 1,000 in development but reduced exact pairs from two to one. [All 300 local builds](experiments/results/studio_v1/REPORT.md) showed five choices. Local timing excludes startup and leaves the remote latency issue open.
 

@@ -60,7 +60,7 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | CPU without training archive | Locally verified | [Reference](../experiments/results/sprint6_v1/cpu_serving.json) returned 201 valid slates. [Challenger](../experiments/results/quality_v1/cpu_portability.json) matched 129/129 requests. Five explained paths with and without discovery | Mac only. No Linux or remote challenger claim. Derived membership remains private |
 | Runtime improvements | Locally verified · cloud search measured | [Compact CPU](../experiments/results/sprint6_v1/compact_cpu.json) p95 32.99 → 16.82 ms over 128 matched requests. [Remote comparison](../experiments/results/sprint6_v1/transport.json) showed 27.90 ms p95 on six forced cache hits | Cache misses remain slow. Batch ordering changed 110/256 lists. Joint profile blocked on [host and authority](deployment_window_runbook.md#joint-profile-approval-boundary) |
 | Evidence portability | Implemented and locally verified | [Generator](../deployment/sprint/defense.py) and [tests](../tests/test_defense_evidence.py) reproduced HTML and CSV byte for byte. Only the frozen row is shown for the protected period | Public checkout supports aggregate verification. Private model assets needed to serve |
-| Git and oral deliverables | Source release authorized, oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
+| Git and oral deliverables | Source published, oral delivery pending | [15+8 narrative](sprint_defense.md). No generated slides | Historical 14:00 submission, peer review or solo exception, oral checks and grading cannot be claimed |
 
 ### Additional acceptance checks through EXP-112
 
@@ -93,6 +93,10 @@ Implemented means source exists. Locally executed records an observed outcome. L
 | Business outcome | [Save metric and break-even calculation](studio_value.md) tie an editor decision to cost, benefit and rollout checks. | Assumed economics, no participants or measured adoption. |
 
 ## Current local verification
+
+December 17 release. The full real-UI suite passed **347 tests in 88.99 seconds**. The six Studio checks, 19 rehearsal checks, EXP-122 receipt verification and archived classroom counts passed. Source and aggregate evidence reached GitHub at 3744ddf and the [public editor](web_edition.md) followed at f1e816c. All six HTTPS assets were byte-identical to the reviewed web subtree. Public web checks covered 15,336 combinations and four browser widths. No fresh AWS measurement is included in this evening check.
+
+### Earlier local verification through EXP-121
 
 December 17 evening at fd521d9. All **330 tests passed in 88.74 seconds** with the real UI enabled. The [six Studio checks](../deployment/studio/check.py) and [19 earlier checks](../deployment/sprint/defense_check.py) passed. All 15 frozen source hashes and the protected run identifiers matched. The private audit reconciled the nine variants and both primary paired intervals on 1,322 internal cases without fitting or scoring a model. The [browser regression](../scripts/studio_browser.cjs) covered six widths from 320 to 1,360 pixels, stale results, failures, local storage, editing, text downloads and privacy controls. The separate Day 14 API served both examples, returned an empty result for an unknown song, rejected duplicate inputs and served the original example again. The optional live review remained off.
 

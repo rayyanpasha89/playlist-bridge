@@ -4,6 +4,8 @@
 
 Studio is a local tool for someone building a playlist. Pick an opening and closing track and compare five two-song bridges. The catalog contains 85,051 songs from historical playlists. Studio exports a text track list. Audio, streaming account access and cloud sync are outside the prototype.
 
+Anyone with a browser can [try the separate web editor](https://rayyanpasha89.github.io/playlist-bridge/). It has 72 hand-selected examples, local additions, saved mixes, a calculator and research charts. Its [browser-side scoring rule](web_edition.md) is separate from Studio inference.
+
 ## Start and recover
 
 On the prepared Mac, double-click [Start-Studio.command](../scripts/Start-Studio.command). It reuses a healthy copy or loads the CPU models and opens the editor. Keep its Terminal window open. Control-C stops only the process launched there. Use the numeric loopback address so the same browser profile sees its saved mixes. Opening another profile or changing ports creates a separate storage area.

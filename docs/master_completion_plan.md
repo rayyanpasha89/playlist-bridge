@@ -6,6 +6,8 @@ Deliver a usable, verified local editor and a safe public source release. Preser
 
 [EXP-122](../experiments/results/studio_v1/selection.md) met the local retrieval and browser timing goals and preserved all 200 displays. The standard launcher now uses the new path. The measured classroom search miss remains open.
 
+The [public web edition](web_edition.md) and research charts are available on [GitHub Pages](https://rayyanpasha89.github.io/playlist-bridge/). The web scorer uses independent examples. Full Studio stays private. [Release checks](sprint_readiness.md#current-local-verification) include the new editor tests. A single classroom recheck is scheduled for December 18 at 09:05 IST. The [offline copy](web_edition.md#offline-copy) covers a failed connection without exposing the research assets.
+
 ## Earlier local engineering through EXP-121
 
 - **Product.** [Studio](studio.md) has local catalog search, explanations, six routes, editable suggestions, browser saves and text export. Keep [the Day 14 client](../experiments/results/day14_v1/REPORT.md) and earlier CPU demos as fallbacks. The [browser report](../experiments/results/studio_v1/REPORT.md) covers 300 builds and 30 additional component traces. Local browser performance met the Day 14 goal. Retrieval still exceeds the Day 12 target.

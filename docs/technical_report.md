@@ -12,6 +12,8 @@ On 2,000 development playlists, an eight-channel boosted challenger recovered 63
 
 **Recommendation.** Use [Studio](studio.md) to help a creator compare, change and save suggestions locally. Balanced shows the contribution of each ranking signal. Deep search is the development challenger. A new variety control increases the number of different songs offered at a cost to exact pair recovery. Lyrics, playlist walks and a listwise neural model missed their advancement criteria. Keep the release frozen. Preference, cross-artist bridge quality and deployed latency remain open.
 
+**Public access.** The [web editor](https://rayyanpasha89.github.io/playlist-bridge/) uses 72 independently chosen examples and an explicit [style and energy rule](web_edition.md). It requires no private assets. Its functional checks and editor choices supply no research quality scores. All model comparisons below refer to the specified research systems.
+
 ## 1. Task, evidence and boundaries
 
 For a four-track window A → B → C → D, reveal A and D only. Retrieve separately for B and C, discard endpoints, exclude self-pairs, then display up to five alternatives with four distinct songs each. Repetition across alternatives is possible. No account profile, explicit dislikes, ratings, audio stream or listening events enter the model. The historical middle songs provide one relevant label per position. Other suggestions have unknown relevance.

@@ -1,6 +1,16 @@
 # Codex continuation handoff · December 17, 2026
 
-## December 17 evening · Local handoff through EXP-121
+## December 17 release · Current through EXP-122
+
+[Public editor](https://rayyanpasha89.github.io/playlist-bridge/) · [Full local Studio](http://127.0.0.1:8506/) · [Three stages and rubric](final_stage_audit.md) · [Technical report](technical_report.md) · [Operating guide](studio.md) · [Offline kit](web_edition.md#offline-copy)
+
+The user authorized GitHub publication and requested a working product for the December 18 defense. The release priority supersedes the dated local-only instructions below. Slides remain deferred. Source and reviewed aggregate evidence were pushed to main through f1e816c. The public branch at 07c3646 contains seven files from the web subtree only. GitHub Pages served all six runtime resources over HTTPS with exact byte equality. The [public edition](web_edition.md) is an independent browser rule on 72 example tracks plus temporary additions. Its research tab contains checked aggregate evidence. Keep private Studio and any classroom services separate.
+
+1. **Operation.** Use the [launcher](../scripts/Start-Studio.command) on 8506. Keep the four earlier fallback services on their normal loopback ports. [EXP-122](../experiments/results/studio_v1/selection.md) matched all 200 paired displays, including scores and contributions. The faster selector is the Balanced default. No tuning, repeated measurements or changes to the frozen evaluator. Preserve the protected panel and 1,563 reserved sources.
+2. **Verification.** The real-UI suite passed 347 tests in 88.99 seconds. All six Studio checks, 19 earlier rehearsal checks, the new timing receipt and the saved classroom check passed. All 15 frozen sources matched the manifest and earlier public baseline. The web runner verified all 15,336 library combinations and the separate browser test exercised four viewport widths, downloads, failure recovery and the calculator.
+3. **Classroom.** A single readiness check is scheduled for December 18 at 09:05 IST. Observe the [narrow read scope](deployment_window_runbook.md#december-18--narrow-classroom-check). Do not duplicate it. No fresh AWS read occurred during the evening release. Do not claim live status from historical counts. Joint hosting still needs an instructor-assigned, covered private runtime and approved access and transfer. The public site cannot reach AWS or the local API. No new provisioning, private uploads, access changes, listener collection or study claims.
+
+## Earlier December 17 evening · Local handoff through EXP-121
 
 Use [Studio](studio.md), the [course audit](final_stage_audit.md) and the [technical report](technical_report.md). The owner completed the earlier walkthrough and moved the priority to the application, evidence and business decision. [Current readiness](sprint_readiness.md#current-local-verification) supersedes the dated checkpoints below. P9a and the separate classroom service verifications are complete. Do not restart them.
 
