@@ -1,0 +1,233 @@
+/* Keep the Studio sleeve palette and track numbering in the mixing view. */
+#remix {
+  width: min(1060px, 96%);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 3vw, 28px);
+  border: 0;
+  box-shadow: 0 25px 80px #18153633;
+}
+#remix h2 {
+  font: 800 clamp(22px, 3vw, 33px)/1.2 var(--display);
+  letter-spacing: -0.04em;
+}
+#remix h3 {
+  font: 700 19px/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+#remix .remixStatus {
+  margin: 6px 0 15px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.queue {
+  color: white;
+  background: var(--ink) url("/sleeve.svg") left center / 82px 100% no-repeat;
+  border-radius: 13px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 13px 12px 13px 101px;
+  gap: 15px;
+}
+.queue > div {
+  min-width: 0;
+}
+.queue > div > small,
+.binLabels {
+  color: #c8baff;
+  font: 600 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.queue > div:nth-child(2) > small,
+.queue > div:nth-child(3) > small {
+  color: #ffc3a5;
+}
+#remix strong,
+#remix span small {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#remix span small {
+  font-size: 12px;
+  font-weight: 450;
+  opacity: 0.82;
+}
+.bins,
+.journey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.bin {
+  min-width: 0;
+}
+.bin .row {
+  margin: 21px 0 12px;
+  gap: 6px;
+}
+.bin small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.binRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 22px 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.binRow > small {
+  font-family: var(--mono);
+}
+.binLabels {
+  color: var(--muted);
+}
+.binLabels span {
+  padding-left: 10px;
+}
+.selectPick {
+  min-width: 0;
+  text-align: left;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 7px 9px;
+  background: var(--paper);
+}
+.selectPick[aria-pressed="true"] {
+  color: var(--iris);
+  background: var(--soft);
+  border-color: var(--iris);
+}
+.selectPick:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.selectPick:hover:not(:disabled) {
+  border-color: var(--iris);
+}
+.remixFoot {
+  display: flex;
+  padding-top: 14px;
+  gap: 12px;
+  align-items: center;
+  background: white;
+}
+#remix .remixFoot p {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+}
+.journey {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+}
+.journey strong {
+  font: 700 18px var(--display);
+  color: var(--iris);
+}
+.journey p {
+  margin: 6px 0 10px;
+}
+.traceLine {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.traceLine b {
+  font: 600 15px var(--mono);
+}
+.rowMove {
+  font: 700 24px var(--display);
+  color: var(--iris);
+}
+.journey small {
+  color: var(--muted);
+}
+@media (max-width: 780px) {
+  .bins,
+  .journey {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  .queue {
+    position: sticky;
+    top: -1px;
+    padding: 9px 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background-image: none;
+    z-index: 1;
+  }
+  .queue > div:first-child,
+  .queue > div:last-child {
+    display: none;
+  }
+  #remix .remixStatus {
+    font-size: 14px;
+  }
+  .remixFoot {
+    position: sticky;
+    bottom: -1px;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--line);
+  }
+  #remix .remixFoot p {
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  .remixFoot .primary {
+    margin-left: auto;
+  }
+  .selectPick {
+    scroll-margin-block: 114px;
+  }
+  #remix .binRow {
+    grid-template-columns: 18px repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 470px) {
+  .queue,
+  .remixFoot {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #remix[open] {
+    animation: enter-mix 0.18s ease-out;
+  }
+  @keyframes enter-mix {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+#remix .queue span small {
+  color: #dfdcf6;
+  opacity: 1;
+}
+.remixMessage {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+#remix .remixMessage p {
+  margin-bottom: 3px;
+}
+#remix #different {
+  font-size: 14px;
+  padding: 3px 0;
+}
