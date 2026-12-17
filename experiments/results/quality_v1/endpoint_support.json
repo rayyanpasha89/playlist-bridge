@@ -1,0 +1,235 @@
+{
+  "source": "70f040f1b90d6b838fe23922bcbbc894a65d9f4f25ac9a2cc621aca58fec9b56",
+  "protocol": "b1efb3c3ebb06d1092c1f1a54dd4fbb9f92af2db1e99a7f3c80861418aa88764",
+  "supports_message": true,
+  "ledgers": [
+    "4b627c291bb7b14ea88be625d917d175f65189c5d032a17128bb780b14f5e24f",
+    "f396139b766d0a715b5a0008842f58101bbdb44c9921d5b60d5cae183a8c7b6f"
+  ],
+  "membership": "64d8a2551e63fe2a1c2403feb97dfc294696a957a814a77ecd2e893d687595ac",
+  "first": {
+    "all": {
+      "requests": 1000,
+      "share": 1.0,
+      "known_positions": 1653,
+      "same_known_artist": 70,
+      "both_head": 70,
+      "mean_endpoint_support": 43.668,
+      "reference": {
+        "recall": 0.11,
+        "joint": 0.041,
+        "precision10": 0.0029499999999999986,
+        "ndcg10": 0.015071922423537241,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.1585,
+        "joint": 0.072,
+        "precision10": 0.005249999999999993,
+        "ndcg10": 0.025220539688405,
+        "exact5": 0.002
+      }
+    },
+    "shared": {
+      "requests": 109,
+      "share": 0.109,
+      "known_positions": 184,
+      "same_known_artist": 31,
+      "both_head": 33,
+      "mean_endpoint_support": 75.85321100917432,
+      "reference": {
+        "recall": 0.30275229357798167,
+        "joint": 0.2018348623853211,
+        "precision10": 0.01330275229357799,
+        "ndcg10": 0.06054085445319623,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.3944954128440367,
+        "joint": 0.28440366972477066,
+        "precision10": 0.01697247706422019,
+        "ndcg10": 0.08170542216265647,
+        "exact5": 0.01834862385321101
+      }
+    },
+    "unseen_pair": {
+      "requests": 891,
+      "share": 0.891,
+      "known_positions": 1469,
+      "same_known_artist": 39,
+      "both_head": 37,
+      "mean_endpoint_support": 39.73063973063973,
+      "reference": {
+        "recall": 0.08641975308641975,
+        "joint": 0.02132435465768799,
+        "precision10": 0.0016835016835016843,
+        "ndcg10": 0.009509505373893215,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.12962962962962962,
+        "joint": 0.04601571268237935,
+        "precision10": 0.003815937149270481,
+        "ndcg10": 0.018310492337458413,
+        "exact5": 0.0
+      }
+    },
+    "boost_recall_difference": {
+      "difference": 0.2648657832144071,
+      "ci95": [
+        0.1762212402232937,
+        0.34488886095135896
+      ]
+    }
+  },
+  "second": {
+    "all": {
+      "requests": 1000,
+      "share": 1.0,
+      "known_positions": 1665,
+      "same_known_artist": 58,
+      "both_head": 79,
+      "mean_endpoint_support": 48.2665,
+      "reference": {
+        "recall": 0.126,
+        "joint": 0.047,
+        "precision10": 0.003199999999999998,
+        "ndcg10": 0.01608020357909484,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.1605,
+        "joint": 0.069,
+        "precision10": 0.005499999999999991,
+        "ndcg10": 0.026574590130931428,
+        "exact5": 0.002
+      }
+    },
+    "shared": {
+      "requests": 111,
+      "share": 0.111,
+      "known_positions": 194,
+      "same_known_artist": 18,
+      "both_head": 47,
+      "mean_endpoint_support": 113.45945945945945,
+      "reference": {
+        "recall": 0.25225225225225223,
+        "joint": 0.10810810810810811,
+        "precision10": 0.008108108108108109,
+        "ndcg10": 0.042373770012420445,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.32432432432432434,
+        "joint": 0.18018018018018017,
+        "precision10": 0.009459459459459462,
+        "ndcg10": 0.038728802736605006,
+        "exact5": 0.009009009009009009
+      }
+    },
+    "unseen_pair": {
+      "requests": 889,
+      "share": 0.889,
+      "known_positions": 1471,
+      "same_known_artist": 40,
+      "both_head": 32,
+      "mean_endpoint_support": 40.12654668166479,
+      "reference": {
+        "recall": 0.11023622047244094,
+        "joint": 0.03937007874015748,
+        "precision10": 0.0025871766029246348,
+        "ndcg10": 0.012797204845575,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.14004499437570303,
+        "joint": 0.05511811023622047,
+        "precision10": 0.005005624296962874,
+        "ndcg10": 0.025057022527748336,
+        "exact5": 0.0011248593925759281
+      }
+    },
+    "boost_recall_difference": {
+      "difference": 0.1842793299486213,
+      "ci95": [
+        0.10727149809791489,
+        0.25733132873159176
+      ]
+    }
+  },
+  "pooled": {
+    "all": {
+      "requests": 2000,
+      "share": 1.0,
+      "known_positions": 3318,
+      "same_known_artist": 128,
+      "both_head": 149,
+      "mean_endpoint_support": 45.96725,
+      "reference": {
+        "recall": 0.118,
+        "joint": 0.044,
+        "precision10": 0.003074999999999994,
+        "ndcg10": 0.015576063001316039,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.1595,
+        "joint": 0.0705,
+        "precision10": 0.005375000000000005,
+        "ndcg10": 0.02589756490966819,
+        "exact5": 0.002
+      }
+    },
+    "shared": {
+      "requests": 220,
+      "share": 0.11,
+      "known_positions": 378,
+      "same_known_artist": 49,
+      "both_head": 80,
+      "mean_endpoint_support": 94.82727272727273,
+      "reference": {
+        "recall": 0.2772727272727273,
+        "joint": 0.15454545454545454,
+        "precision10": 0.010681818181818185,
+        "ndcg10": 0.051374734576259365,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.35909090909090907,
+        "joint": 0.2318181818181818,
+        "precision10": 0.013181818181818178,
+        "ndcg10": 0.060021764179512306,
+        "exact5": 0.013636363636363636
+      }
+    },
+    "unseen_pair": {
+      "requests": 1780,
+      "share": 0.89,
+      "known_positions": 2940,
+      "same_known_artist": 79,
+      "both_head": 69,
+      "mean_endpoint_support": 39.92837078651685,
+      "reference": {
+        "recall": 0.09831460674157304,
+        "joint": 0.030337078651685393,
+        "precision10": 0.0021348314606741553,
+        "ndcg10": 0.011151508087559001,
+        "exact5": 0.0
+      },
+      "boost": {
+        "recall": 0.1348314606741573,
+        "joint": 0.05056179775280899,
+        "precision10": 0.004410112359550553,
+        "ndcg10": 0.0216799672471032,
+        "exact5": 0.0005617977528089888
+      }
+    },
+    "boost_recall_difference": {
+      "difference": 0.22425944841675177,
+      "ci95": [
+        0.16352391711331415,
+        0.2817466583489357
+      ]
+    }
+  }
+}

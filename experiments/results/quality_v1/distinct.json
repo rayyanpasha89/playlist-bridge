@@ -1,0 +1,110 @@
+{
+  "requests": 1000,
+  "cross_positions": 1433,
+  "archive": {
+    "any": 40,
+    "visible": 42,
+    "cross": 14,
+    "exact": 2,
+    "ild": 0.6918833333333334,
+    "distinct": 5.124,
+    "ndcg": 0.025220539688405
+  },
+  "distinct": {
+    "any": 55,
+    "visible": 59,
+    "cross": 23,
+    "exact": 1,
+    "ild": 0.8706000000000002,
+    "distinct": 10.0,
+    "ndcg": 0.025369618572919493
+  },
+  "changes_per_playlist": {
+    "any": {
+      "mean": 0.015,
+      "ci95": [
+        0.006,
+        0.025
+      ],
+      "wins": 19,
+      "losses": 4,
+      "ties": 977
+    },
+    "visible": {
+      "mean": 0.017,
+      "ci95": [
+        0.007,
+        0.029
+      ],
+      "wins": 21,
+      "losses": 4,
+      "ties": 975
+    },
+    "cross": {
+      "mean": 0.009,
+      "ci95": [
+        0.004,
+        0.015
+      ],
+      "wins": 9,
+      "losses": 0,
+      "ties": 991
+    },
+    "exact": {
+      "mean": -0.001,
+      "ci95": [
+        -0.005,
+        0.002
+      ],
+      "wins": 1,
+      "losses": 2,
+      "ties": 997
+    },
+    "ild": {
+      "mean": 0.17871666666666663,
+      "ci95": [
+        0.17299874999999995,
+        0.18463374999999999
+      ],
+      "wins": 904,
+      "losses": 27,
+      "ties": 69
+    },
+    "distinct": {
+      "mean": 4.876,
+      "ci95": [
+        4.839,
+        4.913
+      ],
+      "wins": 1000,
+      "losses": 0,
+      "ties": 0
+    },
+    "ndcg": {
+      "mean": 0.00014907888451449246,
+      "ci95": [
+        -0.000737412736634486,
+        0.0009141915637772287
+      ],
+      "wins": 27,
+      "losses": 22,
+      "ties": 951
+    }
+  },
+  "display_ms": {
+    "p50": 0.0069160014390945435,
+    "p90": 0.0077500008046627045,
+    "p95": 0.008296174928545948,
+    "p99": 0.01059067551977932
+  },
+  "catalog_exposed": 3273,
+  "display_artist_gini": 0.9733003316138541,
+  "tail_share": 0.0966,
+  "propose_test": false,
+  "source": "4c9e1e9e3716ba0676f5f307cc3c424ba7140acf4b6e827d2d5f1ba1a2361374",
+  "policy": "7a3be741c7691726a589ea57ca627c6b97ba59ab8f754423cc015c216842178e",
+  "protocol": "e3d39c92bb4291ad12984d0e0e1b9712f89eb3226efce443338815e602472a18",
+  "inputs": "97396c4f9da79f3140fe150028687d09bed2bd9ef4db784086e82ae48b8150ea",
+  "seed": 42,
+  "draws": 2000
+}
