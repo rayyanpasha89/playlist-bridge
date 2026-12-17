@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#6442f1"/><stop offset=".42" stop-color="#a396ff"/><stop offset=".72" stop-color="#ffc0ac"/><stop offset="1" stop-color="#ff8631"/>
+    </linearGradient>
+    <linearGradient id="sun" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#fff7be"/><stop offset=".7" stop-color="#ffae5c"/><stop offset="1" stop-color="#ff6350"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="strings" width="3.8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="#eee5ff" stroke-width=".9"/></pattern>
+    <path id="arch" d="M-10 148Q22 151 60 186T123 210C173 205 202 119 255 120C322 120 347 208 415 196"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h400v400H0z"/>
+  <circle cx="261" cy="155" r="103" fill="url(#sun)"/>
+  <path d="M0 169C69 179 87 262 170 217S326 151 410 160V400H0" fill="#f67452"/>
+  <path d="M0 201Q57 250 126 237T265 192T420 177V405H0" fill="#e04e56"/>
+  <path d="M0 188C71 236 107 275 197 242S311 176 400 208V400H0" fill="#7947bf"/>
+  <path d="M0 160Q61 234 160 252C273 277 266 147 410 202V405H0" fill="#4431a9"/>
+  <g fill="none" stroke="#2d2272" stroke-width="2.4"><use href="#arch"/><use href="#arch" y="5"/></g>
+  <path d="M-10 148Q22 151 60 186T123 210C173 205 202 119 255 120C322 120 347 208 415 196V325H0" fill="url(#strings)"/>
+  <path d="M0 227C121 258 154 212 229 255S327 198 400 184V400H0" fill="#261e65"/>
+  <path d="M0 245C160 219 167 303 256 267S356 224 400 226V400H0" fill="#161337"/>
+  <g fill="none" stroke="#f4d8c3" stroke-width="1.2">
+    <path d="M0 286C145 267 242 337 400 248M0 293C146 274 239 344 400 255M0 300C148 281 237 351 400 262" opacity=".55"/>
+  </g>
+  <path fill="#fff1c1" d="M102 66q0 32 24 32-24 0-24 32 0-32-24-32 24 0 24-32M64 54q0 13 11 13-11 0-11 13 0-13-11-13 11 0 11-13"/>
+  <path fill="#fff" opacity=".24" filter="url(#grain)" d="M0 0h400v400H0z"/>
+</svg>

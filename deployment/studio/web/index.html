@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Playlist Bridge · Build a mix</title>
+    <link rel="icon" href="/sleeve.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#build"
+          ><svg viewBox="0 0 42 40" aria-hidden="true">
+            <path
+              d="M5 29V18a16 16 0 0 1 32 0v11M13 31V19a8 8 0 0 1 16 0v12M21 32V20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"
+            /></svg
+          >Playlist Bridge</a
+        >
+        <nav aria-label="Main">
+          <a href="#build">Create</a><a href="#saved">Saved <span id="amount">0</span></a
+          ><a href="#evidence">How it works</a>
+        </nav>
+        <span class="status" id="health">Connecting…</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="build">
+        <div class="hero">
+          <div class="builder">
+            <h1>
+              Find the songs<br />
+              <em>in between.</em>
+            </h1>
+            <p class="lede" id="intro">Choose a first and last track. Get five ways to connect them.</p>
+            <div class="tabs" id="modes" role="group" aria-label="Starting point">
+              <button data-mode="songs" aria-pressed="true">Songs</button>
+              <button data-mode="tags" aria-pressed="false">Moods &amp; genres</button>
+              <button data-mode="popular" aria-pressed="false">Popular</button>
+            </div>
+            <form id="builder">
+              <div id="endpoints">
+                <div class="lookup">
+                  <label for="start" id="from">Start</label>
+                  <input
+                    id="start"
+                    maxlength="160"
+                    placeholder="Title or artist"
+                    role="combobox"
+                    aria-controls="list0"
+                    aria-expanded="false"
+                    aria-autocomplete="list"
+                    autocomplete="off"
+                  />
+                  <button type="button" data-clear="0" aria-label="Clear start">×</button>
+                  <div id="list0" class="matches" role="listbox" aria-label="Opening songs" hidden></div>
+                </div>
+                <button type="button" id="swap" aria-label="Swap direction" title="Swap direction">
+                  ⇅
+                </button>
+                <div class="lookup">
+                  <label for="end" id="to">End</label>
+                  <input
+                    id="end"
+                    maxlength="160"
+                    placeholder="Title or artist"
+                    role="combobox"
+                    aria-controls="list1"
+                    aria-expanded="false"
+                    aria-autocomplete="list"
+                    autocomplete="off"
+                  />
+                  <button type="button" data-clear="1" aria-label="Clear end">×</button>
+                  <div id="list1" class="matches" role="listbox" aria-label="Closing songs" hidden></div>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="primary" id="make">
+                  Build my bridges <span aria-hidden="true">→</span>
+                </button>
+                <select id="policy" aria-label="Recommendation style">
+                  <option value="blend">Balanced</option>
+                  <option value="boost">Deep search</option>
+                  <option value="distinct">No repeats</option>
+                  <option value="discover">More discovery</option>
+                </select>
+                <button class="subtle" type="button" id="reset">Reset</button>
+              </div>
+              <p class="small" id="hint"></p>
+            </form>
+            <div id="error" role="alert" hidden></div>
+          </div>
+          <div class="pressing" aria-label="Illustrated record sleeve">
+            <div class="disc"></div>
+            <div class="cover">
+              <img src="/sleeve.svg" alt="" width="400" height="400" />
+              <div class="stamp"><span>PB RECORDS</span><span id="issue">VOL. 01</span></div>
+              <div class="caption">
+                <span id="sleeveStart">Playlist</span><span id="sleeveEnd">Bridge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="progress" role="status" aria-live="polite">Loading the local catalog…</div>
+        <section id="results" hidden aria-label="Recommendations">
+          <div class="row heading">
+            <h2 id="resultTitle">Your bridge</h2>
+            <small id="timing"></small>
+          </div>
+          <p id="route" class="small"></p>
+          <p id="history" class="small" hidden></p>
+          <div class="mix">
+            <div id="lineup"></div>
+            <div class="row mixTools">
+              <button class="subtle" id="explain" aria-expanded="false" aria-controls="reasons">
+                Why these songs? ＋
+              </button>
+              <div class="row buttons">
+                <button class="subtle" id="edit">Edit mix</button>
+                <button class="outline" id="download">Export .txt</button>
+                <button class="primary" id="save">Save mix</button>
+              </div>
+            </div>
+            <div id="reasons" hidden></div>
+          </div>
+          <div class="row heading">
+            <h3>Choose a pair</h3>
+            <span id="variety" class="small"></span>
+          </div>
+          <div id="options" role="group" aria-label="Five alternative pairs"></div>
+          <details class="technical">
+            <summary>Local run details</summary>
+            <div id="trace"></div>
+          </details>
+        </section>
+      </section>
+      <section id="saved" hidden>
+        <h1>Saved mixes</h1>
+        <p class="lede">Only on this browser. Export a text track list before clearing site data.</p>
+        <div id="collection"></div>
+      </section>
+      <section id="evidence" hidden>
+        <h1>Behind the bridge</h1>
+        <p class="lede">
+          Hide two songs in a real playlist. Give the model the first and last tracks. Check which songs
+          it finds, how high it ranks them and what reaches the screen.
+        </p>
+        <div class="guide">
+          <div>
+            <h3>Balanced</h3>
+            <p>
+              Finds similar songs and recorded transitions. Combines five scores and adds artist variety.
+              Open a result to see its score breakdown.
+            </p>
+          </div>
+          <div>
+            <h3>Deep search</h3>
+            <p>
+              Uses eight sources and a trained decision tree ensemble. It can spot songs that the simpler
+              search missed. This is an experimental model.
+            </p>
+          </div>
+          <div>
+            <h3>More ways to choose</h3>
+            <p>
+              No repeats keeps the first Deep search pair and gives you ten different songs. More
+              discovery looks for a less common track in the fifth pair if the first five all use popular
+              songs.
+            </p>
+          </div>
+        </div>
+        <div class="row heading">
+          <h2>Research results</h2>
+          <small>Saved experiments · local prototype</small>
+        </div>
+        <div class="tabs" id="topics" role="group" aria-label="Results topic">
+          <button aria-pressed="true">Pipeline</button><button aria-pressed="false">Models</button
+          ><button aria-pressed="false">Outcomes</button>
+        </div>
+        <div id="study" aria-live="polite">Loading the saved research…</div>
+        <details class="technical">
+          <summary>Read the scores</summary>
+          <p>
+            <strong>Recall@100</strong> asks how often the recorded song makes its own list of 100. Joint
+            recall requires both songs in their respective lists.
+          </p>
+          <p>
+            <strong>Precision@10</strong> divides correct positions by all ten slots per gap. There is one
+            known answer per gap, so even a perfect result here would be 10%.
+            <strong>NDCG@10</strong> rewards earlier hits. A song at rank one earns 1, rank three earns
+            0.5 and a miss earns 0.
+          </p>
+          <p>
+            <strong>Visible match</strong> means either song appears on the correct side of any of the
+            five rows. <strong>Exact pair</strong> requires both songs in order in the same row. An
+            unrecorded choice could still make a good mix.
+          </p>
+          <p>
+            <strong>Artist diversity</strong> compares the sets of artists in each pair. A value of 1
+            means no shared artists across pairs. This does not measure how evenly exposure is distributed
+            across the catalog.
+          </p>
+        </details>
+        <details id="business" class="technical">
+          <summary>Would this pay for itself?</summary>
+          <p>
+            A playlist editor could help creators finish a mix in fewer searches. Compare the share of
+            eligible sessions with a saved mix against the current editor. Count failures and abandoned
+            attempts in the denominator. Count exports, repeat use, time to finish and artist exposure
+            separately.
+          </p>
+          <p>
+            The numbers here are editable assumptions. There are no listener results, measured financial
+            benefits or approved service prices.
+          </p>
+          <div class="calc">
+            <label
+              >Eligible sessions per month<input
+                id="sessions"
+                type="number"
+                value="10000"
+                min="1"
+                max="1000000000"
+            /></label>
+            <label
+              >Value per extra saving session (₹)<input
+                id="value"
+                type="number"
+                min="0.01"
+                step="any"
+                value="5"
+            /></label>
+            <label
+              >Monthly cost (₹)<input id="cost" type="number" min="0" step="any" value="1000"
+            /></label>
+          </div>
+          <label class="slider"
+            >Assumed increase in the save rate <output id="assumption" for="uplift"></output
+            ><input id="uplift" type="range" min="0" max="10" step="0.1" value="2"
+          /></label>
+          <p id="threshold" role="status"></p>
+          <p id="margin"></p>
+        </details>
+      </section>
+      <footer>
+        <div class="row">
+          <strong>Playlist Bridge</strong
+          ><button id="privacy" class="subtle">Privacy &amp; activity</button>
+        </div>
+        <p>Research prototype by Rayyan Pasha. Track lists only. No audio streaming or cloud sync.</p>
+      </footer>
+    </main>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <form id="editForm">
+        <div class="row">
+          <h2 id="editTitle">Edit mix</h2>
+          <button type="button" class="subtle close" aria-label="Close">×</button>
+        </div>
+        <p id="editIntro">Pick from the suggestions or add a song. Custom pairs have no model rating.</p>
+        <label>Mix name<input id="mixName" maxlength="80" required /></label>
+        <label>First pick<select id="pickA"></select></label>
+        <label>Second pick<select id="pickB"></select></label>
+        <details id="extraTracks">
+          <summary>Add a different song</summary>
+          <label
+            >Search the catalog<input
+              type="search"
+              maxlength="160"
+              id="extraQuery"
+              placeholder="Title or artist"
+              autocomplete="off"
+          /></label>
+          <div id="extras" aria-live="polite"></div>
+        </details>
+        <p id="editorError" role="alert"></p>
+        <button id="apply" class="primary">Apply changes</button>
+      </form>
+    </dialog>
+    <dialog id="activity" aria-labelledby="privacyTitle">
+      <div class="row">
+        <h2 id="privacyTitle">Privacy &amp; activity</h2>
+        <button class="subtle close" aria-label="Close">×</button>
+      </div>
+      <p>
+        Search stays on this Mac. The server temporarily caches up to 128 song requests. No listener
+        account or external tracking. People using this browser profile can see your saved mixes.
+      </p>
+      <label class="toggle"
+        ><input id="logging" type="checkbox" autocomplete="off" /> Keep a temporary activity log in this
+        tab</label
+      >
+      <p>
+        Includes timing, model, choice position and actions for new requests. No titles, search terms,
+        participant IDs or ratings. Turning this off or reloading clears the log.
+      </p>
+      <p id="eventSummary"></p>
+      <button id="eventExport" class="outline">Export activity .jsonl</button>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
