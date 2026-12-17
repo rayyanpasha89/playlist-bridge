@@ -330,3 +330,7 @@ In [30 uncached Balanced builds](../experiments/results/studio_v1/REPORT.md#exp-
 ## F82 · Finding the cutoff avoids sorting the entire catalog
 
 [EXP-122](../experiments/results/studio_v1/selection.md) kept the same 85,051 songs, ordered pools and displayed explanations for all 200 requests. Choosing the first 1,000 by score and sorting only those survivors, then fusing just the candidate union, reduced local retrieval p95 from 17.47 to 3.58 ms. The paired baseline also cleared 20 ms in this run. The earlier 28.90 ms browser-stage measurement used different requests. No accuracy improvement follows from a faster search.
+
+## 18 December · EXP-123–125 · The top-100 cut
+
+[Training comparison](../experiments/results/v2_123/REPORT.md) · [Locked design](v2_protocol.md). Wider search reached 1,451 of 2,644 positions before the budget. Multimodal ordering kept 461 at 100, compared with 443 for matched context. The paired difference was +0.68 points [−0.22, +1.54]. Of 1,322 playlists, 91 retained both, 11 reached the pair shortlist and zero survived exactly on five rows. Joint decoding moved visible hits from 45 to 49 with uncertain gain. Both gates failed. Keep the serving policy and all protected data unchanged. Future release work needs new independent data and preregistration.

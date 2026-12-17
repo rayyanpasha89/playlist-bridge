@@ -366,3 +366,7 @@ Protocol 1108384 preceded [EXP-89](../experiments/results/quality_v1/retention.j
 ## December 17 · EXP-122 · Full catalog retained
 
 [Protocol c1ffa2c](studio_retrieval_protocol.md), [implementation 76e702c](../deployment/studio/selection.py) and [results](../experiments/results/studio_v1/selection.md). Exact partial selection and union fusion cut paired local retrieval p95 from 17.47 to 3.58 ms. All 200 cases matched through evidence and all 20 fresh browser builds completed. Adopt for Balanced only. The original CPU adapter and all prior measurements remain available.
+
+## 18 December · EXP-123–125 · The top-100 cut
+
+[Training comparison](../experiments/results/v2_123/REPORT.md) · [Locked design](v2_protocol.md). Wider search reached 1,451 of 2,644 positions before the budget. Multimodal ordering kept 461 at 100, compared with 443 for matched context. The paired difference was +0.68 points [−0.22, +1.54]. Of 1,322 playlists, 91 retained both, 11 reached the pair shortlist and zero survived exactly on five rows. Joint decoding moved visible hits from 45 to 49 with uncertain gain. Both gates failed. Keep the serving policy and all protected data unchanged. Future release work needs new independent data and preregistration.

@@ -191,3 +191,7 @@ Measure joint candidate recall on any subsequent model. EXP-86 found a fixed-poo
 ### December 17 · Short walkthrough and serving evidence
 
 Use the [presenter copy](../output/pdf/Playlist-Bridge-Walkthrough.pdf), [five-minute script](professor_walkthrough.md) and [classroom breakdown](../experiments/results/sprint6_v1/walkthrough.html). EXP-111 and EXP-112 closed the classroom display and channel attribution questions. Leave serving policy fixed. The next independent decisions concern presenter feedback, listener consent and an approved in-VPC host. No fresh cloud checks or data transfers are necessary for the saved walkthrough.
+
+## 18 December · EXP-123–125 · The top-100 cut
+
+[Training comparison](../experiments/results/v2_123/REPORT.md) · [Locked design](v2_protocol.md). Wider search reached 1,451 of 2,644 positions before the budget. Multimodal ordering kept 461 at 100, compared with 443 for matched context. The paired difference was +0.68 points [−0.22, +1.54]. Of 1,322 playlists, 91 retained both, 11 reached the pair shortlist and zero survived exactly on five rows. Joint decoding moved visible hits from 45 to 49 with uncertain gain. Both gates failed. Keep the serving policy and all protected data unchanged. Future release work needs new independent data and preregistration.
