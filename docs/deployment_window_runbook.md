@@ -19,6 +19,23 @@ If any prerequisite is missing, leave joint latency unmeasured. The [profile imp
 
 ## Defense day safeguards
 
+### December 17 morning check
+
+At 09:00:18 IST the [read-only demo](../deployment/sprint/interim.py) validated the existing warm mapping on OpenSearch 2.19.0. The named index returned 85,051 documents. The title uses BM25 with k1 1.2 and b 0.75. The 128-dimensional field uses FAISS HNSW with inner product. At 09:07:34 a filtered count found 85,051 documents with an embedding present, embedding availability true and cold status false, with zero failed shards.
+
+| Live example on December 17 | Hits returned | Client ms | Server ms |
+|---|---:|---:|---:|
+| Opening artist BM25 | 5 | 141.28 | 101 |
+| First missing position HNSW | 5 | 2,324.42 | 2,289 |
+
+These are single observations from a readiness check. Both missed 20 ms. The vector delay was largely inside the server. This check cannot establish a cause, warm percentiles or changes in quality. Preserve the [original benchmark](../experiments/results/sprint6_v1/REPORT.md). During a demo wait for the first result before touching the form again.
+
+The console required a separate IAM sign-in. Search success gives no evidence of current Neptune availability. Use [EXP-78](../experiments/results/sprint6_v1/REPORT.md#exp-78--private-graph) for historical verification unless a fresh scoped read has succeeded. Do not submit a load to demonstrate graph availability.
+
+The [full walkthrough generator](../scripts/presenter_guide.py) uses the archived result tables and opens no connections. It produces a private, Git-ignored presenter PDF. The [short script](open_and_show.md) remains available without ReportLab. Keep the assigned notebook name, folder and private query off the projector.
+
+### Local fallback
+
 The [optional cold-song demo](sprint_demo.md#optional-cold-song-demonstration) is a separate local process on 8503. Its private tag database, cold catalog, challenger, selection log and metadata files are outside the host transfer request. No change to the warm index scope or shared graph. The default two-server rehearsal remains independent of this process.
 
 **December 17.** [EXP-108](cpu_rehearsal.md) matched all 17 baseline outputs in a fresh CPython 3.12 environment on the same Mac. The [wheel lock](../requirements-cpu-macos-arm64.lock) targets Apple Silicon. Prepare and check a separate wheel set for any approved Linux target. The local environment occupied 1,409,743,801 bytes plus runtime assets. All planned outgoing and incoming degrees fit the 320 limit on the verified snapshot. Keep the runtime guard and check the live host independently if authorized.
