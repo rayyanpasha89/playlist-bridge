@@ -1,0 +1,11 @@
+# EXP-119 · Can five options offer ten different songs?
+
+December 17, 2026. Record before applying this rule. The five-row interface often repeats the same song with several partners. EXP-96 achieved five distinct songs per column but still allowed repeats across columns. A creator looking for alternatives may want ten different songs. This is an opt-in constraint, with no change to the default ranking or the frozen release.
+
+## Decision and method
+
+Use the existing EXP-84 first development block, its archived artist-MMR distinct top tens and the EXP-92 ranks. Preserve the first pair. For each subsequent row, take the earliest unused track in each column. If both slots want the same track, give it to the side whose next unused option is farther down its list by rank difference. Break equal differences toward the opening side. Use that next option for the other side. Remove both songs globally. No expansion or re-scoring. Append each column's unselected songs in original order to compute distinct-slot NDCG@10. Retrieval and the top-ten sets cannot change. Every row has two new tracks because each column has ten eligible songs and at most eight are used before the last row.
+
+**Primary** is the paired change in the share of playlists with a historical song in the correct column of any of five rows. Include all 1,000 requests, both unknown and known misses. Secondary outcomes are visible positions out of 2,000, different-artist positions, exact ordered pairs, artist diversity, number of unique songs, NDCG@10, exposure and incremental time. Show wins, losses and ties. Use 2,000 paired bootstrap draws with seed 42 at whole-playlist level. Repeated creators and extensive earlier inspection limit inference. Compare directly to the archived five-row policy. Show the earlier assignment counts for context.
+
+Only propose a future accuracy test if the primary lower 95% bound exceeds zero, no exact match is lost and NDCG drops by at most .001. A creator may explicitly ask for ten different options regardless of that decision if all requests satisfy distinctness and first-row preservation. Disclose any trade-off. No search over rules. Keep the second sample, reserve and protected set outside this analysis. No listener or cloud claims.
