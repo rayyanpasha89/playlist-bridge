@@ -6,6 +6,16 @@ Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
 Choose the first and last songs. Playlist Bridge offers five pairs for the middle. Compare the choices, inspect the reasons and save or export a four-song mix.
 
+## December 18 defense
+
+[Open Discover and Lab on the prepared Mac](http://127.0.0.1:8508/) · [Launcher](scripts/Start-Bridge.command) · [Verified scope](docs/acceptance.md) · [Instructor matrix](docs/instructor_matrix.md)
+
+[Editable deck](output/defense/Playlist-Bridge-Final.pptx) · [Presentation PDF](output/defense/Playlist-Bridge-Final.pdf) · [Cue cards](output/defense/Playlist-Bridge-Cue-Cards.pdf) · [Live demo](output/defense/Playlist-Bridge-Demo-Runbook.pdf) · [Viva handbook](output/defense/Playlist-Bridge-Viva-Handbook.pdf)
+
+Start with **Discover → Make a bridge → Lab**. The local app preserves one result and its trace across both modes. [Playback and recording identity](docs/playback.md) explains the opt-in sampler and local file queue. Studio on 8506 and the comparison edition on 8507 remain separate backups.
+
+[EXP-123–125](experiments/results/v2_123/REPORT.md) found 461 of 2,644 internal training targets at 100 versus 443 for matched context. The gain was uncertain and exact recovery fell. The 50% goal remains open. The new work stays local. The published web edition still uses 72 independent examples.
+
 | Where to start | What it runs |
 |---|---|
 | [Public web edition](docs/web_edition.md) | 72 independently selected songs, your own entries and browser-side style and energy matching. Works offline by opening the [web folder](web/) entry point in an extracted copy. |

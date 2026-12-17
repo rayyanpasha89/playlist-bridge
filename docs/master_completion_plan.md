@@ -1,5 +1,13 @@
 # Playlist Bridge — master completion plan v1
 
+## December 18 · Local defense package through EXP-125
+
+[Run the demonstration](live_demo.md) · [Acceptance evidence](acceptance.md) · [Instructor matrix and deck](instructor_matrix.md) · [Technical answers](viva_handbook.md)
+
+Use [Discover and Lab](http://127.0.0.1:8508/) first. Keep the [comparison](http://127.0.0.1:8507/) and [Studio](http://127.0.0.1:8506/) backups. The new [training checks](../experiments/results/v2_123/REPORT.md) did not pass the advancement gates. Verify with the read-only ledger checker. Preserve the frozen release, protected panel and 1,563 reserved sources. Joint cloud hosting remains unapproved. Nothing new was published. Earlier instructions about deferring slides or using Studio first are historical.
+
+## Previous checkpoint · December 17
+
 ## Current delivery goal · December 18
 
 Deliver a usable, verified local editor and a safe public source release. Preserve the frozen evaluation, investigate the [Stage 1 latency miss](studio_retrieval_protocol.md), keep the [three-stage audit](final_stage_audit.md) and [value test](studio_value.md) verifiable, and provide a portable offline evidence kit. Publish reviewed code and aggregate evidence to GitHub. Recheck the existing classroom systems during approved hours. Joint hosting still requires an assigned private host, covered operations and a permitted route. No new infrastructure, participant collection or slides in this delivery.
