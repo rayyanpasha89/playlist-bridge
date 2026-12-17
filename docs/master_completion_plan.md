@@ -1,5 +1,9 @@
 # Playlist Bridge — master completion plan v1
 
+## Current delivery goal · December 18
+
+Deliver a usable, verified local editor and a safe public source release. Preserve the frozen evaluation, investigate the [Stage 1 latency miss](studio_retrieval_protocol.md), keep the [three-stage audit](final_stage_audit.md) and [value test](studio_value.md) verifiable, and provide a portable offline evidence kit. Publish reviewed code and aggregate evidence to GitHub. Recheck the existing classroom systems during approved hours. Joint hosting still requires an assigned private host, covered operations and a permitted route. No new infrastructure, participant collection or slides in this delivery.
+
 ## December 17 evening · Local engineering complete through EXP-121
 
 - **Product.** [Studio](studio.md) has local catalog search, explanations, six routes, editable suggestions, browser saves and text export. Keep [the Day 14 client](../experiments/results/day14_v1/REPORT.md) and earlier CPU demos as fallbacks. The [browser report](../experiments/results/studio_v1/REPORT.md) covers 300 builds and 30 additional component traces. Local browser performance met the Day 14 goal. Retrieval still exceeds the Day 12 target.
