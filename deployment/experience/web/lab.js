@@ -11,7 +11,7 @@ const stat = (label, value) =>
 const section = (title, body, open = false) =>
   `<details ${open ? "open" : ""}><summary>${title}</summary>${body}</details>`;
 const tabs = (k, labels, index) =>
-  `<div class="tools tabs">${labels.map((l, i) => button(k, i, l, i === index ? "selected" : "plain")).join("")}</div>`;
+  `<div class="tools tabs">${labels.map((l, i) => `<button data-${k}="${i}" aria-pressed="${i === index}" class="${i === index ? "selected" : "plain"}">${esc(l)}</button>`).join("")}</div>`;
 const bar = (label, v, max = 1, fmt = pct) =>
   `<div class="bar"><span>${esc(label)}</span><i><b style="width:${100 * Math.min(1, Math.max(0, v / max))}%"></b></i><strong>${fmt(v)}</strong></div>`;
 const stages = [
@@ -148,33 +148,67 @@ export function laboratory(s, { build, select }) {
       ["Bridges", p.final.length],
     ];
     const sizes = [
-      1,
+      (j.catalog - 2) / j.catalog,
       n / (j.catalog - 2),
       100 / n,
       p.valid / p.possible,
       p.shortlist.length / p.valid,
       p.final.length / p.shortlist.length,
     ];
+    const rival =
+      rows.find((x) => x[4] === 1 && x[0] !== pick) ??
+      rows.find((x) => x[4] === 2);
+    const comparison = section(
+      "Compare with another candidate",
+      table(
+        ["Evidence", song(pick), song(rival[0])],
+        [
+          ["Fusion", rank(idx), rank(rows.indexOf(rival) + 1)],
+          ["Ranked", rank(code), rank(rival[4])],
+          ["Inner product", fixed(selected[2], 5), fixed(rival[2], 5)],
+          ["Directed count", selected[3], rival[3]],
+          [
+            isBlend ? "Blend" : "Logit",
+            code ? fixed(selected[5], 5) : "—",
+            fixed(rival[5], 5),
+          ],
+          ...j.channels.map((name, i) => [
+            esc(name),
+            rank(selected[1][i]),
+            rank(rival[1][i]),
+          ]),
+          ...(isBlend
+            ? names.map((name, i) => [
+                name + " term",
+                selected[6] ? fixed(selected[6][i], 5) : "—",
+                fixed(rival[6][i], 5),
+              ])
+            : []),
+        ],
+      ) + goSong(rival[0]),
+    );
     const facts = `<div class="inspect"><div class="eyebrow">SONG TRACE · GAP ${gap + 1}</div><div class="track big">${art({ id: pick })}<div><h3>${song(pick)}</h3><small>${artist(pick)}</small></div></div><b class="accent">${verdict}</b>
  <div class="stats">${stat("Fusion", rank(idx))}${stat("Ranked", rank(code))}${stat("Best pair", rank(best))}</div>
  <small>Reciprocal-rank sum ${fixed(fusion, 6)} · inner product ${fixed(selected[2], 5)} · directed count ${selected[3]}</small>
  ${table(["Source", "Rank", "1/(60+r)"], ch)}
- ${code ? `<h3>${isBlend ? "Additive score" : "Tree logit"} · ${fixed(selected[5], 5)}</h3>${isBlend ? selected[6].map((v, i) => bar(names[i] + (selected[7].includes(i) ? " (missing)" : ""), v, 0.35, (x) => fixed(x, 5))).join("") : "<p>Tree splits combine features. Per-feature attribution was not recorded.</p>"}` : "<p>This song received no second-stage score.</p>"}
+ ${code ? `<h3>${isBlend ? "Additive score" : "Tree logit"} · ${fixed(selected[5], 5)}</h3>${isBlend ? selected[6].map((v, i) => bar(names[i] + (selected[7].includes(i) ? " (missing)" : ""), v, Math.max(0.35, ...selected[6]), (x) => fixed(x, 5))).join("") : "<p>Tree splits combine features. Per-feature attribution was not recorded.</p>"}` : "<p>This song received no second-stage score.</p>"}
  ${best ? `<small>Best pair score, −ln(rank product) · ${fixed(-Math.log(code * j.slots[1 - gap].rows.reduce((min, x) => (x[0] !== pick && x[4] && x[4] < min ? x[4] : min), 101)), 4)}</small>` : ""}
  ${p.shortlist.some((ids) => ids[gap] === pick) ? `<p>First shortlist appearance · ${pairText(p.shortlist[best - 1])}</p>` : ""}
- <div class="tools">${button("example", "win", "Selected song")}${button("example", "loss", "Rejected song")}</div></div>`;
-    const timing = Object.entries(r.stages || {})
+ <div class="tools">${button("example", "win", "Selected song")}${button("example", "loss", "Rejected song")}</div>${comparison}</div>`;
+    const measured = Object.entries(r.stages || {});
+    const stageTotal = measured.reduce((sum, [, v]) => sum + v, 0);
+    const timing = measured
       .map(([name, v]) =>
         bar(
           name.replace(/_ms$/, "").replaceAll("_", " "),
           v,
-          r.compute_ms,
+          stageTotal || 1,
           (x) => fixed(x) + " ms",
         ),
       )
       .join("");
     const shared = `<div class="line"><div class="tools">${tabs("gap", ["Gap 1", "Gap 2"], gap)}</div><label>Bridge <select id="labrow">${options(Object.fromEntries(p.final.map((x, i) => [i, i + 1])), s.row)}</select></label></div>
- <div class="funnel">${tiles.map(([label, num], i) => `<button data-stage="${i}" aria-pressed="${i === stage}" style="--i:${i}"><span>0${i + 1} · ${stages[i]}</span><strong>${tidy(num)}</strong><small>${label}</small><i style="width:${Math.max(1, sizes[i] * 100)}%"></i></button>`).join("")}</div>
+ <div class="funnel">${tiles.map(([label, num], i) => `<button data-stage="${i}" aria-pressed="${i === stage}" style="--i:${i}"><span>0${i + 1} · ${stages[i]}</span><strong>${tidy(num)}</strong><small>${label}</small><i style="width:${sizes[i] * 100}%"></i></button>`).join("")}</div>
  <small>First three counts are for gap ${gap + 1}. Pairing crosses both top hundreds. Each line shows the fraction kept at this step.</small>`;
     let content = "";
     if (stage === 0)
@@ -294,7 +328,7 @@ export function laboratory(s, { build, select }) {
       shared +
       `<div class="split"><article>${content}</article>${facts}</div>
  ${button("map", 1, projection ? "Hide embedding map" : "Explore embedding map", "quiet")}<div id="projection"></div>
- ${section("Request timing · " + fixed(r.server_ms, 1) + " ms server time", `<div class="stats">${stat(r.cached ? "Original cached build" : "Model build", fixed(r.compute_ms, 2) + " ms")}${stat("Verified replay", fixed(j.replay_ms, 2) + " ms")}${stat("Current handler work", fixed(r.server_ms, 2) + " ms")}</div>${timing}<p>Server time includes the worker and replay, before JSON encoding. Stage measurements belong to the original computation. The replay rechecks both lists and every displayed pair. The animation follows the completed result.</p>`, true)}`;
+ ${section("Request timing · " + fixed(r.server_ms, 1) + " ms server time", `<div class="stats">${stat(r.cached ? "Cache lookup + context" : "Model build", fixed(r.compute_ms, 2) + " ms")}${stat("Verified replay", fixed(j.replay_ms, 2) + " ms")}${stat("Current handler work", fixed(r.server_ms, 2) + " ms")}</div><h3>${r.cached ? "Original build stages" : "Build stages"}</h3><small>Measured stages sum to ${fixed(stageTotal)} ms. Bars show each share of this sum.${r.cached ? " The current request reused this computation." : ""}</small>${timing}<p>Server time includes the worker and replay, before JSON encoding. Stage measurements belong to the original computation. The replay rechecks both lists and every displayed pair. The animation follows the completed result.</p>`, true)}`;
     $("labrow").onchange = (e) => select(+e.target.value);
     if ($("candidates")) {
       const candidates = () => {
@@ -368,6 +402,40 @@ export function laboratory(s, { build, select }) {
       candidates();
     }
     if (projection) map(j, rows, pick, goSong);
+    if (stage === 4) {
+      const detail = body.querySelector("article");
+      const order = p.shortlist.findIndex((x) => x[gap] === pick);
+      if (order >= 0) {
+        const history = [];
+        for (let i = 0; i < p.rounds.length; i++) {
+          const step = p.rounds[i],
+            cost = 0.25 * step.overlap[order];
+          history.push([
+            i + 1,
+            fixed(p.relevance[order], 5),
+            fixed(cost, 5),
+            fixed(p.relevance[order] - cost, 5),
+            step.before === order + 1 ? "Selected" : "Passed over",
+          ]);
+          if (step.before === order + 1) break;
+        }
+        detail.insertAdjacentHTML(
+          "beforeend",
+          section(
+            "Follow the traced song’s best pair",
+            "<p>Raw " +
+              rank(order + 1) +
+              " · " +
+              pairText(p.shortlist[order]) +
+              "</p>" +
+              table(
+                ["Pick", "Relevance", "Penalty", "Net", "Decision"],
+                history,
+              ),
+          ),
+        );
+      }
+    }
   }
   function map(j, rows, pick, goSong) {
     const pts = rows.map((r) => [r[0], ...j.songs[r[0]].slice(2)]),
@@ -468,6 +536,7 @@ export function laboratory(s, { build, select }) {
         f = c.funnel;
       text = `<h2>What survives a fixed budget?</h2><p>Classroom development · 450 queries, 900 positions, 64 unavailable. Same examples, separate implementations. Recall@K divides hits in the correct gap by all positions. At 100, one hit in two positions gives 50% even if no complete pair survives.</p>
  <div class="tools"><select aria-label="Retrieval A" id="route">${options(list, route)}</select><span>vs</span><select aria-label="Retrieval B" id="against">${options(list, against)}</select></div>
+ ${recallCurve(pair, [list[route], list[against]], keys)}
  <div class="duo">${pair
    .map(
      (
@@ -635,7 +704,10 @@ export function laboratory(s, { build, select }) {
     const draw = () => {
       const rows = data.registry
         .filter((x) => {
-          const text = Object.values(x).join(" ");
+          const text = [
+            ...Object.values(x),
+            ...(questions[Number(x.id.split("-")[1])] || []),
+          ].join(" ");
           return (
             (!group || filters[group].test(text)) &&
             (/^EXP-[0-9]{3}$/i.test(search.trim())
@@ -649,12 +721,7 @@ export function laboratory(s, { build, select }) {
         rows.length +
         " records</p>" +
         rows
-          .map((x) =>
-            section(
-              esc(x.id + " · " + x.experiment),
-              `<b>${esc(x.status)}</b><p>${esc(x.evidence_or_next_step)}</p>${Number(x.id.split("-")[1]) >= 123 ? button("v2", 1, "Compare the four arms") : ""}`,
-            ),
-          )
+          .map((x) => section(esc(x.id + " · " + x.experiment), study(x)))
           .join("");
     };
     $("searchExp").oninput = (e) => {
@@ -778,8 +845,187 @@ export function laboratory(s, { build, select }) {
     body.querySelectorAll("summary").forEach((x) => {
       if (open.includes(x.textContent)) x.parentElement.open = true;
     });
+    if (
+      ("trace" in d || "pairtrace" in d) &&
+      matchMedia("(max-width:820px)").matches
+    )
+      body.querySelector(".inspect")?.scrollIntoView({ block: "start" });
     if ("map" in d && projection)
       $("projection").scrollIntoView({ block: "nearest" });
   });
   return render;
+}
+
+// Archived comparisons retain their own denominators. Never infer an outcome for a plan.
+const questions = {
+  47: [
+    "Where can a model actually learn transitions?",
+    "Count support in intact sequences. Compare adjacency with membership before treating a playlist as an ordered training example.",
+    "Keep the catalogue broad and evaluate missing targets explicitly. Most of the longest tail lacks a complete window.",
+  ],
+  62: [
+    "Can activity near the cutoff track changing taste?",
+    "Hold the training prefix fixed and compare recent windows and decay with the full eligible history.",
+    "Time is a source of distribution shift. Keep later interactions out of feature fitting.",
+  ],
+  78: [
+    "Do graph reads preserve direction?",
+    "Check scoped Neptune adjacency against the local reference including order and weights.",
+    "Parity supports the implementation. Ranking still needs a separate test.",
+  ],
+  79: [
+    "Do lexical and graph votes help HNSW?",
+    "Keep 100 slots, merge the three rankings with reciprocal ranks, and count rescues and losses.",
+    "On 900 positions, 112 vector hits became 107 after 38 losses and 33 rescues. A new channel consumes a scarce place.",
+  ],
+  80: [
+    "Is behavioral complexity worth it?",
+    "Include training popularity, Cornac factorization and metadata controls on the same 450 queries.",
+    "The simple popularity order is a useful baseline. It reached 63 hits at 100 against ten for the SVD control.",
+  ],
+  81: [
+    "Can ranking help without a new retrieval pool?",
+    "Score 90,000 fixed entries. Compare raw retrieval, basic pairing, pairwise factors and a normalized blend.",
+    "The blend gave 41 hits at ten versus 29 after basic pairing. Its NDCG gain over raw fusion is uncertain.",
+  ],
+  82: [
+    "Could a fitted linear combination beat manual weights?",
+    "Fit a logistic stack on earlier supervision and compare it with the blend on the same classroom entries.",
+    "Forty hits at ten versus 41 for the blend. Retain the inspectable blend.",
+  ],
+  83: [
+    "Can the service respond to sparse input and meet its deadline?",
+    "Measure local metadata requests and a separate remote-search profile with a local graph snapshot.",
+    "Retain a labelled fallback and avoid relying on live service latency in the presentation.",
+  ],
+  84: [
+    "Does a wider search help at a fixed cutoff?",
+    "Train a histogram tree on earlier retrieved examples. Compare eight sources with the frozen reference using equal final budgets.",
+    "The gain replicated on two samples. Keep Wider search optional because complete pairs remain rare.",
+  ],
+  85: [
+    "Can a less frequent recording get a chance?",
+    "Compare the normal list with a rule changing only the last pair when an eligible alternative exists.",
+    "The reserve increased exposure. It cannot promise an improvement in historical accuracy.",
+  ],
+  94: [
+    "Are changes just negative-sampling noise?",
+    "Share negative draws across competing fits and check an ensemble rather than picking the best run.",
+    "The averaged ranking gain was unsupported. Keep the simpler comparison.",
+  ],
+  97: [
+    "Do people prefer the choices?",
+    "Prepare a blinded comparison with separate consent, assignment and feedback.",
+    "No participants or preference estimate. Preparation is not an outcome.",
+  ],
+  110: [
+    "Can we introduce a cold recording without a disruptive jump?",
+    "Replace a repeated fifth-slot choice using a cold candidate. Compare acoustic gaps with endpoint-only selection.",
+    "Exposure changed, but no correct cold target was recovered. Loudness alone cannot establish preference.",
+  ],
+  111: [
+    "What actually reached a listener?",
+    "Follow the historical answer from the same classroom lists into the five visible rows.",
+    "Basic pairs showed a correct slot on 17 playlists. Blend plus MMR reached 18 of 450. Neither recovered an exact pair.",
+  ],
+  112: [
+    "Why did fusion lose vector hits?",
+    "Compare the original HNSW hits with the fused survivors and inspect support from the other two channels.",
+    "All 38 displaced vector hits lacked support from the other lists. Multiple votes can crowd out useful specialists.",
+  ],
+  114: [
+    "Can word counts improve early placement?",
+    "Add prefix-fitted TF-IDF and 64-dimensional lyric cosines to a matched control. Preserve missing coverage.",
+    "One fewer hit at 100 and six more at ten. The interval for NDCG gain crosses zero.",
+  ],
+  115: [
+    "Can playlist diffusion connect sparse tracks?",
+    "Explore two rounds of shared membership, with and without word counts, on the earlier training check.",
+    "Together, hits rose from 437 to 455 at 100 but fell from 111 to 103 at ten. The gate failed.",
+  ],
+  116: [
+    "Can a stronger tree reorder the classroom lists?",
+    "Transfer the learned scorer only where its inputs exist and keep unsupported entries in place.",
+    "The mismatch between candidate distributions limits transfer. A good new pool does not guarantee a good reranker.",
+  ],
+  117: [
+    "Would optimizing the whole candidate list help?",
+    "Normalize over natural competitors, mask padding and compare a three-seed ensemble with a restricted tree.",
+    "More recall failed to translate into higher NDCG. Never pick a seed from the check results.",
+  ],
+  119: [
+    "Can we remove repeats without losing good pairs?",
+    "Keep the first pair and recombine the distinct top tens for later alternatives.",
+    "Offer as an explicit editing choice. The visibility gain came with an exact-pair cost.",
+  ],
+  122: [
+    "Can we sort less and preserve the same winners?",
+    "Evaluate the complete score vector, select at the boundary and test stable ties on 200 paired builds.",
+    "All outputs matched. Adopt the local optimization without making a new accuracy claim.",
+  ],
+  123: [
+    "Where are the missing transitions?",
+    "Add recent directional evidence and two-sided artist backoff. Fit matched trees with 80 and 105 features on identical candidate pools.",
+    "Sequence gained 12 positions but lost three exact matches. The pool before the budget is only a ceiling.",
+  ],
+  124: [
+    "Do lyrics and acoustic features add enough signal?",
+    "Use a 121-feature tree with explicit missingness. Compare against the 80-feature context arm on the same 2,644 positions.",
+    "The primary difference missed one percentage point and its interval includes zero. Leave the release unchanged.",
+  ],
+  125: [
+    "Can the middle link rescue whole pairs?",
+    "Hold the two multimodal pools fixed. Reward adjacency and playlist overlap between the middle songs before artist diversity.",
+    "Visibility improved by four playlists but the interval crosses zero. Exact recovery stayed at zero.",
+  ],
+};
+function study(row) {
+  const id = Number(row.id.split("-")[1]),
+    q = questions[id];
+  return (
+    (q ? `<h3>${esc(q[0])}</h3><p>${esc(q[1])}</p>` : "") +
+    `<b>${esc(row.status)}</b><p>${esc(row.evidence_or_next_step)}</p>` +
+    (q ? `<p class="accent">${esc(q[2])}</p>` : "") +
+    (id >= 123 ? button("v2", 1, "Compare the four arms") : "")
+  );
+}
+function recallCurve(pair, labels, keys) {
+  const max = Math.max(
+    0.1,
+    Math.ceil(
+      Math.max(
+        ...pair.flatMap((r) => Object.values(r.cutoffs).map((x) => x.recall)),
+      ) * 10,
+    ) / 10,
+  );
+  const y = (v) => 166 - (v / max) * 140,
+    x = (k) => 68 + 160 * k;
+  const grid = Array.from({ length: 5 }, (_, i) => (max * i) / 4)
+    .map(
+      (v) =>
+        `<text x="50" y="${y(v) + 4}" text-anchor="end">${fixed(v * 100, 1)}%</text><path d="M60 ${y(v)} H565" stroke="#514b61"/>`,
+    )
+    .join("");
+  const lines = pair
+    .map((r, t) => {
+      const points = keys.map((k, i) =>
+        r.cutoffs[k] ? [x(i), y(r.cutoffs[k].recall), k] : null,
+      );
+      const color = t ? "var(--peach)" : "var(--lilac)";
+      return points
+        .map((p, i) => {
+          if (!p) return "";
+          const prev = points[i - 1];
+          return (
+            (prev
+              ? `<path d="M${prev[0]} ${prev[1]} L${p[0]} ${p[1]}" stroke="${color}" stroke-width="3" ${t ? 'stroke-dasharray="7 5"' : ""}/>`
+              : "") +
+            `<circle cx="${p[0]}" cy="${p[1]}" fill="${color}" r="${t ? 4 : 6}"><title>${esc(labels[t])} at ${p[2]} · ${pct(r.cutoffs[p[2]].recall)}</title></circle>`
+          );
+        })
+        .join("");
+    })
+    .join("");
+  return `<div class="curve"><svg viewBox="0 0 588 202" role="img" aria-label="Position recall at the four measured cutoffs. Exact values follow in the tables.">${grid}${lines}${keys.map((k, i) => `<text x="${x(i)}" y="190" text-anchor="middle">K = ${k}</text>`).join("")}</svg>
+ <div><h3>Position recall by cutoff</h3><p class="accent">━ &nbsp; ${esc(labels[0])}</p><p style="color:var(--peach)">┄ &nbsp; ${esc(labels[1])}</p><small>Equally spaced cutoffs. Lines connect adjacent archived measurements only.</small></div></div>`;
 }

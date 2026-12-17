@@ -116,6 +116,20 @@ async function exercise(browser, width) {
     ].map((x) => x.toLocaleString("en-US")),
   );
   await fits("Lab");
+  await click(".inspect summary");
+  assert.equal(await el(".inspect details table th").count(), 3);
+  await click(".inspect summary");
+  const labText = await el("#labContent").innerText();
+  assert(
+    labText.includes(resp.cached ? "Cache lookup + context" : "Model build"),
+  );
+  assert(
+    labText.includes(
+      Object.values(resp.stages)
+        .reduce((sum, v) => sum + v, 0)
+        .toFixed(3) + " ms",
+    ),
+  );
   for (let i = 0; i < 2; i++) {
     await click('[data-gap="' + i + '"]');
     const song = resp.pairs[4].songs[i],
@@ -172,6 +186,9 @@ async function exercise(browser, width) {
   await fits("Map");
   await click('[data-view="1"]');
   await ready("#route");
+  assert.equal(await el(".curve circle").count(), 8);
+  await el("#route").selectOption("frozen_k100");
+  await fits("Sparse cutoffs");
   await el("#route").selectOption("graph");
   await el("#against").selectOption("A");
   for (let i = 0; i < 5; i++) {

@@ -1310,3 +1310,31 @@ strong,
   display: flex;
   margin: 6px 0;
 }
+.curve {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin: 24px 0;
+}
+.curve svg {
+  width: 100%;
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.curve p {
+  margin-bottom: 8px;
+}
+#notebook h3 {
+  margin: 16px 0 8px;
+}
+@media (max-width: 720px) {
+  .curve {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .curve svg {
+    font-size: 14px;
+  }
+}
