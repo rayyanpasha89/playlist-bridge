@@ -4,6 +4,12 @@
 
 Rayyan Pasha · solo Sprint 6 capstone · revised December 16, 2026
 
+## December 17 evening · final engineering objective
+
+Ship a usable local playlist builder with real catalog search, named or tag inputs, transparent reasons for both songs, five editable choices, a private save and export path, a popularity fallback and visible failure recovery. Keep the existing Streamlit demonstration operational. Measure the new experience independently. Make a decision about an academic lyrics encoder and a stronger predictor using the [locked comparison](encoder_protocol.md). Preserve the original model, the protected panel and the 1,563 unused validation sources.
+
+The final review needs evidence from data preparation, Stage 1 candidate recall, Stage 2 ranking on the same candidates and Stage 3 visible outcomes, plus operational limits and a measurable business case. Follow the day-specific materials in the instructor folder. Prepare research evidence and working software first. No slides, publication, human collection or further AWS changes in this work.
+
 ## Defense recommendation
 
 Show the frozen reference, demonstrate the experimental bridge ranker and request a consented pilot. The preselection question below was closed by EXP-89. Full-pool joint compatibility in EXP-98 also missed its criterion. On 1,322 training checks the original shortlist retained 16 historical answers, the balanced score retained 15 and both displayed three. Keep independent selection.
