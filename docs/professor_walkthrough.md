@@ -4,7 +4,18 @@ Rayyan Pasha · Sprint 6 · December 17–18, 2026
 
 ## Start here for Day 14
 
-Use the [projector copy](../output/pdf/Playlist-Bridge-Day14-Timing.pdf) for the measurements, service code and original results. Keep the private click-and-say guide on the presenter screen. Its pages 3 and 4 cover the two live examples, 5–8 cover GitHub and AWS, 9 is for private recovery, 10–13 cover results and 15 has short answers. Page 16 is the one-minute version.
+Keep the **private presenter PDF** on your own screen. On the presentation Mac it is `output/pdf/Playlist-Bridge-Click-and-Say-QA.local.pdf`. Share the app and the [projector copy](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). Start speaking on page 3. Use pages 3–4 for the two live examples, 5–8 for GitHub and AWS, 10–13 for results and 15 for the close. Pause sharing before using page 9. Page 16 is the one-minute version.
+
+**If interrupted**, click the blue answer on that page or **Question finder** at the bottom. Page 17 links to 114 questions. Read the first sentence, add the evidence if useful and choose **Back to demo**. These are prompts for rehearsal. No professor feedback or listener responses are implied.
+
+| If the professor asks | Pages | Start here |
+|---|---|---|
+| Which model? Why the MLP? | 18, 22–23 | “A small neural network looks at both outside songs. I also check what songs came next in earlier playlists. In my separate reference experiment the smaller network worked well alongside creator choices and tags.” |
+| How did you avoid leakage? | 19–21 | “I split whole playlists by date. I never join the two sides of an unknown song into a made-up transition.” |
+| Why BM25, vectors and a graph? | 24–27 | “Words help find a named song. Learned vectors find similar patterns. Arrows show which songs followed one another.” |
+| Did ranking help? | 28–30, 36 | “With the same candidates I went from 31 to 41 top-ten hits. The interval for the NDCG change still includes zero.” |
+| Why are the scores low? What improved? | 31–32, 34 | “Only 24 of 450 classroom cases had both answers in the final candidate lists. My wider search helped on two other samples, but exact pairs remained rare.” |
+| Is the demo deployed? Do people like it? | 33, 35 | “This app runs on my Mac. I tested the two AWS services separately. The listening study is ready for approval and has no participant results.” |
 
 On the presentation Mac, [Start-Walkthrough.command](../scripts/Start-Walkthrough.command) checks the local project processes and starts missing offline components. Keep its terminal open and private. The optional classroom helper below is separate. If all services are already running, go straight to a fresh [Day 14 tab](http://127.0.0.1:8505/). Leave feedback off.
 

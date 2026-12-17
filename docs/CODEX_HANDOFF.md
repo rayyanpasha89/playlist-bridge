@@ -2,9 +2,11 @@
 
 ## Day 14 · current professor walkthrough
 
-Begin with [Click and say](professor_walkthrough.md#start-here-for-day-14) and the [projector handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). The private, locally generated guide is in output/pdf under the name Playlist-Bridge-Click-and-Say.local.pdf. Start on page 3, keep page 9 private and use page 16 if time is short. [EXP-113](../experiments/results/day14_v1/REPORT.md) measured both presets in a fresh tab. Preserve the timing log.
+Begin with [Click and say](professor_walkthrough.md#start-here-for-day-14) and the [projector handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). The current private copy is `output/pdf/Playlist-Bridge-Click-and-Say-QA.local.pdf`. Start on page 3, keep page 9 private and use page 16 if time is short. Page 17 links to questions on pages 18–36. Each blue answer links to more detail and a return button. Preserve the earlier copies. [EXP-113](../experiments/results/day14_v1/REPORT.md) measured both presets in a fresh tab. Preserve the timing log.
 
 Check `scripts/Start-Walkthrough.command --check` before any launch. The main demonstration is now 8505 with CPU API 8515. The separate 8501 reference, 8502 saved review and optional read-only 8504 still work. Morning live checks covered both services separately, including the scoped seven-link Graph result. Never assume the Workbench is still connected. The [runbook](deployment_window_runbook.md#december-17-morning-check) explains the fallback. Preserve the release, service loads, validation reserve and study. Do not publish or collect responses. The real-UI suite passed 289 tests in 83.75 seconds and the 19 defense checks passed.
+
+After local recovery, all five loopback checks and 19 read-only defense checks passed. The full suite with the two new presenter checks passed 291 tests in 84.44 seconds using `PYTHONPATH=artifacts/interim-review/tools PLAYLIST_BRIDGE_UI_REAL=1 .venv/bin/python -m pytest -q --disable-warnings --tb=short`. The PDF review checked 240 internal links, 11 local URLs and 37 GitHub destinations against the published tree at d686916. No fresh AWS check, training or scoring experiment was part of this update.
 
 ## Earlier checkpoint through EXP-112
 

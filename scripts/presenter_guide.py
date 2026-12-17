@@ -57,6 +57,9 @@ def data(name, key):
 
 
 class Guide:
+    total = N
+    footer_link = None
+
     def __init__(self):
         self.buffer = BytesIO()
         self.c = Canvas(self.buffer, pagesize=(W, H), invariant=1, pageCompression=1)
@@ -99,11 +102,16 @@ class Guide:
         if self.i > 1:
             self.label(L + 98, H - 24, "<  Back", 11, BOLD, TEAL)
             self.target(self.i - 1, L + 90, H - 43, 70, 34)
-        self.label(260, H - 24, "PRIVATE PRESENTER COPY", 10, BOLD, MUTED)
-        if self.i < N:
+        if self.footer_link:
+            caption, ref = self.footer_link
+            self.label(250, H - 24, caption, 11, BOLD, TEAL, R - 146)
+            self.target(ref, 244, H - 43, 220, 34)
+        else:
+            self.label(260, H - 24, "PRIVATE PRESENTER COPY", 10, BOLD, MUTED)
+        if self.i < self.total:
             self.label(R - 137, H - 24, "Next  >", 11, BOLD, TEAL)
             self.target(self.i + 1, R - 146, H - 43, 68, 34)
-        self.label(R - 43, H - 24, f"{self.i:02} / {N}", 11, BOLD)
+        self.label(R - 43, H - 24, f"{self.i:02} / {self.total}", 11, BOLD)
         self.c.showPage()
 
     def page(self, part, title, time):
@@ -200,7 +208,7 @@ class Guide:
 
     def finish(self):
         self.close()
-        assert self.i == N
+        assert self.i == self.total
         print("Content ends", self.ends, "footer starts", H - 47)
         if any(last > H - 47 for last in self.ends):
             raise ValueError("Check page length")

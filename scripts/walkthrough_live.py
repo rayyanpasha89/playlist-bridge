@@ -7,6 +7,7 @@ from pathlib import Path
 from reportlab.lib.utils import simpleSplit
 
 from scripts.presenter_guide import (
+    BLUE,
     BOLD,
     BRICK,
     DEMO,
@@ -33,8 +34,9 @@ from scripts.presenter_guide import (
     L,
     display_name,
 )
+from scripts.walkthrough_questions import FINDER, PROMPTS, TOPICS
 
-OUT = ROOT / "output/pdf/Playlist-Bridge-Click-and-Say.local.pdf"
+OUT = ROOT / "output/pdf/Playlist-Bridge-Click-and-Say-QA.local.pdf"
 APP = "http://127.0.0.1:8505/"
 API = "http://127.0.0.1:8515/v1/"
 GRAPH = REVIEW + "Neptune"
@@ -50,6 +52,62 @@ CHECK = G + "deployment/day11/workbench.py#L310-L346"
 
 
 class Cards(Guide):
+    total = FINDER + len(TOPICS)
+    footer_link = (f"QUESTION FINDER     /     {FINDER}", FINDER)
+
+    def close(self):
+        if self.i in PROMPTS:
+            ref, question, answer = PROMPTS[self.i]
+            assert ref in TOPICS
+            lines = simpleSplit("“" + answer + "”", VOICE, 16, WIDTH - 28)
+            height = 37 + len(lines) * 18
+            y = max(self.y + 3, 878 - height)
+            self.box(L, y, WIDTH, height, BLUE, 6)
+            self.label(L + 13, y + 19, "IF ASKED", 10.5, BOLD, TEAL)
+            self.label(L + 83, y + 19, question, 13, BOLD, INK, L + WIDTH - 93)
+            self.label(L + WIDTH - 84, y + 19, f"MORE   /   {ref}", 11, BOLD, TEAL)
+            for k, line in enumerate(lines):
+                self.label(L + 13, y + 40 + 18 * k, line, 16, VOICE)
+            self.target(ref, L, y, WIDTH, height)
+            self.y = y + height
+        super().close()
+
+    def questions(self):
+        self.page(
+            "Private notes   /   choose a question",
+            "What did the professor ask?",
+            "CLICK ANY ROW",
+        )
+        assert self.i == FINDER
+        self.line(
+            "Give the short answer first. Click Back to demo when you’re ready to continue.",
+            15,
+        )
+        self.table(
+            ("PAGE", "IF YOU HEAR...", "WHAT YOU CAN EXPLAIN"),
+            [(str(n), topic.keywords, topic.title) for n, topic in TOPICS.items()],
+            [60, 218, 310],
+            links=list(TOPICS),
+            size=13.4,
+        )
+        self.links(("Start speaking", 3), ("One minute", 16), ("Closing answers", 15))
+        for number, topic in TOPICS.items():
+            self.page(
+                "Professor questions   /   " + topic.keywords,
+                topic.title,
+                "PRIVATE   /   ANSWER ONLY IF ASKED",
+            )
+            assert self.i == number
+            self.links(
+                (f"Back to demo  /  {topic.back}", topic.back),
+                ("Question finder", FINDER),
+                *topic.proof,
+            )
+            for question, answer in topic.qa:
+                self.box(L, self.y + 3, 4, 15, TEAL, 1)
+                self.line(question, 15, BOLD, TEAL, indent=12, after=5)
+                self.line("“" + answer + "”", 17.5, VOICE, after=16)
+
     def scene(self, part, title, clock):
         self.page(part, title, clock)
         self.box(L, self.y, WIDTH, 30, INK, 4)
@@ -61,9 +119,9 @@ class Cards(Guide):
         self.step += 1
         action_lines = simpleSplit(action, BOLD, 13.8, 176)
         script_lines = simpleSplit(
-            script if quiet else "“" + script + "”", VOICE, 17.5, 349
+            script if quiet else "“" + script + "”", VOICE, 17, 349
         )
-        h = max(len(action_lines) * 17 + 19, len(script_lines) * 20.3 + 19)
+        h = max(len(action_lines) * 17 + 16, len(script_lines) * 19.5 + 16)
         self.box(L, self.y, 208, h, MINT if target else "#F1F5F7", 5)
         if target:
             self.target(target, L, self.y, 208, h)
@@ -81,19 +139,19 @@ class Cards(Guide):
         for k, line in enumerate(script_lines):
             self.label(
                 L + 226,
-                self.y + 22 + k * 20.3,
+                self.y + 21 + k * 19.5,
                 line,
-                17.5,
+                17,
                 VOICE,
                 BRICK if quiet else INK,
             )
         self.box(L + 220, self.y + h, WIDTH - 220, 0.65, RULE)
-        self.y += h + 5
+        self.y += h + 4
 
 
 def build():
     b = Cards()
-    b.c.setTitle("Playlist Bridge | Click and say | Day 14")
+    b.c.setTitle("Playlist Bridge | Click, say and answer | Day 14")
     p, q, links, note = b.scene, b.cue, b.links, b.note
     book = display_name("PB_DEMO_NOTEBOOK", "the assigned recommender Workbench")
     folder = display_name("PB_DEMO_FOLDER", "your assigned folder")
@@ -117,15 +175,15 @@ def build():
     links(
         ("Start the demo", APP),
         ("Speak from page 3", 3),
-        ("GitHub", GH),
-        ("AWS graph", 9),
+        ("Professor questions", FINDER),
+        ("AWS setup", 9),
     )
     b.panel(
         "Professor, I’ve picked the first and last songs for a playlist. I want two songs in the middle. I’ll show you how my system chooses them and why it sometimes gets them wrong.",
         "YOUR FIRST SENTENCE",
     )
     b.line(
-        "Keep this guide private. Share only the browser. Green boxes open links. Read the words on the right. Brown text is just for you.",
+        "Share only the demo window. Read the right column. Brown notes are private. Click a blue answer for details or use Question finder on any page.",
         15,
     )
     b.table(
@@ -147,9 +205,14 @@ def build():
             ("14", "Original app and challenger", "Optional deeper dive"),
             ("15", "Closing and short answers", "Finish here"),
             ("16", "Emergency one-minute version", "If you are short on time"),
+            (
+                "17 +",
+                "Professor questions and answers",
+                "Find a term or defend a choice",
+            ),
         ],
         [79, 278, 231],
-        links=[2, 3, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16],
+        links=[2, 3, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, FINDER],
         size=13.5,
     )
     b.line(
@@ -230,7 +293,7 @@ def build():
     )
     q(
         "Click Build five bridges once.",
-        "My app calls a local API. A neural network and a graph find songs. I rank them and show five bridges.",
+        "I use a small neural network called an MLP and a graph of what came next. I rank their suggestions and show five pairs.",
     )
     q(
         "Point to Bridge 1. Read its two titles.",
@@ -246,11 +309,11 @@ def build():
     )
     q(
         "Point to 4 / 0 / 2 below Bridge 1.",
-        "I saw the first transition four times, the middle one zero times and the last one twice. Zero just means it wasn’t in my training playlists.",
+        "I saw these three steps four times, zero times and twice. Zero means that step never appeared in training.",
     )
     note(
         "IF THE RESULT CHANGES",
-        "Read the actual names and counts on screen. If a warning says popular songs, say “The ranker timed out, so the app is showing popular songs.” Do not use the example counts then.",
+        "Read the actual names and counts. If you see a warning, say “The ranker was busy or timed out, so these are popular songs.” Skip the example counts.",
     )
 
     p(
@@ -343,12 +406,12 @@ def build():
     )
     q(
         "Open aotm.py. Point to lines 93 to 98.",
-        "I sorted the playlists by date. This check keeps later playlists out of the training calculations.",
+        "I sorted whole playlists by date. If I mixed the dates, future music choices could help me guess the past. That’s called leakage.",
         PREP,
     )
     q(
         "Point to lines 112 to 114.",
-        "If I know song A and song D but the song between them is missing, I keep the gap. Otherwise I’d teach the model a transition that never happened.",
+        "If I see A, an unknown song, then C, I keep the gap. Joining A directly to C would teach a false transition.",
     )
     q(
         "Open Data preparation. Point to the three rows.",
@@ -361,7 +424,7 @@ def build():
     )
     q(
         "Point below the table to 622,152.",
-        "I could identify fewer than half of the original training positions. After removing repeated examples, I had 80,161 distinct four-song sequences.",
+        "I could identify fewer than half the training positions. I kept 80,161 unique runs of four different songs and hid the middle two for training.",
     )
     q(
         "Show the 85,051 warm songs.",
@@ -369,7 +432,7 @@ def build():
     )
     q(
         "If asked, open the data audit.",
-        "Only training playlists contributed to popularity, graph transitions and what the model learned about songs appearing together.",
+        "I counted each song once per training playlist for popularity. Repeating a song on a single playlist shouldn’t inflate that count.",
         G + "docs/day11_data_report.md#lineage-and-leakage",
     )
     links(
@@ -381,12 +444,12 @@ def build():
     p("05   /   live Amazon OpenSearch", "Run the two searches", "ABOUT 1 MINUTE")
     q(
         "Open search.py. Point to pb_bm25 at line 48.",
-        "BM25 is the word search. If I type an artist or song title, it finds matching words.",
+        "BM25 is a word search. It rewards matching a distinctive word more than matching a word that appears in many titles.",
         MAP,
     )
     q(
         "Point to knn_vector and hnsw at lines 57 to 64.",
-        "I also represent each song with 128 numbers. HNSW finds nearby songs quickly. The words and numbers are in the same index.",
+        "I also describe each song with 128 learned numbers. H-N-S-W follows links between similar vectors to find likely matches.",
     )
     q(
         "Click Live search. Keep Radiohead and Coldplay in the two boxes.",
@@ -447,7 +510,7 @@ def build():
     )
     q(
         "Open the saved Neptune counts and label tables.",
-        "My live count check matched these saved totals. We have 175,722 points and 2,868,316 links in our part of the graph.",
+        "These saved totals came from my AWS check. I counted 175,722 points and 2,868,316 links in our part of the graph.",
         GRAPH,
     )
     q(
@@ -520,7 +583,7 @@ def build():
     )
     q(
         "Open Stage 1. Point to 450 playlists and 900 positions.",
-        "I hid two songs in each of 450 validation playlists. That gave me 900 songs to find.",
+        "In the saved classroom experiment, I hid two songs in each of 450 validation playlists. That gave me 900 gaps.",
         ONE,
     )
     q(
@@ -537,11 +600,11 @@ def build():
     )
     q(
         "Point at Three-way RRF. Highlight 107 and 11.89%.",
-        "Combining the lists found 107 of 900. That’s 11.89 percent. I used ranks because the scores have different scales.",
+        "Reciprocal rank fusion gives more points for higher places on each list. It found 107 of 900, or 11.89 percent.",
     )
     q(
         "Compare 112 with 107.",
-        "This was a surprise. Adding the other searches brought in 33 correct songs but pushed out 38. That’s why the combined method lost five overall.",
+        "The other searches brought in 33 correct songs but pushed out 38. So I lost five overall.",
     )
     q(
         "Show Warm-v1 and 17.56%.",
@@ -553,7 +616,7 @@ def build():
         ("Stage 2", 11),
     )
     b.line(
-        "If asked about missing songs, say “I counted the 64 unavailable answers as misses. I wanted the result to reflect that limitation.”",
+        "I counted all 64 unavailable answers as misses. Even perfect warm retrieval could only find 836 of 900.",
         14,
         BOLD,
         TEAL,
@@ -610,7 +673,7 @@ def build():
     )
     q(
         "Stay on Stage 2. Scroll below the table.",
-        "The table measures the first ten songs in each position. But the app shows only five pairs, so I also checked what actually made it onto that screen.",
+        "The table scores ten songs per gap. The app shows five pairs. I also checked what reached the screen.",
         TWO,
     )
     q(
@@ -623,7 +686,7 @@ def build():
     )
     q(
         "Point to S2. Read 88, 16, 6 and 1.",
-        "S2 started at 88 in word search and 16 in vector search. Combining the lists put it sixth. The heavier ranker moved it to first for the second gap.",
+        "S2 was 88th in word search and 16th in vector search. Fusion put it sixth. Ranking moved it to first in gap two.",
     )
     q(
         "Point at the second row. Show original pair rank 7.",
@@ -714,7 +777,7 @@ def build():
     )
     q(
         "Choose Neural + collaborative + semantic. Set 100 and 0.25.",
-        "I look at a hundred candidates per position. I also apply a small penalty for repeating the same artists.",
+        "I keep 100 per gap and apply a small penalty for repeating artists.",
     )
     q(
         "Tick Compare with opening-track baseline.",
@@ -730,12 +793,12 @@ def build():
     )
     q(
         "Open New experiments. Show the two samples.",
-        "I gave more songs a chance before cutting back to 100. I tested this on two other groups of 1,000 validation playlists.",
+        "Compare the rows within each new group of 1,000. The earlier 17.56 percent used only popular endpoints.",
         NEW,
     )
     q(
         "Point to the two Challenger rows.",
-        "Across those 2,000 playlists recall went from 11.80 to 15.95 percent. But I recovered both original songs in order only four times. This is still a research version.",
+        "Across 2,000 playlists recall rose from 11.80 to 15.95 percent. I got the full pair in order just four times.",
     )
     note(
         "IF ASKED TO RUN THE NEW MODEL",
@@ -757,7 +820,7 @@ def build():
     )
     q(
         "If asked which model the app uses.",
-        "I use an MLP neural network and a local graph. I blend five scores, then use MMR to vary artists. Warm-v1 is my frozen reference.",
+        "For known songs I use an MLP and local playlist links. I blend five scores, then vary the artists. Warm-v1 is my frozen reference.",
     )
     q(
         "If asked why the scores are low.",
@@ -822,6 +885,7 @@ def build():
     links(
         ("Saved graph", GRAPH), ("AWS proof", EX78), ("Stage 1", ONE), ("Stage 2", TWO)
     )
+    b.questions()
     return b.finish()
 
 
