@@ -6,6 +6,7 @@ from copy import deepcopy
 from http.client import HTTPConnection
 from threading import Event, Thread
 
+import numpy as np
 import pytest
 
 from deployment.studio import contract, evidence, model, server
@@ -230,11 +231,50 @@ def test_evidence_denominators_and_provenance(monkeypatch):
         evidence.cards()
 
 
-@pytest.mark.skipif(
-    os.getenv("PLAYLIST_BRIDGE_UI_REAL") != "1", reason="Private CPU assets required"
-)
-def test_real_routes_parity_support_scores_caching_and_distinct_contract():
-    app = model.Studio()
+@pytest.fixture(scope="module")
+def studio():
+    if os.getenv("PLAYLIST_BRIDGE_UI_REAL") != "1":
+        pytest.skip("Private CPU assets required")
+    return model.Studio()
+
+
+def test_balanced_feature_parity_for_all_candidates(studio, monkeypatch):
+    """Day 13. Compare the serving shortcut with full offline feature computation."""
+    cascade = studio.base.warm.cascade
+    signals = cascade.signals
+    checked = []
+
+    def compare(a, d, pools, *, compact, neural):
+        assert compact and neural is not None and [len(p) for p in pools] == [100, 100]
+        live = signals(a, d, pools, compact=compact, neural=neural)
+        offline = signals(a, d, pools)
+        for online, reference in zip(live[0], offline[0], strict=True):
+            scores, contributions, supported = online
+            expected, parts, support = reference
+            assert scores.keys() == expected.keys() and supported == support
+            assert contributions.shape == (5, 100)
+            for name in scores:
+                np.testing.assert_array_equal(scores[name], expected[name])
+            np.testing.assert_array_equal(contributions, parts)
+            np.testing.assert_array_equal(contributions.sum(axis=0), scores["blend"])
+            checked.append(bool(supported))
+        return live
+
+    monkeypatch.setattr(cascade, "signals", compare)
+    # Choose two low-support, tagless songs from the training catalog only.
+    sparse = np.flatnonzero(
+        (np.diff(cascade.s.tags.indptr) == 0) & (cascade.s.c.popularity < 10)
+    )
+    a, d = studio.preset
+    x, y = map(int, sparse[:2])
+    for opening, closing in ((a, d), (d, a), (a, x), (x, y)):
+        result = studio.warm("blend", opening, closing)
+        assert len(result["pairs"]) == 5
+    assert checked == [True] * 4 + [False] * 4
+
+
+def test_real_routes_parity_support_scores_caching_and_distinct_contract(studio):
+    app = studio
     a, d = app.preset
     assert len(app.songs) == 85051
     rows = {}

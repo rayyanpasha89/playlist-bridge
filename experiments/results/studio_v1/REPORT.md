@@ -33,3 +33,22 @@ The **browser clock** begins on the build click. A new result marker triggers tw
 - The runner simulated a labeled fallback, a network failure, a delayed obsolete reply, and corrupted local storage. It confirmed recovery, temporary opt-in event export and clearing. Browser-only tests used disposable storage. [HTTP and CPU tests](../../../tests/test_studio.py) exercise busy/timeout behavior, strict inputs, origin checks, catalog identity, numerical contributions and agreement with the original challenger on the preset. These checks do not measure user adoption.
 - The live-search result of **531.06 ms p95** used OpenSearch and a local graph in [EXP-83](../sprint6_v1/REPORT.md). It missed the service goal. The 150 ms EC2 charter target remains unmeasured. The [Day 14 preset timing](../day14_v1/REPORT.md) used a different client and measurement boundary. No speedup claim follows from comparing those clocks.
 - Original inputs and recommendations are absent from the receipt. The archive retains route, request order, completion indicators, cache status and timing only. A future measurement must use a new path. No ratings, listener study or shared resources were involved.
+
+## EXP-121 · Where does the time go?
+
+The Day 14 p. 6 diagram allocates 40, 35, 85, 40 and 50 ms across five components inside a 300 ms overall p95 target. EXP-120 retained browser and server totals. A [separate protocol](../../../docs/studio_phases_protocol.md) and [runner](../../../scripts/studio_phases.cjs) at fa6d7a0 measured individual stages for 30 additional uncached Balanced requests on the same Mac. Six opening searches and five closing searches used their last matches, selected via the keyboard. The request keys were distinct, the startup example was excluded and every result had five pairs, no fallback and both explanation titles. [Sanitized rows](phases.json)
+
+| Measured duration in ms | p50 | p90 | p95 | p99 | Closest Day 14 allocation |
+|---|---:|---:|---:|---:|---:|
+| Local retrieval, including graph and fusion | 26.706 | 28.684 | 28.900 | 29.640 | 40 |
+| Feature computation in memory | 1.308 | 1.400 | 1.439 | 1.600 | 35 |
+| Scoring order and pair decoding | .618 | .668 | .674 | .679 | 85 |
+| Artist reranking and evidence assembly | 1.406 | 1.481 | 1.504 | 1.522 | 40 |
+| Other timed server work | 1.149 | 1.256 | 1.265 | 1.268 | No direct allocation |
+| Complete timed handler | 31.227 | 33.469 | 33.635 | 34.407 | Subtotal |
+| Outside the timed handler | 32.465 | 35.257 | 36.011 | 36.541 | 50 |
+| Click through render opportunity | 64.400 | 64.900 | 66.000 | 66.700 | 300 overall |
+
+**Interpretation.** Retrieval dominates the timed handler. None of the closest local clocks exceeded its illustrative allocation. The [existing cascade](../../../deployment/sprint/serve.py) computes some channel scores while preparing features. Its display clock includes MMR and evidence extraction. Other handler work includes scheduling, final wording, response checks and the shared-playlist count. The outside time includes HTTP processing, automation and two frame callbacks. It cannot isolate network latency. These boundaries differ from a remote feature store and separate explainer. The earlier Day 12 retrieval goal of 20 ms is stricter than the Day 14 allocation. This local clock exceeds 20 ms and the actual service miss remains.
+
+The [checker](../../../deployment/studio/check.py) computes each residual on paired rows **before** sorting. For example, the outside p95 is 36.011 ms. Subtracting 33.635 from 66 would give the wrong answer. An [automated check](../../../tests/test_studio_check.py) binds the report's p95s to the saved rows. No tuning followed this measurement.

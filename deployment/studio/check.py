@@ -13,6 +13,7 @@ from mlops.bundle import require
 
 QUALITY = ROOT / "quality_v1"
 WARM = ("blend", "boost", "distinct", "discover")
+CHROME = "159.0.8154.59"
 SOURCES = {
     "scripts/studio_browser.cjs",
     "docs/studio_protocol.md",
@@ -48,6 +49,8 @@ def timings(report):
             "complete",
         }
         and report["version"] == "studio/1"
+        and report["chrome"] == CHROME
+        and report["playwright"] == "1.57.0"
         and report["complete"] is True
         and report["errors"] == 0
         and set(report["sources"]) == SOURCES
@@ -81,7 +84,10 @@ def timings(report):
             and row["cached"] is repeat
             and row.get("repeat", False) is repeat
             and row.get("case", 0) == number
-            and all(math.isfinite(row[k]) and row[k] > 0 for k in clocks)
+            and all(
+                type(row[k]) in (int, float) and math.isfinite(row[k]) and row[k] > 0
+                for k in clocks
+            )
             and row["browser_ms"] >= row["server_ms"],
             "Invalid request observation",
         )
@@ -97,6 +103,59 @@ def timings(report):
                 for q in (50, 90, 95, 99)
             }
         require(len(rows) == 30 and report["summary"][name] == stats, "Timing mismatch")
+
+
+def phases(report):
+    """Subtract clocks within each request, then sort the resulting residuals."""
+    require(
+        set(report) == {"source", "protocol", "build", "rows", "chrome", "complete"}
+        and report["source"] == file_hash("scripts/studio_phases.cjs")
+        and report["protocol"] == file_hash("docs/studio_phases_protocol.md")
+        and report["build"] == file_hash(ROOT / "studio_v1/browser.json")
+        and report["chrome"] == CHROME
+        and report["complete"] is True
+        and len(report["rows"]) == 30,
+        "Stage trace provenance",
+    )
+    stages = ("retrieval_ms", "feature_ms", "ranking_ms", "display_ms")
+    values = {
+        name: []
+        for name in (
+            *stages,
+            "server_ms",
+            "browser_ms",
+            "other_server_ms",
+            "outside_ms",
+        )
+    }
+    clocks = {*stages, "server_ms", "browser_ms"}
+    for row in report["rows"]:
+        require(
+            set(row) == clocks | {"route", "ready", "cached", "fallback"}
+            and row["route"] == "blend"
+            and row["ready"] is True
+            and row["cached"] is False
+            and row["fallback"] is False
+            and all(
+                type(row[k]) in (int, float) and math.isfinite(row[k]) and row[k] > 0
+                for k in clocks
+            ),
+            "Invalid phase row",
+        )
+        for name in clocks:
+            values[name].append(row[name])
+        other = row["server_ms"] - sum(row[k] for k in stages)
+        outside = row["browser_ms"] - row["server_ms"]
+        require(other >= 0 and outside >= 0, "Inconsistent clocks")
+        values["other_server_ms"].append(other)
+        values["outside_ms"].append(outside)
+    return {
+        name: [
+            round(sorted(seq)[math.ceil(p * len(seq) / 100) - 1], 3)
+            for p in (50, 90, 95, 99)
+        ]
+        for name, seq in values.items()
+    }
 
 
 def check_freeze():
@@ -243,6 +302,7 @@ def main():
         ("Frozen sources and original evaluation identifiers", check_freeze),
         ("EXP-114 to 119 and research cards", check_research),
         ("EXP-120 browser measurements", lambda: timings(read("studio_v1/browser"))),
+        ("EXP-121 stage breakdown", lambda: phases(read("studio_v1/phases"))),
     ]
     if args.private:
         checks.append(
