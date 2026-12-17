@@ -16,6 +16,10 @@ On the prepared Mac, double-click [Start-Studio.command](../scripts/Start-Studio
 
 If the worker is busy or takes more than 250 ms, Studio labels the popular alternatives. Retry for personalized inputs. A connection or verification error clears the previous choices. Keep the tab open, restart the launcher and use **Reset**. If the verified private bundle is unavailable, use the [saved results](../experiments/results/studio_v1/REPORT.md). The [Day 14 demo](http://127.0.0.1:8505/), [reference](http://127.0.0.1:8501/) and [archived classroom walkthrough](http://127.0.0.1:8502/) have a separate [launcher](../scripts/Start-Walkthrough.command). The optional live classroom route is unnecessary.
 
+## Current Balanced implementation
+
+The launcher uses [exact partial selection](../deployment/studio/selection.py). It keeps the full catalog and changes how the first 1,000 neural candidates are selected and fused. [EXP-122](../experiments/results/studio_v1/selection.md) checked every candidate list and all five pairs on 200 requests. Run `.venv/bin/python -m deployment.studio.profile_selection` to verify the saved clocks without inference. If the new adapter is unavailable, run `scripts/studio.sh --original --port 8516` and open [the original editor](http://127.0.0.1:8516/). Browser saves are specific to the port. Return to 8506 for existing saves.
+
 ## What the app serves
 
 | Selection | Actual algorithm | Evidence boundaries |

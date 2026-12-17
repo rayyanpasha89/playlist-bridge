@@ -68,3 +68,19 @@ def test_experiment_order_and_clock_boundaries():
         summary(cpu[:-1], browser)
     with pytest.raises(ValueError, match="clocks"):
         summary(cpu, [[10, 4, 15]] * 20)
+
+
+def test_sealed_profile_and_published_results():
+    import json
+
+    from deployment.studio.profile_selection import ROOT, verify
+
+    report = json.loads((ROOT / "selection.json").read_text())
+    clocks = verify(report)
+    assert clocks["all"]["original_retrieval"][1] == 17.4729
+    assert clocks["all"]["partial_retrieval"][1] == 3.5757
+    assert clocks["web"]["browser"][1] == 49.3
+    assert clocks["paired_ci95"] == [12.4151, 12.5443]
+    report["browser"]["rows"][0].append("private")
+    with pytest.raises(ValueError, match="shape"):
+        verify(report)

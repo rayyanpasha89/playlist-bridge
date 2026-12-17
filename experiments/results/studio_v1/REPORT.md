@@ -1,5 +1,7 @@
 # EXP-120 · Can the local editor show five choices within 300 ms?
 
+[Current Balanced implementation and paired timings · EXP-122](selection.md)
+
 **Yes, in this rehearsal.** All 300 measured builds returned five pairs on the requested route with no automatic fallback. The slowest fresh-route browser p95 was 64.7 ms on this Mac. A fresh page took 80.7 ms to show the default bridge after model startup. **This is an engineering measurement.** It says nothing about whether the choices sound good or a private cloud host would meet its budget.
 
 [Protocol b23d52d](../../../docs/studio_protocol.md) · [browser runner 0f3527a](../../../scripts/studio_browser.cjs) · [timing rows and source hashes](browser.json) · [read-only audit](../../../deployment/studio/check.py) · [local guide](../../../docs/studio.md)

@@ -4,7 +4,9 @@
 
 Deliver a usable, verified local editor and a safe public source release. Preserve the frozen evaluation, investigate the [Stage 1 latency miss](studio_retrieval_protocol.md), keep the [three-stage audit](final_stage_audit.md) and [value test](studio_value.md) verifiable, and provide a portable offline evidence kit. Publish reviewed code and aggregate evidence to GitHub. Recheck the existing classroom systems during approved hours. Joint hosting still requires an assigned private host, covered operations and a permitted route. No new infrastructure, participant collection or slides in this delivery.
 
-## December 17 evening · Local engineering complete through EXP-121
+[EXP-122](../experiments/results/studio_v1/selection.md) met the local retrieval and browser timing goals and preserved all 200 displays. The standard launcher now uses the new path. The measured classroom search miss remains open.
+
+## Earlier local engineering through EXP-121
 
 - **Product.** [Studio](studio.md) has local catalog search, explanations, six routes, editable suggestions, browser saves and text export. Keep [the Day 14 client](../experiments/results/day14_v1/REPORT.md) and earlier CPU demos as fallbacks. The [browser report](../experiments/results/studio_v1/REPORT.md) covers 300 builds and 30 additional component traces. Local browser performance met the Day 14 goal. Retrieval still exceeds the Day 12 target.
 - **Quality.** [EXP-114–119](../experiments/results/quality_v1/final_checks.md) close the lyric, playlist, transfer, listwise, history and variety questions for these samples. Retain the full denominators and the frozen reference. No further tuning on examined samples. A future release needs an independently specified evaluation.

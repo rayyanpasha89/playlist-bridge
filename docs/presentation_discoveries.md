@@ -326,3 +326,7 @@ Deep search found 35.91% of hidden songs where the chosen endpoints shared a tra
 ## F81 · The server can finish well before the screen updates
 
 In [30 uncached Balanced builds](../experiments/results/studio_v1/REPORT.md#exp-121--where-does-the-time-go), the timed handler took 33.635 ms p95 and the browser took 66.0 ms p95. Compute the difference on each request before sorting to get the outside-handler p95 of 36.011 ms. HTTP, browser automation and frame scheduling all contribute. The local browser met the Day 14 budget while retrieval at 28.900 ms missed Day 12's 20 ms goal.
+
+## F82 · Finding the cutoff avoids sorting the entire catalog
+
+[EXP-122](../experiments/results/studio_v1/selection.md) kept the same 85,051 songs, ordered pools and displayed explanations for all 200 requests. Choosing the first 1,000 by score and sorting only those survivors, then fusing just the candidate union, reduced local retrieval p95 from 17.47 to 3.58 ms. The paired baseline also cleared 20 ms in this run. The earlier 28.90 ms browser-stage measurement used different requests. No accuracy improvement follows from a faster search.

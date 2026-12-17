@@ -2,7 +2,7 @@
 
 **Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
 
-Evidence through EXP-121, December 17. [Studio](studio.md) · [Course audit](final_stage_audit.md) · [Original demonstration](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+Evidence through EXP-122, December 17. [Studio](studio.md) · [Course audit](final_stage_audit.md) · [Original demonstration](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
 
 ## Abstract
 
@@ -191,6 +191,7 @@ The two-sided harmonic mean and one-sided tag selection used the same eligible s
 | [Day 14 browser](../experiments/results/day14_v1/REPORT.md), 30 follow-ups per preset | 61.3 ms p95 for known songs and 48.8 ms for tag inputs | One frame callback after the result marker |
 | [Studio browser](../experiments/results/studio_v1/REPORT.md), 300 builds, six routes | All 300 produced five choices without automatic fallback. Highest fresh-route p95 64.7 ms. First navigation after boot 80.7 ms | Two frame callbacks. Immediate song repeats reported separately. One local browser with serial requests |
 | [Studio Balanced stages](../experiments/results/studio_v1/REPORT.md#exp-121--where-does-the-time-go), 30 other uncached builds | Retrieval 28.900, features 1.439, ranking .674, display 1.504, timed handler 33.635 and browser 66.0 ms p95 | Browser clears 300 ms. Retrieval exceeded Day 12's 20 ms figure. Compute residuals within each request |
+| [EXP-122 · current Balanced](../experiments/results/studio_v1/selection.md) | Exact answers, ranks and contributions on 200/200 paired CPU requests. Retrieval p95 **17.47 → 3.58 ms**. Separately, 20/20 fresh builds, in-app retrieval p95 **6.32 ms** and browser p95 **49.3 ms**. | Meets the local 20 ms and 300 ms comparisons. Neither a quality gain nor a joint AWS measurement. |
 
 **Online feature check.** The [local parity test](../tests/test_studio.py) compared all five additive contributions and policy scores on 800 candidate entries from four unlabeled requests. Candidate-only computation and full-catalog lookup agreed exactly, including for inputs without tags. This checks the Day 13 serving shortcut. It says nothing about two different retrieval policies producing identical candidate lists.
 
