@@ -1,10 +1,23 @@
 # Playlist Bridge Studio
 
+The primary December 18 experience is [Discover and Lab](acceptance.md) on 8508. This guide covers the two preserved alternatives.
+
 **[Open the editor](http://127.0.0.1:8506/) · [Saved mixes](http://127.0.0.1:8506/#saved) · [How it works](http://127.0.0.1:8506/#evidence)**
 
 Studio is a local tool for someone building a playlist. Pick an opening and closing track and compare five two-song bridges. The catalog contains 85,051 songs from historical playlists. Studio exports a text track list. Audio, streaming account access and cloud sync are outside the prototype.
 
 Anyone with a browser can [try the separate web editor](https://rayyanpasha89.github.io/playlist-bridge/). It has 72 hand-selected examples, local additions, saved mixes, a calculator and research charts. Its [browser-side scoring rule](web_edition.md) is separate from Studio inference.
+
+## Local comparison
+
+For the comparison backup, open the [comparison edition](http://127.0.0.1:8507/) on the prepared Mac. Double-click [Start-Workshop.command](../scripts/Start-Workshop.command) if it is offline. It checks the process and port before reuse. Leave the launcher window open. Each server uses a different port and has separate browser saves. Keep the 8506 editor ready as a backup.
+
+1. Start with **Balanced**. The preset runs automatically. Choose **Why these songs?** for each song’s rank before and after scoring, then the pair’s place before and after artist diversity. A smaller rank number means an earlier result. The first pair stays first on the preset. Choose row 05 to see a pair move from ninth to fifth.
+2. Return to row 01 and choose **Compare & remix**. In **Deep search**, choose **Second pick** in row 01. You can keep the other song or choose another first pick. The two songs must differ. **Show ten distinct picks** offers the optional No repeats result. **Reset picks** restores your selection.
+3. Choose **Use this mix**, **Save mix** and **Saved**. A new combination has no model score. Under **Create**, choose **Moods & genres** and **Build my bridges** for the two preset tag sets. **Popular** needs no inputs.
+4. If a comparison fails, **Try again** once. The current pair stays in place. A missing rank trace leaves the original contributions visible. For a stopped service, use the launcher or the 8506 fallback. The **Make a mix** link in the extracted offline package uses the separate browser algorithm.
+
+The [comparison server](../deployment/studio/workshop.py) replays Balanced using the same worker, checks identities and scores for all five rows, then reports just the extra ranks. It has a separate cache of up to 128 traces. The 8506 timings do not cover this additional work. The [browser test](../scripts/workshop_browser.cjs) runs in disposable profiles with external requests blocked. See the [delivery checks](acceptance.md#local-demonstration) and [short speaking guide](presenter_guide.md).
 
 ## Start and recover
 

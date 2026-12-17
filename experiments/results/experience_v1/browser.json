@@ -1,0 +1,31 @@
+{
+  "n": 24,
+  "route": "blend",
+  "cached": 0,
+  "fallback": 0,
+  "percentiles": [
+    50,
+    95
+  ],
+  "method": "nearest-rank, Chromium reduced motion, click to two animation frames after five rows",
+  "browser_ms": [
+    48.6,
+    49.1
+  ],
+  "server_ms": [
+    22.316,
+    24.021
+  ],
+  "replay_ms": [
+    13.81,
+    15.004
+  ],
+  "model_ms": [
+    7.356,
+    7.954
+  ],
+  "retrieval_ms": [
+    3.978,
+    4.424
+  ]
+}

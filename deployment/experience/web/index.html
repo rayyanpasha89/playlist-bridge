@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100f18" />
+    <title>Playlist Bridge</title>
+    <link rel="icon" type="image/svg+xml" href="/sleeve.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body data-mode="home">
+    <a class="skip" href="#screen">Skip to main content</a>
+    <header>
+      <div class="wrap line">
+        <button id="home" class="brand" aria-label="Playlist Bridge home">
+          <svg viewBox="0 0 52 34" width="47" aria-hidden="true">
+            <path
+              d="M3 24Q16 -9 30 18T49 11M3 31Q16 -2 30 25T49 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle fill="var(--peach)" cx="16" cy="18" r="4" /></svg
+          >Playlist Bridge
+        </button>
+        <nav id="modes" aria-label="Mode" hidden>
+          <button data-go="discover">Discover</button
+          ><button data-go="lab">Lab</button>
+        </nav>
+        <button id="library" class="quiet" hidden>Library</button>
+      </div>
+    </header>
+    <main id="screen" class="wrap" tabindex="-1">
+      <section id="homePage" class="cover">
+        <div>
+          <div class="eyebrow">THE TWO-SONG MIX</div>
+          <h1>What plays<br /><em>in between?</em></h1>
+          <p>
+            Pick a first song and a last. Find two that bring them together.
+          </p>
+          <div class="ways">
+            <button data-go="discover" class="way">
+              <span
+                ><strong>Discover</strong><small>Start discovering</small></span
+              ><span>↗</span>
+            </button>
+            <button data-go="lab" class="way">
+              <span><strong>Lab</strong><small>Open research lab</small></span
+              ><span>↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="album" aria-hidden="true">
+          <div class="vinyl"></div>
+          <div class="jacket">
+            <img src="/sleeve.svg" alt="" /><b>Playlist<br />Bridge</b
+            ><span>01 — 04</span>
+          </div>
+        </div>
+      </section>
+      <section id="discoverPage" hidden>
+        <div id="builder"></div>
+        <section id="browse">
+          <div class="line">
+            <h2 id="shelfTitle">Find a song</h2>
+            <nav id="target" aria-label="Assign songs to">
+              <button data-end="0">Opening</button
+              ><button data-end="1">Destination</button>
+            </nav>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                type="search"
+                id="q"
+                placeholder="Song, artist or album"
+                aria-label="Search songs, artists or albums"
+                maxlength="80"
+                autocomplete="off"
+            /></label>
+            <select id="tag" aria-label="Style">
+              <option value="">All styles</option>
+            </select>
+            <select id="decade" aria-label="Decade">
+              <option value="0">All years</option>
+            </select>
+            <select id="sort" aria-label="Order">
+              <option value="popular">Popular first</option>
+              <option value="artist">Artist A–Z</option>
+              <option value="title">Title A–Z</option>
+              <option value="year">Newest first</option>
+            </select>
+          </div>
+          <div id="shelves" class="tools"></div>
+          <div id="found" role="status"></div>
+          <div id="catalog"></div>
+          <div id="pages" class="tools"></div>
+        </section>
+      </section>
+      <section id="labPage" hidden>
+        <div id="labHead"></div>
+        <div id="labContent"></div>
+      </section>
+      <div id="problem" role="alert" hidden></div>
+    </main>
+    <footer class="wrap line">
+      <span id="privacy">Your session stays in this browser.</span
+      ><button id="sampler" class="plain">Apple Music sampler ↗</button>
+    </footer>
+    <div id="player" hidden></div>
+    <audio id="audio" preload="metadata"></audio>
+    <dialog id="modal">
+      <button class="close" aria-label="Close dialog">×</button>
+      <div id="sheet"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

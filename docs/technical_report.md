@@ -2,7 +2,13 @@
 
 **Rayyan Pasha · Solo Sprint 6 capstone · December 18, 2026 defense**
 
-Evidence through EXP-122, December 17. [Studio](studio.md) · [Course audit](final_stage_audit.md) · [Original demonstration](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+Evidence through EXP-125, December 18. [Delivery status](acceptance.md) · [Studio](studio.md) · [Course audit](final_stage_audit.md) · [Original demonstration](sprint_demo.md) · [Model card](model_card_warm_v1.md) · [Instructor checklist](sprint_readiness.md) · [Full tournament](../experiments/results/quality_v1/tournament.csv)
+
+## December 18 update
+
+[Discover and Lab](acceptance.md) use one request for the listener and technical views. The primary UI runs on the prepared Mac. Its two-stage replay verified the public example pair and the local Chrome p95 was 49.1 ms across 24 fresh builds. [Listening](playback.md) is edition-specific. Studio and the comparison edition remain available.
+
+[EXP-123–125](../experiments/results/v2_123/REPORT.md) preserved the check set and all misses. The common union reached 1,451 of 2,644 targets before truncation. Context, rolling sequence and combined music features retained 443, 455 and 461 at 100 respectively. The primary gain of 0.68 percentage points had a paired creator-cluster interval of −0.22 to +1.54. The multimodal arm lost all five baseline exact recoveries. Joint decoding moved visible hits from 45 to 49 of 1,322 with uncertain improvement. Neither met the advancement criteria. No protected release was retested.
 
 ## Abstract
 
@@ -97,7 +103,8 @@ The Day 13 comparison shares a digest of **90,000 ordered candidates** from Day 
 
 | Ranker | Hits at ten | P@10 | NDCG@10 | Interpretation |
 |---|---:|---:|---:|---|
-| Raw RRF | 31 | .00344 | .02091 | Scale-free baseline |
+| Raw RRF | 31 | .00344 | .020915 | Original search order before pairs |
+| Rank product | 29 | .00322 | .019658 | Basic pairs without a learned ranker |
 | Cornac BPR | 13 | .00144 | .00668 | Implicit curator selections provide weak standalone ranking |
 | Neural score | 27 | .00300 | .01353 | Within-pool performance differs from retrieval |
 | Transferred pair tree | 20 | .00222 | .00898 | Training and serving candidate distributions differ |
@@ -105,7 +112,7 @@ The Day 13 comparison shares a digest of **90,000 ordered candidates** from Day 
 | Fitted logistic stack | 40 | .00444 | .02367 | Precision rose by .00100 [.00011, .00200] |
 | Blend with artist MMR | 41 | .00456 | .02429 | More variety, small loss of discounted gain |
 
-After per-pool min–max scaling the blend weights are 35% neural, 30% curator, 15% tag, 10% BPR and 10% reciprocal rank. Redistribute missing weights. Low endpoint support or missing CF triggers 70% tags and 30% rank. The independently fitted logistic model uses 13 features and just 400 positives among 300,000 prefix-generated entries. Brier score .0011791 versus .0011875 for a constant prediction shows limited improvement. The label is conditional historical recovery. Rescaling does not calibrate listener preference.
+After per-pool min–max scaling the blend weights are 35% neural, 30% curator, 15% tag, 10% BPR and 10% reciprocal rank. The scorer redistributes missing weights. Only the optional switching policy uses 70% tags and 30% rank if either endpoint occurs in fewer than ten training playlists or collaborative filtering is unavailable. Balanced uses the blend and artist reranking directly. The independently fitted logistic model uses 13 features and just 400 positives among 300,000 prefix-generated entries. Brier score .0011791 versus .0011875 for a constant prediction shows limited improvement. The label is conditional historical recovery. Rescaling does not calibrate listener preference.
 
 The blend gained .00111 [0, .00222] in precision. The NDCG changes were +.00373 [−.00227, +.00994] for the blend and +.00276 [−.00292, +.00892] for logistic. These exploratory intervals use 2,000 paired whole-query resamples with seed 42. None of the original 14 policies recovered an exact pair in five. EXP-116 below evaluated one additional transfer policy. See [all variants including frequency penalties](../experiments/results/sprint6_v1/ranking.csv).
 
@@ -195,6 +202,10 @@ The two-sided harmonic mean and one-sided tag selection used the same eligible s
 | [Studio Balanced stages](../experiments/results/studio_v1/REPORT.md#exp-121--where-does-the-time-go), 30 other uncached builds | Retrieval 28.900, features 1.439, ranking .674, display 1.504, timed handler 33.635 and browser 66.0 ms p95 | Browser clears 300 ms. Retrieval exceeded Day 12's 20 ms figure. Compute residuals within each request |
 | [EXP-122 · current Balanced](../experiments/results/studio_v1/selection.md) | Exact answers, ranks and contributions on 200/200 paired CPU requests. Retrieval p95 **17.47 → 3.58 ms**. Separately, 20/20 fresh builds, in-app retrieval p95 **6.32 ms** and browser p95 **49.3 ms**. | Meets the local 20 ms and 300 ms comparisons. Neither a quality gain nor a joint AWS measurement. |
 
+**Local comparison edition.** On the prepared Mac, [port 8507](http://127.0.0.1:8507/) adds a [checked replay](../deployment/studio/workshop.py) to Balanced. For the preset, the two tracks in the first pair start third and tenth in separate lists. Both score first in their own gap and the pair stays first after diversification. These are illustrative ranks on a new request without labels. The replay verifies all five pair identities and scores against the served answers before exposing the intermediate ranks. Pair positions and individual song ranks answer different questions.
+
+**Creator control.** [Compare & remix](studio.md#local-comparison) holds the endpoints fixed, loads the two rankers sequentially and lets a creator replace one pick. A new combination loses the original score. Ten distinct picks remain optional. The user can export a text list or keep it in that browser. The extra replay and interaction have no latency benchmark. The 49.3 ms result belongs to port 8506.
+
 **Online feature check.** The [local parity test](../tests/test_studio.py) compared all five additive contributions and policy scores on 800 candidate entries from four unlabeled requests. Candidate-only computation and full-catalog lookup agreed exactly, including for inputs without tags. This checks the Day 13 serving shortcut. It says nothing about two different retrieval policies producing identical candidate lists.
 
 The small [transport profile](../experiments/results/sprint6_v1/transport.json) reports reused parallel medians of 444.18 ms search and encoding, 22.35 ms features, .54 ms ranking and 1.33 ms policy and explanations. Median lexical and ANN HTTP times were 199.69 and 213.35 ms. Service processing was 161 and 171 ms, while request encoding and response decoding were much smaller. Client residuals include TLS, buffers, scheduling and transport. Pure wire time is unidentified.
@@ -253,6 +264,8 @@ These papers motivate components. All numerical performance claims above refer t
 
 ## Addendum · What the classroom ranker put on screen
 
-[EXP-111 and EXP-112](../experiments/results/sprint6_v1/REPORT.md) isolate two differences. First, the first ten distinct songs per position can span more than five pairs. The compact CPU route received the identical 90,000 classroom entries and reproduced the recorded aggregate metrics. Its blend plus artist MMR found 41 positions at ten, versus 29 after Day 12 pair decoding. Across the five actual alternatives, success moved from 17 to 18 of 450 playlists, a gain of 0.22 percentage points [−1.60, +2.00]. A playlist counts once if either target is correctly placed.
+[EXP-111 and EXP-112](../experiments/results/sprint6_v1/REPORT.md) isolate two differences. First, the first ten distinct songs per position can span more than five pairs. The compact CPU route received the identical 90,000 classroom entries and reproduced the recorded aggregate metrics. The raw lists had 31 top-ten hits. Basic pair ordering yielded 29, the blend 41 and the blend with artist MMR 41. Across the five visible rows, 17 playlists had a correct position after basic pairing, 19 with the blend, and 18 after adding MMR. From basic pairing to blend with MMR that is 17 to 18 of 450 playlists, a gain of 0.22 percentage points [−1.60, +2.00]. A playlist counts once if either target is correctly placed.
+
+Of 450 playlists, both answers existed in the warm catalog for 390. Both appeared in the combined source lists for just 83, survived the top-100 cutoff for 24 and made the first 100 ordered pairs for five. None appeared as a complete pair in the five displayed rows. The largest recoverable loss came before ranking.
 
 Second, all 38 displaced HNSW hits were unsupported by the other two lists. On 654 positions with two hidden artists outside the endpoint artists, adding text to HNSW retained 45 hits versus 64 with the graph. The difference of −2.91 points [−4.43, −1.50] is conditional on this reused panel. Neither adding text nor adding the graph alone improved joint recovery here. These data motivate studying preservation of vector-only discoveries on training data. The answer-defined subgroup cannot direct live requests. Keep the existing policy. [Classroom outcomes](../experiments/results/sprint6_v1/walkthrough.html)
