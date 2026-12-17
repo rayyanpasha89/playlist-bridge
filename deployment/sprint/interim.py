@@ -98,12 +98,15 @@ def graph_cells(scope, anchor):
     vertex = graph_id(scope, anchor)
     scoped = f".has('pb_scope','{scope}')"
     base = f"g.V('{vertex}')" + scoped
+    # A single limit on all edges can return only tags for a high-degree song.
+    branches = ",".join(
+        f"__.outE('{label}'){scoped}.limit({limit})"
+        for label, limit in (("NEXT_TRACK", 3), ("PERFORMED_BY", 1), ("HAS_TAG", 3))
+    )
     return {
         "Bounded graph path": "%%gremlin\n"
         + base
-        + ".outE('NEXT_TRACK','HAS_TAG','PERFORMED_BY')"
-        + scoped
-        + ".limit(8).inV()"
+        + f".union({branches}).inV()"
         + scoped
         + ".path()",
         "Directed neighbours": "%%gremlin\n"

@@ -126,7 +126,7 @@ def search_view():
     st.success(
         f"Verified at {r['time']} · {r['count']:,} documents · OpenSearch {r['version']}"
     )
-    st.code(r["index"], language=None)
+    st.caption("Verified the assigned warm index. The private index name is hidden.")
     with st.expander("Actual index settings and mapping"):
         st.json(r["mapping"], expanded=True)
         st.json(r["query"])
@@ -234,12 +234,16 @@ elif view == "Neptune":
             st.caption(
                 "Local fixture matched in Neptune. Weights count observed next-song transitions. The live path may return a different subset."
             )
-            st.caption(
-                "Copy one cell into your assigned graph notebook. Use Shift+Enter. Choose Graph for the path. Full label counts can be slow."
-            )
-            for title, cell in cells.items():
-                st.write(title)
-                st.code(cell, language="groovy", wrap_lines=True)
+            if st.toggle(
+                "Show private Workbench queries only while sharing is paused",
+                key="private_queries",
+            ):
+                st.caption(
+                    "Copy the bounded path into the assigned graph console. Press Shift+Enter and choose Graph. Full label counts can be slow."
+                )
+                for title, cell in cells.items():
+                    st.write(title)
+                    st.code(cell, language="groovy", wrap_lines=True)
 elif view == "Stage 1":
     st.subheader("Stage 1 · retrieve 100 candidates per gap")
     st.write(

@@ -2,7 +2,7 @@
 
 **Rayyan Pasha · Professor review · 3 minutes**
 
-Keep this page on your own screen. Share only the window you are explaining.
+For the latest [Day 14 walkthrough](professor_walkthrough.md#start-here-for-day-14), start on [8505](http://127.0.0.1:8505/). This shorter version ends on the original model. Keep this page on your own screen. Share only the window you are explaining.
 
 ## 1 · [GitHub repository](https://github.com/rayyanpasha89/playlist-bridge)
 
@@ -28,8 +28,8 @@ Point to `pb_bm25`, `knn_vector` and `hnsw`. Show the [warm row on GitHub](https
 
 Point to `NEXT_TRACK`. Pause sharing for sign-in and notebook navigation. Use the approved weekday window, 9 AM to 7 PM IST through December 18, 2026.
 
-1. **Notebooks** → assigned Sprint 6 Workbench → if **InService**, **Open JupyterLab**. Open only your assigned capstone folder and a blank code cell in a graph notebook.
-2. Copy **Bounded graph path** from [the private helper](http://127.0.0.1:8504/?section=Neptune), including `%%gremlin`. Paste into the cell. Press **Shift + Enter** once. Choose **Graph** if offered.
+1. **Notebooks** → assigned Sprint 6 Workbench → if **Ready**, **Actions → Open JupyterLab**. Go straight to your assigned capstone folder. Use the existing Graph output or choose **+ → Console → Python 3**.
+2. Turn on **Show private Workbench queries** in [the private helper](http://127.0.0.1:8504/?section=Neptune). Copy **Bounded graph path**, including `%%gremlin`, then switch it off. Paste into the console. Press **Shift + Enter** once. Choose **Graph** if offered.
 3. Show the result only. Point to one arrow and read its label. Never use **Run All** or a loader cell.
 
 “This dot is a song. NEXT_TRACK points to a song that came next in a playlist. PERFORMED_BY links it to an artist. HAS_TAG gives us a description.”

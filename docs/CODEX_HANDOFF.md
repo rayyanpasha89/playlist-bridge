@@ -1,6 +1,12 @@
 # Codex continuation handoff · December 17, 2026
 
-## Current checkpoint through EXP-112
+## Day 14 · current professor walkthrough
+
+Begin with [Click and say](professor_walkthrough.md#start-here-for-day-14) and the [projector handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). The private, locally generated guide is in output/pdf under the name Playlist-Bridge-Click-and-Say.local.pdf. Start on page 3, keep page 9 private and use page 16 if time is short. [EXP-113](../experiments/results/day14_v1/REPORT.md) measured both presets in a fresh tab. Preserve the timing log.
+
+Check `scripts/Start-Walkthrough.command --check` before any launch. The main demonstration is now 8505 with CPU API 8515. The separate 8501 reference, 8502 saved review and optional read-only 8504 still work. Morning live checks covered both services separately, including the scoped seven-link Graph result. Never assume the Workbench is still connected. The [runbook](deployment_window_runbook.md#december-17-morning-check) explains the fallback. Preserve the release, service loads, validation reserve and study. Do not publish or collect responses. The real-UI suite passed 289 tests in 83.75 seconds and the 19 defense checks passed.
+
+## Earlier checkpoint through EXP-112
 
 Start with the [short professor script](professor_walkthrough.md), [two-page presenter copy](../output/pdf/Playlist-Bridge-Walkthrough.pdf) and [classroom chart](../experiments/results/sprint6_v1/walkthrough.html). Check the current 8501, 8502 and optional 8503 loopback processes before any launch. Port 8502 is saved evidence. The Mac-only helper in the short script starts a separate 8504 read-only interface during classroom hours. No classroom request is necessary for rehearsal.
 

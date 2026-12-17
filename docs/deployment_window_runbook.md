@@ -30,9 +30,11 @@ At 09:00:18 IST the [read-only demo](../deployment/sprint/interim.py) validated 
 
 These are single observations from a readiness check. Both missed 20 ms. The vector delay was largely inside the server. This check cannot establish a cause, warm percentiles or changes in quality. Preserve the [original benchmark](../experiments/results/sprint6_v1/REPORT.md). During a demo wait for the first result before touching the form again.
 
-The console required a separate IAM sign-in. Search success gives no evidence of current Neptune availability. Use [EXP-78](../experiments/results/sprint6_v1/REPORT.md#exp-78--private-graph) for historical verification unless a fresh scoped read has succeeded. Do not submit a load to demonstrate graph availability.
+Around 09:22 IST the existing classroom Workbench was Ready. A separate scoped read matched all four vertex and five edge labels in [EXP-78](../experiments/results/sprint6_v1/REPORT.md#exp-78--private-graph), totaling 175,722 vertices and 2,868,316 edges. One eight-edge limit returned tags alone. Limiting each relation separately produced three directed transitions, one artist and three tags in the Graph tab. The local [query builder](../deployment/sprint/interim.py) matches that private cell. The earlier 900 neighbour comparisons remain the historical parity evidence. No loader submission, upload or service start occurred during this check.
 
-The [full walkthrough generator](../scripts/presenter_guide.py) uses the archived result tables and opens no connections. It produces a private, Git-ignored presenter PDF. The [short script](open_and_show.md) remains available without ReportLab. Keep the assigned notebook name, folder and private query off the projector.
+At 09:36 IST the read-only OpenSearch form displayed its verified timestamp and both five-row results. These checks are point-in-time observations. For a subsequent talk, confirm a current result before calling it live. Workbench may idle out after 60 minutes. Privately choose the assigned Ready instance and **Actions → Open JupyterLab**. If unavailable, go to [saved evidence](http://127.0.0.1:8502/?section=Neptune). Do not restart a service, ingest data or run a loader as part of this demonstration.
+
+The [Day 14 presenter guide](../scripts/walkthrough_live.py) supersedes the earlier PDF. Share only the [three-page handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). The [older walkthrough generator](../scripts/presenter_guide.py) uses the archived result tables and opens no connections. It produces a private, Git-ignored presenter PDF. The [short script](open_and_show.md) remains available without ReportLab. Keep the assigned notebook name, folder and private query off the projector.
 
 ### Local fallback
 

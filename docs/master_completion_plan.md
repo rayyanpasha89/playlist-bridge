@@ -1,5 +1,9 @@
 # Playlist Bridge — master completion plan v1
 
+### December 17 · Day 14 walkthrough
+
+Lead with [the two live examples](professor_walkthrough.md#start-here-for-day-14), demonstrate the separate classroom systems, then use the [timing and results handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). EXP-111 and EXP-112 explain why the rank improvements barely reach the screen. EXP-113 verifies local response times only. Keep the remote miss visible. The presenter still owns the timed delivery and faculty review. No model or release change.
+
 ### December 17 · Decision after EXP-110
 
 Keep the release decision closed. [EXP-109](../experiments/results/quality_v1/artist_ceiling.json) bounds what recording changes alone can fix. [EXP-110](../experiments/results/quality_v1/cold_discovery.json) verifies metadata-only display and rejects the proposed acoustic improvement. Use the [optional demo](sprint_demo.md#optional-cold-song-demonstration) only if the instructor asks about new items. The 15-minute core remains unchanged. Actual preference, external hosting and delivery are separate decisions. Preserve the listener deck and all unused sources.

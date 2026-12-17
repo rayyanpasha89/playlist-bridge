@@ -2,21 +2,41 @@
 
 Rayyan Pasha · Sprint 6 · December 17–18, 2026
 
+## Start here for Day 14
+
+Use the [projector copy](../output/pdf/Playlist-Bridge-Day14-Timing.pdf) for the measurements, service code and original results. Keep the private click-and-say guide on the presenter screen. Its pages 3 and 4 cover the two live examples, 5–8 cover GitHub and AWS, 9 is for private recovery, 10–13 cover results and 15 has short answers. Page 16 is the one-minute version.
+
+On the presentation Mac, [Start-Walkthrough.command](../scripts/Start-Walkthrough.command) checks the local project processes and starts missing offline components. Keep its terminal open and private. The optional classroom helper below is separate. If all services are already running, go straight to a fresh [Day 14 tab](http://127.0.0.1:8505/). Leave feedback off.
+
+| Click or show | Say |
+|---|---|
+| Known songs → keep **Fake Plastic Trees Radiohead** and **The Scientist Coldplay** → **Build five bridges** | “I pick the start and end. The app gives me five ways to fill the two gaps.” |
+| Bridge 1 → first reason → counts under the pair | “The model used patterns in earlier playlists. The numbers count each step. Zero means I never saw that step in training.” |
+| **See the API response** below Bridge 5 | “The server sends the songs, scores, reasons and times together. The score helps sort songs. It is not a probability.” |
+| **Cold start** → keep **ambient, piano** and **indie, rock** → **Build five bridges** | “A new listener can describe the music instead. I have no outside songs to check, so the two outside counts say unknown.” |
+| **How fast was it?** → [timing handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf), pages 1 and 2 | “This click is one example. Over 30 repeats per mode my local browser P95 was 61.3 and 48.8 milliseconds. The older remote search run with a local graph missed my goal.” |
+| [Repository](https://github.com/rayyanpasha89/playlist-bridge) → [data](http://127.0.0.1:8502/?section=Data%20preparation) → OpenSearch → Neptune → [Stage 1](http://127.0.0.1:8502/?section=Stage%201) → [Stage 2](http://127.0.0.1:8502/?section=Stage%202) | “Now I’ll show the separate classroom evaluation. We can check what happens to the same songs at each step.” |
+
+**Keep the models straight.** The current local app retrieves with an exact MLP and local graph, then applies the Day 13 blend and artist MMR. The classroom comparison uses OpenSearch BM25, ANN and a graph replay verified against Neptune. The original app on 8501 is a separate frozen-reference demonstration. Recent changes are local. The code excerpts in the new handout match the local source.
+
+**If something goes wrong.** A popularity warning means the worker was busy or timed out. Read that warning and skip the normal example counts. If the local app is unavailable, use pages 2 and 3 of the handout. Say which results are saved. Keep AWS account details, terminal, private graph text and feedback controls off screen.
+
 ## Before sharing | Allow five minutes
 
-- **Tab 1 · [Recommendation demo](http://127.0.0.1:8501)**. Choose **Reference**, enter **Radiohead** and **Coldplay** and keep the first result in each box. Leave **100** candidates and **0.25** diversity. Check **Compare with opening-track baseline** and click **Generate bridges**. Leave **Bridge 1** visible. Expand **Why these candidates?** during the talk.
+- **Tab 1 · [Day 14 demo](http://127.0.0.1:8505/)**. Open a fresh tab. Keep **Known songs** selected and leave the example fields filled. Open the [projector copy](../output/pdf/Playlist-Bridge-Day14-Timing.pdf) in its own tab.
+- **Optional reference tab · [Original recommendation demo](http://127.0.0.1:8501)**. Choose **Reference**, enter **Radiohead** and **Coldplay** and keep the first result in each box. Leave **100** candidates and **0.25** diversity. Check **Compare with opening-track baseline** and click **Generate bridges**. Leave **Bridge 1** visible. Expand **Why these candidates?** during the talk.
 - **Tab 2 · [GitHub repository](https://github.com/rayyanpasha89/playlist-bridge)**. Start at the root. Open [SCHEMA.md](https://github.com/rayyanpasha89/playlist-bridge/blob/main/SCHEMA.md) and the [published service report](https://github.com/rayyanpasha89/playlist-bridge/blob/main/experiments/results/sprint6_v1/REPORT.md) in background tabs. The public baseline was d686916 when checked. Identify later experiments as local work.
 - **Tab 3 · [Walkthrough](http://127.0.0.1:8502)**. Start on **Data preparation**. The sidebar follows the talk. This tab uses saved classroom evidence and works without AWS. Keep the [two-page results brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) available.
 - **Tab 4 · [OpenSearch in Mumbai](https://ap-south-1.console.aws.amazon.com/aos/home?region=ap-south-1)**. Sign in privately. If permitted, select **Domains** and the assigned classroom search domain. Domain status alone cannot prove index contents. Use the [saved index mapping](http://127.0.0.1:8502/?section=OpenSearch) or the read-only live tab below for the actual demonstration. Skip the console if access is denied.
-- **Tab 5 · [Neptune notebooks in Mumbai](https://ap-south-1.console.aws.amazon.com/neptune/home?region=ap-south-1#notebooks:)**. Select the assigned existing Sprint 6 Workbench. If **InService**, choose **Open JupyterLab** and go straight to the assigned capstone folder. Prepare a blank graph notebook cell before sharing. Show the result area only. Avoid browsing shared files or running a loader notebook.
+- **Tab 5 · [Neptune notebooks in Mumbai](https://ap-south-1.console.aws.amazon.com/neptune/home?region=ap-south-1#notebooks:)**. Select the assigned existing Sprint 6 Workbench. If **Ready**, choose **Actions → Open JupyterLab** and go straight to the assigned capstone folder. Reuse the existing Graph result if available. For a new prompt choose **+ → Console → Python 3** privately. Show the result area only. Avoid browsing shared files or running a loader notebook.
 
 **Private live option.** During the approved weekday window, 09:00–19:00 IST through December 18, open Finder, press Command + Shift + G and go to `~/playlist-bridge/artifacts/interim-review`. Double-click **Open-Classroom-Review.command** once. Keep its terminal private and open. This local helper opens no AWS session by itself. The [live search page](http://127.0.0.1:8504/?section=OpenSearch) becomes available after the helper starts. Stop it with Control + C after the review. The [saved walkthrough](http://127.0.0.1:8502) remains independent.
 
 1. **Search.** Keep the two preset artists. Click **Run read-only search** once. Show the timestamp, 85,051 documents if verified, **Actual index settings and mapping**, BM25 matches and HNSW suggestions. Every live read targets the approved warm scope. If a count differs or a permission check fails, switch to the saved tab.
-2. **Graph.** In [live review → Neptune](http://127.0.0.1:8504/?section=Neptune), copy only **Bounded graph path**, including the first `%%gremlin` line. Paste privately into the assigned Workbench cell. Press Shift + Enter once and select **Graph** if available. A table is acceptable. This example is limited to eight edges. Use the saved scope totals for counts. Never click **Run All**, upload, change settings or retry a loader.
+2. **Graph.** While sharing is paused, go to [live review → Neptune](http://127.0.0.1:8504/?section=Neptune). Turn on **Show private Workbench queries**, copy only **Bounded graph path** including the first `%%gremlin` line and switch it off. Paste privately in the console. Press Shift + Enter once and select **Graph**. Show only its output. The example allows up to three next songs, one artist and three tags. Use the saved scope totals for counts. Never click **Run All**, upload, change settings or retry a loader.
 3. **Fallback.** If the kernel, sign-in or network fails, say “I’m showing the saved classroom verification. I haven’t confirmed current availability.” Go straight to **OpenSearch** or **Neptune** on port 8502. Avoid account menus, URLs containing private identifiers, terminal output, secrets and raw records on the projector. Workbench can stop after 60 idle minutes.
 
-## Five-minute script
+## Five-minute script for the original reference and classroom results
 
 ### 0:00–0:35 | Demo | Bridge 1
 

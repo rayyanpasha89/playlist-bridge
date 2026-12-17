@@ -65,6 +65,8 @@ The [blinded pilot](listener_study.md) compares the challenger with warm-v1, the
 
 ### 13:00–14:30 · Risks and recommendation
 
+For Day 14, show the [projector handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). Say “I timed the click until five choices appeared. With the model loaded, the local P95 was about 61 milliseconds for two known songs and 49 for a new listener using tags. I repeated one example in each mode. The remote path took much longer.”
+
 Select **Latency**. The first Mac profiles measured 37.07 ms local and 531.06 ms with remote search and local graph, across 200 warm requests each. A separate matched CPU optimization reduced p95 from 32.99 to 16.82 ms. The six forced cache hits bypassed search. No remote SLA claim. The warm index took 576 MB primary storage. The private CPU fallback needs about 189 MB of assets with the optional challenger.
 
 In **Quality experiment**, toggle discovery and generate again. Slates showing a tail song rose from 225 to 621 of 1,000 while artist diversity slipped .0053. The first four alternatives never changed. A diverse slate can still concentrate attention across sessions. Training frequency is only an exposure proxy. Explicitly decline a demographic fairness claim.

@@ -4,6 +4,14 @@ Use the existing Python 3.12 environment from the checkout root. The tested Stre
 
 **Shortest reliable walkthrough.** Stay local. Open the [two-page brief](../output/pdf/Playlist-Bridge-Defense-Brief.pdf) first and keep the [technical report](technical_report.md) for questions. The [interactive display comparison](../experiments/results/quality_v1/visible.html) has separate tabs for song positions, playlists and cross-artist playlists. It uses the second validation sample. The first sample supplies the dashboard loss diagram. Name the sample before switching.
 
+## Day 14 live demo
+
+Open [the two-preset script](professor_walkthrough.md#start-here-for-day-14). On the presentation Mac, `scripts/Start-Walkthrough.command --check` checks running processes and loopback health with no service starts. Without the flag it launches any absent local API, client, archived review and reference app. Keep that terminal private. The optional classroom helper on port 8504 is separate.
+
+The individual commands are `scripts/day14.sh api` and `scripts/day14.sh ui` in separate sessions. Confirm [ready](http://127.0.0.1:8515/v1/health) before using a fresh [client tab](http://127.0.0.1:8505/). Load the verified CPU bundle once. The browser connects to Streamlit, whose Python client calls a loopback JSON API with a per-session connection. [Schema](http://127.0.0.1:8515/v1/schema) and [measured scope](../experiments/results/day14_v1/REPORT.md) explain the data flow. No AWS profile, raw AOTM archive or MPS is required on this route. Keep the private catalog, model and precomputed Cornac factors on the Mac. No external listener access is configured.
+
+For reproducible PDFs on this Mac, set `PYTHONPATH=artifacts/interim-review/tools`, then run `.venv/bin/python -m scripts.day14_handout` or `.venv/bin/python -m scripts.walkthrough_live`. The tools directory contains ReportLab 4.5.3. The presenter copy uses existing private example labels when present. Its optional local display settings are PB_DEMO_NOTEBOOK and PB_DEMO_FOLDER. A different rendering must go to a new path via PB_TIMING_DRAFT or PB_CUE_DRAFT. Preserve prior copies and keep all presenter-specific files private.
+
 ## Short professor review
 
 Use the [five-minute script](professor_walkthrough.md) or [printable presenter notes](../output/pdf/Playlist-Bridge-Walkthrough.pdf). The offline walkthrough accepts direct links to [OpenSearch](http://127.0.0.1:8502/?section=OpenSearch), [Neptune](http://127.0.0.1:8502/?section=Neptune) and [Stage 2](http://127.0.0.1:8502/?section=Stage%202). In Stage 2 expand **Trace one example from retrieval to display**. The aliases refer to one saved request. This trace uses the original measured OpenSearch lists, while the main local app uses exact neural retrieval. The two routes can return different songs. A live walkthrough stays separate on port 8504 when started with the private helper. No classroom requests are enabled outside the approved window.

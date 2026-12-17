@@ -298,3 +298,11 @@ In the [original classroom audit](../experiments/results/sprint6_v1/walkthrough.
 ## F74 · Adding lexical matches can displace cross-artist discoveries
 
 All 38 historical songs lost from HNSW at the three-way cutoff appeared in the vector list alone. Among 654 strict cross-artist positions, HNSW kept 67, adding BM25 kept 45 and adding graph instead kept 64. The remaining 246 positions showed a different trade-off. This answer-defined distinction is for diagnosis only. Use the [short presentation](professor_walkthrough.md) and keep the subgroup details for questions.
+
+## F75 · A browser timing and a remote request answer different questions
+
+Show [Day 14 timing](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). Known songs reached 61.3 ms P95 locally and tags reached 48.8 ms. Each figure covers 30 follow-ups to a single preset. The older 531.06 ms profile used remote OpenSearch and local graph retrieval. It missed the target. Never divide these numbers to claim a speedup.
+
+## F76 · A graph demo can hide entire kinds of relationships
+
+Limiting all outgoing links to eight returned tags alone. A separate limit for each relationship returned three next songs, one artist and three tags for the same demonstration. Use the [read-only Graph result](deployment_window_runbook.md#december-17-morning-check) to explain direction. The seven connections illustrate the data model. They do not measure ranking quality.

@@ -72,6 +72,12 @@ def test_probe_read_only(monkeypatch):
 def test_graph_cells_are_scoped_and_bounded():
     cells = interim.graph_cells("TEST_lab", "pb1:t:000000")
     assert len(cells) == 4
+    path = cells["Bounded graph path"]
+    for label, limit in (("NEXT_TRACK", 3), ("PERFORMED_BY", 1), ("HAS_TAG", 3)):
+        assert f"__.outE('{label}').has('pb_scope','TEST_lab').limit({limit})" in path
+    assert path.count("pb_scope") == 5 and path.endswith(
+        ".inV().has('pb_scope','TEST_lab').path()"
+    )
     for q in cells.values():
         assert q.startswith("%%gremlin\ng.") and ".has('pb_scope','TEST_lab')" in q
         assert all(
@@ -99,3 +105,22 @@ def test_offline_walkthrough(monkeypatch):
         page.radio(key="section").set_value(name).run()
         assert not page.exception and not page.error
         assert len(page.dataframe) == n and not page.button
+
+
+def test_private_workbench_cells_are_hidden_by_default(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    from deployment.sprint import review_proof
+
+    monkeypatch.setenv("PB_REVIEW_LIVE", "yes")
+    monkeypatch.setattr(review_proof, "classroom_open", lambda: True)
+    cells = interim.graph_cells("TEST_lab", "pb1:t:000000")
+    monkeypatch.setattr(interim, "graph_demo", lambda: (cells, [4, 3, 1]))
+    page = AppTest.from_file("../app/interim.py", default_timeout=30)
+    page.query_params["section"] = "Neptune"
+    page.run()
+    assert not page.exception and not page.code
+    page.toggle(key="private_queries").set_value(True).run()
+    assert not page.exception and [c.value for c in page.code] == list(cells.values())
+    page.toggle(key="private_queries").set_value(False).run()
+    assert not page.exception and not page.code

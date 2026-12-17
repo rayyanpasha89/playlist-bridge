@@ -55,3 +55,6 @@ credentials*
 *.zst
 secrets.*
 *.credentials
+
+# Presenter drafts and private page renders
+/tmp/pdfs/
