@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Playlist Bridge · Make a four-song mix</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="tape.svg" />
+    <script src="music.js" defer></script>
+    <script src="findings.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a href="#create" class="brand"
+          ><svg viewBox="0 0 42 40" aria-hidden="true">
+            <path
+              d="M5 29V18a16 16 0 0 1 32 0v11M13 31V19a8 8 0 0 1 16 0v12M21 32V20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"
+            /></svg
+          >Playlist Bridge</a
+        >
+        <nav aria-label="Main">
+          <a href="#create">Create</a><a href="#saved">Saved <span id="count">0</span></a
+          ><a href="#research">Research</a>
+        </nav>
+        <a
+          class="source"
+          href="https://github.com/rayyanpasha89/playlist-bridge"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript to make a mix. All scoring happens in this browser.</noscript>
+      <section id="create">
+        <div class="studio">
+          <section class="builder" aria-labelledby="title">
+            <h1 id="title">Find the songs<br /><em>in between.</em></h1>
+            <p>Choose a first and last song. Get five ways to connect them.</p>
+            <div class="ends">
+              <button class="endpoint" id="start"></button>
+              <button id="swap" aria-label="Swap first and last song" title="Swap direction">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 8l4-4 4 4M7 4v15m6-3 4 4 4-4m-4 4V5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+              <button class="endpoint" id="end"></button>
+            </div>
+            <div class="row">
+              <h2 class="controlTitle">Energy in the middle</h2>
+              <button id="shuffle" class="link">Shuffle endpoints</button>
+            </div>
+            <div class="switch" role="group" aria-label="Energy in the middle">
+              <button data-curve="0" aria-pressed="true">Smooth</button>
+              <button data-curve="1" aria-pressed="false">Lift it up</button>
+              <button data-curve="-1" aria-pressed="false">Wind down</button>
+            </div>
+            <p class="note" id="edition"></p>
+          </section>
+          <section class="deck" aria-label="Selected four-song mix">
+            <div class="tape">
+              <img src="tape.svg" alt="" width="484" height="158" /><span id="side">MIX 01</span>
+            </div>
+            <div class="liner">
+              <ol id="lineup"></ol>
+              <div class="row tools">
+                <button id="explain" aria-expanded="false" aria-controls="why" class="link">
+                  Why this pair?
+                </button>
+                <button id="export" class="secondary">Export .txt</button>
+                <button id="save" class="primary">Save mix</button>
+              </div>
+              <div id="why" hidden></div>
+            </div>
+          </section>
+        </div>
+        <div class="row sectionTitle">
+          <h2>Choose a bridge</h2>
+          <span>10 different songs</span>
+        </div>
+        <div id="choices" role="group" aria-label="Alternative song pairs"></div>
+        <details class="about">
+          <summary>How this web edition works</summary>
+          <p>
+            Change either endpoint to search the library or add your own song for this tab. The middle
+            two songs update automatically. Select a title in your mix to search Spotify in a new tab.
+            Only that action sends the song and artist to Spotify. Saved lists use this browser’s local
+            storage and may be visible to others using the same browser profile. Avoid sensitive entries.
+          </p>
+          <p>
+            The web edition uses 72 independently selected examples with subjective style and energy
+            labels. It scores every eligible ordered pair on your device. It never calls a remote model.
+            The <a href="#research">research results</a> come from the larger, private project.
+          </p>
+          <p>
+            Smooth follows an even energy change on a scale of 1 to 5. Lift it up raises both targets by
+            one. Wind down lowers them by one. Targets stay within the scale. Each point of distance from
+            a target costs one. Each transition without a shared style costs 0.75. Each repeated artist
+            credit costs 1.5. We pick the lowest cost first, break ties in library order and skip already
+            selected middle songs.
+          </p>
+        </details>
+      </section>
+      <section id="saved" hidden class="subpage">
+        <h1>Saved mixes</h1>
+        <p>These stay in this browser. Export a copy before clearing site data.</p>
+        <div id="collection"></div>
+      </section>
+      <section id="research" hidden class="subpage">
+        <h1>What worked?</h1>
+        <p>
+          The research system learns from historical playlists. The web editor uses a separate collection
+          and a simple style and energy rule. The measurements below apply only to the research system.
+        </p>
+        <div class="switch" id="groups" role="group" aria-label="Research section">
+          <button aria-pressed="true">Pipeline</button><button aria-pressed="false">Models</button
+          ><button aria-pressed="false">Outcomes</button>
+        </div>
+        <details class="reading">
+          <summary>How to read the scores</summary>
+          <p>
+            For each playlist, hide the two middle songs. Each missing position has one recorded answer.
+            On 450 playlists that gives 900 positions. A song can sound good and still differ from the
+            recorded choice.
+          </p>
+          <p>
+            <b>Recall@100</b> asks how many hidden answers made it into the first 100 candidates for
+            their own position. The classroom fusion found 107 out of 900, or 11.89%. Both answers
+            survived for 24 of 450 playlists.
+          </p>
+          <p>
+            <b>Precision@10</b> counts hits per ten recommendations. After ranking there were 41 hits in
+            9,000 slots, or 0.456%. <b>NDCG@10</b> rewards earlier hits. A correct song gets 1 at rank 1,
+            0.5 at rank 3 and 0 beyond rank 10. We average that credit across positions.
+          </p>
+          <p>
+            <b>Exact pair@5</b> requires both songs together in the correct order in one of five rows.
+            <b>Artist diversity</b> measures how different the displayed rows are by artist. High
+            diversity does not guarantee that listeners like the result.
+          </p>
+          <p>
+            <b>p95 latency</b> is the time by which 95% of requests completed. The latest private local
+            editor took 49.3 ms from click through a rendering opportunity at p95 on 20 fresh requests.
+            An earlier remote search with a local graph took 531.06 ms at caller p95. The two systems
+            have different clocks and candidate sources. Joint AWS hosting remains unmeasured.
+          </p>
+          <p>
+            Each chart scales its longest bar to the largest value in that chart. Use the numbers when
+            comparing unlike groups. A 95% interval that includes zero leaves the direction of the change
+            uncertain.
+          </p>
+        </details>
+        <details class="reading" id="business">
+          <summary>Would more finished mixes cover the cost?</summary>
+          <p>
+            Imagine a music platform adding suggestions to its playlist editor. Count sessions with a
+            saved mix, including edits. Keep abandoned sessions and timeouts in the denominator. These
+            are editable assumptions. No listener or financial outcome has been measured.
+          </p>
+          <div class="calc">
+            <label
+              >Monthly eligible sessions<input
+                type="number"
+                id="sessions"
+                min="1"
+                max="1000000000"
+                value="10000"
+            /></label>
+            <label
+              >Current save rate (%)<input
+                type="number"
+                id="rate"
+                min="0"
+                max="100"
+                step=".1"
+                value="10"
+            /></label>
+            <label
+              >Value per additional save (₹)<input
+                type="number"
+                id="value"
+                min=".01"
+                max="1000000"
+                step=".01"
+                value="5"
+            /></label>
+            <label
+              >Monthly added cost (₹)<input
+                type="number"
+                id="expense"
+                min="0"
+                max="1000000000"
+                step=".01"
+                value="1000"
+            /></label>
+          </div>
+          <label for="lift">Assumed increase · <span id="assumed"></span></label>
+          <input id="lift" type="range" min="0" max="10" step=".1" value="2" />
+          <output id="decision" aria-live="polite"></output>
+        </details>
+        <div id="reports"></div>
+        <div class="refs">
+          <a href="https://github.com/rayyanpasha89/playlist-bridge/blob/main/docs/final_stage_audit.md"
+            >Course audit ↗</a
+          >
+          <a href="https://github.com/rayyanpasha89/playlist-bridge/blob/main/docs/technical_report.md"
+            >Technical report ↗</a
+          >
+          <a href="https://github.com/rayyanpasha89/playlist-bridge/blob/main/docs/studio_value.md"
+            >Business case ↗</a
+          >
+          <a
+            href="https://github.com/rayyanpasha89/playlist-bridge/blob/main/experiments/results/studio_v1/selection.md"
+            >Timing checks ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <span>Playlist Bridge · Web edition</span><a href="#research">Rayyan Pasha · Research ↗</a>
+    </footer>
+    <dialog id="picker" aria-labelledby="pickTitle">
+      <div class="row">
+        <h2 id="pickTitle">Choose a song</h2>
+        <button class="close" aria-label="Close song picker">×</button>
+      </div>
+      <div id="browse">
+        <label for="query">Search by title or artist</label>
+        <input
+          type="search"
+          id="query"
+          placeholder="Try Coldplay or Arijit Singh"
+          autocomplete="off"
+          maxlength="100"
+        />
+        <div id="matches"></div>
+        <button class="secondary" id="add">＋ Add your own song</button>
+      </div>
+      <form id="custom" hidden>
+        <label for="song">Song title</label
+        ><input required id="song" maxlength="100" autocomplete="off" />
+        <label for="artist">Artist</label
+        ><input required id="artist" maxlength="100" autocomplete="off" />
+        <label for="style">Style</label
+        ><select id="style"></select>
+        <label for="energy">Energy</label
+        ><select id="energy">
+          <option value="1">1 · Very calm</option>
+          <option value="2">2 · Relaxed</option>
+          <option value="3" selected>3 · Steady</option>
+          <option value="4">4 · Upbeat</option>
+          <option value="5">5 · High energy</option>
+        </select>
+        <p class="note">New songs stay in this tab unless you save a mix.</p>
+        <p role="alert" id="invalid"></p>
+        <div class="row">
+          <button type="button" id="back" class="link">Back to search</button
+          ><button class="primary">Add and select</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" aria-live="polite" id="status"></div>
+  </body>
+</html>
