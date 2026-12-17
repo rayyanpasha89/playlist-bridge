@@ -174,6 +174,87 @@ def check_freeze():
     )
 
 
+def check_training(base, music, neural):
+    """Reconcile the saved internal checks without loading any fitted model."""
+    from deployment.quality.music_check import delta
+    from deployment.quality.report import METRICS
+
+    def ledger(path):
+        with (base / path).open() as f:
+            next(f, None)
+            return [json.loads(line) for line in f]
+
+    controls = ledger("exp88/check.private")
+    size = len(controls)
+    require(
+        size == len({r["key"] for r in controls}) == 1322
+        and size == music["queries"] == neural["playlists"],
+        "Training cohort mismatch",
+    )
+    for report, path, arms, metric in (
+        (
+            music,
+            "music_v1/check.private",
+            ("control", "lyrics", "walks", "combined"),
+            "recall",
+        ),
+        (
+            neural,
+            "listwise_v1/ledger.private",
+            ("restricted", "42", "43", "44", "ensemble"),
+            "ndcg10",
+        ),
+    ):
+        rows = ledger(path)
+        first, last = arms[0], arms[-1]
+        require(
+            len(rows) == size
+            and all(
+                r["key"] == c["key"]
+                and r[first] == c[first]
+                and r["cross"] == c["cross"]
+                for r, c in zip(rows, controls, strict=True)
+            )
+            and sum(r[first]["known_positions"] for r in rows) == report["known"]
+            and sum(r["cross"] for r in rows) == report["cross"],
+            "Training control drift",
+        )
+        for arm in arms:
+            expected = report[arm]
+            values = [r[arm] for r in rows]
+            require(
+                all(
+                    math.isclose(
+                        math.fsum(v[k] for v in values) / size,
+                        expected[k],
+                        rel_tol=1e-12,
+                        abs_tol=1e-15,
+                    )
+                    for k in METRICS
+                )
+                and sum(v["known_hits"] for v in values) == expected["known_hits"]
+                and sum(v["cross_hits"] for v in values) == expected["cross_hits"]
+                and sum(v["joint"] for v in values) == expected["joint_count"]
+                and sum(v["exact5"] for v in values) == expected["exact5_count"]
+                and sum(2 * v["slot_hit10"] for v in values) == expected["hits10"],
+                "Training summary drift",
+            )
+        differences = [r[last][metric] - r[first][metric] for r in rows]
+        require(
+            delta(differences) == report[f"{last}_minus_{first}"][metric],
+            "Training interval drift",
+        )
+        if report is music:
+            require(
+                all(
+                    sum(r["probe"][k] for r in rows) == v
+                    for k, v in music["lyrics_only"].items()
+                    if k != "local_ms"
+                ),
+                "Lyric probe drift",
+            )
+
+
 def check_research(private=False):
     src = Path("deployment/quality")
     for result, source, protocol in (
@@ -255,6 +336,7 @@ def check_research(private=False):
         all(not p.is_symlink() and file_hash(p) == h for p, h in assets.items()),
         "Private evidence changed",
     )
+    check_training(base, m, net)
 
 
 def live():
@@ -306,7 +388,10 @@ def main():
     ]
     if args.private:
         checks.append(
-            ("Private input, ledgers and model hashes", lambda: check_research(True))
+            (
+                "Private hashes, training scores and paired intervals",
+                lambda: check_research(True),
+            )
         )
     if args.server:
         checks.append(("Studio health, assets and evidence", live))

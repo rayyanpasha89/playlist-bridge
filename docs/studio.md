@@ -37,7 +37,7 @@ All live inference is separate from [frozen warm-v1](model_card_warm_v1.md). [Tr
 
 ## Verification
 
-Run from the checkout root. These checks read existing reports. The private flag also hashes the original local records and model files without loading weights or replaying any study. The server flag checks only Studio on loopback.
+Run from the checkout root. These checks read existing reports. The private flag checks the original file hashes and reconciles the saved results for all 1,322 internal training checks. It aligns each row with its control, verifies all nine model variants including the individual neural seeds, and recomputes the two primary paired intervals from the archived scores. No model is loaded or fitted. It reads no participant responses or protected labels. The server flag checks only Studio on loopback.
 
 ```sh
 scripts/Start-Studio.command --check

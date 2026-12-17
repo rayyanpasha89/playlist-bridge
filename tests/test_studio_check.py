@@ -1,5 +1,8 @@
 """Verify only the existing evidence. No browser, model or experiment launch."""
 
+import os
+from pathlib import Path
+
 import pytest
 
 from deployment.studio import check
@@ -9,6 +12,23 @@ def test_studio_archive_links_and_frozen_manifest():
     check.check_freeze()
     check.check_research()
     check.timings(check.read("studio_v1/browser"))
+
+
+@pytest.mark.skipif(
+    os.getenv("PLAYLIST_BRIDGE_UI_REAL") != "1", reason="Private training ledgers"
+)
+def test_saved_model_summaries_and_intervals_reconcile_without_refitting():
+    base = Path("artifacts/quality")
+    music = check.read("quality_v1/music")
+    neural = check.read("quality_v1/listwise")
+    check.check_training(base, music, neural)
+    music["walks"]["known_hits"] += 1
+    with pytest.raises(ValueError, match="Training summary drift"):
+        check.check_training(base, music, neural)
+    music["walks"]["known_hits"] -= 1
+    neural["ensemble_minus_restricted"]["ndcg10"]["ci95"][0] = 0
+    with pytest.raises(ValueError, match="Training interval drift"):
+        check.check_training(base, music, neural)
 
 
 @pytest.mark.parametrize(
