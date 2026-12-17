@@ -1,5 +1,12 @@
 # Playlist Bridge — master completion plan v1
 
+## December 17 evening · Local engineering complete through EXP-121
+
+- **Product.** [Studio](studio.md) has local catalog search, explanations, six routes, editable suggestions, browser saves and text export. Keep [the Day 14 client](../experiments/results/day14_v1/REPORT.md) and earlier CPU demos as fallbacks. The [browser report](../experiments/results/studio_v1/REPORT.md) covers 300 builds and 30 additional component traces. Local browser performance met the Day 14 goal. Retrieval still exceeds the Day 12 target.
+- **Quality.** [EXP-114–119](../experiments/results/quality_v1/final_checks.md) close the lyric, playlist, transfer, listwise, history and variety questions for these samples. Retain the full denominators and the frozen reference. No further tuning on examined samples. A future release needs an independently specified evaluation.
+- **Course evidence.** The [final audit](final_stage_audit.md) connects the 14 day files, preprocessing, candidate generation, matched ranking, visible diversity, serving and remaining gaps. [Readiness](sprint_readiness.md#current-local-verification) records 330 passing tests and 25 read-only checks. Earlier dated plans below are historical.
+- **Remaining decisions.** Listener value, licensing, real operating cost and a joint private host remain unresolved. The [save-rate test](studio_value.md) is a proposal. The [cloud decision](deployment_window_runbook.md#joint-profile-approval-boundary) remains no-go. No release, upload, study collection or slides are included in this local work.
+
 ### December 17 · Day 14 walkthrough
 
 Lead with [the two live examples](professor_walkthrough.md#start-here-for-day-14), demonstrate the separate classroom systems, then use the [timing and results handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). EXP-111 and EXP-112 explain why the rank improvements barely reach the screen. EXP-113 verifies local response times only. Keep the remote miss visible. The presenter still owns the timed delivery and faculty review. No model or release change.

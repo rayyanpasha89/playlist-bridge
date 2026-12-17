@@ -11,6 +11,10 @@ Training: 70,940 playlists before 2004-12-13T14:34:00; 80,161 unique four-track 
 
 The learned item layer uses a normalization denominator floor of 1e−12. Exactly 260 of 85,051 output rows have norms below .99999. Preserve these finite nonzero magnitudes and the endpoint-specific queries when exporting the MLP channel. [Development analysis](../experiments/results/day11_stage1_v1/norms.json) found exact inner-product parity on CPU. Cosine changed rankings. ANN remains experimental. No weights, release policy or protected results changed.
 
+### Scope of the editor · 17 December 2026
+
+[Studio](studio.md) reuses some warm-v1 components. Its default local search, blend and optional eight-source ranker have different policies. The [lyrics, playlist and neural trials](../experiments/results/quality_v1/final_checks.md) used training or development evidence only. Neither their scores nor [Studio browser timings](../experiments/results/studio_v1/REPORT.md) update the frozen outcomes or the unmeasured EC2 criterion. No lyrics, playlist walks or newer ranker were added to warm-v1.
+
 ## Evidence lineage
 - Exact raw-source rebuild: five source checks, three catalog hashes and four sparse fingerprints on same local environment.
 - Warm bundle: 14 checks,60 candidate/pair reload parity cases, zero score error; 172.82 MB; no raw source needed by loader.

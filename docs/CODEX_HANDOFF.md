@@ -1,6 +1,15 @@
 # Codex continuation handoff · December 17, 2026
 
-## Day 14 · current professor walkthrough
+## December 17 evening · Local handoff through EXP-121
+
+Use [Studio](studio.md), the [course audit](final_stage_audit.md) and the [technical report](technical_report.md). The owner completed the earlier walkthrough and moved the priority to the application, evidence and business decision. [Current readiness](sprint_readiness.md#current-local-verification) supersedes the dated checkpoints below. P9a and the separate classroom service verifications are complete. Do not restart them.
+
+1. **Local operation.** Run `scripts/Start-Studio.command --check` and `scripts/Start-Walkthrough.command --check` before any launch. Studio uses 8506. Day 14 uses 8505 and CPU API 8515. The reference and saved classroom review use 8501 and 8502. The optional live review on 8504 is unnecessary. [Recovery and privacy](studio.md#start-and-recover) cover browser profiles, private assets and the two launchers.
+2. **Evidence.** Read [EXP-114–119](../experiments/results/quality_v1/final_checks.md) and [EXP-120–121](../experiments/results/studio_v1/REPORT.md). No new ranker advanced. Balanced remains the local default. Deep search found 638 of 4,000 positions at 100 on development data and just four exact pairs on 2,000 displays. No repeats offers ten distinct picks by choice. Studio uses no lyric files. All 300 builds and 30 separate stage traces are sealed. Use verification only. Never overwrite, repeat or retime completed runs.
+3. **Checks.** At fd521d9 the real-UI suite passed 330 tests. All six Studio and 19 earlier read-only checks passed using [these commands](studio.md#verification). All 15 frozen source hashes and the protected evaluation identifiers matched. The private check recomputes nine sets of training metrics and two paired intervals from archived records. It checks model hashes without inference. The regression suite checks all 32 stage-percentile cells. A public clone lacks the private data required for inference.
+4. **Boundaries.** Preserve warm-v1, the earlier protected run and 1,563 reserved validation sources. Local history goes beyond remote d686916. No push, cloud operation, rights transfer, participant collection or slides were included. The [joint host](deployment_window_runbook.md#joint-profile-approval-boundary) remains a no-go. Real listening preference, the [incremental value of saves](studio_value.md) and commercial clearance remain open. No need to rerun research for the defense.
+
+## Earlier Day 14 professor walkthrough
 
 Begin with [Click and say](professor_walkthrough.md#start-here-for-day-14) and the [projector handout](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). The current private copy is `output/pdf/Playlist-Bridge-Click-and-Say-QA.local.pdf`. Start on page 3, keep page 9 private and use page 16 if time is short. Page 17 links to questions on pages 18–36. Each blue answer links to more detail and a return button. Preserve the earlier copies. [EXP-113](../experiments/results/day14_v1/REPORT.md) measured both presets in a fresh tab. Preserve the timing log.
 

@@ -2,11 +2,19 @@
 
 Rayyan Pasha · solo recommender systems capstone · December 18, 2026
 
+**[Open Studio on the prepared Mac](http://127.0.0.1:8506/) · [Start and recover](docs/studio.md) · [Stages 1–3 and instructor requirements](docs/final_stage_audit.md) · [Business case](docs/studio_value.md)**
+
+Choose an opening and closing song, compare five pairs, see why they were suggested and change either song. Save the mix in this browser or export a text track list. Studio searches 85,051 historical songs. It runs on loopback with private assets and provides no music playback or account sync.
+
+**What changed in EXP-114–121.** [Lyrics, playlist walks and two new ranking trials](experiments/results/quality_v1/final_checks.md) failed to improve early results reliably. Keep the frozen release separate. Studio offers **Balanced** for transparent scoring, **Deep search** for the wider candidate pool and **No repeats** for ten distinct middle songs. No repeats improved visible success on 15 more playlists per 1,000 in development but reduced exact pairs from two to one. [All 300 local builds](experiments/results/studio_v1/REPORT.md) showed five choices. Local timing excludes startup and leaves the remote latency issue open.
+
+### Earlier classroom materials
+
 [Professor walkthrough](docs/professor_walkthrough.md) · [Clickable presenter notes](output/pdf/Playlist-Bridge-Walkthrough.pdf) · [Classroom outcomes](experiments/results/sprint6_v1/walkthrough.html)
 
 [Two-page defense brief](output/pdf/Playlist-Bridge-Defense-Brief.pdf) · [Technical report](docs/technical_report.md) · [What reaches the screen?](experiments/results/quality_v1/visible.html)
 
-**Start with the [offline defense dashboard](experiments/results/quality_v1/defense.html)** or its [67-row CSV](experiments/results/quality_v1/tournament.csv). Download the HTML and open it locally. It needs no credentials, dataset, network or Python. The first chart follows 1,000 playlists from catalog eligibility to five displayed bridges.
+**For an aggregate-only review, use the [offline defense dashboard](experiments/results/quality_v1/defense.html)** or its [67-row CSV](experiments/results/quality_v1/tournament.csv). Download the HTML and open it locally. It needs no credentials, dataset, network or Python. The first chart follows 1,000 playlists from catalog eligibility to five displayed bridges.
 
 The experimental ranker raised position Recall@100 from 11.00% to 15.85% and from 12.60% to 16.05% on disjoint samples from the same validation period. Each sample had **two exact pairs in 1,000 queries**. On 588 first-sample playlists where both hidden artists differed from both endpoints, recall rose from 9.01% to 12.59%. Neither approach recovered an exact pair at five in that subgroup. The [analysis](experiments/results/quality_v1/REPORT.md) explains why. Listener preference remains unmeasured. The protected release remains warm-v1.
 
@@ -26,7 +34,7 @@ Given an opening track A and a destination track D, recommend two intermediate t
 2. Retrieve candidates with OpenSearch BM25 and learned vectors, plus directed graph evidence. Verify the private Neptune graph separately. Combine ranks with reciprocal rank fusion.
 3. Compare the neural scorer, Cornac factors, normalized blends and a fitted logistic model on the same pools. The separate eight-channel challenger changes the candidate union.
 4. Rerank with artist MMR and measure exposure. Historical popularity is a proxy. Logged assignment probabilities are unavailable.
-5. Serve a private Streamlit demonstration with explanations and a cold-input fallback. Joint hosting still needs a designated classroom host.
+5. Serve Studio locally with explanations, tag and popularity options, and a labeled timeout fallback. Preserve the Day 14 API and original Streamlit app separately. Joint hosting still needs a designated classroom host.
 
 ## Get started
 The public aggregate check runs with Python 3.12 from the repository root. It reconstructs the dashboard and CSV in memory and refuses to overwrite changed evidence.
@@ -35,7 +43,9 @@ The public aggregate check runs with Python 3.12 from the repository root. It re
 python3.12 -m deployment.sprint.defense
 ```
 
-For model inference, use the [private demo guide](docs/sprint_demo.md) and [tested requirements](requirements-sprint.txt). The public repository excludes weights, histories, evaluation cases, personal data and service configuration. With the verified local assets, `scripts/sprint_demo.sh quality` starts the CPU demo on loopback. The [blinded study](docs/listener_study.md) is a separate, consent-gated application mode.
+For Studio on the prepared Mac, double-click [Start-Studio.command](scripts/Start-Studio.command). The [verification guide](docs/studio.md#verification) checks the local server, saved timing rows, model evidence and frozen source hashes without rerunning experiments.
+
+For the earlier application, use the [private demo guide](docs/sprint_demo.md) and [tested requirements](requirements-sprint.txt). The public repository excludes weights, histories, evaluation cases, personal data and service configuration. With the verified local assets, `scripts/sprint_demo.sh quality` starts the CPU demo on loopback. The [blinded study](docs/listener_study.md) is a separate, consent-gated application mode.
 
 ## Repository layout
 | Directory | Responsibility |
@@ -45,6 +55,7 @@ For model inference, use the [private demo guide](docs/sprint_demo.md) and [test
 | deployment/day11/ | Data audit, OpenSearch ingestion and private graph tools |
 | deployment/sprint/ | Service integration, profiling, matched ranking and dashboard |
 | deployment/quality/ | Isolated challengers, archive diagnostics and CPU portability |
+| deployment/studio/ | Local editor, catalog search, model adapters, browser assets and evidence checks |
 | deployment/study/ | Blinded comparisons and private participant-level analysis |
 | models/ | Cornac models, sequence scoring and cold start |
 | reranking/ | MMR, novelty, propensity logging, bias analysis |
@@ -68,7 +79,7 @@ The local pilot uses a catalog of 2,500 frequent training songs and tests known 
 
 ## Status
 
-The classroom warm index and private graph passed separate live checks. The combined private application host remains unverified. New endpoints can use a local metadata fallback. No listening study has started.
+The classroom warm index and private graph passed separate live checks. The combined private application host remains unverified. Studio accepts catalog endpoints or descriptive tags. A separate prototype tested genuinely unseen endpoints. No listening study has started.
 
 Across 2,000 development playlists, Recall@100 increased from 11.80% to 15.95%, with a curator-clustered gain of 4.15 percentage points [3.17, 5.24]. The display gain is less certain. On the second 1,000 playlists the challenger showed a correct song in its assigned position on 36 displays versus 26 for the reference. The [paired interval](experiments/results/quality_v1/visibility.json) includes zero. The five alternatives reproduced the exact historical pair just four times across all 2,000 cases.
 
@@ -78,7 +89,7 @@ See the [chronological research timeline](docs/research_timeline.md) and [decisi
 
 ### Defense completion
 
-[Master completion plan](docs/master_completion_plan.md) · [Current readiness tracker](docs/sprint_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). The 2,500-song pilot above is historical. See the [full release card](docs/model_card_warm_v1.md) for the later 85,051-song evaluation. Keep the private demonstration on loopback.
+[Master completion plan](docs/master_completion_plan.md) · [Days 1–14 checklist](docs/sprint_readiness.md) · [Presentation discoveries](docs/presentation_discoveries.md). The 2,500-song pilot above is historical. See the [full release card](docs/model_card_warm_v1.md) for the later 85,051-song evaluation. Keep the private demonstration on loopback.
 
 ### Local verification
 

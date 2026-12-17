@@ -2,7 +2,13 @@
 
 **Give a playlist creator up to five explainable ways to connect two songs. By December 18, demonstrate where the system succeeds, measure whether it can keep both missing songs through ranking at a fixed budget, and defend the choice of model with reproducible evidence.**
 
-Rayyan Pasha · solo Sprint 6 capstone · revised December 16, 2026
+Rayyan Pasha · solo Sprint 6 capstone · revised December 17, 2026
+
+## Local result through EXP-121
+
+[Studio](studio.md) is the working editor. Try the default Balanced pair, inspect **Why these songs?**, then edit and save a mix. Compare Deep search with No repeats to see the choice between repeated favorites and ten different songs. [How it works](http://127.0.0.1:8506/#evidence) connects the data and three stages to their recorded results.
+
+The [final audit](final_stage_audit.md) checks the 14 days of course material. The [new model trials](../experiments/results/quality_v1/final_checks.md) did not justify changing warm-v1. The [browser measurements](../experiments/results/studio_v1/REPORT.md) support a local demonstration. The [business case](studio_value.md) specifies how to test for additional saved mixes once authorized. The software and local checks are complete. Listener outcomes, joint hosting and final assessment remain open.
 
 ## December 17 evening · final engineering objective
 
@@ -12,9 +18,9 @@ The final review needs evidence from data preparation, Stage 1 candidate recall,
 
 ## Defense recommendation
 
-Show the frozen reference, demonstrate the experimental bridge ranker and request a consented pilot. The preselection question below was closed by EXP-89. Full-pool joint compatibility in EXP-98 also missed its criterion. On 1,322 training checks the original shortlist retained 16 historical answers, the balanced score retained 15 and both displayed three. Keep independent selection.
+Start with Studio. Use the frozen reference for held-out results and the experimental bridge ranker for development comparisons. A consented pilot would address the separate question of perceived fit. The preselection question below was closed by EXP-89. Full-pool joint compatibility in EXP-98 also missed its criterion. On 1,322 training checks the original shortlist retained 16 historical answers, the balanced score retained 15 and both displayed three. Keep independent selection.
 
-Use the [dashboard](../experiments/results/quality_v1/defense.html) to explain why stronger song retrieval still rarely reconstructs an ordered pair. In the [artist audit](../experiments/results/quality_v1/artist_audit.json), the challenger improved retrieval even when neither target artist appeared at the endpoints. All 22 correct pairs that survived K100 in that subgroup fell out before MMR. The [blinded pilot](listener_study.md) is ready for supervised rehearsal. It contains no ratings. The [deployment gate](deployment_window_runbook.md#joint-profile-approval-boundary) remains open.
+Use the [dashboard](../experiments/results/quality_v1/defense.html) to explain why stronger song retrieval still rarely reconstructs an ordered pair. In the [artist audit](../experiments/results/quality_v1/artist_audit.json), the challenger improved retrieval even when neither target artist appeared at the endpoints. All 22 correct pairs that survived K100 in that subgroup fell out before MMR. The [blinded pilot](listener_study.md) is ready for supervised rehearsal. It contains no ratings. The [deployment gate](deployment_window_runbook.md#joint-profile-approval-boundary) remains closed pending authorized infrastructure, transfer and cost coverage.
 
 ### Final rehearsal evidence
 
@@ -49,9 +55,9 @@ The proposed change acts **before** the top-100 cut. Test whether a song near th
 |---|---|
 | How did you avoid leakage? | Trace one example through [identity resolution and chronological boundaries](day11_data_report.md). Explain missing segments, training-only features and retrospective tags. |
 | Which stage helped? | Use the [tournament](../experiments/results/sprint6_v1/REPORT.md) to show retrieval, Day 13 ranking on the same 90,000 entries, and Stage 3 diversity costs. Keep later research samples and the [protected result](model_card_warm_v1.md) separate. |
-| Can I try it? | Rehearse a warm request, a cold or unsupported input, and service failure with the [demo](sprint_demo.md). Show evidence behind one recommendation. Identify which data came from a live service and which came from a snapshot. |
+| Can I try it? | Rehearse a warm request, a cold or unsupported input, and service failure with [Studio](studio.md) and the [earlier demo](sprint_demo.md). Show evidence behind one recommendation. Identify which data came from a live service and which came from a snapshot. |
 | Does it meet the latency targets? | Preserve the measured misses. Report the 20 ms search target and 150 ms application p95 separately. Live search with a local graph measured 531.06 ms p95. Joint hosting still needs an identified approved host and access route. |
-| Can someone reproduce it? | Run the suite and freeze checks after changes. Link protocols, aggregate results, failure analysis and the [Days 1–13 checklist](sprint_readiness.md). Rehearse the [15-minute narrative and eight-minute Q&A](sprint_defense.md). Keep slides deferred. |
+| Can someone reproduce it? | Run the suite and freeze checks after changes. Link protocols, aggregate results, failure analysis and the [Days 1–14 checklist](sprint_readiness.md). Rehearse the [15-minute narrative and eight-minute Q&A](sprint_defense.md). Keep slides deferred. |
 
 The defense can present a well-supported negative result. Record unresolved deployment and listener evidence explicitly. Existing classroom ingestion and parity checks stand. Use scoped read-only demonstrations and an offline fallback. No additional infrastructure, spending, transfers, deletion or publication without explicit approval.
 

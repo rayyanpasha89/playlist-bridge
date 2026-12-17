@@ -306,3 +306,23 @@ Show [Day 14 timing](../output/pdf/Playlist-Bridge-Day14-Timing.pdf). Known song
 ## F76 · A graph demo can hide entire kinds of relationships
 
 Limiting all outgoing links to eight returned tags alone. A separate limit for each relationship returned three next songs, one artist and three tags for the same demonstration. Use the [read-only Graph result](deployment_window_runbook.md#december-17-morning-check) to explain direction. The seven connections illustrate the data model. They do not measure ranking quality.
+
+## F77 · Lyrics can change which songs surface early
+
+Among 74,520 songs in the earlier training catalog, 35,102 had academic word counts. Adding the [lyric representation](../experiments/results/quality_v1/final_checks.md) moved top-ten hits from 111 to 117 but lost one of 437 hits at 100. The NDCG interval crossed zero. Adding both lyrics and playlist walks gained 18 positions at 100 and lost eight at ten. Keep these features experimental.
+
+## F78 · A larger training objective left the first page unresolved
+
+The [three-seed model](../experiments/results/quality_v1/listwise.json) learned from over 2.37 million candidate entries, but only 2,592 gaps had a retrievable positive. On the internal screen it recovered seven more of 2,644 positions at 100 than the restricted context tree. NDCG@10 fell from .02518 to .02487 with uncertainty spanning zero. One additional exact pair was insufficient evidence to switch.
+
+## F79 · A familiar pair of endpoints changes the difficulty of the task
+
+Deep search found 35.91% of hidden songs where the chosen endpoints shared a training playlist, versus 13.48% elsewhere. [Only 220/2,000 requests](../experiments/results/quality_v1/endpoint_support.json) belonged to the first group, and those endpoints were more popular. Using only familiar pairs in a demo can hide this difference. Studio shows the shared count without predicting personal taste.
+
+## F80 · Ten different suggestions can cost an exact pair
+
+[No repeats](../experiments/results/quality_v1/distinct.json) held the first pair fixed and showed ten different songs on all 1,000 first-block cases. Forty playlists had a historical match in the correct position before, 55 after. The two old exact pairs disappeared and a different one appeared. A creator can choose variety and still edit the result.
+
+## F81 · The server can finish well before the screen updates
+
+In [30 uncached Balanced builds](../experiments/results/studio_v1/REPORT.md#exp-121--where-does-the-time-go), the timed handler took 33.635 ms p95 and the browser took 66.0 ms p95. Compute the difference on each request before sorting to get the outside-handler p95 of 36.011 ms. HTTP, browser automation and frame scheduling all contribute. The local browser met the Day 14 budget while retrieval at 28.900 ms missed Day 12's 20 ms goal.
