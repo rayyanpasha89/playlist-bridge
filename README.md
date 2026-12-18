@@ -10,7 +10,15 @@ Choose the first and last songs. Playlist Bridge offers five pairs for the middl
 
 [Open Discover and Lab on the prepared Mac](http://127.0.0.1:8508/) · [Launcher](scripts/Start-Bridge.command) · [Verified scope](docs/acceptance.md) · [Instructor matrix](docs/instructor_matrix.md)
 
-[Editable deck](output/defense/Playlist-Bridge-Final.pptx) · [Presentation PDF](output/defense/Playlist-Bridge-Final.pdf) · [Cue cards](output/defense/Playlist-Bridge-Cue-Cards.pdf) · [Live demo](output/defense/Playlist-Bridge-Demo-Runbook.pdf) · [Viva handbook](output/defense/Playlist-Bridge-Viva-Handbook.pdf)
+**[Present these 11 slides](output/defense/Playlist-Bridge-15-Minutes.pptx) · [Matching PDF](output/defense/Playlist-Bridge-15-Minutes.pdf) · [Presenter guide with clickable contents](output/defense/Playlist-Bridge-Presenter.pdf)**
+
+|Time available|What to use|
+|---|---|
+|15 minutes for the talk|[Slide script and plain explanations](output/defense/Playlist-Bridge-Slide-Script.pdf) · [Two-sided desk cues](output/defense/Playlist-Bridge-Desk-Cues.pdf). Aim for 13:20.|
+|10 minutes for the demo|[Clicks, words and fallback routes](output/defense/Playlist-Bridge-10-Minute-Demo.pdf). Reset the clock and finish by 9:20.|
+|10 minutes for questions|[Twelve practice questions](output/defense/Playlist-Bridge-10-Minute-Viva.pdf) · [Sources and model settings](output/defense/Playlist-Bridge-Evidence.pdf) · [Fifteen experiments](output/defense/Playlist-Bridge-Experiments.pdf).|
+
+Keep the detailed stage results ([PowerPoint](output/defense/Playlist-Bridge-Stage-Results.pptx) or [PDF](output/defense/Playlist-Bridge-Stage-Results.pdf)) for questions. They follow the same topic order. The [72-question handbook](output/defense/Playlist-Bridge-Viva-Handbook.pdf) uses the slide numbers of the [long reference edition](output/defense/Playlist-Bridge-Final.pdf).
 
 Start with **Discover → Make a bridge → Lab**. The local app preserves one result and its trace across both modes. [Playback and recording identity](docs/playback.md) explains the opt-in sampler and local file queue. Studio on 8506 and the comparison edition on 8507 remain separate backups.
 
@@ -19,7 +27,7 @@ Start with **Discover → Make a bridge → Lab**. The local app preserves one r
 | Where to start | What it runs |
 |---|---|
 | [Public web edition](docs/web_edition.md) | 72 independently selected songs, your own entries and browser-side style and energy matching. Works offline by opening the [web folder](web/) entry point in an extracted copy. |
-| [Discover and Lab](docs/live_demo.md) | Use the [local launcher](scripts/Start-Bridge.command) on the prepared Mac. On slide 10, follow one pair from the five recommendations to the ranking trace. [Classroom service checks](docs/deployment_window_runbook.md#december-18--narrow-classroom-check) are separate. |
+| [Discover and Lab](docs/timed_demo.md) | Use the [local launcher](scripts/Start-Bridge.command) on the prepared Mac. After the talk, follow one pair from the five recommendations to the ranking trace. [Classroom service checks](docs/deployment_window_runbook.md#december-18--narrow-classroom-check) are separate. |
 | [Studio on the prepared Mac](http://127.0.0.1:8506/) | The full 85,051-song editor, trained models, six routes, edits and explanations. [Start and recover](docs/studio.md). Private assets stay off GitHub. |
 | [Evidence and business case](docs/studio_value.md) | The research results use the historical playlists. The web edition has its own scoring rule. The editable calculator illustrates assumptions about additional saves and cost. |
 

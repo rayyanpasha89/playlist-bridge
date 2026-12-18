@@ -1,10 +1,16 @@
 # December 18 defense · delivery receipt
 
-## Open the presentation and demonstration
+## Present the 11-slide edition
 
-Start in [Discover and Lab](http://127.0.0.1:8508/) on the prepared computer. The [launcher](../scripts/Start-Bridge.command) restores the loopback service. [Studio](http://127.0.0.1:8506/) and the [comparison edition](http://127.0.0.1:8507/) are separate backups. The [timed demonstration](live_demo.md) goes with slide 10. The [instructor matrix](instructor_matrix.md) points to the presentation, model reports and limitations.
+Project the [editable PowerPoint](../output/defense/Playlist-Bridge-15-Minutes.pptx) or [matching PDF](../output/defense/Playlist-Bridge-15-Minutes.pdf). Keep the [bookmarked presenter guide](../output/defense/Playlist-Bridge-Presenter.pdf) on a second screen or print the [two-sided prompts](../output/defense/Playlist-Bridge-Desk-Cues.pdf). The 15-minute [script](timed_defense.md) aims for 13:20. The [ten-minute demonstration](timed_demo.md) follows on a fresh clock, then [ten minutes of questions](timed_viva.md). These are practice targets.
 
-## Reviewed package
+Use [Discover and Lab](http://127.0.0.1:8508/) on the prepared Mac. The [launcher](../scripts/Start-Bridge.command) restores the loopback service. The [comparison edition](http://127.0.0.1:8507/) and [Studio](http://127.0.0.1:8506/) are separate backups. If needed, show saved screens and the diagram on slides 2, 4 and 10. The QR code opens the independent public editor.
+
+The [technical slide set](../output/defense/Playlist-Bridge-Stage-Results.pdf), [instructor matrix](instructor_matrix.md), [source guide](defense_evidence.md) and [experiment stories](experiment_stories.md) support follow-up questions. The [timed presentation checks](../tests/test_timed_defense.py) compare the spoken text with native notes, chart values with saved results and embedded workbooks, and diagram arrows with editable shapes. The matching PDFs were rendered with LibreOffice. Native PowerPoint and room equipment still need a venue check.
+
+The local presenter ZIP is `artifacts/Playlist-Bridge-Presenter/Playlist-Bridge-2PM.zip`. It contains only presentation documents. The original offline application package below stays separate.
+
+## Archived package for the 24-slide reference edition
 
 The local folder is `artifacts/Playlist-Bridge-Defense-Final`. Extract `Playlist-Bridge-Defense.zip` and open `Playlist Bridge/Start Here.html`. An extracted copy is already beside the ZIP. The editor in that folder is the 72-example offline edition. An independent check found 928 archive members, 150 HTML pages, 2,411 relative links and zero unresolved files or anchors. The browser opened all twelve HTML destinations linked from the start page with external requests blocked. The five presentation and guide files matched the final source bytes. Chrome exercised the offline editor at four widths. The assembled ZIP is outside Git.
 
@@ -17,7 +23,7 @@ The local folder is `artifacts/Playlist-Bridge-Defense-Final`. Extract `Playlist
 
 The [assembler](../scripts/final_submission.py) and [presentation regression tests](../tests/test_defense_delivery.py) are tooling outside that content snapshot. The assembler reads the earlier immutable archive, checks the exact change list, reads approved regular files from Git, escapes server-only HTML templates, rebuilds markdown pages, validates links and emits checksums. It will not replace a directory. Two independent builds on the prepared machine were byte-identical. The ZIP stays outside Git. The public source and five presentation files can be reviewed separately from the private runtime.
 
-## Reproduce on the prepared machine
+### Reproduce the archived package on the prepared machine
 
 The build needs the two local revisions and the verified earlier offline ZIP. Use Python 3.12 with markdown-it-py 4.0.0. The browser checks use Playwright Core and installed Chrome. Use a new output directory for any rebuild.
 
@@ -32,7 +38,7 @@ node scripts/web_check.cjs "artifacts/defense-reproduction/Playlist Bridge/web"
 
 The [document generator](../scripts/print_defense.cjs) creates the three supporting PDFs from their Markdown sources. Run it with a previously unused folder. The editable presentation itself is the master for slide revisions. Check notes, links, rendered geometry and chart workbooks after any changes.
 
-## Final checks
+### Earlier rehearsal checks
 
 The prepared run exercised keyboard operation, both motion preferences, selected and rejected traces, the penalty path for a traced pair, unavailable retrieval cutoffs and the EXP-124 record. A direct rehearsal from the mode chooser through saving an edit issued one model build. The two winners moved from 3 and 10 to 1 and 1. The final displayed pair moved from ninth to fifth. The two Apple clocks were checked separately. Venue audio and delivery time still need a human room check.
 

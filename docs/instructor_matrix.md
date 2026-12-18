@@ -2,9 +2,31 @@
 
 The [course audit](final_stage_audit.md) records the source pages and distinguishes the four defense dimensions on Day 10 p. 2 from daily reviews, practice exams and templates. The [instructor folder](https://drive.google.com/drive/folders/1gNmIgIcrsVARfreaZYsEH0LeKAGLW5o2) supplied Day 1–14 materials and the 14-entry presentation guide. A separate Day 15 marking sheet was unavailable. The supplied 20-page “final presenation RAG - ISKCON.pdf” was a storytelling reference for following one example, annotated stages, evaluation and the demo. Its results, artwork and source files are excluded.
 
-**Timing.** The guide targets ten core slides in 15 minutes, an end by 14:30 and eight minutes of questions. This adaptation uses ten content slides (2–10 and 12), a cover, a short optional audience QR and a closing discussion slide. Finish at 14:10. Slides 14–24 are a question bank. The [cards](defense_cues.md), [runbook](live_demo.md) and [handbook](viva_handbook.md) use these same numbers.
+## Current presentation and live demonstration
 
-## Assessed defense dimensions
+The course guide targets ten core slides in 15 minutes, an end by 14:30 and eight minutes of questions. The confirmed presenter schedule allows 15 minutes for the talk, 10 for the demonstration and 10 for questions. The [short deck](../output/defense/Playlist-Bridge-15-Minutes.pdf) has a cover and ten content slides. The practice targets are 13:20 and 9:20 on separate clocks. The [script](timed_defense.md), [desk cues](timed_cues.md), [demo](timed_demo.md) and [short viva](timed_viva.md) follow this schedule.
+
+|Slide|Requirement and proof|Live demonstration or limitation|
+|---|---|---|
+|1|Define an ordered bridge with two fixed endpoints. [Task definition](technical_report.md).|Keep the same Radiohead and Coldplay example.|
+|2|Explain the creator's problem and selection goal. [Destination experiment](../experiments/results/charter_eval_v1_mps/destination_contrasts.csv).|Discover → choose both ends. A historic choice gives one possible answer.|
+|3|Trace original sources, chronological split, strict joins and gap handling. [Training audit](../experiments/results/data_utilization_v1_mps/sequence_audit.csv) and [loader](../data_pipeline/aotm.py).|Search → Similar spellings. A missing tag differs from an unknown recording.|
+|4|Separate offline features and training from each request. [MLP](../retrieval/masked_bridge.py) and [verified trace](../deployment/experience/tracing.py).|Lab → Inputs. Inspect the same request.|
+|5|Stage 1 retrieves and merges. [Classroom attribution](../experiments/results/sprint6_v1/displacement.json).|Compare channel lists. Balanced uses two local channels. The three-way result is an archive.|
+|6|Stage 2 combines five [signals](../reranking/sprint.py) on [matched candidates](../experiments/results/sprint6_v1/ranking.csv).|Ranking → Rejected song. Gains in NDCG remain uncertain.|
+|7|Stage 3 selects ordered pairs with [artist MMR](../retrieval/release_policy.py). [Display evidence](../experiments/results/sprint6_v1/classroom_display.json).|Diversity → Pick 5. Greater on-screen variety did not reduce overall Gini.|
+|8|Compare model choices, tuning and failures. [Network control](../experiments/results/masked_bridge_full_q450_e10_s86_mps_b512/REPORT.md) and [V2](../experiments/results/v2_123/REPORT.md).|Evaluation → V2 training. Exact pairs fell. Independent data would be required for release.|
+|9|Use the [frozen evaluation](../experiments/results/protected_evaluation_v1_mps/REPORT.md) with all misses included.|199 of 2,000 at 100. Zero exact displays out of 1,000. This is the frozen release's score.|
+|10|Show the shared result, [latency](../experiments/results/experience_v1/browser.json), [AWS evidence](deployment_window_runbook.md) and possible buyer.|Architecture → Serve and Neptune. Combined hosting remains unmeasured.|
+|11|Explain value, consent, licensing and the [proposed trial](studio_value.md).|Discover → Edit → Save. Break-even uses illustrative assumptions. The QR opens the public editor.|
+
+The [stage results deck](../output/defense/Playlist-Bridge-Stage-Results.pdf) follows the same numbers with additional measurements. The [evidence guide](defense_evidence.md) and [experiment stories](experiment_stories.md) link individual claims to code and reports.
+
+## Reference edition with 24 slides
+
+The tables below preserve the numbering of the [earlier presentation](../output/defense/Playlist-Bridge-Final.pdf) and its [72-question handbook](viva_handbook.md). Slides 14–24 contain supplementary evidence.
+
+### Assessed defense dimensions
 
 |Day 10 p. 2|Implementation and source|Experimental evidence and result|Slides and demonstration|Remaining limitation|
 |---|---|---|---|---|
@@ -13,7 +35,7 @@ The [course audit](final_stage_audit.md) records the source pages and distinguis
 |Architecture and trade-offs · 8%|[API](../deployment/experience/server.py), [selection](../deployment/studio/selection.py), [deployment gate](deployment_window_runbook.md)|[CPU comparison](../experiments/results/studio_v1/selection.md) matched 200/200. [Browser](../experiments/results/experience_v1/browser.json) p95 49.1 ms. Historical remote profile 531.06 ms.|10, 18–20, 24. Journey → Request timing. Architecture → Neptune.|No live combined host, verified operating cost or deployed p95.|
 |UI and explanations · 8%|[Discover](../deployment/experience/web/main.js), [trace](../deployment/experience/tracing.py), [Lab](../deployment/experience/web/lab.js)|[Acceptance](acceptance.md) covers two gap lists, checked contributions, pair order, MMR, mobile widths and failure recovery.|2, 10–11, 23. Switch modes, select a rejected song and edit the bridge.|No feature-level tree attribution or collected listener judgments. The public editor is separate.|
 
-## Daily material and presentation guide
+### Daily material and presentation guide
 
 |Source|What the project demonstrates|Code and evidence|Slide / live action|Gap or interpretation|
 |---|---|---|---|---|
@@ -32,6 +54,6 @@ The [course audit](final_stage_audit.md) records the source pages and distinguis
 |Guide 1–6 · decision, EDA, design and results|Data retention 44.64%, original cutoffs, controlled rank comparisons and failed experiments.|[Technical report](technical_report.md), [V2 protocol](v2_protocol.md), [results](../experiments/results/v2_123/REPORT.md)|1–9, 14–17, 21–22. Evaluation → V2 training.|The 50% goal remains open. New release needs fresh data.|
 |Guide 7–14 · architecture, impact, roadmap, risk, questions|Four proposed gates and break-even at 200 extra saves under explicit assumptions.|[Business case](studio_value.md), [study plan](listener_study.md), [playback](playback.md)|10–13, 18–24. Show the separate web editor.|No observed conversion lift, participant results, commercial rights or deployment approval.|
 
-## How to verify the delivery
+### How to verify the reference edition
 
 The [editable presentation](../output/defense/Playlist-Bridge-Final.pptx) and [PDF](../output/defense/Playlist-Bridge-Final.pdf) contain 24 slides. The PowerPoint includes editable text, 12 native tables, four native charts with embedded spreadsheet data and speaker notes with sources. The PDF was rendered with LibreOffice and each slide inspected. The QR destination was decoded from slide 11 and opened in a browser. Native Microsoft PowerPoint, the venue projector, the actual presenter’s pace and classroom speakers were not tested.
