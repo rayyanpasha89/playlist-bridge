@@ -1,3 +1,4 @@
 output/pdf/*.pdf binary
+output/*.pptx binary
 output/defense/*.pdf binary
 output/defense/*.pptx binary

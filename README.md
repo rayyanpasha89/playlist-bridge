@@ -8,17 +8,13 @@ Choose the first and last songs. Playlist Bridge offers five pairs for the middl
 
 ## December 18 defense
 
-[Open Discover and Lab on the prepared Mac](http://127.0.0.1:8508/) · [Launcher](scripts/Start-Bridge.command) · [Verified scope](docs/acceptance.md) · [Instructor matrix](docs/instructor_matrix.md)
+**[Open the complete PowerPoint](output/Playlist-Bridge.pptx)**. The speaker notes contain the script, click instructions, evidence and viva answers. Rehearse in Notes view and project the slide show.
 
-**[Present these 11 slides](output/defense/Playlist-Bridge-15-Minutes.pptx) · [Matching PDF](output/defense/Playlist-Bridge-15-Minutes.pdf) · [Presenter guide with clickable contents](output/defense/Playlist-Bridge-Presenter.pdf)**
-
-|Time available|What to use|
-|---|---|
-|15 minutes for the talk|[Slide script and plain explanations](output/defense/Playlist-Bridge-Slide-Script.pdf) · [Two-sided desk cues](output/defense/Playlist-Bridge-Desk-Cues.pdf). Aim for 13:20.|
-|10 minutes for the demo|[Clicks, words and fallback routes](output/defense/Playlist-Bridge-10-Minute-Demo.pdf). Reset the clock and finish by 9:20.|
-|10 minutes for questions|[Twelve practice questions](output/defense/Playlist-Bridge-10-Minute-Viva.pdf) · [Sources and model settings](output/defense/Playlist-Bridge-Evidence.pdf) · [Fifteen experiments](output/defense/Playlist-Bridge-Experiments.pdf).|
-
-Keep the detailed stage results ([PowerPoint](output/defense/Playlist-Bridge-Stage-Results.pptx) or [PDF](output/defense/Playlist-Bridge-Stage-Results.pdf)) for questions. They follow the same topic order. The [72-question handbook](output/defense/Playlist-Bridge-Viva-Handbook.pdf) uses the slide numbers of the [long reference edition](output/defense/Playlist-Bridge-Final.pdf).
+|Time available|Slides|What to do|
+|---|---|---|
+|15 minutes for the talk|1–12|Follow one example through the data, model, three stages, experiments, evaluation, infrastructure and business case. Aim to finish by 13:35.|
+|10 additional minutes for the app|13–15|Reset the clock. Open [Discover and Lab](http://127.0.0.1:8508/) on the prepared Mac. Stay in the app until 9:20. The slides also work as an offline walkthrough.|
+|10 minutes for questions|16|Leave the closing question up. The QR code opens the separate public editor.|
 
 Start with **Discover → Make a bridge → Lab**. The local app preserves one result and its trace across both modes. [Playback and recording identity](docs/playback.md) explains the opt-in sampler and local file queue. Studio on 8506 and the comparison edition on 8507 remain separate backups.
 
@@ -27,7 +23,7 @@ Start with **Discover → Make a bridge → Lab**. The local app preserves one r
 | Where to start | What it runs |
 |---|---|
 | [Public web edition](docs/web_edition.md) | 72 independently selected songs, your own entries and browser-side style and energy matching. Works offline by opening the [web folder](web/) entry point in an extracted copy. |
-| [Discover and Lab](docs/timed_demo.md) | Use the [local launcher](scripts/Start-Bridge.command) on the prepared Mac. After the talk, follow one pair from the five recommendations to the ranking trace. [Classroom service checks](docs/deployment_window_runbook.md#december-18--narrow-classroom-check) are separate. |
+| [Discover and Lab](docs/acceptance.md) | Use the [local launcher](scripts/Start-Bridge.command) on the prepared Mac. Follow one pair from the five recommendations to the ranking trace. The [instructor matrix](docs/instructor_matrix.md) maps each stage to evidence. [Classroom service checks](docs/deployment_window_runbook.md#december-18--narrow-classroom-check) are separate. |
 | [Studio on the prepared Mac](http://127.0.0.1:8506/) | The full 85,051-song editor, trained models, six routes, edits and explanations. [Start and recover](docs/studio.md). Private assets stay off GitHub. |
 | [Evidence and business case](docs/studio_value.md) | The research results use the historical playlists. The web edition has its own scoring rule. The editable calculator illustrates assumptions about additional saves and cost. |
 

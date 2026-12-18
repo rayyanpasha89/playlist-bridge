@@ -4,7 +4,7 @@ The [course audit](final_stage_audit.md) records the source pages and distinguis
 
 ## Current presentation and live demonstration
 
-The course guide targets ten core slides in 15 minutes, an end by 14:30 and eight minutes of questions. The confirmed presenter schedule allows 15 minutes for the talk, 10 for the demonstration and 10 for questions. The [short deck](../output/defense/Playlist-Bridge-15-Minutes.pdf) has a cover and ten content slides. The practice targets are 13:20 and 9:20 on separate clocks. The [script](timed_defense.md), [desk cues](timed_cues.md), [demo](timed_demo.md) and [short viva](timed_viva.md) follow this schedule.
+The course guide targets ten core slides in 15 minutes, an end by 14:30 and eight minutes of questions. The presenter requested separate blocks of 15, 10 and 10 minutes and allowed extra slides for clarity. The [complete PowerPoint](../output/Playlist-Bridge.pptx) uses a cover and eleven content slides, with training and the business case each on a separate slide. The talk aims for 13:35. Slides 13–15 support the additional app demonstration, with a planned finish at 9:20. Slide 16 opens questions. Each slide has native speaker notes.
 
 |Slide|Requirement and proof|Live demonstration or limitation|
 |---|---|---|
@@ -12,15 +12,20 @@ The course guide targets ten core slides in 15 minutes, an end by 14:30 and eigh
 |2|Explain the creator's problem and selection goal. [Destination experiment](../experiments/results/charter_eval_v1_mps/destination_contrasts.csv).|Discover → choose both ends. A historic choice gives one possible answer.|
 |3|Trace original sources, chronological split, strict joins and gap handling. [Training audit](../experiments/results/data_utilization_v1_mps/sequence_audit.csv) and [loader](../data_pipeline/aotm.py).|Search → Similar spellings. A missing tag differs from an unknown recording.|
 |4|Separate offline features and training from each request. [MLP](../retrieval/masked_bridge.py) and [verified trace](../deployment/experience/tracing.py).|Lab → Inputs. Inspect the same request.|
-|5|Stage 1 retrieves and merges. [Classroom attribution](../experiments/results/sprint6_v1/displacement.json).|Compare channel lists. Balanced uses two local channels. The three-way result is an archive.|
-|6|Stage 2 combines five [signals](../reranking/sprint.py) on [matched candidates](../experiments/results/sprint6_v1/ranking.csv).|Ranking → Rejected song. Gains in NDCG remain uncertain.|
-|7|Stage 3 selects ordered pairs with [artist MMR](../retrieval/release_policy.py). [Display evidence](../experiments/results/sprint6_v1/classroom_display.json).|Diversity → Pick 5. Greater on-screen variety did not reduce overall Gini.|
-|8|Compare model choices, tuning and failures. [Network control](../experiments/results/masked_bridge_full_q450_e10_s86_mps_b512/REPORT.md) and [V2](../experiments/results/v2_123/REPORT.md).|Evaluation → V2 training. Exact pairs fell. Independent data would be required for release.|
-|9|Use the [frozen evaluation](../experiments/results/protected_evaluation_v1_mps/REPORT.md) with all misses included.|199 of 2,000 at 100. Zero exact displays out of 1,000. This is the frozen release's score.|
-|10|Show the shared result, [latency](../experiments/results/experience_v1/browser.json), [AWS evidence](deployment_window_runbook.md) and possible buyer.|Architecture → Serve and Neptune. Combined hosting remains unmeasured.|
-|11|Explain value, consent, licensing and the [proposed trial](studio_value.md).|Discover → Edit → Save. Break-even uses illustrative assumptions. The QR opens the public editor.|
+|5|Explain playlist and tag embeddings, the [two-output MLP](../retrieval/masked_bridge.py) and [training settings](../experiments/masked_bridge.py).|Lab → Inputs. Ten training passes happened offline. The live request uses saved weights.|
+|6|Stage 1 retrieves and merges. [Classroom attribution](../experiments/results/sprint6_v1/displacement.json).|Compare channel lists. Balanced uses two local channels. The three-way result is an archive.|
+|7|Stage 2 combines five [signals](../reranking/sprint.py) on [matched candidates](../experiments/results/sprint6_v1/ranking.csv).|Ranking → Rejected song. Gains in NDCG remain uncertain.|
+|8|Stage 3 selects ordered pairs with [artist MMR](../retrieval/release_policy.py). [Display evidence](../experiments/results/sprint6_v1/classroom_display.json).|Diversity → Pick 5. Greater on-screen variety did not reduce overall Gini.|
+|9|Compare model choices, tuning and failures. [Network control](../experiments/results/masked_bridge_full_q450_e10_s86_mps_b512/REPORT.md) and [V2](../experiments/results/v2_123/REPORT.md).|Evaluation → V2 training. Exact pairs fell. Independent data would be required for release.|
+|10|Use the [frozen evaluation](../experiments/results/protected_evaluation_v1_mps/REPORT.md) with all misses included.|199 of 2,000 at 100. Zero exact displays out of 1,000. This is the frozen release's score.|
+|11|Separate local [browser latency](../experiments/results/experience_v1/browser.json) from the [AWS evidence](deployment_window_runbook.md).|Architecture → Serve and Neptune. OpenSearch and Neptune were checked separately. Combined hosting remains unmeasured.|
+|12|Identify the buyer, licensing model, consent, costs and [proposed trial](studio_value.md).|Discover → Edit → Save. The cost assumptions and proposed save rate have no listener data yet.|
+|13|Choose endpoints, search and build in [Discover](../deployment/experience/web/main.js).|Start a fresh 10 minutes. Search for radiohaed, choose Try this pair and Make a bridge. The illustrated sleeves are original artwork.|
+|14|Follow both a winner and a rejection in the [saved example](acceptance.md).|Lab → Journey → Retrieval → Ranking. A rejected song below the cutoff has no second-stage score.|
+|15|Explain pair construction, variety, observed links and [creator control](../deployment/experience/web/lab.js).|Pairs → Diversity → Output → Discover → Edit → Save. The suggested middle step has no observed transition in this direction.|
+|16|Discuss limits, a future pair objective and the [public editor](web_edition.md).|The QR opens the 72-song example. The local model and data remain private.|
 
-The [stage results deck](../output/defense/Playlist-Bridge-Stage-Results.pdf) follows the same numbers with additional measurements. The [evidence guide](defense_evidence.md) and [experiment stories](experiment_stories.md) link individual claims to code and reports.
+The earlier 11-slide talk and stage results use different numbering. The checks below retain the original 24-slide references for audit.
 
 ## Reference edition with 24 slides
 

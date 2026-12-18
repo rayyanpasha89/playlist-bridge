@@ -2,9 +2,9 @@
 
 ## December 18 · Local defense package through EXP-125
 
-[11-slide presentation](../output/defense/Playlist-Bridge-15-Minutes.pptx) · [Presenter guide](../output/defense/Playlist-Bridge-Presenter.pdf) · [Run the demonstration](timed_demo.md) · [Acceptance evidence](acceptance.md) · [Instructor matrix](instructor_matrix.md) · [Technical answers](timed_viva.md)
+Use the [complete PowerPoint](../output/Playlist-Bridge.pptx) alone. Slides 1–12 have the 15-minute talk, 13–15 give the separate 10-minute demo and slide 16 opens the 10-minute viva. Native notes carry the script, clicks, answers and sources. The [instructor matrix](instructor_matrix.md) uses this numbering. Earlier 11- and 24-slide packs are archived.
 
-The current format is 15 minutes for slides, then a separate 10 minutes for the app and 10 for questions. The [delivery receipt](defense_delivery.md) distinguishes the current materials from the archived long edition. Leave existing sessions in place. When the presenter signals readiness, check the main and backup launchers with `--check` and restore only missing project-owned loopback demos. The presentation requires no cloud operation.
+Leave existing sessions in place. When the presenter signals readiness, check the main and backup launchers with `--check` and restore only missing project-owned loopback demos. The presentation requires no cloud operation. See [local checks](acceptance.md) and the [delivery receipt](defense_delivery.md).
 
 Use [Discover and Lab](http://127.0.0.1:8508/) first. Keep the [comparison](http://127.0.0.1:8507/) and [Studio](http://127.0.0.1:8506/) backups. The new [training checks](../experiments/results/v2_123/REPORT.md) did not pass the advancement gates. Verify with the read-only ledger checker. Preserve the frozen release, protected panel and 1,563 reserved sources. GitHub publication covers source, aggregate results and presentation files. Keep the models and private records local. The [December 18 search check](deployment_window_runbook.md#december-18--narrow-classroom-check) is complete. Do not repeat it. Joint cloud hosting remains unapproved. Earlier instructions about deferring slides or using Studio first are historical.
 

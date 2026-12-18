@@ -1,6 +1,14 @@
 # December 18 defense · delivery receipt
 
-## Present the 11-slide edition
+## Present from one file
+
+Use the [complete PowerPoint](../output/Playlist-Bridge.pptx). In LibreOffice Impress, choose **View → Notes** to rehearse. Use Slide Show for the audience. On slides 1–12 the script comes first, then optional questions and evidence. The 15-minute talk aims for 13:35. The app gets a fresh 10 minutes. Slide 13 contains the launch link and a short route through the demo. Switch to Lab at 2:20, inspect pairs at 5:15, then edit and save at 8:10. Return to slide 16 by 10:00 for a separate 10-minute viva.
+
+Use the prepared Mac for the full demo. If needed, show the saved screens on slides 13–15 and explain that they show a previous request. The QR code on slide 16 opens the separate public editor. The private runtime and AWS services are unnecessary for the saved walkthrough.
+
+All 16 slides and notes pages rendered in LibreOffice Impress. The [checks](../tests/test_timed_defense.py) cover the notes, schedule, working chart data, editable diagrams and saved results. The [instructor matrix](instructor_matrix.md) maps the current slide numbers. Native Microsoft PowerPoint, venue equipment and actual speaking pace remain unverified.
+
+## Archived 11-slide edition and presenter guides
 
 Project the [editable PowerPoint](../output/defense/Playlist-Bridge-15-Minutes.pptx) or [matching PDF](../output/defense/Playlist-Bridge-15-Minutes.pdf). Keep the [bookmarked presenter guide](../output/defense/Playlist-Bridge-Presenter.pdf) on a second screen or print the [two-sided prompts](../output/defense/Playlist-Bridge-Desk-Cues.pdf). The 15-minute [script](timed_defense.md) aims for 13:20. The [ten-minute demonstration](timed_demo.md) follows on a fresh clock, then [ten minutes of questions](timed_viva.md). These are practice targets.
 

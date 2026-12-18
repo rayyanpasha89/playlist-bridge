@@ -1,6 +1,7 @@
 """Check the 15-minute presentation against published, aggregate evidence only."""
 
 import csv
+import json
 import re
 from io import BytesIO
 from pathlib import Path
@@ -11,6 +12,7 @@ import pytest
 
 from deployment.experience.research import research
 
+PRESENTATION = Path("output/Playlist-Bridge.pptx")
 DECK = Path("output/defense/Playlist-Bridge-15-Minutes.pptx")
 RESULTS = DECK.with_name("Playlist-Bridge-Stage-Results.pptx")
 TALK = Path("docs/timed_defense.md")
@@ -24,7 +26,7 @@ def slide(deck, number):
     return ET.fromstring(deck.read(f"ppt/slides/slide{number}.xml"))
 
 
-def test_spoken_notes_match_the_current_talk():
+def test_spoken_notes_match_the_archived_talk():
     sections = TALK.read_text().split("\n## ")[1:]
     with ZipFile(DECK) as z:
         assert z.testzip() is None
@@ -67,6 +69,7 @@ def test_spoken_notes_match_the_current_talk():
 @pytest.mark.parametrize(
     ("path", "counts"),
     [
+        (PRESENTATION, {3: 2, 4: 8, 5: 4, 6: 3, 7: 2, 8: 2, 9: 6, 11: 2, 12: 4}),
         (DECK, {3: 2, 4: 8, 5: 3, 6: 2, 7: 2, 8: 6, 11: 4}),
         (RESULTS, {3: 3, 4: 8, 5: 2, 6: 3, 7: 3, 8: 6, 10: 3, 11: 4}),
     ],
@@ -104,6 +107,110 @@ def check_charts(z, expected):
                 r"experiments/results/[\w./-]+\.(?:csv|md|json)", values["B10"]
             ):
                 assert Path(report).is_file()
+
+
+def test_integrated_notes_and_separate_clocks():
+    with ZipFile(PRESENTATION) as z:
+        assert z.testzip() is None
+        presentation = ET.fromstring(z.read("ppt/presentation.xml"))
+        assert len(presentation.find("{*}sldIdLst")) == 16
+        page = presentation.find("{*}notesSz")
+        cues = {}
+        for i in range(1, 17):
+            note = ET.fromstring(z.read(f"ppt/notesSlides/notesSlide{i}.xml"))
+            body = next(
+                s
+                for s in note.findall(".//{*}sp")
+                if s.find(".//{*}ph").get("type") == "body"
+            )
+            # A notes page can have all its text intact but outside the printed area.
+            frame = body.find("{*}spPr/{*}xfrm")
+            for axis in ("x", "y"):
+                offset = int(frame.find("{*}off").get(axis))
+                size = int(frame.find("{*}ext").get("c" + axis))
+                assert offset >= 0 and 0 < size <= int(page.get("c" + axis)) - offset
+            paragraphs = body.findall("{*}txBody/{*}p")
+            lines = [words(p) for p in paragraphs]
+            sources = lines.index("Sources")
+            assert lines[0] == "Notes" and lines[sources - 2 : sources] == ["", ""]
+            assert sources >= 6 and lines[sources + 1]
+            for j, paragraph in enumerate(paragraphs):
+                if j in (0, sources):
+                    assert paragraph.find(".//{*}rPr").get("b") == "1"
+                elif lines[j]:
+                    assert paragraph.find(".//{*}buChar") is not None
+            cues[i] = lines[1 : sources - 2]
+
+        for block, indices, finish in (
+            ("TALK", range(1, 13), "13:35"),
+            ("DEMO", range(13, 16), "9:20"),
+        ):
+            end = "0:00"
+            for i in indices:
+                name, timing, _ = cues[i][0].split(maxsplit=2)
+                start, stop = timing.split("–")
+                assert name == block and start == end
+                assert tuple(map(int, start.split(":"))) < tuple(
+                    map(int, stop.split(":"))
+                )
+                end = stop
+            assert end == finish
+        assert cues[16][0].startswith("QUESTIONS 10 minutes")
+        for i, step in ((13, "Make a bridge"), (14, "Rejected song"), (15, "Library")):
+            assert step in " ".join(cues[i])
+            assert slide(z, i).find(".//{*}pic") is not None
+        assert b"http://127.0.0.1:8508/" in z.read("ppt/slides/_rels/slide13.xml.rels")
+        assert b"https://rayyanpasha89.github.io/playlist-bridge/" in z.read(
+            "ppt/slides/_rels/slide16.xml.rels"
+        )
+
+
+def test_integrated_results_and_provenance():
+    data = research()
+    room = data["classroom"]
+    funnel, ranking = room["funnel"], room["ranking"]
+    v2 = data["internal"]
+    later = data["later"]["metrics"]["100"]
+    reports = Path("experiments/results")
+    timing = json.loads((reports / "experience_v1/browser.json").read_text())
+    aws = json.loads((reports / "sprint6_v1/evidence.json").read_text())
+    vectors = aws["search"]["warm"]["cloud_search"]["vector_flags"]
+    matched = aws["neptune"]["development"]["matched"]
+    with ZipFile(PRESENTATION) as z:
+        check_charts(
+            z,
+            [
+                [funnel["raw10"], ranking["blend"]["hits10"]],
+                [
+                    round(2 * later[k]["queries"] * later[k]["recall"])
+                    for k in ("opener", "release")
+                ],
+            ],
+        )
+        text = {i: words(slide(z, i)) for i in range(1, 17)}
+        assert f"{funnel['ann100']} of {room['slots']}" in text[6]
+        assert f"cut that to {funnel['kept100']}" in text[6]
+        before, after = (ranking[k]["display"]["by_5"] for k in ("blend", "mmr"))
+        assert f"from {before} to {after} out of {room['queries']}" in text[8]
+        gain = v2["multimodal"]["known_hits"] - v2["context"]["known_hits"]
+        assert f"{gain} more songs" in text[9]
+        assert f"{v2['context']['exact_count']} exact pairs disappeared" in text[9]
+        assert v2["multimodal"]["exact_count"] == 0
+        release = later["release"]
+        assert f"{release['recall']:.2%} Recall@100" in text[10]
+        assert (
+            f"{round(release['joint'] * release['queries'])} of {release['queries']:,.0f}"
+            in text[10]
+        )
+        assert "different ranking method" in text[10] and release["exact5"] == 0
+        table = words(slide(z, 11).find(".//{*}tbl"))
+        assert (
+            f"{timing['browser_ms'][1]} ms at p95 across {timing['n']} builds" in table
+        )
+        assert f"{vectors:,} song vectors" in table
+        assert f"{matched} saved neighbour lists" in table
+        assert "assumptions" in text[12]
+        assert "0 observed links" in text[15]
 
 
 def test_simplified_talk_uses_the_same_evidence():
