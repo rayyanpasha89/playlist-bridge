@@ -4,7 +4,7 @@
 
 [Run the demonstration](live_demo.md) · [Acceptance evidence](acceptance.md) · [Instructor matrix and deck](instructor_matrix.md) · [Technical answers](viva_handbook.md)
 
-Use [Discover and Lab](http://127.0.0.1:8508/) first. Keep the [comparison](http://127.0.0.1:8507/) and [Studio](http://127.0.0.1:8506/) backups. The new [training checks](../experiments/results/v2_123/REPORT.md) did not pass the advancement gates. Verify with the read-only ledger checker. Preserve the frozen release, protected panel and 1,563 reserved sources. Joint cloud hosting remains unapproved. Nothing new was published. Earlier instructions about deferring slides or using Studio first are historical.
+Use [Discover and Lab](http://127.0.0.1:8508/) first. Keep the [comparison](http://127.0.0.1:8507/) and [Studio](http://127.0.0.1:8506/) backups. The new [training checks](../experiments/results/v2_123/REPORT.md) did not pass the advancement gates. Verify with the read-only ledger checker. Preserve the frozen release, protected panel and 1,563 reserved sources. GitHub publication covers source, aggregate results and presentation files. Keep the models and private records local. The [December 18 search check](deployment_window_runbook.md#december-18--narrow-classroom-check) is complete. Do not repeat it. Joint cloud hosting remains unapproved. Earlier instructions about deferring slides or using Studio first are historical.
 
 ## Previous checkpoint · December 17
 

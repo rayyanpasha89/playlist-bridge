@@ -15,7 +15,7 @@ The local folder is `artifacts/Playlist-Bridge-Defense-Final`. Extract `Playlist
 |Reviewed local content revision|ab353902c62a8389dc7f509962290cf5d3d50feb|
 |Final ZIP, SHA-256|1d3a93b70609c7f0f638450722bf6f2d706b9a9a23e6d05aff805eb41d856f23|
 
-The [assembler](../scripts/final_submission.py) and [presentation regression tests](../tests/test_defense_delivery.py) are tooling outside that content snapshot. The assembler reads the earlier immutable archive, checks the exact change list, reads approved regular files from Git, escapes server-only HTML templates, rebuilds markdown pages, validates links and emits checksums. It will not replace a directory. Two independent builds on the prepared machine were byte-identical. Nothing was uploaded or published.
+The [assembler](../scripts/final_submission.py) and [presentation regression tests](../tests/test_defense_delivery.py) are tooling outside that content snapshot. The assembler reads the earlier immutable archive, checks the exact change list, reads approved regular files from Git, escapes server-only HTML templates, rebuilds markdown pages, validates links and emits checksums. It will not replace a directory. Two independent builds on the prepared machine were byte-identical. The ZIP stays outside Git. The public source and five presentation files can be reviewed separately from the private runtime.
 
 ## Reproduce on the prepared machine
 

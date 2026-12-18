@@ -14,15 +14,16 @@ Choose the first and last songs. Playlist Bridge offers five pairs for the middl
 
 Start with **Discover → Make a bridge → Lab**. The local app preserves one result and its trace across both modes. [Playback and recording identity](docs/playback.md) explains the opt-in sampler and local file queue. Studio on 8506 and the comparison edition on 8507 remain separate backups.
 
-[EXP-123–125](experiments/results/v2_123/REPORT.md) found 461 of 2,644 internal training targets at 100 versus 443 for matched context. The gain was uncertain and exact recovery fell. The 50% goal remains open. The new work stays local. The published web edition still uses 72 independent examples.
+[EXP-123–125](experiments/results/v2_123/REPORT.md) found 461 of 2,644 internal training targets at 100 versus 443 for matched context. The gain was uncertain and exact recovery fell. The 50% goal remains open. GitHub contains the source, aggregate results and presentation. The trained models and private data stay on the prepared Mac. The public web edition uses 72 independent examples.
 
 | Where to start | What it runs |
 |---|---|
 | [Public web edition](docs/web_edition.md) | 72 independently selected songs, your own entries and browser-side style and energy matching. Works offline by opening the [web folder](web/) entry point in an extracted copy. |
+| [Discover and Lab](docs/live_demo.md) | Use the [local launcher](scripts/Start-Bridge.command) on the prepared Mac. On slide 10, follow one pair from the five recommendations to the ranking trace. [Classroom service checks](docs/deployment_window_runbook.md#december-18--narrow-classroom-check) are separate. |
 | [Studio on the prepared Mac](http://127.0.0.1:8506/) | The full 85,051-song editor, trained models, six routes, edits and explanations. [Start and recover](docs/studio.md). Private assets stay off GitHub. |
 | [Evidence and business case](docs/studio_value.md) | The research results use the historical playlists. The web edition has its own scoring rule. The editable calculator illustrates assumptions about additional saves and cost. |
 
-**Latest local result.** [EXP-122](experiments/results/studio_v1/selection.md) reduced Balanced retrieval p95 from 17.47 to 3.58 ms on 200 paired requests. Every candidate list, displayed pair and contribution matched. Another 20 uncached builds took 49.3 ms p95 in the browser. [Classroom AWS](docs/deployment_window_runbook.md) remains separate. Joint private hosting is unverified.
+**Studio speed comparison.** [EXP-122](experiments/results/studio_v1/selection.md) reduced Balanced retrieval p95 from 17.47 to 3.58 ms on 200 paired requests. Every candidate list, displayed pair and contribution matched. Another 20 uncached builds took 49.3 ms p95 in the browser. [Classroom AWS](docs/deployment_window_runbook.md) remains separate. Joint private hosting is unverified.
 
 **What changed in EXP-114–121.** [Lyrics, playlist walks and two new ranking trials](experiments/results/quality_v1/final_checks.md) failed to improve early results reliably. Keep the frozen release separate. Studio offers **Balanced** for transparent scoring, **Deep search** for the wider candidate pool and **No repeats** for ten distinct middle songs. No repeats improved visible success on 15 more playlists per 1,000 in development but reduced exact pairs from two to one. [All 300 local builds](experiments/results/studio_v1/REPORT.md) showed five choices. Local timing excludes startup and leaves the remote latency issue open.
 
@@ -61,7 +62,7 @@ The public aggregate check runs with Python 3.12 from the repository root. It re
 python3.12 -m deployment.sprint.defense
 ```
 
-For Studio on the prepared Mac, double-click [Start-Studio.command](scripts/Start-Studio.command). The [verification guide](docs/studio.md#verification) checks the local server, saved timing rows, model evidence and frozen source hashes without rerunning experiments.
+For the main demonstration on the prepared Mac, double-click [Start-Bridge.command](scripts/Start-Bridge.command). For the Studio backup, double-click [Start-Studio.command](scripts/Start-Studio.command). The [verification guide](docs/studio.md#verification) checks the local server, saved timing rows, model evidence and frozen source hashes without rerunning experiments.
 
 For the earlier application, use the [private demo guide](docs/sprint_demo.md) and [tested requirements](requirements-sprint.txt). The public repository excludes weights, histories, evaluation cases, personal data and service configuration. With the verified local assets, `scripts/sprint_demo.sh quality` starts the CPU demo on loopback. The [blinded study](docs/listener_study.md) is a separate, consent-gated application mode.
 
